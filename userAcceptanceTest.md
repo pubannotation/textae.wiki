@@ -1,5 +1,52 @@
 # 受け入れテスト
 
+共通確認項目
+- ブラウザの開発ツールを起動して実行して、エラーが出ないこと
+
+## Relationの編集
+### メイン
+1. spanを２つ作る
+1. それぞれのspanにentityをつくる
+1. relation-editモードにする
+1. relationを作る
+1. 作ったrelationが選択される
+1. relationのpredicateを変更する
+1. 4-1を逆順に消す
+1. 全て戻す
+
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
+
+## overspanを消したあともGridが移動する
+1. typeを持つ２つのspanを覆うspanを作る
+1. 消す
+1. リサイズするとtypeが移動すること
+
+## paragraphをまたいでspanを選択できない
+1. paragraphをまたいでspanを選択する
+1. Alertが表示されること
+
+## relation付きのentityを消してrevert
+1. relationのあるentityを消す
+1. 戻す
+
+## 重複したspan
+### spanをspanにする
+1. spanになっている単語を選択する
+1. 選択できないこと
+1. spanができないこと
+
+### 単語の部分spanの残りをspanにする
+1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができないこと
+
 ## shiftを押してspanを選択
 ### メイン
 1. spanを1つ選ぶ
@@ -7,7 +54,7 @@
 1. shiftを押しながら２つ以上離れたspanを選ぶ
 1. 両端を含む、間のspanが選択される
     1. spanの他にentityを選択していても選ばれる
-    1. パラグラフが違うと選ばれない
+    1. パラグラフが違っても選ばれる
 1. 選んだ全てのspanを
     1. コピーできる
     1. 削除できる
@@ -18,6 +65,7 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ## Load時の確認ダイアログ
 安定している時は1pathに省略する。
+
 1. 変更する
 1. loadすると確認ダイアログが出る
     1. Server
@@ -32,6 +80,7 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ## 保存する
 安定している時は1pathに省略する。
+
 1. saveする
     1. Sever
     1. Local
@@ -45,34 +94,10 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
     1. ServerはsublimeTextが確認しやすい
     1. Localはdiffが確認しやすい
 
-## overspanを消したあともGridが移動する
-1. typeを持つ２つのspanを覆うspanを作る
-1. 消す
-1. リサイズするとtypeが移動すること
-
 ## spanを移動する
 1. spanをのばす
 1. spanをちぢめる
 1. ２つ戻す
-
-## Relationを作る
-### メイン
-1. spanを２つ作る
-1. それぞれのspanにentityをつくる
-1. relation-editモードにする
-1. relationを作る
-1. 作ったrelationが選択される
-1. 4-1を逆順に消す
-1. 全て戻す
-
-### ctrl
-1. ctrlを押しながらrelationを作る
-1. 選んでいたentityと作ったrelationが選択される
-
-### shift
-1. shiftを押しながらrelationを作る
-1. あとに選んだentityと作ったrelationが選択される
-
 
 ## 既存の要素を消す
 ### メイン
@@ -111,10 +136,9 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ## Rockなannotation
 1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-1. エラーがでないこと
 
 ## configを指定しない
-1. エラーがでないこと
+1. configを指定せずにひらく
 
 ## replicate
 1. replicateが機能すること
@@ -122,6 +146,8 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ## hoverと選択
 1. ホバーするとラベルとmodificationにシャドウ
+    1. entity
+    1. relation
 1. 選択するとラベルとmodificationが太字
 
 ## view-mode
