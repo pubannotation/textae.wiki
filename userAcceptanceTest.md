@@ -1,0 +1,139 @@
+# 受け入れテスト
+
+## shiftを押してspanを選択
+### メイン
+1. spanを1つ選ぶ
+    1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
+1. shiftを押しながら２つ以上離れたspanを選ぶ
+1. 両端を含む、間のspanが選択される
+    1. spanの他にentityを選択していても選ばれる
+    1. パラグラフが違うと選ばれない
+1. 選んだ全てのspanを
+    1. コピーできる
+    1. 削除できる
+
+### 特殊
+1. 100を跨いで後ろから選択して、正しく選択できること。
+spanの範囲を文字順でなく、数字順でソートしていることを確認。
+
+## Load時の確認ダイアログ
+安定している時は1pathに省略する。
+1. 変更する
+1. loadすると確認ダイアログが出る
+    1. Server
+    1. Local
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. loadしても確認ダイアログが出ない
+    1. Server
+    1. Local
+
+## 保存する
+安定している時は1pathに省略する。
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. 変更する
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. 変更されていること
+    1. ServerはsublimeTextが確認しやすい
+    1. Localはdiffが確認しやすい
+
+## overspanを消したあともGridが移動する
+1. typeを持つ２つのspanを覆うspanを作る
+1. 消す
+1. リサイズするとtypeが移動すること
+
+## spanを移動する
+1. spanをのばす
+1. spanをちぢめる
+1. ２つ戻す
+
+## Relationを作る
+### メイン
+1. spanを２つ作る
+1. それぞれのspanにentityをつくる
+1. relation-editモードにする
+1. relationを作る
+1. 作ったrelationが選択される
+1. 4-1を逆順に消す
+1. 全て戻す
+
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
+
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
+
+### 特殊
+1. relationのあるspanを消す
+1. 戻す
+
+## コピー&ペースト
+### メイン
+1. 複数選択してコピーする
+    1. span
+    1. type
+    1. entity
+1. 貼付ける
+    1. 選択したspanの全てのentityが張り付く
+    1. 選択したtypeの全てのentityが張り付く
+    1. 選択したentityが全て張り付く
+    1. relation、modificationはコピーされない
+
+### entityが無ければコピーしない
+1. entityのないspanをコピーする
+1. 貼付けても何もコピーしないこと
+
+### 重複しない
+1. spanとそのentityを選択してコピーする
+1. 貼付けたときに重複しないこと
+
+## entity選択
+1. 全てのentityを選択するとラベルも選択される
+1. ラベルを選択すると全てのentityが選択される
+
+## Rockなannotation
+1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+1. エラーがでないこと
+
+## configを指定しない
+1. エラーがでないこと
+
+## replicate
+1. replicateが機能すること
+1. 自動replicateが機能すること
+
+## hoverと選択
+1. ホバーするとラベルとmodificationにシャドウ
+1. 選択するとラベルとmodificationが太字
+
+## view-mode
+1. 要素を選択できない
+    1. span
+    1. type
+    1. entity
+    1. relation
+1. saveできる
+1. loadできる
+1. instance-mode、term-centric-modeを切り替えられる
+1. LineHeightを変更できる
+1. TypeGapを変更できる
+1. Typeラベルがリンクになる
+1. entityをホバーするとrelationも強調される
