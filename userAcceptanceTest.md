@@ -3,6 +3,25 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## typeの編集
+
+### ドメインがlocalhost
+
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+
+1. 既存のentityを選択する
+1. typeを`httphoge`に変更する
+1. typeの表示がhttphogeになること
+
+## term-centric-view
+
+1. term-centric-viewに切り替える
+1. relationが表示されないこと
+
 ## Relationの編集
 ### メイン
 1. spanを２つ作る
@@ -32,7 +51,18 @@
 1. paragraphをまたいでspanを選択する
 1. Alertが表示されること
 
-## relation付きのentityを消してrevert
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
+
+### relation付きのspanを消してrevert
+1. relationのあるspanを消す
+1. 戻す
+
+### relation付きのentityを消してrevert
 1. relationのあるentityを消す
 1. 戻す
 
@@ -58,6 +88,26 @@
 1. 選んだ全てのspanを
     1. コピーできる
     1. 削除できる
+
+## コピー&ペースト
+### メイン
+1. 複数選択してコピーする
+    1. span
+    1. type
+    1. entity
+1. 貼付ける
+    1. 選択したspanの全てのentityが張り付く
+    1. 選択したtypeの全てのentityが張り付く
+    1. 選択したentityが全て張り付く
+    1. relation、modificationはコピーされない
+
+### entityが無ければコピーしない
+1. entityのないspanをコピーする
+1. 貼付けても何もコピーしないこと
+
+### 重複しない
+1. spanとそのentityを選択してコピーする
+1. 貼付けたときに重複しないこと
 
 ### 特殊
 1. 100を跨いで後ろから選択して、正しく選択できること。
@@ -97,38 +147,7 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 ## spanを移動する
 1. spanをのばす
 1. spanをちぢめる
-1. ２つ戻す
-
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. 全て戻す
-
-### 特殊
-1. relationのあるspanを消す
 1. 戻す
-
-## コピー&ペースト
-### メイン
-1. 複数選択してコピーする
-    1. span
-    1. type
-    1. entity
-1. 貼付ける
-    1. 選択したspanの全てのentityが張り付く
-    1. 選択したtypeの全てのentityが張り付く
-    1. 選択したentityが全て張り付く
-    1. relation、modificationはコピーされない
-
-### entityが無ければコピーしない
-1. entityのないspanをコピーする
-1. 貼付けても何もコピーしないこと
-
-### 重複しない
-1. spanとそのentityを選択してコピーする
-1. 貼付けたときに重複しないこと
 
 ## entity選択
 1. 全てのentityを選択するとラベルも選択される
