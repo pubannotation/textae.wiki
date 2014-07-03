@@ -24,6 +24,7 @@
 ### 連動
 1. 全てのentityを選択するとラベルも選択される
 1. ラベルを選択すると全てのentityが選択される
+1. relationのラベルをクリックするとrelationが選択される
 
 ### 見た目の変化
 1. 選択するとラベルとmodificationが太字になる
@@ -85,11 +86,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. shiftを押しながらrelationを作る
 1. あとに選んだentityと作ったrelationが選択される
 
-
-## overspanを消したあともGridが移動する
-1. typeを持つ２つのspanを覆うspanを作る
-1. 消す
-1. リサイズするとtypeが移動すること
 
 ## paragraphをまたいでspanを作成できない
 1. paragraphをまたいでテキストを選択する
@@ -196,3 +192,10 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. TypeGapを変更できる
 1. Typeラベルがリンクになる
 1. entityをホバーするとrelationも強調される
+
+# たまにやるテスト
+
+## overspanを消したあともGridが移動する
+1. typeを持つ２つのspanを覆うspanを作る
+1. 削除する
+1. リサイズするとtypeが移動すること
