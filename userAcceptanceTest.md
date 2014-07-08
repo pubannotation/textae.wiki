@@ -3,13 +3,19 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## modification
+### ボタン
+1. entity/relationを選択すると有効になる
+1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+1. entity/relationを選択し
+1. negation/speculationボタンを押下状態にするとx/?がつく
+1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
 ## パレット
 1. term-centric/instance-relation modeではentityのtypeが表示される
 1. relaiton-edit modeではrelationのtypeが表示される
-
-## modificationボタン
-1. entity/relationを選択すると有効になる
-1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
 
 ## ホバー
 ### 連動
@@ -20,7 +26,7 @@
 ### 見た目の変化
 
 1. ホバーするとmodificationにシャドウ
-    1. entity
+    1. entity自身にもシャドウ
     1. relationはラベルにもシャドウ
 
 ## replicate
@@ -36,7 +42,7 @@
 
 ### 見た目の変化
 1. 選択するとmodificationが太字になる
-  1. entity
+  1. entity自信は真ん中が黄色になる
   1. relationはラベルも太字に
 
 ### shiftを押してspanを選択
