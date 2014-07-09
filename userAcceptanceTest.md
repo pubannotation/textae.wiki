@@ -3,6 +3,38 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択
+### 見た目の変化
+1. 選択するとmodificationが太字になる
+  1. entity自信は真ん中が黄色になる
+  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
+
+### 連動
+1. 全てのentityを選択するとラベルも選択される
+1. ラベルを選択すると全てのentityが選択される
+1. relationのラベルをクリックするとrelationが選択される
+
+### 新しく作ったrelationをラベルを使って複数選択
+1. 新規にrelationを作る
+1. 他のrelationを選択
+1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
+1. 両方のrelaitonが選択されること
+
+### shiftを押してspanを選択
+1. spanを1つ選ぶ
+    1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
+1. shiftを押しながら２つ以上離れたspanを選ぶ
+1. 両端を含む、間のspanが選択される
+    1. spanの他にentityを選択していても選ばれる
+    1. パラグラフが違っても選ばれる
+1. 選んだ全てのspanを
+    1. コピーできる
+    1. 削除できる
+
+### shiftを押してspanを選択（ホワイトボックス）
+1. 100を跨いで後ろから選択して、正しく選択できること。
+spanの範囲を文字順でなく、数字順でソートしていることを確認。
+
 ## コピー&ペースト
 ### メイン
 1. 複数選択してコピーする
@@ -29,21 +61,6 @@
 1. spanをちぢめる
 1. 戻す
 
-### shiftを押してspanを選択
-1. spanを1つ選ぶ
-    1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
-1. shiftを押しながら２つ以上離れたspanを選ぶ
-1. 両端を含む、間のspanが選択される
-    1. spanの他にentityを選択していても選ばれる
-    1. パラグラフが違っても選ばれる
-1. 選んだ全てのspanを
-    1. コピーできる
-    1. 削除できる
-
-### shiftを押してspanを選択（ホワイトボックス）
-1. 100を跨いで後ろから選択して、正しく選択できること。
-spanの範囲を文字順でなく、数字順でソートしていることを確認。
-
 ## modification
 ### ボタン
 1. entity/relationを選択すると有効になる
@@ -53,6 +70,10 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. entity/relationを選択し
 1. negation/speculationボタンを押下状態にするとx/?がつく
 1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+1. relation-editモードでentityのmodification編集を戻す
+1. instance-relationモードでrelationのmodification編集を戻す
 
 ## パレット
 1. term-centric/instance-relation modeではentityのtypeが表示される
@@ -68,25 +89,11 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 1. ホバーするとmodificationにシャドウ
     1. entity自身にもシャドウ
-    1. relationはラベルにもシャドウ
+    1. relationはラベルのテキストにもシャドウ
 
 ## replicate
 1. replicateが機能すること
 1. 自動replicateが機能すること
-
-
-## 選択
-### 連動
-1. 全てのentityを選択するとラベルも選択される
-1. ラベルを選択すると全てのentityが選択される
-1. relationのラベルをクリックするとrelationが選択される
-
-### 見た目の変化
-1. 選択するとmodificationが太字になる
-  1. entity自信は真ん中が黄色になる
-  1. relationはラベルも太字に
-
-
 
 
 ## typeの編集
