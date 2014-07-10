@@ -3,7 +3,55 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## view-mode
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない
+1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
+
+### 振る舞い
+1. 要素を選択できない
+    1. span
+    1. type
+    1. entity
+    1. relation
+1. saveできる
+1. loadできる
+1. instance-mode、term-centric-modeを切り替えられる
+1. LineHeightを変更できる
+1. TypeGapを変更できる
+1. Typeラベルがリンクになる
+1. entityをホバーするとrelationも強調される
+
+
 ## 選択
+### Bodyクリックで選択解除
+1. 要素を選択する
+  1. span
+  1. entity
+  1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+  1. term-centricモード
+  1. instance-relationモード
+  1. relation-editモード
+
+### Ctrlを押して複数選択
+1. 要素を複数選択する
+  1. span
+  1. entity
+  1. relation
+1. 複数選択した要素を編集できる
+  1. spanのentityをコピー
+  1. spanへの貼付け
+  1. entityのコピー
+  1. entityのtype変更
+  1. entityの削除
+  1. entityのmodification追加・削除
+  1. relationのtype変更
+  1. relationの削除
+  1. relationのmodification追加・削除
+1. spanとentityは同時に選択できる
+
 ### 見た目の変化
 1. 選択するとmodificationが太字になる
   1. entity自信は真ん中が黄色になる
@@ -201,20 +249,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ## configを指定しない
 1. configを指定せずにひらく
-
-## view-mode
-1. 要素を選択できない
-    1. span
-    1. type
-    1. entity
-    1. relation
-1. saveできる
-1. loadできる
-1. instance-mode、term-centric-modeを切り替えられる
-1. LineHeightを変更できる
-1. TypeGapを変更できる
-1. Typeラベルがリンクになる
-1. entityをホバーするとrelationも強調される
 
 # たまにやるテスト
 
