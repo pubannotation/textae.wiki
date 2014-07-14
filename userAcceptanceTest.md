@@ -3,15 +3,23 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## undo
-### 削除
-1. 要素を削除する
-  1. span
-  1. entity
-  1. relation
-1. 戻す
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
 1. 選択されないこと
 
+### relation付きのspanを消してrevert
+1. relationのあるspanを消す
+1. 戻す
+
+### relation付きのentityを消してrevert
+1. relationのあるentityを消す
+1. 戻す
+
+## undo
 ### タイプ変更
 1. タイプを変更する
   1. entity
@@ -78,12 +86,6 @@
 1. ラベルを選択すると全てのentityが選択される
 1. relationのラベルをクリックするとrelationが選択される
 
-### 新しく作ったrelationをラベルを使って複数選択
-1. 新規にrelationを作る
-1. 他のrelationを選択
-1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
-1. 両方のrelaitonが選択されること
-
 ### shiftを押してspanを選択
 1. spanを1つ選ぶ
     1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
@@ -98,6 +100,12 @@
 ### shiftを押してspanを選択（ホワイトボックス）
 1. 100を跨いで後ろから選択して、正しく選択できること。
 spanの範囲を文字順でなく、数字順でソートしていることを確認。
+
+### 新しく作ったrelationをラベルを使って複数選択
+1. 新規にrelationを作る
+1. 他のrelationを選択
+1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
+1. 両方のrelaitonが選択されること
 
 ## コピー&ペースト
 ### メイン
@@ -198,27 +206,11 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. shiftを押しながらrelationを作る
 1. あとに選んだentityと作ったrelationが選択される
 
-
-## paragraphをまたいでspanを作成できない
+## spanの作成制限
+### paragraphをまたいでspanを作成できない
 1. paragraphをまたいでテキストを選択する
 1. Alertが表示されること
 
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. 全て戻す
-
-### relation付きのspanを消してrevert
-1. relationのあるspanを消す
-1. 戻す
-
-### relation付きのentityを消してrevert
-1. relationのあるentityを消す
-1. 戻す
-
-## spanの作成制限
 ### 重複したspanを作る
 1. spanになっている単語を選択する
 1. 選択できないこと
