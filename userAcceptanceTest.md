@@ -3,6 +3,36 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Relationの編集
+### メイン
+1. spanを２つ作る
+1. relation-editモードにする
+1. relationを作る
+1. 作ったrelationが選択される
+1. relationのpredicateを変更する
+1. 作ったrelationを消す
+1. entityをそれぞれ消す
+1. spanをそれぞれ消す
+1. 全て戻す
+
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
+## span編集
+### spanを作成する
+1. spanを作成する
+1. defaultのtypeのentityができること
+
+### spanを移動する
+1. spanをのばす
+1. spanをちぢめる
+1. 戻す
+
 ## 既存の要素を消す
 ### メイン
 1. relationを消す
@@ -27,27 +57,12 @@
 1. 戻す
 1. 選択されないこと
 
-## view-mode
-### 設定方法
-1. htmlでもurlでも`mode="edit"`が指定されてない
-1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
-
-### 振る舞い
-1. 要素を選択できない
-    1. span
-    1. type
-    1. entity
-    1. relation
-1. saveできる
-1. loadできる
-1. instance-mode、term-centric-modeを切り替えられる
-1. LineHeightを変更できる
-1. TypeGapを変更できる
-1. Typeラベルがリンクになる
-1. entityをホバーするとrelationも強調される
-
-
 ## 選択
+### 見た目の変化
+1. 選択するとmodificationが太字になる
+  1. entity自信は真ん中が黄色になる
+  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
+
 ### Bodyクリックで選択解除
 1. 要素を選択する
   1. span
@@ -76,11 +91,6 @@
   1. relationのmodification追加・削除
 1. spanとentityは同時に選択できる
 
-### 見た目の変化
-1. 選択するとmodificationが太字になる
-  1. entity自信は真ん中が黄色になる
-  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-
 ### 連動
 1. 全てのentityを選択するとラベルも選択される
 1. ラベルを選択すると全てのentityが選択される
@@ -107,6 +117,25 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
 1. 両方のrelaitonが選択されること
 
+## view-mode
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない
+1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
+
+### 振る舞い
+1. 要素を選択できない
+    1. span
+    1. type
+    1. entity
+    1. relation
+1. saveできる
+1. loadできる
+1. instance-mode、term-centric-modeを切り替えられる
+1. LineHeightを変更できる
+1. TypeGapを変更できる
+1. Typeラベルがリンクになる
+1. entityをホバーするとrelationも強調される
+
 ## コピー&ペースト
 ### メイン
 1. 選択してコピーする
@@ -126,12 +155,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 ### 重複しない
 1. spanとそのentityを選択してコピーする
 1. 貼付けたときに重複しないこと
-
-## span編集
-### spanを移動する
-1. spanをのばす
-1. spanをちぢめる
-1. 戻す
 
 ## modification
 ### ボタン
@@ -186,25 +209,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 1. term-centric-viewに切り替える
 1. relationが表示されないこと
-
-## Relationの編集
-### メイン
-1. spanを２つ作る
-1. それぞれのspanにentityをつくる
-1. relation-editモードにする
-1. relationを作る
-1. 作ったrelationが選択される
-1. relationのpredicateを変更する
-1. 4-1を逆順に消す
-1. 全て戻す
-
-### ctrl
-1. ctrlを押しながらrelationを作る
-1. 選んでいたentityと作ったrelationが選択される
-
-### shift
-1. shiftを押しながらrelationを作る
-1. あとに選んだentityと作ったrelationが選択される
 
 ## spanの作成制限
 ### paragraphをまたいでspanを作成できない
