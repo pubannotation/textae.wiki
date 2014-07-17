@@ -3,65 +3,6 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Sentenceの表示
-
-1. Sentenceがピンク色のspanで表示されること
-1. Sentenceが開業されること
-
-## Relationの編集
-### メイン
-1. spanを２つ作る
-1. relation-editモードにする
-1. relationを作る
-1. 作ったrelationが選択される
-1. relationのpredicateを変更する
-1. 作ったrelationを消す
-1. entityをそれぞれ消す
-1. spanをそれぞれ消す
-1. 全て戻す
-
-### ctrl
-1. ctrlを押しながらrelationを作る
-1. 選んでいたentityと作ったrelationが選択される
-
-### shift
-1. shiftを押しながらrelationを作る
-1. あとに選んだentityと作ったrelationが選択される
-
-## span編集
-### spanを作成する
-1. spanを作成する
-1. defaultのtypeのentityができること
-
-### spanを移動する
-1. spanをのばす
-1. spanをちぢめる
-1. 戻す
-
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. 全て戻す
-1. 選択されないこと
-
-### relation付きのspanを消してrevert
-1. relationのあるspanを消す
-1. 戻す
-
-### relation付きのentityを消してrevert
-1. relationのあるentityを消す
-1. 戻す
-
-## undo
-### タイプ変更
-1. タイプを変更する
-  1. entity
-  1. relation
-1. 戻す
-1. 選択されないこと
-
 ## 選択
 ### 見た目の変化
 1. 選択するとmodificationが太字になる
@@ -120,11 +61,91 @@
 1. 100を跨いで後ろから選択して、正しく選択できること。
 spanの範囲を文字順でなく、数字順でソートしていることを確認。
 
+## Block span
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできない
+1. 貼付けできない
+1. 削除できる
+1. typeを変えられる（いまはパレットが開くだけ）
+
+### 作る
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. typeが複数あったり、relationがあったり、同範囲のspanがあったり、親spanがあったりしたら変えられないはず（今はチェックしていない）
+
+### 選択
+1. spanと同時に選べない
+1. ctrlを押して複数選択できる
+1. shiftを押して範囲選択できる
+
+
+## Relationの編集
+### メイン
+1. spanを２つ作る
+1. relation-editモードにする
+1. relationを作る
+1. 作ったrelationが選択される
+1. relationのpredicateを変更する
+1. 作ったrelationを消す
+1. entityをそれぞれ消す
+1. spanをそれぞれ消す
+1. 全て戻す
+
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
 ### 新しく作ったrelationをラベルを使って複数選択
 1. 新規にrelationを作る
 1. 他のrelationを選択
 1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
 1. 両方のrelaitonが選択されること
+
+## span編集
+### spanを作成する
+1. spanを作成する
+1. defaultのtypeのentityができること
+
+### spanを移動する
+1. spanをのばす
+1. spanをちぢめる
+1. 戻す
+
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
+1. 選択されないこと
+
+### relation付きのspanを消してrevert
+1. relationのあるspanを消す
+1. 戻す
+
+### relation付きのentityを消してrevert
+1. relationのあるentityを消す
+1. 戻す
+
+## undo
+### タイプ変更
+1. タイプを変更する
+  1. entity
+  1. relation
+1. 戻す
+1. 選択されないこと
 
 ## view-mode
 ### 設定方法
@@ -159,7 +180,8 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ### entityが無ければコピーしない
 1. entityのないspanをコピーする
-1. 貼付けても何もコピーしないこと
+1. spanを選んでも貼付けボタンが有効にならない
+1. vキーを押しても何も貼付かないこと
 
 ## modification
 ### ボタン
@@ -183,7 +205,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 ### 連動
 1. entityをホバーするとrelationも強調する
 1. relationのラベルをホバーするとrelationも強調する
-
 
 ### 見た目の変化
 
@@ -209,11 +230,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. 既存のentityを選択する
 1. typeを`httphoge`に変更する
 1. typeの表示がhttphogeになること
-
-## term-centric-view
-
-1. term-centric-viewに切り替える
-1. relationが表示されないこと
 
 ## spanの作成制限
 ### paragraphをまたいでspanを作成できない
@@ -268,6 +284,11 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. configを指定せずにひらく
 
 # たまにやるテスト
+
+## term-centric-view
+
+1. term-centric-viewに切り替える
+1. relationが表示されないこと
 
 ## overspanを消したあともGridが移動する
 1. typeを持つ２つのspanを覆うspanを作る
