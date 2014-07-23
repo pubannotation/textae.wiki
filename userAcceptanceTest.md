@@ -107,20 +107,6 @@
 1. 100を跨いで後ろから選択して、正しく選択できること。
 spanの範囲を文字順でなく、数字順でソートしていることを確認。
 
-## typeの編集
-
-### ドメインがlocalhost
-
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-
-1. 既存のentityを選択する
-1. typeを`httphoge`に変更する
-1. typeの表示がhttphogeになること
-
 ## Block span
 
 ### 表示
@@ -235,10 +221,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. relation-editモードでentityのmodification編集を戻す
 1. instance-relationモードでrelationのmodification編集を戻す
 
-## パレット
-1. term-centric/instance-relation modeではentityのtypeが表示される
-1. relaiton-edit modeではrelationのtypeが表示される
-
 ## ホバー
 ### 連動
 1. entityをホバーするとrelationも強調する
@@ -288,10 +270,28 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 ## Rockなannotation
 1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
 
+# たまにやるテスト
+
 ## configを指定しない
 1. configを指定せずにひらく
 
-# たまにやるテスト
+## パレット
+1. term-centric/instance-relation modeではentityのtypeが表示される
+1. relaiton-edit modeではrelationのtypeが表示される
+
+## typeの編集
+
+### ドメインがlocalhost
+
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+
+1. 既存のentityを選択する
+1. typeを`httphoge`に変更する
+1. typeの表示がhttphogeになること
 
 ## コピー&ペースト
 1. 選択してコピーする
