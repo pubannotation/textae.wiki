@@ -3,9 +3,16 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## RelationのあるEntityを消して戻してやり直す
+1. RelationのあるEntityを消す
+1. 戻す
+1. やり直す
+
 ## span編集
 ### メイン
 1. spanをのばす
+  1. 右に
+  1. 左に
 1. spanをちぢめる
 1. 戻す
 
@@ -13,6 +20,10 @@
 1. 子のspanを親の範囲内でのばす
 1. 親のspanを入れ子にかぶらないようにちぢめる
 1. 戻す
+
+### 同じサイズに
+1. 親を子と同じサイズに縮める
+1. 消える
 
 ### 選択したspan
 1. 親のspanを選択
@@ -153,12 +164,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. shiftを押しながらrelationを作る
 1. あとに選んだentityと作ったrelationが選択される
 
-### 新しく作ったrelationをラベルを使って複数選択
-1. 新規にrelationを作る
-1. 他のrelationを選択
-1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
-1. 両方のrelaitonが選択されること
-
 ## 既存の要素を消す
 ### メイン
 1. relationを消す
@@ -202,10 +207,45 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. Typeラベルがリンクになる
 1. entityをホバーするとrelationも強調される
 
-## entityが無ければコピーしない
-1. entityのないspanをコピーする
-1. spanを選んでも貼付けボタンが有効にならない
-1. vキーを押しても何も貼付かないこと
+## replicate
+1. replicateが機能すること
+1. 自動replicateが機能すること
+
+## 保存する
+安定している時は1pathに省略する。
+
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. 変更する
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. 変更されていること
+    1. ServerはsublimeTextが確認しやすい
+    1. Localはdiffが確認しやすい
+
+## Rockなannotation
+1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+
+# たまにやるテスト
+
+## Load時の確認ダイアログ
+安定している時は1pathに省略する。
+
+1. 変更する
+1. loadすると確認ダイアログが出る
+    1. Server
+    1. Local
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. loadしても確認ダイアログが出ない
+    1. Server
+    1. Local
 
 ## modification
 ### ボタン
@@ -232,45 +272,16 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
     1. entity自身にもシャドウ
     1. relationはラベルのテキストにもシャドウ
 
-## replicate
-1. replicateが機能すること
-1. 自動replicateが機能すること
+## entityが無ければコピーしない
+1. entityのないspanをコピーする
+1. spanを選んでも貼付けボタンが有効にならない
+1. vキーを押しても何も貼付かないこと
 
-## Load時の確認ダイアログ
-安定している時は1pathに省略する。
-
-1. 変更する
-1. loadすると確認ダイアログが出る
-    1. Server
-    1. Local
-1. saveする
-    1. Sever
-    1. Local
-    1. Clipbord
-1. loadしても確認ダイアログが出ない
-    1. Server
-    1. Local
-
-## 保存する
-安定している時は1pathに省略する。
-
-1. saveする
-    1. Sever
-    1. Local
-    1. Clipbord
-1. 変更する
-1. saveする
-    1. Sever
-    1. Local
-    1. Clipbord
-1. 変更されていること
-    1. ServerはsublimeTextが確認しやすい
-    1. Localはdiffが確認しやすい
-
-## Rockなannotation
-1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-
-# たまにやるテスト
+## 新しく作ったrelationをラベルを使って複数選択
+1. 新規にrelationを作る
+1. 他のrelationを選択
+1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
+1. 両方のrelaitonが選択されること
 
 ## configを指定しない
 1. configを指定せずにひらく
