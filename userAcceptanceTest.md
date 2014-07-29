@@ -3,8 +3,29 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## RelationのあるEntityを消して戻してやり直す
-1. RelationのあるEntityを消す
+## paragraphの最後の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 戻す
+
+## RelationのあるSpanをのばして戻す
+1. RelationのあるSpanをのばす
+1. 戻す
+
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
+1. 選択されないこと
+
+### relation付きのspanを消して戻してやり直す
+1. relationのあるspanを消す
+1. 戻す
+1. やり直す
+
+### relation付きのentityを消して戻してやり直す
+1. relationのあるentityを消す
 1. 戻す
 1. やり直す
 
@@ -163,22 +184,6 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 ### shift
 1. shiftを押しながらrelationを作る
 1. あとに選んだentityと作ったrelationが選択される
-
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. 全て戻す
-1. 選択されないこと
-
-### relation付きのspanを消してrevert
-1. relationのあるspanを消す
-1. 戻す
-
-### relation付きのentityを消してrevert
-1. relationのあるentityを消す
-1. 戻す
 
 ## undo
 ### タイプ変更
