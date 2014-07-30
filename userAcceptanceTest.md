@@ -3,31 +3,9 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## paragraphの最後の単語をspanにする
-1. paragraphの最後の単語をspanにする
-1. 戻す
-
-## RelationのあるSpanをのばして戻す
-1. RelationのあるSpanをのばす
-1. 戻す
-
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. 全て戻す
-1. 選択されないこと
-
-### relation付きのspanを消して戻してやり直す
-1. relationのあるspanを消す
-1. 戻す
-1. やり直す
-
-### relation付きのentityを消して戻してやり直す
-1. relationのあるentityを消す
-1. 戻す
-1. やり直す
+## relationを連続移動
+- relationのあるspanを二回移動する
+- z,yで瞬時に繰り返し移動する
 
 ## span編集
 ### メイン
@@ -60,6 +38,36 @@
 1. 変更するspanを
   1. 選んでいる
   1. 選んでいない
+
+### 入れ替える
+1. 親と子の片側をあわせる
+1. 親の合っていない側を子の内側に寄せる
+
+## paragraphの最後の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 戻す
+
+## RelationのあるSpanをのばして戻す
+1. RelationのあるSpanをのばす
+1. 戻す
+
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
+1. 選択されないこと
+
+### relation付きのspanを消して戻してやり直す
+1. relationのあるspanを消す
+1. 戻す
+1. やり直す
+
+### relation付きのentityを消して戻してやり直す
+1. relationのあるentityを消す
+1. 戻す
+1. やり直す
 
 ## span作成する
 ### メイン
