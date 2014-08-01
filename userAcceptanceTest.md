@@ -3,8 +3,40 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## コピーしたentityを削除してから貼付ける
+1. entityを選択する
+1. コピーする
+1. 削除する
+1. 別のentityを選択する
+1. 貼付ける
+
+## typeを２つ持つspanに親を作る
+1. typeを２つ持つspanに親を作る
+
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. 全て戻す
+1. 選択されないこと
+1. やり直す
+1. なんども繰り返す
+
+### relation付きのspanを消して戻してやり直す
+1. relationのあるspanを消す
+1. 戻す
+1. やり直す
+1. なんども繰り返す
+
+### relation付きのentityを消して戻してやり直す
+1. relationのあるentityを消す
+1. 戻す
+1. やり直す
+1. なんども繰り返す
+
 ## relationを連続移動
-- relationのあるspanを二回移動する
+- relationのあるspanを4回移動する
 - z,yで瞬時に繰り返し移動する
 
 ## span編集
@@ -52,24 +84,6 @@
 ## RelationのあるSpanをのばして戻す
 1. RelationのあるSpanをのばす
 1. 戻す
-
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. 全て戻す
-1. 選択されないこと
-
-### relation付きのspanを消して戻してやり直す
-1. relationのあるspanを消す
-1. 戻す
-1. やり直す
-
-### relation付きのentityを消して戻してやり直す
-1. relationのあるentityを消す
-1. 戻す
-1. やり直す
 
 ## span作成する
 ### メイン
@@ -149,32 +163,6 @@
 1. 100を跨いで後ろから選択して、正しく選択できること。
 spanの範囲を文字順でなく、数字順でソートしていることを確認。
 
-## Block span
-
-### 表示
-1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること
-
-### 編集
-1. のびる
-1. ちぢむ
-1. コピーできない
-1. 貼付けできない
-1. 削除できる
-1. typeを変えられる（いまはパレットが開くだけ）
-
-### 作る
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-1. typeが複数あったり、relationがあったり、同範囲のspanがあったり、親spanがあったりしたら変えられないはず（今はチェックしていない）
-
-### 選択
-1. spanと同時に選べない
-1. ctrlを押して複数選択できる
-1. shiftを押して範囲選択できる
-
-
 ## Relationの編集
 ### メイン
 1. spanを２つ作る
@@ -214,13 +202,13 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
     1. type
     1. entity
     1. relation
+1. entityをホバーするとrelationも強調される
 1. saveできる
 1. loadできる
 1. instance-mode、term-centric-modeを切り替えられる
 1. LineHeightを変更できる
 1. TypeGapを変更できる
 1. Typeラベルがリンクになる
-1. entityをホバーするとrelationも強調される
 
 ## replicate
 1. replicateが機能すること
@@ -244,6 +232,31 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 
 ## Rockなannotation
 1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+
+## Block span
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできない
+1. 貼付けできない
+1. 削除できる
+1. typeを変えられる（いまはパレットが開くだけ）
+
+### 作る
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. typeが複数あったり、relationがあったり、同範囲のspanがあったり、親spanがあったりしたら変えられないはず（今はチェックしていない）
+
+### 選択
+1. spanと同時に選べない
+1. ctrlを押して複数選択できる
+1. shiftを押して範囲選択できる
 
 # たまにやるテスト
 
