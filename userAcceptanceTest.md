@@ -77,18 +77,14 @@
 1. 親と子の片側をあわせる
 1. 親の合っていない側を子の内側に寄せる
 
-## paragraphの最後の単語をspanにする
-1. paragraphの最後の単語をspanにする
-1. 戻す
-
-## RelationのあるSpanをのばして戻す
-1. RelationのあるSpanをのばす
-1. 戻す
-
 ## span作成する
 ### メイン
 1. spanを作成する
 1. defaultのtypeのentityができること
+
+### paragraphの最後の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 戻す
 
 ### spanの作成制限
 #### paragraphをまたいでspanを作成できない
