@@ -3,6 +3,9 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## relationのラベルをホバーするとrelationがホバーされる
+1.relationのラベルをホバーするとrelationがホバーされる
+
 ## Block span
 
 ### 表示
@@ -225,13 +228,13 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
     1. type
     1. entity
     1. relation
-1. entityをホバーするとrelationも強調される
+1. Typeラベルがリンクになる
 1. saveできる
 1. loadできる
 1. instance-mode、term-centric-modeを切り替えられる
 1. LineHeightを変更できる
 1. TypeGapを変更できる
-1. Typeラベルがリンクになる
+1. entityをホバーするとrelationも強調される
 
 ## replicate
 1. replicateが機能すること
