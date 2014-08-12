@@ -3,8 +3,41 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## relationのラベルをホバーするとrelationがホバーされる
-1.relationのラベルをホバーするとrelationがホバーされる
+## Instance-Relationモード
+1. TypeGapのデフォルト値が2
+
+## Relationの強調表示
+1. Relation-Editモードに変更
+1. Relationをホーバーしながら選択
+1. 選択を解除
+1. 大きい矢印が残らないこと
+
+## Rockなannotation
+1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+
+## TypeGapを変更したらLineHeightを自動計算する
+1. TypeGapを変更したらLineHeightを自動計算する
+1. Gridが正しい位置に表示されること
+1. Setting Dialog中のあたいが更新されること
+  1. term-centricモード
+  1. instance-relationモード
+  1. relation-editモード
+  1. view-term-centricモード
+  1. view-instance-relationモード
+
+## TypeGapの値が保存されている
+1. instance-relationモードにする
+1. TypeGapを3にする
+1. term-centricモードにする
+1. TypeGapが0になること
+1. TypeGapを2にする
+1. instance-relationモードにする
+1. TypeGapを3にする
+1. term-centricモードにする
+1. TypeGapが2になること
+1. relation-editモードにする
+1. TypeGapが3になること
 
 ## Block span
 
@@ -38,10 +71,6 @@
 1. 読込みする
 1. 保存する
 1. 前回の保存内容と差があること
-
-## entityが無いspanは削除する
-1. spanのentityを全て消す
-1. spanが削除されること
 
 ## コピーしたentityを削除してから貼付ける
 1. entityを選択する
@@ -112,9 +141,9 @@
 1. spanを作成する
 1. defaultのtypeのentityができること
 
-### paragraphの最後の単語をspanにする
-1. paragraphの最後の単語をspanにする
-1. 戻す
+### entityが無いspanは削除する
+1. spanのentityを全て消す
+1. spanが削除されること
 
 ### spanの作成制限
 #### paragraphをまたいでspanを作成できない
@@ -170,9 +199,12 @@
 1. 貼付けたときに重複しないこと
 
 ### 連動
-1. 全てのentityを選択するとラベルも選択される
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
 1. ラベルを選択すると全てのentityが選択される
 1. relationのラベルをクリックするとrelationが選択される
+
+### relationのラベルをホバーするとrelationがホバーされる
+1.relationのラベルをホバーするとrelationがホバーされる
 
 ### shiftを押してspanを選択
 1. spanを1つ選ぶ
@@ -240,10 +272,13 @@ spanの範囲を文字順でなく、数字順でソートしていることを�
 1. replicateが機能すること
 1. 自動replicateが機能すること
 
-## Rockなannotation
-1. http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-
 # たまにやるテスト
+
+## spanの作成
+### paragraphの最後の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 戻す
+
 
 ## 保存する
 安定している時は1pathに省略する。
