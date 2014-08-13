@@ -1,0 +1,127 @@
+# たまにやるテスト
+
+## shiftでspanを選んで
+### 編集
+1. shiftで複数のspanをえらぶ
+1. コピーできること
+1. 貼付けできること
+1. 削除できること
+
+### shiftを押してspanを選択（ホワイトボックス）
+1. 100を跨いで後ろから選択して、正しく選択できること。
+1. spanの範囲を文字順でなく、数字順でソートしていることを確認。
+
+## spanの作成
+### paragraphの最後の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 戻す
+
+
+## 保存する
+安定している時は1pathに省略する。
+
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. 変更する
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. 変更されていること
+    1. ServerはsublimeTextが確認しやすい
+    1. Localはdiffが確認しやすい
+
+## Load時の確認ダイアログ
+安定している時は1pathに省略する。
+
+1. 変更する
+1. loadすると確認ダイアログが出る
+    1. Server
+    1. Local
+1. saveする
+    1. Sever
+    1. Local
+    1. Clipbord
+1. loadしても確認ダイアログが出ない
+    1. Server
+    1. Local
+
+## modification
+### ボタン
+1. entity/relationを選択すると有効になる
+1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+1. entity/relationを選択し
+1. negation/speculationボタンを押下状態にするとx/?がつく
+1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+1. relation-editモードでentityのmodification編集を戻す
+1. instance-relationモードでrelationのmodification編集を戻す
+
+## ホバー
+### 連動
+1. entityをホバーするとrelationも強調する
+1. relationのラベルをホバーするとrelationも強調する
+
+### 見た目の変化
+
+1. ホバーするとmodificationにシャドウ
+    1. entity自身にもシャドウ
+    1. relationはラベルのテキストにもシャドウ
+
+## entityが無ければコピーしない
+1. entityのないspanをコピーする
+1. spanを選んでも貼付けボタンが有効にならない
+1. vキーを押しても何も貼付かないこと
+
+## 新しく作ったrelationをラベルを使って複数選択
+1. 新規にrelationを作る
+1. 他のrelationを選択
+1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
+1. 両方のrelaitonが選択されること
+
+## configを指定しない
+1. configを指定せずにひらく
+
+## パレット
+1. term-centric/instance-relation modeではentityのtypeが表示される
+1. relaiton-edit modeではrelationのtypeが表示される
+
+## typeの編集
+
+### ドメインがlocalhost
+
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+
+1. 既存のentityを選択する
+1. typeを`httphoge`に変更する
+1. typeの表示がhttphogeになること
+
+## コピー&ペースト
+1. 選択してコピーする
+    1. span
+    1. type
+    1. entity
+1. 貼付ける
+    1. 選択したspanの全てのentityが張り付く
+    1. 選択したtypeの全てのentityが張り付く
+    1. 選択したentityが全て張り付く
+    1. relation、modificationはコピーされない
+
+## term-centric-view
+
+1. term-centric-viewに切り替える
+1. relationが表示されないこと
+
+## overspanを消したあともGridが移動する
+1. typeを持つ２つのspanを覆うspanを作る
+1. 削除する
+1. リサイズするとtypeが移動すること
