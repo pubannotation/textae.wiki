@@ -3,6 +3,12 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Relationを選択してInstanceモードに切り替える
+1. Relationを選択
+1. Instanceモードに切り替える
+1. Relationモードに切り替える
+1. Relationを選択できること
+
 ## Relationの編集
 ### メイン
 1. spanを２つ作る
@@ -23,6 +29,20 @@
 1. shiftを押しながらrelationを作る
 1. あとに選んだentityと作ったrelationが選択される
 
+### relation付きのspanを移動
+1. relation付きのspanを移動
+1. relationが選択されないこと
+
+### relationとtypeを変えても線が細くならない
+1. relationとtypeを変える
+1. 線が細くならないこと
+
+### relationを連続移動
+1. relationのあるspanを4回移動する
+1. z,yで瞬時に繰り返し移動する
+
+
+
 ## Line Heightの最大値が50
 1. Setting Dialogを開く
 1. Line Heightを増やす
@@ -40,12 +60,9 @@
 1. やり直す
 1. なんども繰り返す
 
-## relationを連続移動
-- relationのあるspanを4回移動する
-- z,yで瞬時に繰り返し移動する
-
-## Instance-Relationモード
-1. TypeGapのデフォルト値が2
+## TypeGapのデフォルト値
+1. Instance-Relationモードが2
+1. Tepm-Centricモードが
 
 ## Relationの強調表示
 1. Relation-Editモードに変更
