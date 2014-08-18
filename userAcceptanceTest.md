@@ -3,13 +3,30 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Relationを選択してInstanceモードに切り替える
+## Relationの強調表示
+### メイン
+1. Relation-Editモードに変更
+1. Relationをホーバーしながら選択
+1. 選択を解除
+1. 大きい矢印が残らないこと
+
+### Relationを選択してリサイズする
+1. Relationを選択
+1. リサイズして選択したRelationを移動する
+1. 矢印が小さくならないこと
+
+### Relationを選択してInstanceモードに切り替える
 1. Relationを選択
 1. Instanceモードに切り替える
 1. Relationモードに切り替える
-1. Relationを選択できること
+1. 同じRelationを選択できること
+
 
 ## Relationの編集
+### relationを連続移動
+1. relationのあるspanを4回移動する
+1. z,yで瞬時に繰り返し移動する
+
 ### メイン
 1. spanを２つ作る
 1. relation-editモードにする
@@ -33,15 +50,9 @@
 1. relation付きのspanを移動
 1. relationが選択されないこと
 
-### relationとtypeを変えても線が細くならない
-1. relationとtypeを変える
+### relationのtypeを変えても線が細くならない
+1. relationのtypeを変える
 1. 線が細くならないこと
-
-### relationを連続移動
-1. relationのあるspanを4回移動する
-1. z,yで瞬時に繰り返し移動する
-
-
 
 ## Line Heightの最大値が50
 1. Setting Dialogを開く
@@ -63,12 +74,6 @@
 ## TypeGapのデフォルト値
 1. Instance-Relationモードが2
 1. Tepm-Centricモードが
-
-## Relationの強調表示
-1. Relation-Editモードに変更
-1. Relationをホーバーしながら選択
-1. 選択を解除
-1. 大きい矢印が残らないこと
 
 ## Rockなannotation
 1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
@@ -279,8 +284,8 @@
 1. saveできる
 1. loadできる
 1. instance-mode、term-centric-modeを切り替えられる
-1. LineHeightを変更できる
 1. TypeGapを変更できる
+1. LineHeightを変更できる
 1. entityをホバーするとrelationも強調される
 
 ## replicate
