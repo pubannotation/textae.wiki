@@ -3,6 +3,40 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## TypeGap
+
+### TypeGapの値が保存されている
+1. instance-relationモードにする
+1. TypeGapを3にする
+1. term-centricモードにする
+1. TypeGapが0になること
+1. TypeGapを2にする
+1. instance-relationモードにする
+1. TypeGapを3になること
+1. term-centricモードにする
+1. TypeGapが2になること
+1. relation-editモードにする
+1. TypeGapが3になること
+
+## modification
+### ボタン
+1. entity/relationを選択すると有効になる
+1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+1. entity/relationを選択し
+1. negation/speculationボタンを押下状態にするとx/?がつく
+1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+1. relation-editモードでentityのmodification編集を戻す
+1. instance-relationモードでrelationのmodification編集を戻す
+
+### 起動直後
+1. 複数のエディタ
+1. モードを切り替える前
+1. modificationを編集できること
+
 ## Relationの強調表示
 ### メイン
 1. Relation-Editモードに変更
@@ -21,6 +55,8 @@
 1. Relationモードに切り替える
 1. 同じRelationを選択できること
 
+### relationのラベルをホバーするとrelationがホバーされる
+1.relationのラベルをホバーするとrelationがホバーされる
 
 ## Relationの編集
 ### relationを連続移動
@@ -33,26 +69,11 @@
 1. relationを作る
 1. 作ったrelationが選択される
 1. relationのpredicateを変更する
+1. relationの線が細くならないこと
 1. 作ったrelationを消す
 1. entityを片方消す
 1. spanを消す
 1. 全て戻す
-
-### ctrl
-1. ctrlを押しながらrelationを作る
-1. 選んでいたentityと作ったrelationが選択される
-
-### shift
-1. shiftを押しながらrelationを作る
-1. あとに選んだentityと作ったrelationが選択される
-
-### relation付きのspanを移動
-1. relation付きのspanを移動
-1. relationが選択されないこと
-
-### relationのtypeを変えても線が細くならない
-1. relationのtypeを変える
-1. 線が細くならないこと
 
 ## Line Heightの最大値が50
 1. Setting Dialogを開く
@@ -71,36 +92,9 @@
 1. やり直す
 1. なんども繰り返す
 
-## TypeGapのデフォルト値
-1. Instance-Relationモードが2
-1. Tepm-Centricモードが
-
 ## Rockなannotation
 1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
 1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-
-## TypeGapを変更したらLineHeightを自動計算する
-1. TypeGapを変更したらLineHeightを自動計算する
-1. Gridが正しい位置に表示されること
-1. Setting Dialog中のあたいが更新されること
-  1. term-centricモード
-  1. instance-relationモード
-  1. relation-editモード
-  1. view-term-centricモード
-  1. view-instance-relationモード
-
-## TypeGapの値が保存されている
-1. instance-relationモードにする
-1. TypeGapを3にする
-1. term-centricモードにする
-1. TypeGapが0になること
-1. TypeGapを2にする
-1. instance-relationモードにする
-1. TypeGapを3にする
-1. term-centricモードにする
-1. TypeGapが2になること
-1. relation-editモードにする
-1. TypeGapが3になること
 
 ## Block span
 
@@ -179,10 +173,6 @@
 1. となりのspanの途中までのばす
   1. となりのspanが1語なら、選択してのばせる
 
-### 入れ替える
-1. 親と子の片側をあわせる
-1. 親の合っていない側を子の内側に寄せる
-
 ## span作成する
 ### メイン
 1. spanを作成する
@@ -241,17 +231,10 @@
   1. relationのmodification追加・削除
 1. spanとentityは同時に選択できる
 
-### 重複してコピーしない
-1. spanとそのentityを選択してコピーする
-1. 貼付けたときに重複しないこと
-
 ### 連動
 1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
 1. ラベルを選択すると全てのentityが選択される
 1. relationのラベルをクリックするとrelationが選択される
-
-### relationのラベルをホバーするとrelationがホバーされる
-1.relationのラベルをホバーするとrelationがホバーされる
 
 ## shiftを押してspanを選択
 1. spanを1つ選ぶ
@@ -268,6 +251,10 @@
   1. relation
 1. 戻す
 1. 選択されないこと
+
+## replicate
+1. replicateが機能すること
+1. 自動replicateが機能すること
 
 ## view-mode
 ### 設定方法
@@ -287,7 +274,3 @@
 1. TypeGapを変更できる
 1. LineHeightを変更できる
 1. entityをホバーするとrelationも強調される
-
-## replicate
-1. replicateが機能すること
-1. 自動replicateが機能すること

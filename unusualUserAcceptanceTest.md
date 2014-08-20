@@ -1,5 +1,41 @@
 # たまにやるテスト
 
+## 重複してコピーしない
+1. spanとそのentityを選択してコピーする
+1. 貼付けたときに重複しないこと
+
+## 親子spanを入れ替える
+1. 親spanと子spanの片側をあわせる
+1. 親spanの合っていない側を子spanの内側に寄せる
+
+## TypeGap
+### TypeGapのデフォルト値
+1. Instance-Relationモードが2
+1. Tepm-Centricモードが0
+
+### TypeGapを変更したらLineHeightを自動計算する
+1. TypeGapを変更したらLineHeightを自動計算する
+1. Gridが正しい位置に表示されること
+1. Setting Dialog中のあたいが更新されること
+  1. term-centricモード
+  1. instance-relationモード
+  1. relation-editモード
+  1. view-term-centricモード
+  1. view-instance-relationモード
+
+## Relationの編集
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
+### relation付きのspanを移動
+1. relation付きのspanを移動
+1. relationが選択されないこと
+
 ## shiftでspanを選んで
 ### 編集
 1. shiftで複数のspanをえらぶ
@@ -47,20 +83,6 @@
 1. loadしても確認ダイアログが出ない
     1. Server
     1. Local
-
-## modification
-### ボタン
-1. entity/relationを選択すると有効になる
-1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-1. entity/relationを選択し
-1. negation/speculationボタンを押下状態にするとx/?がつく
-1. negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### revert
-1. relation-editモードでentityのmodification編集を戻す
-1. instance-relationモードでrelationのmodification編集を戻す
 
 ## ホバー
 ### 連動
