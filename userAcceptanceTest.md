@@ -3,6 +3,24 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 保存と読み込み
+### シナリオ
+1. 変更する
+1. 読込みする
+1. 確認ダイアログが出る
+1. キャンセルする
+1. 保存する
+1. 読込みする
+1. 保存する
+1. 前回の保存内容と差があること
+
+### term-centricになるannotaionの読込み
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+
+## Rockなannotation
+1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+
 ## TypeGap
 
 ### TypeGapの値が保存されている
@@ -61,6 +79,7 @@
 
 ## Relationの編集
 ### relationを連続移動
+1. instance-relationモードにする
 1. relationのあるspanを4回移動する
 1. z,yで瞬時に繰り返し移動する
 
@@ -93,10 +112,6 @@
 1. やり直す
 1. なんども繰り返す
 
-## Rockなannotation
-1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-
 ## Block span
 
 ### 表示
@@ -119,16 +134,6 @@
 ### 選択
 1. ctrlを押して複数選択できる
 1. shiftを押して範囲選択できる
-
-## 保存と読み込み
-1. 変更する
-1. 読込みする
-1. 確認ダイアログが出る
-1. キャンセルする
-1. 保存する
-1. 読込みする
-1. 保存する
-1. 前回の保存内容と差があること
 
 ## コピーしたentityを削除してから貼付ける
 1. entityを選択する
