@@ -3,6 +3,21 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## config
+### urlよりanntationファイル内を優先
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く
+1. urlのconfigが使用されること
+
+### urlだけ
+1. urlでconfigを指定してEditorをひらく
+1. urlのconfigが使用されること
+
+### なし
+1. configなしでEditorをひらく
+1. typeが`something`であること
+
 ## カーソルのぐるぐる
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになること
   1. 初回読み込み
