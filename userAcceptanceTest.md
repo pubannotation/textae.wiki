@@ -6,17 +6,23 @@
 ## config
 ### urlよりanntationファイル内を優先
 1. urlでconfigとconfig入りannotationを指定してEditorをひらく
+1. spanを作る
 1. annotation内のconfigが使用されること
 1. configなしのannotationを開く
+1. spanを作る
 1. urlのconfigが使用されること
 
 ### urlだけ
 1. urlでconfigを指定してEditorをひらく
-1. urlのconfigが使用されること
+1. spanを作る
+1. typeがurlのconfigで指定したものであること
 
 ### なし
-1. configなしでEditorをひらく
+1. urlのconfigを消してEditorをひらく
+1. configなしのannotationを開く
+1. spanを作る
 1. typeが`something`であること
+
 
 ## カーソルのぐるぐる
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになること
@@ -188,16 +194,6 @@
 ### entityが無いspanは削除する
 1. spanのentityを全て消す
 1. spanが削除されること
-
-### spanの作成制限
-#### paragraphをまたいでspanを作成できない
-1. paragraphをまたいでテキストを選択する
-1. Alertが表示されること
-
-#### 単語の一部がspanになっているときに残りをspanにする
-1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できないこと
-1. spanができないこと
 
 ## 選択
 ### 見た目の変化
