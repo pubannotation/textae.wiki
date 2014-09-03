@@ -3,6 +3,17 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 重たい操作
+1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
+  1. 初回読み込み
+  1. anntaitonデータ読込み時
+  1. リサイズ時
+  1. term-centricモードとその他のモード切り替え時
+
+## ダイアログ
+1. keyboard help ダイアログがjQueryダイアログで表示されること
+1. information ダイアログがjQueryダイアログで表示されること
+
 ## config
 ### urlよりanntationファイル内を優先
 1. urlでconfigとconfig入りannotationを指定してEditorをひらく
@@ -12,24 +23,13 @@
 1. spanを作る
 1. urlのconfigが使用されること
 
-### urlだけ
-1. urlでconfigを指定してEditorをひらく
-1. spanを作る
-1. typeがurlのconfigで指定したものであること
-
 ### なし
 1. urlのconfigを消してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
 1. configなしのannotationを開く
 1. spanを作る
 1. typeが`something`であること
-
-
-## カーソルのぐるぐる
-1. 次のときリレーションの配置完了までカーソルがぐるぐるになること
-  1. 初回読み込み
-  1. anntaitonデータ読込み時
-  1. リサイズ時
-  1. term-centricモードとその他のモード切り替え時
 
 ## relation-editモード
 1. 背景が薄ピンク色になること
@@ -81,11 +81,6 @@
 ### revert
 1. relation-editモードでentityのmodification編集を戻す
 1. instance-relationモードでrelationのmodification編集を戻す
-
-### 起動直後
-1. 複数のエディタ
-1. モードを切り替える前
-1. modificationを編集できること
 
 ## Relationの強調表示
 ### メイン

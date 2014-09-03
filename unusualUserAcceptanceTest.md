@@ -1,5 +1,10 @@
 # たまにやるテスト
 
+## 起動直後のmodification編集
+1. 複数のエディタ
+1. モードを切り替える前
+1. modificationを編集できること
+
 ## spanの作成
 ### paragraphの最後の単語をspanにする
 1. paragraphの最後の単語をspanにする
