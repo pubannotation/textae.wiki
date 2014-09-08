@@ -6,7 +6,7 @@
 ## 重たい操作
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
   1. 初回読み込み
-  1. anntaitonデータ読込み時
+  1. annotaitonデータ読込み時
   1. リサイズ時
   1. term-centricモードとその他のモード切り替え時
 
@@ -15,7 +15,7 @@
 1. information ダイアログがjQueryダイアログで表示されること
 
 ## config
-### urlよりanntationファイル内を優先
+### urlよりannotationファイル内を優先
 1. urlでconfigとconfig入りannotationを指定してEditorをひらく
 1. spanを作る
 1. annotation内のconfigが使用されること
@@ -218,11 +218,11 @@
   1. spanへの貼付け
   1. entityのコピー
   1. entityのtype変更
-  1. entityの削除
   1. entityのmodification追加・削除
+  1. entityの削除
   1. relationのtype変更
-  1. relationの削除
   1. relationのmodification追加・削除
+  1. relationの削除
 1. spanとentityは同時に選択できる
 
 ### 連動
