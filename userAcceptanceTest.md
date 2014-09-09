@@ -3,6 +3,71 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択
+### 見た目の変化
+1. 選択するとmodificationが太字になる
+  1. entity自信は真ん中が黄色になる
+  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
+  1. relationを選択したときに、speculationが隠れないこと
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+  1. span
+  1. entity
+  1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+  1. 安定している時は1モードに省略する
+  1. term-centricモード
+  1. instance-relationモード
+  1. relation-editモード
+
+### Ctrlを押して複数選択
+1. 要素を複数選択する
+  1. span
+  1. entity
+  1. relation
+1. 複数選択した要素を編集できる
+  1. spanのentityをコピー
+  1. spanへの貼付け
+  1. entityのコピー
+  1. entityのtype変更
+  1. entityのmodification追加・削除
+  1. entityの削除
+  1. relationのtype変更
+  1. relationのmodification追加・削除
+  1. relationの削除
+1. spanとentityは同時に選択できる
+
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+1. relationのラベルをクリックするとrelationが選択される
+
+## Relationの強調表示
+### メイン
+1. Relation-Editモードに変更
+1. Relationをホーバーしながら選択
+1. 選択を解除
+1. 大きい矢印が残らないこと
+
+### Relationを選択してリサイズする
+1. Relationを選択
+1. リサイズして選択したRelationを移動する
+1. 矢印が小さくならないこと
+1. ホバーしても、線が細くならないこと
+
+### Relationを選択してInstanceモードに切り替える
+1. Relationを選択
+1. Instanceモードに切り替える
+1. Relationモードに切り替える
+1. 同じRelationを選択できること
+
+### relationのラベルをホバーするとrelationがホバーされる
+1.relationのラベルをホバーするとrelationがホバーされる
+
+## Relationの編集
+
 ## 重たい操作
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
   1. 初回読み込み
@@ -82,29 +147,7 @@
 1. relation-editモードでentityのmodification編集を戻す
 1. instance-relationモードでrelationのmodification編集を戻す
 
-## Relationの強調表示
-### メイン
-1. Relation-Editモードに変更
-1. Relationをホーバーしながら選択
-1. 選択を解除
-1. 大きい矢印が残らないこと
-
-### Relationを選択してリサイズする
-1. Relationを選択
-1. リサイズして選択したRelationを移動する
-1. 矢印が小さくならないこと
-
-### Relationを選択してInstanceモードに切り替える
-1. Relationを選択
-1. Instanceモードに切り替える
-1. Relationモードに切り替える
-1. 同じRelationを選択できること
-
-### relationのラベルをホバーするとrelationがホバーされる
-1.relationのラベルをホバーするとrelationがホバーされる
-
-## Relationの編集
-### relationを連続移動
+### relationのあるspanを連続移動
 1. instance-relationモードにする
 1. relationのあるspanを4回移動する
 1. z,yで瞬時に繰り返し移動する
@@ -189,46 +232,6 @@
 ### entityが無いspanは削除する
 1. spanのentityを全て消す
 1. spanが削除されること
-
-## 選択
-### 見た目の変化
-1. 選択するとmodificationが太字になる
-  1. entity自信は真ん中が黄色になる
-  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-
-### Bodyクリックで選択解除
-1. 要素を選択する
-  1. span
-  1. entity
-  1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-  1. 安定している時は1モードに省略する
-  1. term-centricモード
-  1. instance-relationモード
-  1. relation-editモード
-
-### Ctrlを押して複数選択
-1. 要素を複数選択する
-  1. span
-  1. entity
-  1. relation
-1. 複数選択した要素を編集できる
-  1. spanのentityをコピー
-  1. spanへの貼付け
-  1. entityのコピー
-  1. entityのtype変更
-  1. entityのmodification追加・削除
-  1. entityの削除
-  1. relationのtype変更
-  1. relationのmodification追加・削除
-  1. relationの削除
-1. spanとentityは同時に選択できる
-
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
-1. relationのラベルをクリックするとrelationが選択される
 
 ## shiftを押してspanを選択
 1. spanを1つ選ぶ
