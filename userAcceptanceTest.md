@@ -3,10 +3,64 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 保存と読み込み
+### シナリオ
+1. 変更する
+1. 読込みする
+1. 確認ダイアログが出る
+1. キャンセルする
+1. 保存する
+1. 読込みする
+1. 保存する
+1. 前回の保存内容と差があること
+
+### term-centricになるannotaionの読込み
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+
+### ファイルから読み込み
+1. ローカルファイルからanntationを読み込む
+
+## config
+### urlよりannotationファイル内を優先
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く
+1. spanを作る
+1. urlのconfigが使用されること
+
+### なし
+1. urlのconfigを消してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く
+1. spanを作る
+1. typeが`something`であること
+
+### パラメータなし
+1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
+1. alertが表示されないこと
+1. configなしのannotationを開く
+1. spanを作る
+1. typeが`something`であること
+
+## relation-editモード
+### 背景色
+1. 背景が薄ピンク色になること
+
+### コピーボタン
+1. entityを選択する
+1. bodyをクリックする
+1. コピーボタンが有効にならないこと
+
+
 ## 選択
 ### 見た目の変化
-1. 選択するとmodificationが太字になる
+1. entityを選択すると
+  1. modificationが太字になる
   1. entity自信は真ん中が黄色になる
+1. relationを選択すると
+  1. modificationが太字になる
   1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
   1. relationを選択したときに、speculationが隠れないこと
 
@@ -22,7 +76,7 @@
   1. instance-relationモード
   1. relation-editモード
 
-### Ctrlを押して複数選択
+### Ctrl/Cmdを押して複数選択
 1. 要素を複数選択する
   1. span
   1. entity
@@ -66,52 +120,12 @@
 ### relationのラベルをホバーするとrelationがホバーされる
 1.relationのラベルをホバーするとrelationがホバーされる
 
-## Relationの編集
-
 ## 重たい操作
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
   1. 初回読み込み
   1. annotaitonデータ読込み時
   1. リサイズ時
   1. term-centricモードとその他のモード切り替え時
-
-## ダイアログ
-1. keyboard help ダイアログがjQueryダイアログで表示されること
-1. information ダイアログがjQueryダイアログで表示されること
-
-## config
-### urlよりannotationファイル内を優先
-1. urlでconfigとconfig入りannotationを指定してEditorをひらく
-1. spanを作る
-1. annotation内のconfigが使用されること
-1. configなしのannotationを開く
-1. spanを作る
-1. urlのconfigが使用されること
-
-### なし
-1. urlのconfigを消してEditorをひらく
-1. spanを作る
-1. annotation内のconfigが使用されること
-1. configなしのannotationを開く
-1. spanを作る
-1. typeが`something`であること
-
-## relation-editモード
-1. 背景が薄ピンク色になること
-
-## 保存と読み込み
-### シナリオ
-1. 変更する
-1. 読込みする
-1. 確認ダイアログが出る
-1. キャンセルする
-1. 保存する
-1. 読込みする
-1. 保存する
-1. 前回の保存内容と差があること
-
-### term-centricになるannotaionの読込み
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 
 ## Rockなannotation
 1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
@@ -147,6 +161,8 @@
 1. relation-editモードでentityのmodification編集を戻す
 1. instance-relationモードでrelationのmodification編集を戻す
 
+## Relationの編集
+
 ### relationのあるspanを連続移動
 1. instance-relationモードにする
 1. relationのあるspanを4回移動する
@@ -163,11 +179,6 @@
 1. entityを片方消す
 1. spanを消す
 1. 全て戻す
-
-## Line Heightの最大値が50
-1. Setting Dialogを開く
-1. Line Heightを増やす
-1. 最大50まで選べること
 
 ## 既存の要素を消す
 ### メイン

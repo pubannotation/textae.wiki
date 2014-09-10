@@ -1,5 +1,14 @@
 # たまにやるテスト
 
+## Line Heightの最大値が50
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 最大50まで選べること
+
+## ダイアログ
+1. keyboard help ダイアログがjQueryダイアログで表示されること
+1. information ダイアログがjQueryダイアログで表示されること
+
 ## 起動直後のmodification編集
 1. 複数のエディタ
 1. モードを切り替える前
