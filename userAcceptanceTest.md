@@ -3,6 +3,86 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択
+### 見た目の変化
+1. entityを選択すると
+  1. modificationが太字になる
+  1. entity自信は真ん中が黄色になる
+1. instanceモードでentityを選択するとアイコンが有効になる
+  1. label変更
+  1. label入力
+  1. negation
+  1. speculation
+  1. delete
+  1. copy
+1. relationモードでrelationを選択すると
+  1. modificationが太字になる
+  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
+  1. relationを選択したときに、speculationが隠れないこと
+  1. アイコンが有効になる
+    1. label変更
+    1. label入力
+    1. negation
+    1. speculation
+    1. delete
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+  1. span
+  1. entity
+  1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+  1. 安定している時は1モードに省略する
+  1. term-centricモード
+  1. instance-relationモード
+  1. relation-editモード
+
+### Ctrl/Cmdを押して複数選択
+1. 要素を複数選択する
+  1. span
+  1. entity
+  1. relation
+1. 複数選択した要素を編集できる
+  1. spanのentityをコピー
+  1. spanへの貼付け
+  1. entityのコピー
+  1. entityのtype変更
+  1. entityのmodification追加・削除
+  1. entityの削除
+  1. relationのtype変更
+  1. relationのmodification追加・削除
+  1. relationの削除
+1. spanとentityは同時に選択できる
+
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+1. relationのラベルをクリックするとrelationが選択される
+
+## modification
+### 見た目
+1. entityにnegationだけならx
+1. entityにspeculationだけなら?
+1. entityにnegationてspeculationがついたらxの上に?
+
+### ボタン
+1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+1. entity/relationを選択し
+1. negation/speculationボタンを押下状態にするとx/?がつく
+1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+1. relation-editモードでentityのmodification編集を戻す
+1. instance-relationモードでrelationのmodification編集を戻す
+
+## ブラウザ対応
+1. Safariで開く
+1. Firefoxで開く
+1. Google Chromeで開く
+
 ## 保存と読み込み
 ### シナリオ
 1. 変更する
@@ -53,51 +133,6 @@
 1. bodyをクリックする
 1. コピーボタンが有効にならないこと
 
-
-## 選択
-### 見た目の変化
-1. entityを選択すると
-  1. modificationが太字になる
-  1. entity自信は真ん中が黄色になる
-1. relationを選択すると
-  1. modificationが太字になる
-  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-  1. relationを選択したときに、speculationが隠れないこと
-
-### Bodyクリックで選択解除
-1. 要素を選択する
-  1. span
-  1. entity
-  1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-  1. 安定している時は1モードに省略する
-  1. term-centricモード
-  1. instance-relationモード
-  1. relation-editモード
-
-### Ctrl/Cmdを押して複数選択
-1. 要素を複数選択する
-  1. span
-  1. entity
-  1. relation
-1. 複数選択した要素を編集できる
-  1. spanのentityをコピー
-  1. spanへの貼付け
-  1. entityのコピー
-  1. entityのtype変更
-  1. entityのmodification追加・削除
-  1. entityの削除
-  1. relationのtype変更
-  1. relationのmodification追加・削除
-  1. relationの削除
-1. spanとentityは同時に選択できる
-
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
-1. relationのラベルをクリックするとrelationが選択される
-
 ## Relationの強調表示
 ### メイン
 1. Relation-Editモードに変更
@@ -147,25 +182,11 @@
 1. relation-editモードにする
 1. TypeGapが3になること
 
-## modification
-### ボタン
-1. entity/relationを選択すると有効になる
-1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-1. entity/relationを選択し
-1. negation/speculationボタンを押下状態にするとx/?がつく
-1. negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### revert
-1. relation-editモードでentityのmodification編集を戻す
-1. instance-relationモードでrelationのmodification編集を戻す
-
 ## Relationの編集
 
-### relationのあるspanを連続移動
+### relationのあるspanを連続してサイズ変更
 1. instance-relationモードにする
-1. relationのあるspanを4回移動する
+1. relationのあるspanを4回サイズ変更する
 1. z,yで瞬時に繰り返し移動する
 
 ### 作る、変える、消す
