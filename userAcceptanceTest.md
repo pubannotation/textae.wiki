@@ -3,12 +3,66 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. relationのあるspanを消す
+1. relationのあるentityを消す
+1. 全て戻す
+1. 選択されないこと
+1. やり直す
+1. なんども繰り返す
+
+## config
+### urlよりannotationファイル内を優先
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く
+1. spanを作る
+1. urlのconfigが使用されること
+
+### なし
+1. urlのconfigを消してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く
+1. spanを作る
+1. typeが`something`であること
+
+### パラメータなし
+1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
+1. alertが表示されないこと
+1. configなしのannotationを開く
+1. spanを作る
+1. typeが`something`であること
+
+## inline annotationにconfig
+1. config入りのinline annotationを開く
+1. configの値が反映されること
+
+## Firefoxでinline anntationを開く
+1. Firefoxでinline anntationを開く
+1. controlバーのアイコンに無効のものがあること
+
+## 高速にrelationを作ってrelationを作る
+1. relationを作る
+1. relationを足す
+1. z, z, y, yを10回なるべく高速に繰り返す
+
+## 高速にrelationを作ってmodificationを作る
+1. relationを作る
+1. modificationを足す
+1. z, z, y, yを10回なるべく高速に繰り返す
+
 ## 選択
 ### 見た目の変化
 1. entityを選択すると
   1. modificationが太字になる
   1. entity自信は真ん中が黄色になる
-1. instanceモードでentityを選択するとアイコンが有効になる
+1. instanceモードでentityを選択するとcontrolバーのアイコンが有効になる
   1. label変更
   1. label入力
   1. negation
@@ -19,7 +73,7 @@
   1. modificationが太字になる
   1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
   1. relationを選択したときに、speculationが隠れないこと
-  1. アイコンが有効になる
+  1. controlバーのアイコンが有効になる
     1. label変更
     1. label入力
     1. negation
@@ -58,7 +112,10 @@
 ### 連動
 1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
 1. ラベルを選択すると全てのentityが選択される
+
+## relationのラベル
 1. relationのラベルをクリックするとrelationが選択される
+1. relationのラベルをホバーするとrelationがホバーされる
 
 ## modification
 ### 見た目
@@ -100,30 +157,6 @@
 ### ファイルから読み込み
 1. ローカルファイルからanntationを読み込む
 
-## config
-### urlよりannotationファイル内を優先
-1. urlでconfigとconfig入りannotationを指定してEditorをひらく
-1. spanを作る
-1. annotation内のconfigが使用されること
-1. configなしのannotationを開く
-1. spanを作る
-1. urlのconfigが使用されること
-
-### なし
-1. urlのconfigを消してEditorをひらく
-1. spanを作る
-1. annotation内のconfigが使用されること
-1. configなしのannotationを開く
-1. spanを作る
-1. typeが`something`であること
-
-### パラメータなし
-1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
-1. alertが表示されないこと
-1. configなしのannotationを開く
-1. spanを作る
-1. typeが`something`であること
-
 ## relation-editモード
 ### 背景色
 1. 背景が薄ピンク色になること
@@ -133,7 +166,7 @@
 1. bodyをクリックする
 1. コピーボタンが有効にならないこと
 
-## Relationの強調表示
+## Relationの選択状態
 ### メイン
 1. Relation-Editモードに変更
 1. Relationをホーバーしながら選択
@@ -151,9 +184,6 @@
 1. Instanceモードに切り替える
 1. Relationモードに切り替える
 1. 同じRelationを選択できること
-
-### relationのラベルをホバーするとrelationがホバーされる
-1.relationのラベルをホバーするとrelationがホバーされる
 
 ## 重たい操作
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
@@ -200,18 +230,6 @@
 1. entityを片方消す
 1. spanを消す
 1. 全て戻す
-
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. relationのあるspanを消す
-1. relationのあるentityを消す
-1. 全て戻す
-1. 選択されないこと
-1. やり直す
-1. なんども繰り返す
 
 ## Block span
 
