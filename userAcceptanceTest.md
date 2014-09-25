@@ -3,31 +3,30 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 既存の要素を消す
-### メイン
-1. relationを消す
-1. entityを消す
-1. spanを消す
-1. relationのあるspanを消す
-1. relationのあるentityを消す
-1. 全て戻す
-1. 選択されないこと
-1. やり直す
-1. なんども繰り返す
+## Firofoxでrelationを作る
+1. Firefoxでrelationを作る
 
 ## config
 ### urlよりannotationファイル内を優先
 1. urlでconfigとconfig入りannotationを指定してEditorをひらく
 1. spanを作る
 1. annotation内のconfigが使用されること
-1. configなしのannotationを開く
+1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. urlのconfigが使用されること
 
-### なし
-1. urlのconfigを消してEditorをひらく
+### urlなしのannotationファイル内config
+1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
 1. spanを作る
 1. annotation内のconfigが使用されること
+
+### urlなしのinline annotation config(editor4)
+1. urlのconfigを消してconfig入りinline annotationを指定してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+
+### urlなしのannotationファイル内もconfigなし
+1. urlのconfigを消してEditorをひらく
 1. configなしのannotationを開く
 1. spanを作る
 1. typeが`something`であること
@@ -39,9 +38,17 @@
 1. spanを作る
 1. typeが`something`であること
 
-## inline annotationにconfig
-1. config入りのinline annotationを開く
-1. configの値が反映されること
+## 既存の要素を消す
+### メイン
+1. relationを消す
+1. entityを消す
+1. spanを消す
+1. relationのあるspanを消す
+1. relationのあるentityを消す
+1. 全て戻す
+1. 選択されないこと
+1. やり直す
+1. 全て戻してからやり直すのを4回繰り返す
 
 ## Firefoxでinline anntationを開く
 1. Firefoxでinline anntationを開く
@@ -49,7 +56,7 @@
 
 ## 高速にrelationを作ってrelationを作る
 1. relationを作る
-1. relationを足す
+1. relationを作る
 1. z, z, y, yを10回なるべく高速に繰り返す
 
 ## 高速にrelationを作ってmodificationを作る
@@ -97,6 +104,7 @@
   1. span
   1. entity
   1. relation
+1. spanとentityは同時に選択できる
 1. 複数選択した要素を編集できる
   1. spanのentityをコピー
   1. spanへの貼付け
@@ -107,7 +115,6 @@
   1. relationのtype変更
   1. relationのmodification追加・削除
   1. relationの削除
-1. spanとentityは同時に選択できる
 
 ### 連動
 1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
@@ -116,24 +123,6 @@
 ## relationのラベル
 1. relationのラベルをクリックするとrelationが選択される
 1. relationのラベルをホバーするとrelationがホバーされる
-
-## modification
-### 見た目
-1. entityにnegationだけならx
-1. entityにspeculationだけなら?
-1. entityにnegationてspeculationがついたらxの上に?
-
-### ボタン
-1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-1. entity/relationを選択し
-1. negation/speculationボタンを押下状態にするとx/?がつく
-1. negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### revert
-1. relation-editモードでentityのmodification編集を戻す
-1. instance-relationモードでrelationのmodification編集を戻す
 
 ## ブラウザ対応
 1. Safariで開く
@@ -150,9 +139,6 @@
 1. 読込みする
 1. 保存する
 1. 前回の保存内容と差があること
-
-### term-centricになるannotaionの読込み
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 
 ### ファイルから読み込み
 1. ローカルファイルからanntationを読み込む
@@ -274,15 +260,6 @@
 1. 親を子と同じサイズに縮める
 1. 消える
 
-## span作成する
-### メイン
-1. spanを作成する
-1. defaultのtypeのentityができること
-
-### entityが無いspanは削除する
-1. spanのentityを全て消す
-1. spanが削除されること
-
 ## shiftを押してspanを選択
 1. spanを1つ選ぶ
     1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
@@ -290,14 +267,6 @@
 1. 両端を含む、間のspanが選択される
     1. spanの他にentityを選択していても選ばれる
     1. パラグラフが違っても選ばれる
-
-## undo
-### タイプ変更
-1. タイプを変更する
-  1. entity
-  1. relation
-1. 戻す
-1. 選択されないこと
 
 ## replicate
 1. replicateが機能すること

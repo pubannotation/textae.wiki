@@ -1,5 +1,47 @@
 # たまにやるテスト
 
+## undo
+### タイプ変更
+1. タイプを変更する
+  1. entity
+  1. relation
+1. 戻す
+1. 選択されないこと
+
+## term-centric-view
+1. term-centric-viewに切り替える
+1. relationが表示されないこと
+
+### term-centricになるannotaionの読込み
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+
+## modification
+### 見た目
+1. entityにnegationだけならx
+1. entityにspeculationだけなら?
+1. entityにnegationてspeculationがついたらxの上に?
+
+### ボタン
+1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+1. entity/relationを選択し
+1. negation/speculationボタンを押下状態にするとx/?がつく
+1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+1. relation-editモードでentityのmodification編集を戻す
+1. instance-relationモードでrelationのmodification編集を戻す
+
+## span作成する
+### メイン
+1. spanを作成する
+1. defaultのtypeのentityができること
+
+### entityが無いspanは削除する
+1. spanのentityを全て消す
+1. spanが削除されること
+
 ## Line Heightの最大値が50
 1. Setting Dialogを開く
 1. Line Heightを増やす
@@ -107,8 +149,6 @@
 1. 100を跨いで後ろから選択して、正しく選択できること。
 1. spanの範囲を文字順でなく、数字順でソートしていることを確認。
 
-
-
 ## 保存する
 安定している時は1pathに省略する。
 
@@ -146,7 +186,6 @@
 1. relationのラベルをホバーするとrelationも強調する
 
 ### 見た目の変化
-
 1. ホバーするとmodificationにシャドウ
     1. entity自身にもシャドウ
     1. relationはラベルのテキストにもシャドウ
@@ -170,15 +209,12 @@
 1. relaiton-edit modeではrelationのtypeが表示される
 
 ## typeの編集
-
 ### ドメインがlocalhost
-
 1. 既存のentityを選択する
 1. typeを`http://localhost:8000/abc`に変更する
 1. typeの表示がabcになること
 
 ### httpで始まるURLではない文字列
-
 1. 既存のentityを選択する
 1. typeを`httphoge`に変更する
 1. typeの表示がhttphogeになること
@@ -193,11 +229,6 @@
     1. 選択したtypeの全てのentityが張り付く
     1. 選択したentityが全て張り付く
     1. relation、modificationはコピーされない
-
-## term-centric-view
-
-1. term-centric-viewに切り替える
-1. relationが表示されないこと
 
 ## overspanを消したあともGridが移動する
 1. typeを持つ２つのspanを覆うspanを作る
