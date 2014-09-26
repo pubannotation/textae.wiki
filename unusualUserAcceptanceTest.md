@@ -8,13 +8,6 @@
 1. 戻す
 1. 選択されないこと
 
-## term-centric-view
-1. term-centric-viewに切り替える
-1. relationが表示されないこと
-
-### term-centricになるannotaionの読込み
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-
 ## modification
 ### 見た目
 1. entityにnegationだけならx
@@ -41,11 +34,6 @@
 ### entityが無いspanは削除する
 1. spanのentityを全て消す
 1. spanが削除されること
-
-## Line Heightの最大値が50
-1. Setting Dialogを開く
-1. Line Heightを増やす
-1. 最大50まで選べること
 
 ## ダイアログ
 1. keyboard help ダイアログがjQueryダイアログで表示されること
@@ -148,37 +136,6 @@
 ### shiftを押してspanを選択（ホワイトボックス）
 1. 100を跨いで後ろから選択して、正しく選択できること。
 1. spanの範囲を文字順でなく、数字順でソートしていることを確認。
-
-## 保存する
-安定している時は1pathに省略する。
-
-1. saveする
-    1. Sever
-    1. Local
-    1. Clipbord
-1. 変更する
-1. saveする
-    1. Sever
-    1. Local
-    1. Clipbord
-1. 変更されていること
-    1. ServerはsublimeTextが確認しやすい
-    1. Localはdiffが確認しやすい
-
-## Load時の確認ダイアログ
-安定している時は1pathに省略する。
-
-1. 変更する
-1. loadすると確認ダイアログが出る
-    1. Server
-    1. Local
-1. saveする
-    1. Sever
-    1. Local
-    1. Clipbord
-1. loadしても確認ダイアログが出ない
-    1. Server
-    1. Local
 
 ## ホバー
 ### 連動

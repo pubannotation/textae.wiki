@@ -3,6 +3,82 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Line Heightの最大値が50
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 最大50まで選べること
+1. Setting Dialogのタイトルが`Setting`であること
+
+## 保存と読み込み
+### シナリオ
+1. 変更する
+1. 読込みする
+1. 確認ダイアログが出る
+1. キャンセルする
+1. 保存する
+1. 読込みする
+1. 保存する
+1. 前回の保存内容と差があること
+
+### 保存する
+安定している時は1pathに省略する。
+
+1. saveする
+    1. URL
+    1. Local
+      1. Safariではダウンロードされずに遷移する
+    1. Clipbord
+1. 変更する
+1. saveする
+    1. URL
+    1. Local
+    1. Clipbord
+1. 変更されていること
+    1. URLはsublimeTextが確認しやすい
+    1. Localはdiffが確認しやすい
+
+### 読み込み
+### ファイルから読み込み
+1. ローカルファイルからanntationを読み込む
+
+#### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
+#### 読み込み時の確認ダイアログ
+安定している時は1pathに省略する。
+
+1. 変更する
+1. loadすると確認ダイアログが出る
+    1. URL
+    1. Local
+1. saveする
+    1. URL
+    1. Local
+    1. Clipbord
+1. loadしても確認ダイアログが出ない
+    1. URL
+    1. Local
+
+#### status bar
+1. URLから読み込んだannotationsファイルのパスが表示されること
+  1. 相対パスで読み込んだときも絶対パスで読み込んだときも絶対パスが表示されること
+  1. 相対パスで読み込んだときも絶対パスで読み込んだときもリンクが開けること
+1. ローカルから読み込んだannotationsファイルのファイル名と`(local)`が表示されること
+1. ローカルから読み込んだannotationsファイルを読み込んだ場合は`inline`が表示されること
+
+## Rockなannotation
+1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+
+## term-centric-view
+1. term-centric-viewに切り替える
+1. relationが表示されないこと
+1. typeGapを変更できないこと
+
+### term-centricになるannotaionの読込み
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+
 ## Firofoxでrelationを作る
 1. Firefoxでrelationを作る
 
@@ -129,20 +205,6 @@
 1. Firefoxで開く
 1. Google Chromeで開く
 
-## 保存と読み込み
-### シナリオ
-1. 変更する
-1. 読込みする
-1. 確認ダイアログが出る
-1. キャンセルする
-1. 保存する
-1. 読込みする
-1. 保存する
-1. 前回の保存内容と差があること
-
-### ファイルから読み込み
-1. ローカルファイルからanntationを読み込む
-
 ## relation-editモード
 ### 背景色
 1. 背景が薄ピンク色になること
@@ -178,10 +240,6 @@
   1. リサイズ時
   1. term-centricモードとその他のモード切り替え時
 
-## Rockなannotation
-1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-
 ## TypeGap
 
 ### TypeGapの値が保存されている
@@ -190,21 +248,36 @@
 1. LineHeightが自動計算される
 1. term-centricモードにする
 1. TypeGapが0になること
-1. TypeGapを2にする
 1. instance-relationモードにする
 1. TypeGapを3になること
 1. term-centricモードにする
-1. TypeGapが2になること
+1. TypeGapが0になること
 1. relation-editモードにする
 1. TypeGapが3になること
 
-## Relationの編集
+## span編集
+### メイン
+1. spanをのばす
+  1. 右に
+  1. 左に
+1. spanをちぢめる
+1. 戻す
+
+### 入れ子span
+1. 子のspanを親の範囲内でのばす
+1. 親のspanを入れ子にかぶらないようにちぢめる
+1. 戻す
+
+### 同じサイズに
+1. 親を子と同じサイズに縮める
+1. 消える
 
 ### relationのあるspanを連続してサイズ変更
 1. instance-relationモードにする
 1. relationのあるspanを4回サイズ変更する
 1. z,yで瞬時に繰り返し移動する
 
+## Relationの編集
 ### 作る、変える、消す
 1. spanを２つ作る
 1. relation-editモードにする
@@ -242,23 +315,6 @@
 
 ## typeを２つ持つspanに親を作る
 1. typeを２つ持つspanに親を作る
-
-## span編集
-### メイン
-1. spanをのばす
-  1. 右に
-  1. 左に
-1. spanをちぢめる
-1. 戻す
-
-### 入れ子span
-1. 子のspanを親の範囲内でのばす
-1. 親のspanを入れ子にかぶらないようにちぢめる
-1. 戻す
-
-### 同じサイズに
-1. 親を子と同じサイズに縮める
-1. 消える
 
 ## shiftを押してspanを選択
 1. spanを1つ選ぶ
