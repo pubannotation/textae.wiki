@@ -3,12 +3,6 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Line Heightの最大値が50
-1. Setting Dialogを開く
-1. Line Heightを増やす
-1. 最大50まで選べること
-1. Setting Dialogのタイトルが`Setting`であること
-
 ## 保存と読み込み
 ### シナリオ
 1. 変更する
@@ -21,6 +15,7 @@
 1. 前回の保存内容と差があること
 
 ### 保存する
+#### 保存する
 安定している時は1pathに省略する。
 
 1. saveする
@@ -37,8 +32,11 @@
     1. URLはsublimeTextが確認しやすい
     1. Localはdiffが確認しやすい
 
+#### saveボタン制御
+1. URLが空の時はSaveボタンは無効
+
 ### 読み込み
-### ファイルから読み込み
+#### ファイルから読み込み
 1. ローカルファイルからanntationを読み込む
 
 #### openボタン制御
@@ -60,12 +58,21 @@
     1. URL
     1. Local
 
-#### status bar
+#### status barの表示
 1. URLから読み込んだannotationsファイルのパスが表示されること
   1. 相対パスで読み込んだときも絶対パスで読み込んだときも絶対パスが表示されること
   1. 相対パスで読み込んだときも絶対パスで読み込んだときもリンクが開けること
 1. ローカルから読み込んだannotationsファイルのファイル名と`(local)`が表示されること
-1. ローカルから読み込んだannotationsファイルを読み込んだ場合は`inline`が表示されること
+1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
+
+## Setting Dialog
+1. Setting Dialogを開く
+1. Setting Dialogのタイトルが`Setting`であること
+
+### Line Heightの最大値が50
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 最大50まで選べること
 
 ## Rockなannotation
 1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
@@ -76,28 +83,33 @@
 1. relationが表示されないこと
 1. typeGapを変更できないこと
 
-### term-centricになるannotaionの読込み
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+### term-centricになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表記する（editor2）
 
-## Firofoxでrelationを作る
+## ブラウザ対応
+1. Safariで開く
+1. Firefoxで開く
+1. Google Chromeで開く
+
+### Firofoxでrelationを作る
 1. Firefoxでrelationを作る
+
+### Firefoxでinline anntationを開く
+1. Firefoxでinline anntationを開く(editor4)
+1. controlバーのアイコンに無効のものがあること
+
 
 ## config
 ### urlよりannotationファイル内を優先
-1. urlでconfigとconfig入りannotationを指定してEditorをひらく
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
 1. spanを作る
-1. annotation内のconfigが使用されること
+1. annotation内のconfigが使用され、Proteinがピンクであること
 1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
-1. urlのconfigが使用されること
+1. urlのconfigが使用され、Proteinが青であること
 
 ### urlなしのannotationファイル内config
 1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
-1. spanを作る
-1. annotation内のconfigが使用されること
-
-### urlなしのinline annotation config(editor4)
-1. urlのconfigを消してconfig入りinline annotationを指定してEditorをひらく
 1. spanを作る
 1. annotation内のconfigが使用されること
 
@@ -106,6 +118,11 @@
 1. configなしのannotationを開く
 1. spanを作る
 1. typeが`something`であること
+
+### urlなしのinline annotation config
+1. urlのconfigを消してconfig入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
 
 ### パラメータなし
 1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
@@ -125,10 +142,6 @@
 1. 選択されないこと
 1. やり直す
 1. 全て戻してからやり直すのを4回繰り返す
-
-## Firefoxでinline anntationを開く
-1. Firefoxでinline anntationを開く
-1. controlバーのアイコンに無効のものがあること
 
 ## 高速にrelationを作ってrelationを作る
 1. relationを作る
@@ -200,11 +213,6 @@
 1. relationのラベルをクリックするとrelationが選択される
 1. relationのラベルをホバーするとrelationがホバーされる
 
-## ブラウザ対応
-1. Safariで開く
-1. Firefoxで開く
-1. Google Chromeで開く
-
 ## relation-editモード
 ### 背景色
 1. 背景が薄ピンク色になること
@@ -268,6 +276,9 @@
 1. 親のspanを入れ子にかぶらないようにちぢめる
 1. 戻す
 
+### typeを２つ持つspanに親を作る
+1. typeを２つ持つspanに親を作る
+
 ### 同じサイズに
 1. 親を子と同じサイズに縮める
 1. 消える
@@ -312,9 +323,6 @@
 ### 選択
 1. ctrlを押して複数選択できる
 1. shiftを押して範囲選択できる
-
-## typeを２つ持つspanに親を作る
-1. typeを２つ持つspanに親を作る
 
 ## shiftを押してspanを選択
 1. spanを1つ選ぶ
