@@ -3,8 +3,21 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## entityのmodificationの削除
+1. entityを作る
+1. modificationを作る
+1. entityを消す
+1. entityを作る
+1. modificationがつかないこと
+
+## relationのmodificationの削除
+1. relationを作る
+1. modificationを作る
+1. relationを消す
+1. relationを作る
+1. modificationがつかないこと
+
 ## 保存と読み込み
-### シナリオ
 1. 変更する
 1. 読込みする
 1. 確認ダイアログが出る
@@ -14,8 +27,8 @@
 1. 保存する
 1. 前回の保存内容と差があること
 
-### 保存する
-#### 保存する
+## 保存する
+### 網羅する組み合わせ
 安定している時は1pathに省略する。
 
 1. saveする
@@ -32,18 +45,18 @@
     1. URLはsublimeTextが確認しやすい
     1. Localはdiffが確認しやすい
 
-#### saveボタン制御
+### saveボタン制御
 1. URLが空の時はSaveボタンは無効
 
-### 読み込み
-#### ファイルから読み込み
+## 読み込み
+### ファイルから読み込み
 1. ローカルファイルからanntationを読み込む
 
-#### openボタン制御
+### openボタン制御
 1. URLが空の時はOKボタンは無効
 1. Localのファイルが選択されていない時はOKボタンは無効
 
-#### 読み込み時の確認ダイアログ
+### 読み込み時の確認ダイアログ
 安定している時は1pathに省略する。
 
 1. 変更する
@@ -58,7 +71,11 @@
     1. URL
     1. Local
 
-#### status barの表示
+## Rockなannotation
+1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
+
+## status barの表示
 1. URLから読み込んだannotationsファイルのパスが表示されること
   1. 相対パスで読み込んだときも絶対パスで読み込んだときも絶対パスが表示されること
   1. 相対パスで読み込んだときも絶対パスで読み込んだときもリンクが開けること
@@ -74,10 +91,6 @@
 1. Line Heightを増やす
 1. 最大50まで選べること
 
-## Rockなannotation
-1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
-
 ## term-centric-view
 1. term-centric-viewに切り替える
 1. relationが表示されないこと
@@ -88,7 +101,9 @@
 
 ## ブラウザ対応
 1. Safariで開く
+   `open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
 1. Firefoxで開く
+   `open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
 1. Google Chromeで開く
 
 ### Firofoxでrelationを作る
@@ -107,20 +122,18 @@
 1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. urlのconfigが使用され、Proteinが青であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
 
-### urlなしのannotationファイル内config
+### urlでconfigを指定しない
 1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
 1. spanを作る
 1. annotation内のconfigが使用されること
-
-### urlなしのannotationファイル内もconfigなし
-1. urlのconfigを消してEditorをひらく
-1. configなしのannotationを開く
+1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. typeが`something`であること
-
-### urlなしのinline annotation config
-1. urlのconfigを消してconfig入りinline annotationを指定してEditorをひらく(editor4)
+1. config入りinline annotationを指定してEditorをひらく(editor4)
 1. spanを作る
 1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
 
@@ -154,28 +167,6 @@
 1. z, z, y, yを10回なるべく高速に繰り返す
 
 ## 選択
-### 見た目の変化
-1. entityを選択すると
-  1. modificationが太字になる
-  1. entity自信は真ん中が黄色になる
-1. instanceモードでentityを選択するとcontrolバーのアイコンが有効になる
-  1. label変更
-  1. label入力
-  1. negation
-  1. speculation
-  1. delete
-  1. copy
-1. relationモードでrelationを選択すると
-  1. modificationが太字になる
-  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-  1. relationを選択したときに、speculationが隠れないこと
-  1. controlバーのアイコンが有効になる
-    1. label変更
-    1. label入力
-    1. negation
-    1. speculation
-    1. delete
-
 ### Bodyクリックで選択解除
 1. 要素を選択する
   1. span
@@ -222,25 +213,6 @@
 1. bodyをクリックする
 1. コピーボタンが有効にならないこと
 
-## Relationの選択状態
-### メイン
-1. Relation-Editモードに変更
-1. Relationをホーバーしながら選択
-1. 選択を解除
-1. 大きい矢印が残らないこと
-
-### Relationを選択してリサイズする
-1. Relationを選択
-1. リサイズして選択したRelationを移動する
-1. 矢印が小さくならないこと
-1. ホバーしても、線が細くならないこと
-
-### Relationを選択してInstanceモードに切り替える
-1. Relationを選択
-1. Instanceモードに切り替える
-1. Relationモードに切り替える
-1. 同じRelationを選択できること
-
 ## 重たい操作
 1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
   1. 初回読み込み
@@ -271,13 +243,13 @@
 1. spanをちぢめる
 1. 戻す
 
+### typeを２つ持つspanに親を作る
+1. typeを２つ持つspanに親を作る
+
 ### 入れ子span
 1. 子のspanを親の範囲内でのばす
 1. 親のspanを入れ子にかぶらないようにちぢめる
 1. 戻す
-
-### typeを２つ持つspanに親を作る
-1. typeを２つ持つspanに親を作る
 
 ### 同じサイズに
 1. 親を子と同じサイズに縮める

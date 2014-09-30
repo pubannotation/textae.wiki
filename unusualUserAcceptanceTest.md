@@ -1,5 +1,47 @@
 # たまにやるテスト
 
+## Relationの選択状態
+### メイン
+1. Relation-Editモードに変更
+1. Relationをホーバーしながら選択
+1. 選択を解除
+1. 大きい矢印が残らないこと
+
+### Relationを選択してリサイズする
+1. Relationを選択
+1. リサイズして選択したRelationを移動する
+1. 矢印が小さくならないこと
+1. ホバーしても、線が細くならないこと
+
+### Relationを選択してInstanceモードに切り替える
+1. Relationを選択
+1. Instanceモードに切り替える
+1. Relationモードに切り替える
+1. 同じRelationを選択できること
+
+## 選択
+### 見た目の変化
+1. entityを選択すると
+  1. modificationが太字になる
+  1. entity自信は真ん中が黄色になる
+1. instanceモードでentityを選択するとcontrolバーのアイコンが有効になる
+  1. label変更
+  1. label入力
+  1. negation
+  1. speculation
+  1. delete
+  1. copy
+1. relationモードでrelationを選択すると
+  1. modificationが太字になる
+  1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
+  1. relationを選択したときに、speculationが隠れないこと
+  1. controlバーのアイコンが有効になる
+    1. label変更
+    1. label入力
+    1. negation
+    1. speculation
+    1. delete
+
 ## undo
 ### タイプ変更
 1. タイプを変更する
