@@ -3,6 +3,14 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## term-centric-view
+1. term-centric-viewに切り替える
+1. relationが表示されないこと
+1. typeGapの背景色がグレーになり変更できないこと
+
+### term-centricになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
+
 ## entityのmodificationの削除
 1. entityを作る
 1. modificationを作る
@@ -91,14 +99,6 @@
 1. Line Heightを増やす
 1. 最大50まで選べること
 
-## term-centric-view
-1. term-centric-viewに切り替える
-1. relationが表示されないこと
-1. typeGapを変更できないこと
-
-### term-centricになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表記する（editor2）
-
 ## ブラウザ対応
 1. Safariで開く
    `open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
@@ -140,7 +140,7 @@
 ### パラメータなし
 1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
 1. alertが表示されないこと
-1. configなしのannotationを開く
+1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. typeが`something`であること
 
@@ -208,7 +208,7 @@
 ### 背景色
 1. 背景が薄ピンク色になること
 
-### コピーボタン
+### コピーボタンが有効にならない
 1. entityを選択する
 1. bodyをクリックする
 1. コピーボタンが有効にならないこと
