@@ -268,6 +268,7 @@
 1. 作ったrelationが選択される
 1. relationのpredicateを変更する
 1. relationの線が細くならないこと
+1. modificationを追加する
 1. 作ったrelationを消す
 1. entityを片方消す
 1. spanを消す
