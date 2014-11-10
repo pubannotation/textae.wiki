@@ -3,6 +3,83 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 保存と読み込み
+### ざっくりとした流れ
+1. 変更する
+1. 読込みする
+1. 確認ダイアログが出る
+1. キャンセルする
+1. 保存する
+1. 読込みする
+1. 保存する
+1. 前回の保存内容と差があること
+
+### ダイアログの二重表示禁止
+1. 保存ダイアログを開く
+1. `a`を入力する
+1. 読込ダイアログが開き直されないこと
+1. `s`を入力する
+1. 保存ダイアログが開き直されないこと
+1. 詠込ダイアログを開く
+1. `a`を入力する
+1. 読込ダイアログが開き直されないこと
+1. `s`を入力する
+1. 保存ダイアログが開き直されないこと
+
+### 保存する
+#### 網羅する組み合わせ
+安定している時は1pathに省略する。
+
+1. saveする
+    1. URL
+    1. Local
+      1. Safariではダウンロードされずに遷移する
+    1. Clipbord
+1. 変更する
+1. saveする
+    1. URL
+    1. Local
+    1. Clipbord
+1. 変更されていること
+    1. URLはsublimeTextが確認しやすい
+    1. Localはdiffが確認しやすい
+
+#### saveボタン制御
+1. URLが空の時はSaveボタンは無効
+
+### 読み込み
+#### ファイルから読み込み
+1. ローカルファイルからanntationを読み込む
+
+#### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
+#### 読み込み時の確認ダイアログ
+安定している時は1pathに省略する。
+
+1. 変更する
+1. loadすると確認ダイアログが出る
+    1. URL
+    1. Local
+1. saveする
+    1. URL
+    1. Local
+    1. Clipbord
+1. loadしても確認ダイアログが出ない
+    1. URL
+    1. Local
+
+## annotationなし
+1. annotationなしでeditorを開く
+1. controlバーのアイコンが有効になる
+  1. load
+  1. keybord
+  1. information
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+  1. setting
+
 ## term-centric-view
 1. term-centric-viewに切り替える
 1. relationが表示されないこと
@@ -24,60 +101,6 @@
 1. relationを消す
 1. relationを作る
 1. modificationがつかないこと
-
-## 保存と読み込み
-1. 変更する
-1. 読込みする
-1. 確認ダイアログが出る
-1. キャンセルする
-1. 保存する
-1. 読込みする
-1. 保存する
-1. 前回の保存内容と差があること
-
-## 保存する
-### 網羅する組み合わせ
-安定している時は1pathに省略する。
-
-1. saveする
-    1. URL
-    1. Local
-      1. Safariではダウンロードされずに遷移する
-    1. Clipbord
-1. 変更する
-1. saveする
-    1. URL
-    1. Local
-    1. Clipbord
-1. 変更されていること
-    1. URLはsublimeTextが確認しやすい
-    1. Localはdiffが確認しやすい
-
-### saveボタン制御
-1. URLが空の時はSaveボタンは無効
-
-## 読み込み
-### ファイルから読み込み
-1. ローカルファイルからanntationを読み込む
-
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
-
-### 読み込み時の確認ダイアログ
-安定している時は1pathに省略する。
-
-1. 変更する
-1. loadすると確認ダイアログが出る
-    1. URL
-    1. Local
-1. saveする
-    1. URL
-    1. Local
-    1. Clipbord
-1. loadしても確認ダイアログが出ない
-    1. URL
-    1. Local
 
 ## Rockなannotation
 1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
