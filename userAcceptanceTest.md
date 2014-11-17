@@ -3,6 +3,17 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Rockなannotationを開く
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
+## multi tracks
+1. multi_tracks.jsonが読み込めること
+
 ## 保存と読み込み
 ### ざっくりとした流れ
 1. 変更する
@@ -56,12 +67,15 @@
 1. Localのファイルが選択されていない時はOKボタンは無効
 
 #### 読み込み時の確認ダイアログ
-安定している時は1pathに省略する。
-
 1. 変更する
 1. loadすると確認ダイアログが出る
     1. URL
     1. Local
+
+### saveすると確認ダイアログが出なくなる
+安定している時は1pathに省略する。
+
+1. 変更する
 1. saveする
     1. URL
     1. Local
@@ -70,8 +84,10 @@
     1. URL
     1. Local
 
+
 ## annotationなし
 1. annotationなしでeditorを開く
+    1. distではdemo-empty.html
 1. controlバーのアイコンが有効になる
   1. load
   1. keybord
@@ -82,8 +98,8 @@
 
 ## term-centric-view
 1. term-centric-viewに切り替える
-1. relationが表示されないこと
 1. typeGapの背景色がグレーになり変更できないこと
+1. relationが表示されないこと
 
 ### term-centricになるannotaionの初期表示
 1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
@@ -101,10 +117,6 @@
 1. relationを消す
 1. relationを作る
 1. modificationがつかないこと
-
-## Rockなannotation
-1. Relationがたくさん http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json を開く
 
 ## status barの表示
 1. URLから読み込んだannotationsファイルのパスが表示されること
@@ -180,11 +192,24 @@
 1. 全て戻してからやり直すのを4回繰り返す
 
 ## 高速にrelationを作ってrelationを作る
+### 目的
+1. Relation描画は非同期です
+1. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
+
+### 手順
 1. relationを作る
 1. relationを作る
 1. z, z, y, yを10回なるべく高速に繰り返す
 
 ## 高速にrelationを作ってmodificationを作る
+### 目的
+1. Modificationの描画はRelation描画後に行います
+1. Relation描画は非同期です
+1. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのmodificationのレンダリングをスキップしています
+
+### 手順
 1. relationを作る
 1. modificationを足す
 1. z, z, y, yを10回なるべく高速に繰り返す
@@ -279,6 +304,12 @@
 1. 消える
 
 ### relationのあるspanを連続してサイズ変更
+#### 目的
+1. Relation描画は非同期です
+1. Relation描画開始前にEntityを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
+
+#### 手段
 1. instance-relationモードにする
 1. relationのあるspanを4回サイズ変更する
 1. z,yで瞬時に繰り返し移動する
