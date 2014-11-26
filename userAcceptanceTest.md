@@ -3,6 +3,57 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## grunt dev
+### 目的
+1. ubuntuでだgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
+
+### 手段
+1. ubuntuで`grunt dev`できること
+
+## source
+### 目的
+1. targetからsourceに変えた。
+1. 後方互換性を考えてtargetも活かしてある
+1. 両方指定されている場合はsourceを優先
+1. 厳密な優先順位は
+    1. 属性のsource
+    1. 属性のtarget
+    1. URLパラメーターのsource
+    1. URLパラメーターのtarget
+
+### 手段
+1. targetを使ってannotationが読み込めること(editor1)
+1. sourceとtargetを両方していしたらsourceが読み込まれること(editor2)
+
+## ショートカットキー
+### 目的
+1. ショートカットキーを見直したので動作確認
+
+### 手段
+1. 図が正しくでること
+1. 図の通りに動作すること
+
+## multi tracks
+### 正常系
+1. multi_tracks.jsonが読み込めること
+1. relationにtrack idが表示されること
+
+### 非multi tracks
+#### 目的
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+#### 手順
+1. 通常のjsonを読み込む
+1. relationにundefinedが表示されないこと
+
+### multi tracksを読み込んだ時にalertが出ないこと
+
+#### 目的
+1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
+
+#### 手順
+1. multi_tracks.jsonが読み込む
+
 ## Rockなannotationを開く
 1. Multi tracks
 http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
@@ -11,8 +62,12 @@ http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/
 1. Spanがたくさん
 http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
-## multi tracks
-1. multi_tracks.jsonが読み込めること
+## ブラウザ対応
+1. Safariで開く
+`open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
+1. Firefoxで開く
+`open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
+1. Google Chromeで開く
 
 ## 保存と読み込み
 ### ざっくりとした流れ
@@ -26,15 +81,19 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 前回の保存内容と差があること
 
 ### ダイアログの二重表示禁止
+#### 目的
+1. ショートカットキーの動作を止めないとダイアログが多重に開いてしまいます。
+
+#### 手段
 1. 保存ダイアログを開く
-1. `a`を入力する
+1. `i`を入力する
 1. 読込ダイアログが開き直されないこと
-1. `s`を入力する
+1. `u`を入力する
 1. 保存ダイアログが開き直されないこと
 1. 詠込ダイアログを開く
-1. `a`を入力する
+1. `i`を入力する
 1. 読込ダイアログが開き直されないこと
-1. `s`を入力する
+1. `u`を入力する
 1. 保存ダイアログが開き直されないこと
 
 ### 保存する
@@ -86,8 +145,12 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 
 ## annotationなし
+### 目的
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### 手段
 1. annotationなしでeditorを開く
-    1. distではdemo-empty.html
+    1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 1. controlバーのアイコンが有効になる
   1. load
   1. keybord
@@ -105,6 +168,10 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
 
 ## entityのmodificationの削除
+### 目的
+1. modificationの表示だけ消してモデルから消さないと。同じIDのentityを作った時に最初からmodificationがついてしまいます。
+
+### 手順
 1. entityを作る
 1. modificationを作る
 1. entityを消す
@@ -112,6 +179,10 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. modificationがつかないこと
 
 ## relationのmodificationの削除
+### 目的
+1. modificationの表示だけ消してモデルから消さないと。同じIDのrelationを作った時に最初からmodificationがついてしまいます。
+
+### 手段
 1. relationを作る
 1. modificationを作る
 1. relationを消す
@@ -126,6 +197,11 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
 
 ## Setting Dialog
+### タイトル
+#### 目的
+1. タイトルを変更しました。
+
+#### 手段
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
 
@@ -134,50 +210,14 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. Line Heightを増やす
 1. 最大50まで選べること
 
-## ブラウザ対応
-1. Safariで開く
-   `open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
-1. Firefoxで開く
-   `open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
-1. Google Chromeで開く
+## Firofoxでのみ起こるバグ
+### 目的
+1. Firofoxでのみ起こるバグがありました。
 
-### Firofoxでrelationを作る
+### 手段
 1. Firefoxでrelationを作る
-
-### Firefoxでinline anntationを開く
 1. Firefoxでinline anntationを開く(editor4)
 1. controlバーのアイコンに無効のものがあること
-
-
-## config
-### urlよりannotationファイル内を優先
-1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
-1. spanを作る
-1. annotation内のconfigが使用され、Proteinがピンクであること
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. urlのconfigが使用され、Proteinが青であること
-1. config入りinline annotationを指定してEditorをひらく(editor4)
-1. spanを作る
-1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
-
-### urlでconfigを指定しない
-1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
-1. spanを作る
-1. annotation内のconfigが使用されること
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. typeが`something`であること
-1. config入りinline annotationを指定してEditorをひらく(editor4)
-1. spanを作る
-1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
-
-### パラメータなし
-1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
-1. alertが表示されないこと
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. typeが`something`であること
 
 ## 既存の要素を消す
 ### メイン

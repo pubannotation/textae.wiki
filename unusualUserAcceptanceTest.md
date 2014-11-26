@@ -1,5 +1,35 @@
 # たまにやるテスト
 
+## config
+### urlよりannotationファイル内を優先
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
+1. spanを作る
+1. annotation内のconfigが使用され、Proteinがピンクであること
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. urlのconfigが使用され、Proteinが青であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
+
+### urlでconfigを指定しない
+1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. typeが`something`であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
+
+### パラメータなし
+1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
+1. alertが表示されないこと
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. typeが`something`であること
+
 ## Relationの選択状態
 ### メイン
 1. Relation-Editモードに変更
