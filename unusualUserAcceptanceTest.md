@@ -1,5 +1,103 @@
 # たまにやるテスト
 
+## Relation描画は非同期
+### 高速にrelationを作ってrelationを作る
+#### 背景
+1. Relation描画は非同期です
+1. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
+
+#### 手順
+1. relationを作る
+1. relationを作る
+1. z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にrelationを作ってmodificationを作る
+#### 背景
+1. Modificationの描画はRelation描画後に行います
+1. Relation描画は非同期です
+1. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのmodificationのレンダリングをスキップしています
+
+#### 手順
+1. relationを作る
+1. modificationを足す
+1. z, z, y, yを10回なるべく高速に繰り返す
+
+### relationのあるspanを連続してサイズ変更
+#### 背景
+1. Relation描画は非同期です
+1. Relation描画開始前にEntityを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
+
+#### 手段
+1. instance-relationモードにする
+1. relationのあるspanを4回サイズ変更する
+1. z,yで瞬時に繰り返し移動する
+
+## Firofoxでのみ起こるバグ
+### 背景
+1. Firofoxでのみ起こるバグがありました。
+
+### 手段
+1. Firefoxでrelationを作る
+1. Firefoxでinline anntationを開く(editor4)
+1. controlバーのアイコンに無効のものがあること
+
+
+## Setting Dialog
+### タイトル
+#### 背景
+1. タイトルを変更しました。
+
+#### 手段
+1. Setting Dialogを開く
+1. Setting Dialogのタイトルが`Setting`であること
+
+### Line Heightの最大値が50
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 最大50まで選べること
+
+## entityのmodificationの削除
+### 背景
+1. modificationの表示だけ消してモデルから消さないと。同じIDのentityを作った時に最初からmodificationがついてしまいます。
+
+### 手順
+1. entityを作る
+1. modificationを作る
+1. entityを消す
+1. entityを作る
+1. modificationがつかないこと
+
+## relationのmodificationの削除
+### 背景
+1. modificationの表示だけ消してモデルから消さないと。同じIDのrelationを作った時に最初からmodificationがついてしまいます。
+
+### 手段
+1. relationを作る
+1. modificationを作る
+1. relationを消す
+1. relationを作る
+1. modificationがつかないこと
+
+## 保存と読み込みを網羅する組み合わせ
+安定している時は1pathに省略する。
+
+1. saveする
+    1. URL
+    1. Local
+        1. Safariではダウンロードされずに遷移する
+    1. Clipbord
+1. 変更する
+1. saveする
+    1. URL
+    1. Local
+    1. Clipbord
+1. 変更されていること
+    1. URLはsublimeTextが確認しやすい
+    1. Localはdiffが確認しやすい
+
 ## config
 ### urlよりannotationファイル内を優先
 1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
@@ -98,15 +196,6 @@
 1. relation-editモードでentityのmodification編集を戻す
 1. instance-relationモードでrelationのmodification編集を戻す
 
-## span作成する
-### メイン
-1. spanを作成する
-1. defaultのtypeのentityができること
-
-### entityが無いspanは削除する
-1. spanのentityを全て消す
-1. spanが削除されること
-
 ## ダイアログ
 1. keyboard help ダイアログがjQueryダイアログで表示されること
 1. information ダイアログがjQueryダイアログで表示されること
@@ -115,31 +204,6 @@
 1. 複数のエディタ
 1. モードを切り替える前
 1. modificationを編集できること
-
-## spanの作成
-### paragraphの最後の単語をspanにする
-1. paragraphの最後の単語をspanにする
-1. 戻す
-
-### spanの作成制限
-#### paragraphをまたいでspanを作成できない
-1. paragraphをまたいでテキストを選択する
-1. Alertが表示されること
-
-#### 単語の一部がspanになっているときに残りをspanにする
-1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できないこと
-1. spanができないこと
-
-## spanの編集制限
-1. 子を親の外までのばす
-1. 親を子をかぶってちぢめる
-1. alertが表示されること
-1. 変更するspanを
-  1. 選んでいる
-  1. 選んでいない
-1. となりのspanの途中までのばす
-  1. となりのspanが1語なら、選択してのばせる
 
 ## コピーしたentityを削除してから貼付ける
 1. entityを選択する
@@ -151,24 +215,6 @@
 ## 重複してコピーしない
 1. spanとそのentityを選択してコピーする
 1. 貼付けたときに重複しないこと
-
-## spanの編集
-
-#### 重複したspanは作れない
-1. spanになっている単語を選択する
-1. 選択できないこと
-1. spanができないこと
-
-### 選択したspanをのばす、ちぢめる
-1. 親のspanを選択
-1. 子の上からのばす
-1. 子のspanを選択
-1. 親の範囲外からちぢめる
-1. 戻す
-
-### 親子spanを入れ替える
-1. 親spanと子spanの片側をあわせる
-1. 親spanの合っていない側を子spanの内側に寄せる
 
 ## TypeGap
 ### TypeGapのデフォルト値
@@ -253,8 +299,3 @@
     1. 選択したtypeの全てのentityが張り付く
     1. 選択したentityが全て張り付く
     1. relation、modificationはコピーされない
-
-## overspanを消したあともGridが移動する
-1. typeを持つ２つのspanを覆うspanを作る
-1. 削除する
-1. リサイズするとtypeが移動すること

@@ -3,18 +3,189 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## バウンダリー
+### 動作確認
+#### 背景
+1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
+1. この機能をOn/Offできるtoggle buttonを入れます
+1. 名前は「boundary detection」として「b」キーをshortcutにします
+
+## spanを作成
+### entityを自動作成
+1. spanを作成する
+1. defaultのtypeのentityができること
+
+### entityが無いspanは削除する
+1. spanのentityを全て消す
+1. spanが削除されること
+
+### paragraphの最後の単語をspanにする
+#### 背景
+1. paragraphの境界判定に失敗するバグがあった気がする
+
+#### 手段
+1. paragraphの最後の単語をspanにする
+1. 戻す
+
+## spanの作成制限
+### paragraphをまたいでspanを作成できない
+1. paragraphをまたいでテキストを選択する
+1. Alertが表示されること
+
+### 単語の一部がspanになっているときに残りをspanにする
+1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができないこと
+
+## span編集
+### メイン
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+
+### typeを２つ持つspanに親を作る
+#### 背景
+1. gridの高さは計算して設定しています
+1. gridの高さを計算するときに子のspanのtypeにかぶらないように上にずらしています
+1. 正しく計算できているか確認したいです
+
+#### 手順
+1. typeを２つ持つspanに親を作る
+
+### 入れ子span
+1. 子のspanを親の範囲内でのばす
+1. 親のspanを子にかぶらないようにちぢめる
+1. 戻す
+
+### 同じサイズに
+1. 親を子と同じサイズに縮める
+1. 消える
+
+### 選択したspanをのばす、ちぢめる
+1. 親のspanを選択
+1. 子の上からのばす
+1. 子のspanを選択
+1. 親の範囲外からちぢめる
+1. 戻す
+
+### 親子spanを入れ替える
+1. 親spanと子spanの片側をあわせる
+1. 親spanの合っていない側を子spanの内側に寄せる
+
+### 親spanを消したあともGridが移動する
+#### 背景
+1. gridの位置変更はspanの親子をたどって計算しています
+1. 親spanを消した時に子から親の参照を消しを忘れるバグがありました
+1. 親を持つspanは位置変更が掛からなくなっていました
+
+#### 手順
+1. typeを持つ２つのspanを覆うspanを作る
+1. 削除する
+1. リサイズするとtypeが移動すること
+
+## spanの編集制限
+1. 子を親の外までのばす
+1. 親を子をかぶってちぢめる
+    1. alertが表示されること
+1. 変更するspanを
+    1. 選んでいる
+    1. 選んでいない
+1. となりのspanの途中までのばす
+    1. となりのspanが1語なら、選択してのばせる
+
+### 重複したspanは作れない
+1. spanになっている単語をマウスオーバーで選択する
+1. 文字列として選択できないこと
+1. spanができないこと
+
+## Block span
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできる
+1. 貼付けできる
+1. 削除できる
+1. typeを変えられる
+
+### 作る
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+
+### 選択
+1. ctrlを押して複数選択できる
+1. shiftを押して範囲選択できる
+
+## shiftを押してspanを選択
+1. spanを1つ選ぶ
+1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
+1. shiftを押しながら２つ以上離れたspanを選ぶ
+1. 両端を含む、間のspanが選択される
+1. spanの他にentityを選択していても選ばれる
+1. パラグラフが違っても選ばれる
+
+## replicate
+1. replicateが機能すること
+1. 自動replicateが機能すること
+
+
+## メッセージをtoastrで表示
+### 動作確認
+#### 背景
+1. ステータスバーにメッセージを表記しています
+1. editorが大きいと読みにくいです
+1. トーストを使って表示します
+
+## ステータスバーの表示非表示
+### 動作確認
+#### 背景
+1. ステータスバーのデフォルト非表示にします
+1. status_barオプションで切り替えます
+1. 値はonとoffの２つです
+
+## status barの表示
+1. URLから読み込んだannotationsファイルのパスが表示されること
+    1. 相対パスで読み込んだときも絶対パスで読み込んだときも絶対パスが表示されること
+    1. 相対パスで読み込んだときも絶対パスで読み込んだときもリンクが開けること
+1. ローカルから読み込んだannotationsファイルのファイル名と`(local)`が表示されること
+1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
+
+## ショートカットキー
+### 動作確認
+#### 背景
+1. ショートカットキーを見直したので動作確認
+
+#### 手段
+1. 図が正しくでること
+1. 図の通りに動作すること
+
+### 文言確認
+#### 背景
+1. EntityをEntryと間違えて書いた
+
+#### 手段
+1. ショートカットキー図を表示する
+1. `E`の説明が`New Entity`であること
+
 ## grunt dev
-### 目的
+### 背景
 1. ubuntuでだgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
 
 ### 手段
 1. ubuntuで`grunt dev`できること
 
 ## source
-### 目的
-1. targetからsourceに変えた。
-1. 後方互換性を考えてtargetも活かしてある
-1. 両方指定されている場合はsourceを優先
+### 背景
+1. targetからsourceに変えました
+1. 後方互換性を考慮してtargetも使えます
+1. 両方指定された場合はsourceを優先します
 1. 厳密な優先順位は
     1. 属性のsource
     1. 属性のtarget
@@ -25,21 +196,13 @@
 1. targetを使ってannotationが読み込めること(editor1)
 1. sourceとtargetを両方していしたらsourceが読み込まれること(editor2)
 
-## ショートカットキー
-### 目的
-1. ショートカットキーを見直したので動作確認
-
-### 手段
-1. 図が正しくでること
-1. 図の通りに動作すること
-
 ## multi tracks
 ### 正常系
 1. multi_tracks.jsonが読み込めること
 1. relationにtrack idが表示されること
 
 ### 非multi tracks
-#### 目的
+#### 背景
 1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
 
 #### 手順
@@ -48,7 +211,7 @@
 
 ### multi tracksを読み込んだ時にalertが出ないこと
 
-#### 目的
+#### 背景
 1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
 
 #### 手順
@@ -71,6 +234,14 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 ## 保存と読み込み
 ### ざっくりとした流れ
+#### 背景
+1. 保存していない変更があるか状態を保持しています
+1. 変更があるときにloadしようとすると確認ダイアログを表示します
+1. 一度保存すると変更状態がリセットされます
+1. 確認ダイアログを表示しなくなります
+1. 正しく制御できているか確かめます
+
+#### 手順
 1. 変更する
 1. 読込みする
 1. 確認ダイアログが出る
@@ -81,8 +252,9 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 前回の保存内容と差があること
 
 ### ダイアログの二重表示禁止
-#### 目的
-1. ショートカットキーの動作を止めないとダイアログが多重に開いてしまいます。
+#### 背景
+1. ショートカットキーでダイアログが開けます
+1. ダイアログ表示中にショートカットキーの動作を止めないとダイアログが多重に開きます
 
 #### 手段
 1. 保存ダイアログを開く
@@ -96,56 +268,30 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. `u`を入力する
 1. 保存ダイアログが開き直されないこと
 
-### 保存する
-#### 網羅する組み合わせ
-安定している時は1pathに省略する。
-
-1. saveする
-    1. URL
-    1. Local
-      1. Safariではダウンロードされずに遷移する
-    1. Clipbord
-1. 変更する
-1. saveする
-    1. URL
-    1. Local
-    1. Clipbord
-1. 変更されていること
-    1. URLはsublimeTextが確認しやすい
-    1. Localはdiffが確認しやすい
-
+### 保存
 #### saveボタン制御
-1. URLが空の時はSaveボタンは無効
+1. 保存ダイアログを開く
+1. URLを空にする
+1. Saveボタンが無効になること
+
+#### 保存
+1. URL
+    1. devで相対パスを指定すると、指定した名前に`.dev_data`を追加したファイル名で保存します
+1. Local
+    1. Safariではダウンロードされずに遷移する
+1. Clipbord
 
 ### 読み込み
-#### ファイルから読み込み
-1. ローカルファイルからanntationを読み込む
-
 #### openボタン制御
 1. URLが空の時はOKボタンは無効
 1. Localのファイルが選択されていない時はOKボタンは無効
 
-#### 読み込み時の確認ダイアログ
-1. 変更する
-1. loadすると確認ダイアログが出る
-    1. URL
-    1. Local
-
-### saveすると確認ダイアログが出なくなる
-安定している時は1pathに省略する。
-
-1. 変更する
-1. saveする
-    1. URL
-    1. Local
-    1. Clipbord
-1. loadしても確認ダイアログが出ない
-    1. URL
-    1. Local
-
+#### 読み込み
+1. URLからanntationを読み込む
+1. ローカルファイルからanntationを読み込む
 
 ## annotationなし
-### 目的
+### 背景
 1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
 
 ### 手段
@@ -160,64 +306,13 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
   1. setting
 
 ## term-centric-view
-1. term-centric-viewに切り替える
-1. typeGapの背景色がグレーになり変更できないこと
-1. relationが表示されないこと
-
 ### term-centricになるannotaionの初期表示
 1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
 
-## entityのmodificationの削除
-### 目的
-1. modificationの表示だけ消してモデルから消さないと。同じIDのentityを作った時に最初からmodificationがついてしまいます。
-
-### 手順
-1. entityを作る
-1. modificationを作る
-1. entityを消す
-1. entityを作る
-1. modificationがつかないこと
-
-## relationのmodificationの削除
-### 目的
-1. modificationの表示だけ消してモデルから消さないと。同じIDのrelationを作った時に最初からmodificationがついてしまいます。
-
-### 手段
-1. relationを作る
-1. modificationを作る
-1. relationを消す
-1. relationを作る
-1. modificationがつかないこと
-
-## status barの表示
-1. URLから読み込んだannotationsファイルのパスが表示されること
-  1. 相対パスで読み込んだときも絶対パスで読み込んだときも絶対パスが表示されること
-  1. 相対パスで読み込んだときも絶対パスで読み込んだときもリンクが開けること
-1. ローカルから読み込んだannotationsファイルのファイル名と`(local)`が表示されること
-1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
-
-## Setting Dialog
-### タイトル
-#### 目的
-1. タイトルを変更しました。
-
-#### 手段
-1. Setting Dialogを開く
-1. Setting Dialogのタイトルが`Setting`であること
-
-### Line Heightの最大値が50
-1. Setting Dialogを開く
-1. Line Heightを増やす
-1. 最大50まで選べること
-
-## Firofoxでのみ起こるバグ
-### 目的
-1. Firofoxでのみ起こるバグがありました。
-
-### 手段
-1. Firefoxでrelationを作る
-1. Firefoxでinline anntationを開く(editor4)
-1. controlバーのアイコンに無効のものがあること
+x### 動作確認
+1. term-centric-viewに切り替える
+1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+1. editor上にrelationが表示されないこと
 
 ## 既存の要素を消す
 ### メイン
@@ -230,29 +325,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 選択されないこと
 1. やり直す
 1. 全て戻してからやり直すのを4回繰り返す
-
-## 高速にrelationを作ってrelationを作る
-### 目的
-1. Relation描画は非同期です
-1. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
-
-### 手順
-1. relationを作る
-1. relationを作る
-1. z, z, y, yを10回なるべく高速に繰り返す
-
-## 高速にrelationを作ってmodificationを作る
-### 目的
-1. Modificationの描画はRelation描画後に行います
-1. Relation描画は非同期です
-1. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのmodificationのレンダリングをスキップしています
-
-### 手順
-1. relationを作る
-1. modificationを足す
-1. z, z, y, yを10回なるべく高速に繰り返す
 
 ## 選択
 ### Bodyクリックで選択解除
@@ -323,37 +395,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. relation-editモードにする
 1. TypeGapが3になること
 
-## span編集
-### メイン
-1. spanをのばす
-  1. 右に
-  1. 左に
-1. spanをちぢめる
-1. 戻す
-
-### typeを２つ持つspanに親を作る
-1. typeを２つ持つspanに親を作る
-
-### 入れ子span
-1. 子のspanを親の範囲内でのばす
-1. 親のspanを入れ子にかぶらないようにちぢめる
-1. 戻す
-
-### 同じサイズに
-1. 親を子と同じサイズに縮める
-1. 消える
-
-### relationのあるspanを連続してサイズ変更
-#### 目的
-1. Relation描画は非同期です
-1. Relation描画開始前にEntityを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
-
-#### 手段
-1. instance-relationモードにする
-1. relationのあるspanを4回サイズ変更する
-1. z,yで瞬時に繰り返し移動する
-
 ## Relationの編集
 ### 作る、変える、消す
 1. spanを２つ作る
@@ -367,41 +408,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. entityを片方消す
 1. spanを消す
 1. 全て戻す
-
-## Block span
-
-### 表示
-1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること
-
-### 編集
-1. のびる
-1. ちぢむ
-1. コピーできる
-1. 貼付けできる
-1. 削除できる
-1. typeを変えられる
-
-### 作る
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-
-### 選択
-1. ctrlを押して複数選択できる
-1. shiftを押して範囲選択できる
-
-## shiftを押してspanを選択
-1. spanを1つ選ぶ
-    1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
-1. shiftを押しながら２つ以上離れたspanを選ぶ
-1. 両端を含む、間のspanが選択される
-    1. spanの他にentityを選択していても選ばれる
-    1. パラグラフが違っても選ばれる
-
-## replicate
-1. replicateが機能すること
-1. 自動replicateが機能すること
 
 ## view-mode
 ### 設定方法
