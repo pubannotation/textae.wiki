@@ -1,5 +1,65 @@
 # たまにやるテスト
 
+## 保存
+### 動作確認
+1. URL
+1. devで相対パスを指定すると、指定した名前に`.dev_data`を追加したファイル名で保存します
+1. Local
+1. Safariではダウンロードされずに遷移する
+1. Clipbord
+
+### saveボタン制御
+1. 保存ダイアログを開く
+1. URLを空にする
+1. Saveボタンが無効になること
+
+## 読み込み
+### 動作確認
+1. URLからanntationを読み込む
+1. ローカルファイルからanntationを読み込む
+
+### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
+## Rockなannotationを開く
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
+## source
+### 背景
+1. targetからsourceに変えました
+1. 後方互換性を考慮してtargetも使えます
+1. 両方指定された場合はsourceを優先します
+1. 厳密な優先順位は
+1. 属性のsource
+1. 属性のtarget
+1. URLパラメーターのsource
+1. URLパラメーターのtarget
+
+### 手段
+1. targetを使ってannotationが読み込めること(editor1)
+1. sourceとtargetを両方していしたらsourceが読み込まれること(editor2)
+
+## grunt dev
+### 背景
+1. ubuntuでだgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
+
+### 手段
+1. ubuntuで`grunt dev`できること
+
+## shiftを押してspanを選択
+1. spanを1つ選ぶ
+1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
+1. shiftを押しながら２つ以上離れたspanを選ぶ
+1. 両端を含む、間のspanが選択される
+1. spanの他にentityを選択していても選ばれる
+1. パラグラフが違っても選ばれる
+
 ## Relation描画は非同期
 ### 高速にrelationを作ってrelationを作る
 #### 背景

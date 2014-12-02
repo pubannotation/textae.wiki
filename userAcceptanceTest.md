@@ -37,6 +37,8 @@
 1. 選択できないこと
 1. spanができないこと
 
+※ boundary detectionを切れば作成できる
+
 ## span編集
 ### メイン
 1. spanをのばす
@@ -130,18 +132,9 @@
 1. ctrlを押して複数選択できる
 1. shiftを押して範囲選択できる
 
-## shiftを押してspanを選択
-1. spanを1つ選ぶ
-1. 2つ以上のspanを選んでいると、最後に選んだspanだけが選択される
-1. shiftを押しながら２つ以上離れたspanを選ぶ
-1. 両端を含む、間のspanが選択される
-1. spanの他にentityを選択していても選ばれる
-1. パラグラフが違っても選ばれる
-
 ## replicate
 1. replicateが機能すること
 1. 自動replicateが機能すること
-
 
 ## メッセージをtoastrで表示
 ### 動作確認
@@ -181,28 +174,6 @@
 1. ショートカットキー図を表示する
 1. `E`の説明が`New Entity`であること
 
-## grunt dev
-### 背景
-1. ubuntuでだgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
-
-### 手段
-1. ubuntuで`grunt dev`できること
-
-## source
-### 背景
-1. targetからsourceに変えました
-1. 後方互換性を考慮してtargetも使えます
-1. 両方指定された場合はsourceを優先します
-1. 厳密な優先順位は
-    1. 属性のsource
-    1. 属性のtarget
-    1. URLパラメーターのsource
-    1. URLパラメーターのtarget
-
-### 手段
-1. targetを使ってannotationが読み込めること(editor1)
-1. sourceとtargetを両方していしたらsourceが読み込まれること(editor2)
-
 ## multi tracks
 ### 正常系
 1. multi_tracks.jsonが読み込めること
@@ -224,14 +195,6 @@
 #### 手順
 1. multi_tracks.jsonが読み込む
 
-## Rockなannotationを開く
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
-
 ## ブラウザ対応
 1. Safariで開く
 `open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
@@ -247,22 +210,27 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 ### 手段
 #### 保存ダイアログ
 1. 保存ダイアログを開く
-1. `i`,`u`,`s`を入力する
+1. `i`,`u`,`h`を入力する
 1. `×`ボタンを一回だけ押してダイアログが閉じれること
 
 #### 読込みダイアログ
 1. 読込みダイアログを開く
-1. `i`,`u`,`s`を入力する
+1. `i`,`u`,`h`を入力する
+1. `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 設定ダイアログ
+1. 設定ダイアログを開く
+1. `i`,`u`,`h`を入力する
 1. `×`ボタンを一回だけ押してダイアログが閉じれること
 
 #### ヘルプダイアログ
 1. ヘルプダイアログを開く
-1. `i`,`u`,`s`を入力する
+1. `i`,`u`,`h`を入力する
 1. `×`ボタンを一回だけ押してダイアログが閉じれること
 
 #### 情報ダイアログ
 1. 情報ダイアログを開く
-1. `i`,`u`,`s`を入力する
+1. `i`,`u`,`h`を入力する
 1. `×`ボタンを一回だけ押してダイアログが閉じれること
 
 ## 保存と読み込み
@@ -283,28 +251,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 読込みする
 1. 保存する
 1. 前回の保存内容と差があること
-
-### 保存
-#### 動作確認
-1. URL
-    1. devで相対パスを指定すると、指定した名前に`.dev_data`を追加したファイル名で保存します
-1. Local
-    1. Safariではダウンロードされずに遷移する
-1. Clipbord
-
-#### saveボタン制御
-1. 保存ダイアログを開く
-1. URLを空にする
-1. Saveボタンが無効になること
-
-### 読み込み
-#### 動作確認
-1. URLからanntationを読み込む
-1. ローカルファイルからanntationを読み込む
-
-#### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
 
 ## annotationなし
 ### 背景
