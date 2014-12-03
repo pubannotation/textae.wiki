@@ -7,8 +7,38 @@
 ### 動作確認
 #### 背景
 1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
-1. この機能をOn/Offできるtoggle buttonを入れます
-1. 名前は「boundary detection」として「b」キーをshortcutにします
+1. この機能は`Boundary Detection`ボタンでOn/Offできます
+1. ショートカットキーは`b`です
+
+### 手段
+1. `Boundary Detection`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 単語全体がspanになること
+1. `Boundary Detection`ボタンを押上状態にする
+1. 単語の一部を選択する
+1. 単語の選択部分がspanになること
+
+### Boundary Detection有効時の動作
+#### 単語の一部がspanになっているときに残りをspanにする
+1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができないこと
+
+#### replicate
+1. 単語単位でreplcationが作られること
+
+### Boundary Detection無効時の動作
+#### 単語の一部がspanになっているときに残りをspanにする
+1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができること
+
+#### replicate
+1. 文字単位でreplcationが作られること
+
+## 自動replicate
+1. `Auto replicate`ボタンを押下状態にする
+1. 自動replicateが機能すること
 
 ## spanを作成
 ### entityを自動作成
@@ -31,13 +61,6 @@
 ### paragraphをまたいでspanを作成できない
 1. paragraphをまたいでテキストを選択する
 1. Alertが表示されること
-
-### 単語の一部がspanになっているときに残りをspanにする
-1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できないこと
-1. spanができないこと
-
-※ boundary detectionを切れば作成できる
 
 ## span編集
 ### メイン
@@ -131,10 +154,6 @@
 ### 選択
 1. ctrlを押して複数選択できる
 1. shiftを押して範囲選択できる
-
-## replicate
-1. replicateが機能すること
-1. 自動replicateが機能すること
 
 ## メッセージをtoastrで表示
 ### 動作確認
