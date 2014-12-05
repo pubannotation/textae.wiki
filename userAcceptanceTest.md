@@ -3,11 +3,80 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## spanを作成
+### 最初の単語をspanにする
+#### 背景
+1. 前の文字が無い場合の境界判定に失敗して無限ループになったことがある
+
+#### 手段
+1. 最初の単語をspanにする
+1. 戻す
+
+### 最後の単語をspanにする
+#### 背景
+1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
+
+#### 手段
+1. 最後の単語（ピリオドなどがあれば含む）をspanにする
+1. 戻す
+
+### paragraphの最後の単語をspanにする
+#### 背景
+1. paragraphの境界判定に失敗するバグがあった気がする
+
+#### 手段
+1. paragraphの最後の単語をspanにする
+1. 戻す
+
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### iボタン
+#### 背景
+1. 以前はありました
+
+#### 手段
+1. 一番右に`i`アイコンが表示されないこと
+
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### 手段
+1. annotationなしでeditorを開く
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. controlバーのアイコンが有効になる
+1. load
+1. keybord
+1. information
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+1. setting
+
+## ショートカットキー
+### 動作確認
+#### 背景
+1. ショートカットキーを見直したので動作確認
+
+#### 手段
+1. 図が正しくでること
+1. 図の通りに動作すること
+
+### 文言確認
+#### 背景
+1. EntityをEntryと間違えて書いた
+
+#### 手段
+1. ショートカットキー図を表示する
+1. `E`の説明が`New Entity`であること
+
+
 ## メッセージをtoastrで表示
 ### 動作確認
 #### 背景
-1. ステータスバーにメッセージを表記しています
-1. editorが大きいと読みにくいです
+1. ステータスバーにメッセージを表示していました。
+1. editorが大きいと隠れていた
 1. トーストを使って表示します
 
 #### 手段
@@ -29,7 +98,7 @@
 1. 属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
 1. 属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
 1. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
-1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor2）
+1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor3）
 
 ## status barの表示
 ### annotationsファイルをURLで読み込んだとき
@@ -43,23 +112,6 @@
 
 ### annotationsをinlineで指定したとき
 1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
-
-## ショートカットキー
-### 動作確認
-#### 背景
-1. ショートカットキーを見直したので動作確認
-
-#### 手段
-1. 図が正しくでること
-1. 図の通りに動作すること
-
-### 文言確認
-#### 背景
-1. EntityをEntryと間違えて書いた
-
-#### 手段
-1. ショートカットキー図を表示する
-1. `E`の説明が`New Entity`であること
 
 ## バウンダリー
 ### 動作確認
@@ -79,12 +131,12 @@
 
 ### 単語の一部がspanになっているときに残りをspanにする
 #### Boundary Detection有効時の動作
-1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
 1. 選択できないこと
 1. spanができないこと
 
 #### Boundary Detection無効時の動作
-1. 単語の一部がspanになっている単語（causative）の、残りの部分を選択する
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
 1. 選択できないこと
 1. spanができること
 
@@ -131,23 +183,6 @@
 ### entityが無いspanは削除する
 1. spanのentityを全て消す
 1. spanが削除されること
-
-## spanを作成
-### 最後の単語をspanにする
-#### 背景
-1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
-
-#### 手段
-1. 最後の単語をspanにする
-1. 戻す
-
-### paragraphの最後の単語をspanにする
-#### 背景
-1. paragraphの境界判定に失敗するバグがあった気がする
-
-#### 手段
-1. paragraphの最後の単語をspanにする
-1. 戻す
 
 ## paragraph
 ### paragraphをまたいでspanを作成できない
@@ -265,21 +300,6 @@
 1. 読込みする
 1. 保存する
 1. 前回の保存内容と差があること
-
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### 手段
-1. annotationなしでeditorを開く
-    1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. controlバーのアイコンが有効になる
-  1. load
-  1. keybord
-  1. information
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-  1. setting
 
 ## term-centric-view
 ### term-centricになるannotaionの初期表示
