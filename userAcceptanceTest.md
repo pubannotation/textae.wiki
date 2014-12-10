@@ -17,7 +17,8 @@ gridはdivなので折り返せない。
 1. typeをSentenceに変える
 1. Block spanに変わる
 1. 他のtypeを追加する
-1. 折り返すこと
+1. 折り返しをやめること
+1. 追加したtypeの幅と高さが再計算されること
 1. 色はピンクのままであること
 
 ### 作る
@@ -52,20 +53,20 @@ gridはdivなので折り返せない。
 1. 最初の単語をspanにする
 1. 戻す
 
-### 最後の単語をspanにする
-#### 背景
-1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
-
-#### 手段
-1. 最後の単語（ピリオドなどがあれば含む）をspanにする
-1. 戻す
-
 ### paragraphの最後の単語をspanにする
 #### 背景
 1. paragraphの境界判定に失敗するバグがあった気がする
 
 #### 手段
 1. paragraphの最後の単語をspanにする
+1. 戻す
+
+### 最後の単語をspanにする
+#### 背景
+1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
+
+#### 手段
+1. 最後の単語（ピリオドなどがあれば含む）をspanにする
 1. 戻す
 
 ## コントロールバー
@@ -87,12 +88,15 @@ gridはdivなので折り返せない。
 1. annotationなしでeditorを開く
 1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 1. controlバーのアイコンが有効になる
-1. load
-1. keybord
-1. information
+    1. load
+    1. keybord
 1. annotationを読み込む
 1. controlバーのアイコンが有効になる
-1. setting
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. edit-relation
 
 ## ショートカットキー
 ### 動作確認
@@ -215,7 +219,7 @@ gridはdivなので折り返せない。
 1. 戻す
 1. 文字単位で変更されること
 
-## entity自動生成
+## spanは必ずentityを持つ
 ### entityを自動作成
 1. spanを作成する
 1. defaultのtypeのentityができること
