@@ -161,15 +161,6 @@
 1. URLを空にする
 1. Saveボタンが無効になること
 
-## 読み込み
-### 動作確認
-1. URLからanntationを読み込む
-1. ローカルファイルからanntationを読み込む
-
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
-
 ## Rockなannotationを開く
 1. Multi tracks
 http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
