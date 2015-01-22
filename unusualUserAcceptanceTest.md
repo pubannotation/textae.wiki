@@ -1,5 +1,18 @@
 # たまにやるテスト
 
+## ステータスバーの表示
+### annotationsファイルをURLで読み込んだとき
+1. 相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
+1. 絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor2）
+1. 相対URLパスで読み込んだとき、リンクが開けること（editor1）
+1. 絶対URLパスで読み込んだとき、リンクが開けること（editor2）
+
+### annotationsファイルをローカルファイルから読み込んだとき
+1. annotationsファイルのファイル名と`(local)`が表示されること
+
+### annotationsをinlineで指定したとき
+1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
+
 ## relationのラベル
 1. relationのラベルをクリックするとrelationが選択される
 1. relationのラベルをホバーするとrelationがホバーされる
