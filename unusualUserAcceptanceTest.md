@@ -1,5 +1,10 @@
 # たまにやるテスト
 
+## paragraph
+### paragraphをまたいでspanを作成できない
+1. paragraphをまたいでテキストを選択する
+1. Alertが表示されること
+
 ## ステータスバーの表示
 ### annotationsファイルをURLで読み込んだとき
 1. 相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
