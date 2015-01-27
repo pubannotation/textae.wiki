@@ -38,21 +38,6 @@
 1. リサイズ時
 1. term-centricモードとその他のモード切り替え時
 
-## TypeGap
-
-### TypeGapの値が保存されている
-1. instance-relationモードにする
-1. TypeGapを3にする
-1. LineHeightが自動計算される
-1. term-centricモードにする
-1. TypeGapが0になること
-1. instance-relationモードにする
-1. TypeGapを3になること
-1. term-centricモードにする
-1. TypeGapが0になること
-1. relation-editモードにする
-1. TypeGapが3になること
-
 ## Relationの編集
 ### 作る、変える、消す
 1. spanを２つ作る
