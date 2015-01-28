@@ -1,5 +1,67 @@
 # たまにやるテスト
 
+## バウンダリー
+### 動作確認
+#### 背景
+1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
+1. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
+1. ショートカットキーは`b`です
+
+### 手段
+1. `Boundary Detection`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 単語全体がspanになること
+1. `Boundary Detection`ボタンを押上状態にする
+1. 単語の一部を選択する
+1. 単語の選択部分がspanになること
+
+
+### 単語の一部がspanになっているときに残りをspanにする
+#### Boundary Detection有効時の動作
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができないこと
+
+#### Boundary Detection無効時の動作
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができること
+
+### replicate
+#### Boundary Detection有効時の動作
+1. 単語単位でreplcationが作られること
+
+#### Boundary Detection無効時の動作
+1. 文字単位でreplcationが作られること
+
+### 自動replicate
+#### Boundary Detection有効時の動作
+1. `Auto replicate`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 単語単位でreplcationが作られること
+
+#### Boundary Detection無効時の動作
+1. `Auto replicate`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 文字単位でreplcationが作られること
+
+### spanを延ばす縮める
+#### Boundary Detection有効時の動作
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+1. 単語単位で変更されること
+
+#### Boundary Detection無効時の動作
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+1. 文字単位で変更されること
+
 ## paragraph
 ### paragraphをまたいでspanを作成できない
 1. paragraphをまたいでテキストを選択する
