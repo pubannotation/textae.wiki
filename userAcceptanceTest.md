@@ -3,17 +3,141 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 親子span編集
+## spanは必ずentityを持つ
 
-### 先頭の文字を含むspanに親spanを作る
+## 読み込み
+### idなしdenotationの読み込み
+#### 背景
+
+1. annotation.jsonに記載するdenotationはidが必須でした
+1. idがない場合に、自動でidを振る機能を4.1.8で追加しました
+
+#### 手段
+
+1. idがないdenotiationとExxなidを持つdenotationをもつannotation.jsonを開く(editor1)
+1. `no id`エンティティをホバーしたらExxなidが表示されること
+
+### idなしdenotation入りのmultitrack読み込み
+
+#### 背景
+
+1. multitrackのannotation.jsonでもidを自動採番します
+1. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+1. entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+1. idなしdenotationは後者と同じ方式で`Exx`形式で自動採番します
+
+#### 手段
+
+1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multitrack.json)
+1. `no id in track2`エンティティをホバーしたら`T2`が表示されること
+1. `no id in track1`エンティティをホバーしたら`T1`が表示されること
+
+### 動作確認
+#### 背景
+
+ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
+1. 前：typeGapを-1以外に設定した時
+1. 今：anntationDataが`all.change`イベントを出した時
+
+#### 手段
+1. 読込みダイアログを表示
+1. URLからannotationを読み込む
+1. Gridが正しい位置に表示されること
+1. ローカルファイルからanntationを読み込む
+1. Gridが正しい位置に表示されること
+
+### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
+### entityを自動作成
+#### 背景
+1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
+
+#### 手段
+1. spanを作成する
+1. defaultのtypeのentityができること
+1. entityのidが`T`で始まること
+
+### entityが無いspanは削除する
+#### 背景
+1. entityを一つずつ消して行く場合は正常に動いていました
+1. entityを複数選択してまとめて消してspanのentityがなくなったときに、spanが残るバグがありました。
+1. 4.1.8で対応しました
+
+## バウンダリー
+### 動作確認
+#### 背景
+1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
+1. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
+1. ショートカットキーは`b`です
+
+### 手段
+1. `Boundary Detection`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 単語全体がspanになること
+1. `Boundary Detection`ボタンを押上状態にする
+1. 単語の一部を選択する
+1. 単語の選択部分がspanになること
+
+### spanを延ばす縮める
+#### Boundary Detection有効時の動作
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+1. 単語単位で変更されること
+
+#### Boundary Detection無効時の動作
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+1. 文字単位で変更されること
+
+### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないspanを縮める
 #### 背景
 1. 前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
 1. 4.1.8で対応しました。
 
 #### 手段
-1. 最初のspanに親spanを作る
+1. 最初の単語を区切り文字を含めずにspanにする
+1. 後ろから前に縮める
 1. 無限ループになって固まらないこと
+1. spanが削除されること
 
+### 単語の一部がspanになっているときに残りをspanにする
+#### Boundary Detection有効時の動作
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができないこと
+
+#### Boundary Detection無効時の動作
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができること
+
+### replicate
+#### Boundary Detection有効時の動作
+1. 単語単位でreplcationが作られること
+
+#### Boundary Detection無効時の動作
+1. 文字単位でreplcationが作られること
+
+### 自動replicate
+#### Boundary Detection有効時の動作
+1. `Auto replicate`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 単語単位でreplcationが作られること
+
+#### Boundary Detection無効時の動作
+1. `Auto replicate`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 文字単位でreplcationが作られること
+
+## 親子span編集
 ### typeを２つ持つspanに親を作る
 #### 背景
 1. gridの高さを計算しています
@@ -98,13 +222,25 @@
 1. ショートカットキー図を表示する
 1. `E`の説明が`New Entity`であること
 
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### iアイコン
+#### 背景
+1. 以前はありました
+1. 削除しました
+
+#### 手段
+1. 一番右に`i`アイコンが表示されないこと
+
 ### Relation Edit Mode
 #### 背景
 1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
 
 #### 手段
-1. ショートカットキー図を表示する
-1. `F`と`M`の説明が`Relation Edit Mode`であること
+1. Relation Edit Modeをホバーする
+1. tooltipが`Relation Edit Mode`であること
 
 ## TypeGapの値が保存されている
 
@@ -120,18 +256,7 @@
 1. TypeGapが0になること
 1. relation-editモードにする
 1. TypeGapが3になること
-1. LineHeightがサイド自動計算されること
-
-## spanは必ずentityを持つ
-### entityを自動作成
-1. spanを作成する
-1. defaultのtypeのentityができること
-
-### entityが無いspanは削除する
-#### 背景
-1. entityを一つずつ消して行く場合は正常に動いていました
-1. entityを複数選択してまとめて消してspanのentityがなくなったときに、spanが残るバグがありました。
-1. 4.1.8で対応しました
+1. LineHeightが再度自動計算されること
 
 #### 確認手順
 1. spanに複数のentityを作る
@@ -173,52 +298,6 @@
 #### 手段
 1. 最後の単語（ピリオドなどがあれば含む）をspanにする
 1. 戻す
-
-## 読み込み
-### idなしdenotationの読み込み
-#### 背景
-
-1. annotation.jsonに記載するdenotationはidが必須でした
-1. idがない場合に、自動でidを振る機能を4.1.8で追加しました
-
-
-#### 手段
-
-1. idがないdenotiationとExxなidを持つdenotationをもつannotation.jsonを開く(editor1)
-1. `no id`エンティティをホバーしたらExxなidが表示されること
-
-### idなしdenotation入りのmultitrack読み込み
-
-#### 背景
-
-1. multitrackのannotation.jsonでもidを自動採番します
-1. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-1. entity追加時には`Exx`形式で、trackを無視した連番で自動採番します
-1. idなしdenotationは後者と同じ方式で`Exx`形式で自動採番します
-
-#### 手段
-
-1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multitrack.json)
-1. `no id in track2`エンティティをホバーしたら`E2`が表示されること
-1. `no id in track1`エンティティをホバーしたら`E1`が表示されること
-
-### 動作確認
-#### 背景
-
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-1. 前：typeGapを-1以外に設定した時
-1. 今：anntationDataが`all.change`イベントを出した時
-
-#### 手段
-1. 読込みダイアログを表示
-1. URLからannotationを読み込む
-1. Gridが正しい位置に表示されること
-1. ローカルファイルからanntationを読み込む
-1. Gridが正しい位置に表示されること
-
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
 
 ## 保存と読み込み
 ### ざっくりとした流れ
@@ -281,18 +360,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ### 選択
 1. ctrlを押して複数選択できる
 1. shiftを押して範囲選択できる
-
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### iアイコン
-#### 背景
-1. 以前はありました
-1. 削除しました
-
-#### 手段
-1. 一番右に`i`アイコンが表示されないこと
 
 ## annotationなし
 ### 背景
