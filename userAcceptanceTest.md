@@ -3,8 +3,6 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## spanは必ずentityを持つ
-
 ## 読み込み
 ### idなしdenotationの読み込み
 #### 背景
@@ -14,8 +12,11 @@
 
 #### 手段
 
-1. idがないdenotiationとExxなidを持つdenotationをもつannotation.jsonを開く(editor1)
-1. `no id`エンティティをホバーしたらExxなidが表示されること
+1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(editor1)
+1. `no id`エンティティをホバーしたらTxxなidが表示されること
+1. idがないrelationにidが表示されること（editor1の場合はR13）
+1. anntationをソース表示する
+1. idがないmodificationにidが設定されていること
 
 ### idなしdenotation入りのmultitrack読み込み
 
@@ -24,15 +25,18 @@
 1. multitrackのannotation.jsonでもidを自動採番します
 1. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
 1. entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-1. idなしdenotationは後者と同じ方式で`Exx`形式で自動採番します
+1. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
 
 #### 手段
 
 1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multitrack.json)
-1. `no id in track2`エンティティをホバーしたら`T2`が表示されること
-1. `no id in track1`エンティティをホバーしたら`T1`が表示されること
+1. `no id t2`エンティティをホバーしたら`T2`が表示されること
+1. `no id t1`エンティティをホバーしたら`T1`が表示されること
+1. idがないrelationにid`R1`が表示されること
+1. anntationをソース表示する
+1. idがないmodificationにidが設定されていること
 
-### 動作確認
+### ファイル読み込み時のGridを再配置
 #### 背景
 
 ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
@@ -50,6 +54,8 @@
 1. URLが空の時はOKボタンは無効
 1. Localのファイルが選択されていない時はOKボタンは無効
 
+## spanは必ずentityを持つ
+
 ### entityを自動作成
 #### 背景
 1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
@@ -64,6 +70,11 @@
 1. entityを一つずつ消して行く場合は正常に動いていました
 1. entityを複数選択してまとめて消してspanのentityがなくなったときに、spanが残るバグがありました。
 1. 4.1.8で対応しました
+
+#### 確認手順
+1. spanに複数のentityを作る
+1. 全てのentityを選択して、spanは選択しないで、削除
+1. spanが削除されること
 
 ## バウンダリー
 ### 動作確認
@@ -119,11 +130,29 @@
 1. 選択できないこと
 1. spanができること
 
-### replicate
+### Boundary Detectionの境界検出
+#### 背景
+1. 前の文字が無い場合の境界判定に失敗して無限ループになったことがある
+1. paragraphの境界判定に失敗するバグがあった気がする
+1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
+
+#### 手段
+1. `Boundary Detection`ボタンを押下状態にする
+1. 最初の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 最後の単語（ピリオドなどがあれば含む）をspanにする
+1. 全て戻す
+
+## レプリケーション機能
+### 手動replicate
 #### Boundary Detection有効時の動作
+1. spanを選択する
+1. `Replicate`ボタンを押下する
 1. 単語単位でreplcationが作られること
 
 #### Boundary Detection無効時の動作
+1. spanを選択する
+1. `Replicate`ボタンを押下する
 1. 文字単位でreplcationが作られること
 
 ### 自動replicate
@@ -258,11 +287,6 @@
 1. TypeGapが3になること
 1. LineHeightが再度自動計算されること
 
-#### 確認手順
-1. spanに複数のentityを作る
-1. 全てのentityを選択して、spanは選択しないで、削除
-1. spanが削除されること
-
 ## spanを作成
 ### spanを作成して戻す
 #### 背景
@@ -273,30 +297,6 @@
 
 #### 手段
 1. saanを作る
-1. 戻す
-
-### 最初の単語をspanにする
-#### 背景
-1. 前の文字が無い場合の境界判定に失敗して無限ループになったことがある
-
-#### 手段
-1. 最初の単語をspanにする
-1. 戻す
-
-### paragraphの最後の単語をspanにする
-#### 背景
-1. paragraphの境界判定に失敗するバグがあった気がする
-
-#### 手段
-1. paragraphの最後の単語をspanにする
-1. 戻す
-
-### 最後の単語をspanにする
-#### 背景
-1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
-
-#### 手段
-1. 最後の単語（ピリオドなどがあれば含む）をspanにする
 1. 戻す
 
 ## 保存と読み込み
@@ -379,19 +379,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
     1. boundary-detection
     1. edit-relation
 
-## ステータスバーの表示非表示
-### 動作確認
-#### 背景
-1. 4.1.6でステータスバーのデフォルト非表示になりました
-1. status_barオプションで切り替えます
-1. 値はonとoffの２つです
-
-#### 手段
-1. 属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
-1. 属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
-1. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
-1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor3）
-
 ## multi tracks
 ### 正常系
 1. multi_tracks.jsonが読み込めること
@@ -419,31 +406,3 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. Firefoxで開く
 `open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
 1. Google Chromeで開く
-
-## term-centric-view
-### term-centricになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
-
-### 動作確認
-1. term-centric-viewに切り替える
-1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にrelationが表示されないこと
-
-## view-mode
-### 設定方法
-1. htmlでもurlでも`mode="edit"`が指定されてない（editor3）
-1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
-
-### 振る舞い
-1. 要素を選択できない
-    1. span
-    1. type
-    1. entity
-    1. relation
-1. Typeラベルがリンクになる
-1. saveできる
-1. loadできる
-1. instance-mode、term-centric-modeを切り替えられる
-1. TypeGapを変更できる
-1. LineHeightを変更できる
-1. entityをホバーするとrelationも強調される
