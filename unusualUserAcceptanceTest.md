@@ -1,5 +1,26 @@
 # たまにやるテスト
 
+## multi tracks
+### 正常系
+1. multi_tracks.jsonが読み込めること
+1. relationにtrack idが表示されること
+
+### 非multi tracks
+#### 背景
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+#### 手順
+1. 通常のjsonを読み込む
+1. relationにundefinedが表示されないこと
+
+### multi tracksを読み込んだ時にalertが出ないこと
+
+#### 背景
+1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
+
+#### 手順
+1. multi_tracks.jsonが読み込む
+
 ## ステータスバーの表示非表示
 ### 動作確認
 #### 背景

@@ -15,7 +15,7 @@
 1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(editor1)
 1. `no id`エンティティをホバーしたらTxxなidが表示されること
 1. idがないrelationにidが表示されること（editor1の場合はR13）
-1. anntationをソース表示する
+1. annotationをソース表示する
 1. idがないmodificationにidが設定されていること
 
 ### idなしdenotation入りのmultitrack読み込み
@@ -29,7 +29,7 @@
 
 #### 手段
 
-1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multitrack.json)
+1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
 1. `no id t2`エンティティをホバーしたら`T2`が表示されること
 1. `no id t1`エンティティをホバーしたら`T1`が表示されること
 1. idがないrelationにid`R1`が表示されること
@@ -47,7 +47,7 @@
 1. 読込みダイアログを表示
 1. URLからannotationを読み込む
 1. Gridが正しい位置に表示されること
-1. ローカルファイルからanntationを読み込む
+1. ローカルファイルからannotationを読み込む
 1. Gridが正しい位置に表示されること
 
 ### openボタン制御
@@ -127,7 +127,7 @@
 
 #### Boundary Detection無効時の動作
 1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できないこと
+1. 選択できること
 1. spanができること
 
 ### Boundary Detectionの境界検出
@@ -251,6 +251,14 @@
 1. ショートカットキー図を表示する
 1. `E`の説明が`New Entity`であること
 
+### switch edit mode
+#### 背景
+1. Switch view mode を Switch edit mode に変えた
+
+#### 手段
+1. ショートカットキー図を表示する
+1. `F`と`M`の説明が`Switch edit mode`であること
+
 ## コントロールバー
 ### TextAE
 1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
@@ -296,7 +304,7 @@
 1. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
 
 #### 手段
-1. saanを作る
+1. spanを作る
 1. 戻す
 
 ## 保存と読み込み
@@ -378,27 +386,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
     1. replicate-auto
     1. boundary-detection
     1. edit-relation
-
-## multi tracks
-### 正常系
-1. multi_tracks.jsonが読み込めること
-1. relationにtrack idが表示されること
-
-### 非multi tracks
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### 手順
-1. 通常のjsonを読み込む
-1. relationにundefinedが表示されないこと
-
-### multi tracksを読み込んだ時にalertが出ないこと
-
-#### 背景
-1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
-
-#### 手順
-1. multi_tracks.jsonが読み込む
 
 ## ブラウザ対応
 1. Safariで開く
