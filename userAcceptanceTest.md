@@ -51,9 +51,9 @@
 
 #### 手段
 
-1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(editor1)
+1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotation.json)
 1. `no id`エンティティをホバーしたらTxxなidが表示されること
-1. idがないrelationにidが表示されること（editor1の場合はR13）
+1. idがないrelationにidが表示されること（1_annotation.jsonの場合はR13）
 1. annotationをソース表示する
 1. idがないmodificationにidが設定されていること
 
@@ -72,7 +72,7 @@
 1. `no id t2`エンティティをホバーしたら`T2`が表示されること
 1. `no id t1`エンティティをホバーしたら`T1`が表示されること
 1. idがないrelationにid`R1`が表示されること
-1. anntationをソース表示する
+1. annotationをソース表示する
 1. idがないmodificationにidが設定されていること
 
 ## 読み込み
@@ -113,7 +113,8 @@
 
 #### 確認手順
 1. spanに複数のentityを作る
-1. 全てのentityを選択して、spanは選択しないで、削除
+1. spanを選択解除する
+1. 全てのentityを選択し、削除
 1. spanが削除されること
 
 ## バウンダリー
@@ -340,7 +341,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. editモードの場合は次のアイコンも有効になる
     1. replicate-auto
     1. boundary-detection
-    1. edit-relation
+    1. relation-edit-mode
 
 ## ブラウザ対応
 1. Safariで開く
