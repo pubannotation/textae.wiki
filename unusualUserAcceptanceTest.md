@@ -544,21 +544,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. spanとそのentityを選択してコピーする
 1. 貼付けたときに重複しないこと
 
-## TypeGap
-### TypeGapのデフォルト値
-1. Instance-Relationモードが2
-1. Tepm-Centricモードが0
-
-### TypeGapを変更したらLineHeightを自動計算する
-1. TypeGapを変更したらLineHeightを自動計算する
-1. Gridが正しい位置に表示されること
-1. Setting Dialog中のあたいが更新されること
-  1. term-centricモード
-  1. instance-relationモード
-  1. relation-editモード
-  1. view-term-centricモード
-  1. view-instance-relationモード
-
 ## Relationの編集
 ### ctrl
 1. ctrlを押しながらrelationを作る

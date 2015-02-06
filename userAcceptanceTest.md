@@ -3,17 +3,113 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## TypeGap
+### TypeGapのデフォルト値
+1. Instance-Relationモードが2
+1. Tepm-Centricモードが0
+
+### TypeGapを変更したらLineHeightを自動計算する
+1. TypeGapを変更したらLineHeightを自動計算する
+1. Setting DialogのLineHeightの値が更新されること
+1. Gridが正しい位置に表示されること
+
+### TypeGapの値が保存されている
+
+#### 背景
+1. typeGapの値を保存しなくなっていた。
+1. 4.1.8で修正
+
+#### 手段
+1. instance-relationモードにする
+1. TypeGapを3にする
+1. term-centricモードにする
+1. TypeGapが0になること
+1. relation-editモードにする
+1. TypeGapが3になること
+
+
+## メッセージをtoastrで表示
+### term-centricモードでのentity追加
+#### 背景
+1. term-centricモードではentityを追加しても反応がありません
+1. 4.1.8で追加時にトースト表示することにしました
+
+#### 手段
+1. term-centricモードにする
+1. 既存のspanを選択する
+1. `E`キーを連打する
+1. トーストメッセージが表示されること
+1. 戻してやり直す
+1. トーストメッセージが表示されないこと
+
+### 保存時メッセージ
+#### 背景
+1. ステータスバーにメッセージを表示していました。
+1. editorが大きいと隠れていた
+1. トーストを使って表示します
+
+#### 手段
+1. anntationを保存する
+1. 右上に`anntation saved`と緑色のトースト表示がされること
+1. サーバを落とす
+1. サーバにanntationを保存する
+1. 右上に`could not save`と赤色のトースト表示がされること
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+
+### line-height変更
+1. Setingダイアログを開く
+1. line-heightを変更する
+1. 高さが再計算されること
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### 手段
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+
+## ダイアログ表示時のベールが欠けない
+### 背景
+1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
+
+### 手段
+1. `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
+1. Settingダイアログを開く
+1. ベールが欠けないこと
+
 ## multi tracks
 ### 正常系
-#### 背景
+#### 背景1
 
 1. multi tracksでもannotation.textの位置は変わりません。
 1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+
+#### 背景2
+1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
 
 #### 手順
 
 1. multi_tracks.jsonが読み込めること
 1. relationにtrack idが表示されること
+1. 読み込んだ時にalertが表示されないこと
 
 ### 非multi tracks
 #### 背景
@@ -22,14 +118,6 @@
 #### 手順
 1. 通常のjsonを読み込む
 1. relationにundefinedが表示されないこと
-
-### multi tracksを読み込んだ時にalertが出ないこと
-
-#### 背景
-1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
-
-#### 手順
-1. multi_tracks.jsonが読み込む
 
 ## json validator
 ### 背景
@@ -55,7 +143,7 @@
 1. `no id`エンティティをホバーしたらTxxなidが表示されること
 1. idがないrelationにidが表示されること（1_annotation.jsonの場合はR13）
 1. annotationをソース表示する
-1. idがないmodificationにidが設定されていること
+1. idがないmodificationにidが設定されていること（1_annotation.jsonの場合はM12）
 
 ### idなしdenotation入りのmultitrack読み込み
 
@@ -73,7 +161,7 @@
 1. `no id t1`エンティティをホバーしたら`T1`が表示されること
 1. idがないrelationにid`R1`が表示されること
 1. annotationをソース表示する
-1. idがないmodificationにidが設定されていること
+1. idがないmodificationにid`M1`が設定されていること
 
 ## 読み込み
 ### ファイル読み込み時のGridを再配置
@@ -207,33 +295,6 @@
 1. 単語の一部を選択する
 1. 文字単位でreplcationが作られること
 
-## メッセージをtoastrで表示
-### term-centricモードでのentity追加
-#### 背景
-1. term-centricモードではentityを追加しても反応がありません
-1. 4.1.8で追加時にトースト表示することにしました
-
-#### 手段
-1. term-centricモードにする
-1. 既存のspanを選択する
-1. `E`キーを連打する
-1. トーストメッセージが表示されること
-1. 戻してやり直す
-1. トーストメッセージが表示されないこと
-
-### 保存時メッセージ
-#### 背景
-1. ステータスバーにメッセージを表示していました。
-1. editorが大きいと隠れていた
-1. トーストを使って表示します
-
-#### 手段
-1. anntationを保存する
-1. 右上に`anntation saved`と緑色のトースト表示がされること
-1. サーバを落とす
-1. サーバにanntationを保存する
-1. 右上に`could not save`と赤色のトースト表示がされること
-
 ## コントロールバー
 ### TextAE
 1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
@@ -253,22 +314,6 @@
 #### 手段
 1. Relation Edit Modeをホバーする
 1. tooltipが`Relation Edit Mode`であること
-
-## TypeGapの値が保存されている
-
-### 背景
-1. typeGapの値を保存しなくなっていた。
-1. 4.1.8で対応
-
-### 手段
-1. instance-relationモードにする
-1. TypeGapを3にする
-1. LineHeightが自動計算される
-1. term-centricモードにする
-1. TypeGapが0になること
-1. relation-editモードにする
-1. TypeGapが3になること
-1. LineHeightが再度自動計算されること
 
 ## spanを作成
 ### spanを作成して戻す
@@ -325,11 +370,25 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. ctrlを押して複数選択できる
 1. shiftを押して範囲選択できる
 
-## annotationなし
-### 背景
+## ブラウザ対応
+1. Safariで開く
+`open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
+1. Firefoxで開く
+`open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
+1. Google Chromeで開く
+
+## grunt distしたら
+
+### ブラウザ対応
+1. `open -a Safari "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+1. `open -a Firefox "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+
+### annotationなし
+
+#### 背景
 1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
 
-### 手段
+#### 手段
 1. annotationなしでeditorを開く
 1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 1. controlバーのアイコンが有効になる
@@ -342,10 +401,3 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
     1. replicate-auto
     1. boundary-detection
     1. relation-edit-mode
-
-## ブラウザ対応
-1. Safariで開く
-`open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
-1. Firefoxで開く
-`open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
-1. Google Chromeで開く
