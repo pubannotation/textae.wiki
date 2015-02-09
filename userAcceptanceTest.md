@@ -6,7 +6,7 @@
 ## TypeGap
 ### TypeGapのデフォルト値
 1. Instance-Relationモードが2
-1. Tepm-Centricモードが0
+1. Term-Centricモードが0
 
 ### TypeGapを変更したらLineHeightを自動計算する
 1. TypeGapを変更したらLineHeightを自動計算する
@@ -49,7 +49,7 @@
 1. トーストを使って表示します
 
 #### 手段
-1. anntationを保存する
+1. annotationを保存する
 1. 右上に`anntation saved`と緑色のトースト表示がされること
 1. サーバを落とす
 1. サーバにanntationを保存する
@@ -71,11 +71,13 @@
 1. Setingダイアログを開く
 1. typeGapを変更する
 1. 高さが再計算されること
+1. 下側の隙間が狭いこと
 
 ### line-height変更
 1. Setingダイアログを開く
 1. line-heightを変更する
 1. 高さが再計算されること
+1. 下側の隙間が狭いこと
 
 ### 別のannotatianを開いて高さが再計算されること
 #### 背景
@@ -85,6 +87,7 @@
 1. 1_annotation.jsonを開く
 1. multi_tracks.jsonを開く
 1. 高さが再計算されること
+1. 下側の隙間が狭いこと
 
 ## ダイアログ表示時のベールが欠けない
 ### 背景
@@ -103,7 +106,7 @@
 1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
 
 #### 背景2
-1. 一度表示する実装にしたのを外した。正しく修正できたことを確認します。
+1. 一度alertを表示する実装にしたのを外した。正しく修正できたことを確認します。
 
 #### 手順
 
@@ -367,8 +370,8 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. typeを変えられる
 
 ### 選択
-1. ctrlを押して複数選択できる
-1. shiftを押して範囲選択できる
+1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
+1. shiftを押してspanを範囲選択できる
 
 ## ブラウザ対応
 1. Safariで開く
