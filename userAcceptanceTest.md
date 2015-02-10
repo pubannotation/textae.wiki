@@ -3,8 +3,183 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## annotationなし
+
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### 手段
+1. annotationなしでeditorを開く
+1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keybord
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. relation-edit-mode
+
+## modificationのあるオブジェクトを削除
+### 背景
+1. modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+1. renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
+1. 4.1.8の開発中に発生して修正しました
+
+### 手段
+1. 1_annotation.jsonを開く
+1. modificationを持つentityを削除します
+1. modificationを持つrelationを削除します
+
+## spanを作成
+### spanを作成して戻す
+#### 背景
+1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
+1. 削除処理を変更するとrevert処理にまで影響が出ていました
+1. revert処理は個々のcommandの情報だけで作れる
+1. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
+
+#### 手段
+1. spanを作る
+1. 戻す
+
+## バウンダリー
+### 動作確認
+#### 背景
+1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
+1. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
+1. ショートカットキーは`b`です
+
+### 手段
+1. `Boundary Detection`ボタンを押下状態にする
+1. 単語の一部を選択する
+1. 単語全体がspanになること
+1. `Boundary Detection`ボタンを押上状態にする
+1. 単語の一部を選択する
+1. 単語の選択部分がspanになること
+
+### spanを延ばす縮める
+#### Boundary Detection有効時の動作
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+1. 単語単位で変更されること
+
+#### Boundary Detection無効時の動作
+1. spanをのばす
+1. 右に
+1. 左に
+1. spanをちぢめる
+1. 戻す
+1. 文字単位で変更されること
+
+### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないspanを縮める
+#### 背景
+1. 前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
+1. 4.1.8で対応しました。
+
+#### 手段
+1. 最初の単語を区切り文字を含めずにspanにする
+1. 後ろから前に縮める
+1. 無限ループになって固まらないこと
+1. spanが削除されること
+
+### 単語の一部がspanになっているときに残りをspanにする
+#### Boundary Detection有効時の動作
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できないこと
+1. spanができないこと
+
+#### Boundary Detection無効時の動作
+1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
+1. 選択できること
+1. spanができること
+
+### Boundary Detectionの境界検出
+#### 背景
+1. 前の文字が無い場合の境界判定に失敗して無限ループになったことがある
+1. paragraphの境界判定に失敗するバグがあった気がする
+1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
+
+#### 手段
+1. `Boundary Detection`ボタンを押下状態にする
+1. 最初の単語をspanにする
+1. paragraphの最後の単語をspanにする
+1. 最後の単語（ピリオドなどがあれば含む）をspanにする
+1. 全て戻す
+
+## Rockなannotationを開く
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
+## typeの編集
+### ドメイン/な文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
+
+#### 手段
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`httphoge`に変更する
+1. typeの表示がhttphogeになること
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### line-height変更
+1. Setingダイアログを開く
+1. line-heightを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### 手段
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
 ## TypeGap
 ### TypeGapのデフォルト値
+1. Settingダイアログを開く
 1. Instance-Relationモードが2
 1. Term-Centricモードが0
 
@@ -54,40 +229,6 @@
 1. サーバを落とす
 1. サーバにanntationを保存する
 1. 右上に`could not save`と赤色のトースト表示がされること
-
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### line-height変更
-1. Setingダイアログを開く
-1. line-heightを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### 手段
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
 
 ## ダイアログ表示時のベールが欠けない
 ### 背景
@@ -166,25 +307,6 @@
 1. annotationをソース表示する
 1. idがないmodificationにid`M1`が設定されていること
 
-## 読み込み
-### ファイル読み込み時のGridを再配置
-#### 背景
-
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-1. 前：typeGapを-1以外に設定した時
-1. 今：anntationDataが`all.change`イベントを出した時
-
-#### 手段
-1. 読込みダイアログを表示
-1. URLからannotationを読み込む
-1. Gridが正しい位置に表示されること
-1. ローカルファイルからannotationを読み込む
-1. Gridが正しい位置に表示されること
-
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
-
 ## spanは必ずentityを持つ
 
 ### entityを自動作成
@@ -207,73 +329,6 @@
 1. spanを選択解除する
 1. 全てのentityを選択し、削除
 1. spanが削除されること
-
-## バウンダリー
-### 動作確認
-#### 背景
-1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
-1. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
-1. ショートカットキーは`b`です
-
-### 手段
-1. `Boundary Detection`ボタンを押下状態にする
-1. 単語の一部を選択する
-1. 単語全体がspanになること
-1. `Boundary Detection`ボタンを押上状態にする
-1. 単語の一部を選択する
-1. 単語の選択部分がspanになること
-
-### spanを延ばす縮める
-#### Boundary Detection有効時の動作
-1. spanをのばす
-1. 右に
-1. 左に
-1. spanをちぢめる
-1. 戻す
-1. 単語単位で変更されること
-
-#### Boundary Detection無効時の動作
-1. spanをのばす
-1. 右に
-1. 左に
-1. spanをちぢめる
-1. 戻す
-1. 文字単位で変更されること
-
-### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないspanを縮める
-#### 背景
-1. 前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
-1. 4.1.8で対応しました。
-
-#### 手段
-1. 最初の単語を区切り文字を含めずにspanにする
-1. 後ろから前に縮める
-1. 無限ループになって固まらないこと
-1. spanが削除されること
-
-### 単語の一部がspanになっているときに残りをspanにする
-#### Boundary Detection有効時の動作
-1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できないこと
-1. spanができないこと
-
-#### Boundary Detection無効時の動作
-1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できること
-1. spanができること
-
-### Boundary Detectionの境界検出
-#### 背景
-1. 前の文字が無い場合の境界判定に失敗して無限ループになったことがある
-1. paragraphの境界判定に失敗するバグがあった気がする
-1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
-
-#### 手段
-1. `Boundary Detection`ボタンを押下状態にする
-1. 最初の単語をspanにする
-1. paragraphの最後の単語をspanにする
-1. 最後の単語（ピリオドなどがあれば含む）をspanにする
-1. 全て戻す
 
 ## レプリケーション機能
 ### 手動replicate
@@ -317,18 +372,6 @@
 #### 手段
 1. Relation Edit Modeをホバーする
 1. tooltipが`Relation Edit Mode`であること
-
-## spanを作成
-### spanを作成して戻す
-#### 背景
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-1. 削除処理を変更するとrevert処理にまで影響が出ていました
-1. revert処理は個々のcommandの情報だけで作れる
-1. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-
-#### 手段
-1. spanを作る
-1. 戻す
 
 ## Block span
 
@@ -385,22 +428,3 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ### ブラウザ対応
 1. `open -a Safari "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
 1. `open -a Firefox "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
-
-### annotationなし
-
-#### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-#### 手段
-1. annotationなしでeditorを開く
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keybord
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. replicate-auto
-    1. boundary-detection
-    1. relation-edit-mode

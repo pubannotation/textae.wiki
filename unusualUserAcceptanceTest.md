@@ -1,5 +1,24 @@
 # たまにやるテスト
 
+## 読み込み
+### ファイル読み込み時のGridを再配置
+#### 背景
+
+ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
+1. 前：typeGapを-1以外に設定した時
+1. 今：anntationDataが`all.change`イベントを出した時
+
+#### 手段
+1. 読込みダイアログを表示
+1. URLからannotationを読み込む
+1. Gridが正しい位置に表示されること
+1. ローカルファイルからannotationを読み込む
+1. Gridが正しい位置に表示されること
+
+### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
 ## ショートカットキー
 ### 動作確認
 #### 背景
@@ -289,14 +308,6 @@
 1. 保存ダイアログを開く
 1. URLを空にする
 1. Saveボタンが無効になること
-
-## Rockなannotationを開く
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 ## source
 ### 背景
@@ -590,17 +601,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 ## パレット
 1. term-centric/instance-relation modeではentityのtypeが表示される
 1. relaiton-edit modeではrelationのtypeが表示される
-
-## typeの編集
-### ドメインがlocalhost
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-1. 既存のentityを選択する
-1. typeを`httphoge`に変更する
-1. typeの表示がhttphogeになること
 
 ## コピー&ペースト
 1. 選択してコピーする
