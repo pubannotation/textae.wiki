@@ -3,6 +3,75 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## リサイズするとGridを移動する
+
+### 背景
+1. 4.1.10の修正中に、リサイズしても、二段目より上のtypeが横に移動するだけで縦に移動しなくなりました。
+
+### 手段
+1. ウインドウをリサイズする
+1. gridがspanに追従して移動すること
+
+### 親spanを消したあともGridが移動する
+#### 背景
+1. gridの位置変更はspanの親子をたどって計算しています
+1. 親spanを消した時に子から親の参照を消しを忘れるバグがありました
+1. 親を持つspanは位置変更が掛からなくなっていました
+
+#### 手順
+1. spanを覆うspanを作る
+1. 削除する
+1. リサイズするとgridが移動すること
+
+### Relationを選択してリサイズする
+1. Relationを選択
+1. リサイズして選択したRelationを移動する
+1. 矢印が小さくならないこと
+1. ホバーしても、線が細くならないこと
+
+## Block span
+
+### 作る
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること
+
+### block spanに他のtypeをつけたら折り返しをやめる
+#### 背景
+block spanにSentence以外のtypeを作ると上手く表示できない。
+1. gridはdivなので折り返せない。位置がズレる
+1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
+1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
+
+#### 手順
+1. 行を越えるspanを作る
+1. 折り返さないこと
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. 折り返すこと
+1. 他のtypeを追加する
+1. 折り返しをやめること
+1. 追加したtypeの高さがBlock Spanの真上であること
+1. 追加したtypeの幅がBlock Spanと同じであること
+1. 追加したtypeの左端がBlock Spanと同じであること
+1. 色はピンクのままであること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできる
+1. 貼付けできる
+1. 削除できる
+1. typeを変えられる
+
+### 選択
+1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
+1. shiftを押してspanを範囲選択できる
+
 ## annotationなし
 
 ### 背景
@@ -260,7 +329,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
 
 #### 手順
-1. 通常のjsonを読み込む
+1. 通常のjsonを読み込む(1_annotations.json)
 1. relationにundefinedが表示されないこと
 
 ## json validator
@@ -352,69 +421,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. `Auto replicate`ボタンを押下状態にする
 1. 単語の一部を選択する
 1. 文字単位でreplcationが作られること
-
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### iアイコン
-#### 背景
-1. 以前はありました
-1. 削除しました
-
-#### 手段
-1. 一番右に`i`アイコンが表示されないこと
-
-### Relation Edit Mode
-#### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
-
-#### 手段
-1. Relation Edit Modeをホバーする
-1. tooltipが`Relation Edit Mode`であること
-
-## Block span
-
-### 作る
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-
-### 表示
-1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること
-
-### block spanに他のtypeをつけたら折り返しをやめる
-#### 背景
-block spanにSentence以外のtypeを作ると上手く表示できない。
-1. gridはdivなので折り返せない。位置がズレる
-1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
-1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
-
-#### 手順
-1. 行を越えるspanを作る
-1. 折り返さないこと
-1. typeをSentenceに変える
-1. Block spanに変わる
-1. 折り返すこと
-1. 他のtypeを追加する
-1. 折り返しをやめること
-1. 追加したtypeの高さがBlock Spanの真上であること
-1. 追加したtypeの幅がBlock Spanと同じであること
-1. 追加したtypeの左端がBlock Spanと同じであること
-1. 色はピンクのままであること
-
-### 編集
-1. のびる
-1. ちぢむ
-1. コピーできる
-1. 貼付けできる
-1. 削除できる
-1. typeを変えられる
-
-### 選択
-1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
-1. shiftを押してspanを範囲選択できる
 
 ## ブラウザ対応
 1. Safariで開く
