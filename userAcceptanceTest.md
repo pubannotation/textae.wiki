@@ -8,6 +8,7 @@
 
 1. anntation.jsonに不正なデータが入っていた場合にエラーがおきていました
 1. 4.1.8でanntation.jsonのデータチェック機能を追加しました
+1. 元のデータを修正しているので、保存ボタンを有効にします。
 
 ### 手段
 
@@ -60,6 +61,7 @@
 #### 手順
 1. 通常のjsonを読み込む(1_annotations.json)
 1. relationにundefinedが表示されないこと
+1. トーストが表示されないこと
 
 ## リサイズするとGridを移動する
 
@@ -172,73 +174,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 #### 手段
 1. spanを作る
 1. 戻す
-
-## バウンダリー
-### 動作確認
-#### 背景
-1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
-1. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
-1. ショートカットキーは`b`です
-
-### 手段
-1. `Boundary Detection`ボタンを押下状態にする
-1. 単語の一部を選択する
-1. 単語全体がspanになること
-1. `Boundary Detection`ボタンを押上状態にする
-1. 単語の一部を選択する
-1. 単語の選択部分がspanになること
-
-### spanを延ばす縮める
-#### Boundary Detection有効時の動作
-1. spanをのばす
-1. 右に
-1. 左に
-1. spanをちぢめる
-1. 戻す
-1. 単語単位で変更されること
-
-#### Boundary Detection無効時の動作
-1. spanをのばす
-1. 右に
-1. 左に
-1. spanをちぢめる
-1. 戻す
-1. 文字単位で変更されること
-
-### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないspanを縮める
-#### 背景
-1. 前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
-1. 4.1.8で対応しました。
-
-#### 手段
-1. 最初の単語を区切り文字を含めずにspanにする
-1. 後ろから前に縮める
-1. 無限ループになって固まらないこと
-1. spanが削除されること
-
-### 単語の一部がspanになっているときに残りをspanにする
-#### Boundary Detection有効時の動作
-1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できないこと
-1. spanができないこと
-
-#### Boundary Detection無効時の動作
-1. 隣の単語から単語の一部までがspanになっている単語（causative）の、残りの部分を選択する
-1. 選択できること
-1. spanができること
-
-### Boundary Detectionの境界検出
-#### 背景
-1. 前の文字が無い場合の境界判定に失敗して無限ループになったことがある
-1. paragraphの境界判定に失敗するバグがあった気がする
-1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
-
-#### 手段
-1. `Boundary Detection`ボタンを押下状態にする
-1. 最初の単語をspanにする
-1. paragraphの最後の単語をspanにする
-1. 最後の単語（ピリオドなどがあれば含む）をspanにする
-1. 全て戻す
 
 ## Rockなannotationを開く
 1. Multi tracks
@@ -422,29 +357,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 全てのentityを選択し、削除
 1. spanが削除されること
 
-## レプリケーション機能
-### 手動replicate
-#### Boundary Detection有効時の動作
-1. spanを選択する
-1. `Replicate`ボタンを押下する
-1. 単語単位でreplcationが作られること
-
-#### Boundary Detection無効時の動作
-1. spanを選択する
-1. `Replicate`ボタンを押下する
-1. 文字単位でreplcationが作られること
-
-### 自動replicate
-#### Boundary Detection有効時の動作
-1. `Auto replicate`ボタンを押下状態にする
-1. 単語の一部を選択する
-1. 単語単位でreplcationが作られること
-
-#### Boundary Detection無効時の動作
-1. `Auto replicate`ボタンを押下状態にする
-1. 単語の一部を選択する
-1. 文字単位でreplcationが作られること
-
 ## ブラウザ対応
 1. Safariで開く
 `open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
@@ -452,8 +364,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 `open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
 1. Google Chromeで開く
 
-## grunt distしたら
+### grunt distしたら
 
-### ブラウザ対応
 1. `open -a Safari "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
 1. `open -a Firefox "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
