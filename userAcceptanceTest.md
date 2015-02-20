@@ -3,6 +3,68 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## namespase
+### 背景
+1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
+1. uriで指定した値とtypeが結合して、uriになります。
+1. prefixが_http以外はprefixと一致した部分が置きかわります。
+
+### 手段
+1. ビューモードでprefex.jsonを開く
+1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
+1. 第二のspanのtypeがgoogleへのリンクになっていること
+1. 第三のspanのtypeがabc.comへのリンクになっていること
+
+### namespaceを更新しない
+1. prefex.jsonを開く
+1. ソースを表示する
+1. namespace に id を追加していないこと
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### line-height変更
+1. Setingダイアログを開く
+1. line-heightを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### 手段
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### 手段
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
 ## anntations validator
 ### 背景
 
@@ -204,40 +266,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 既存のentityを選択する
 1. typeを`httphoge`に変更する
 1. typeの表示がhttphogeになること
-
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### line-height変更
-1. Setingダイアログを開く
-1. line-heightを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### 手段
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
 
 ## TypeGap
 ### TypeGapのデフォルト値
