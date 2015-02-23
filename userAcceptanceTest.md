@@ -11,13 +11,13 @@
 1. prefixが_http以外はprefixと一致した部分が置きかわります。
 
 ### 手段
-1. ビューモードでprefex.jsonを開く
+1. ビューモードでprefix.jsonを開く
 1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
 1. 第二のspanのtypeがgoogleへのリンクになっていること
 1. 第三のspanのtypeがabc.comへのリンクになっていること
 
 ### namespaceを更新しない
-1. prefex.jsonを開く
+1. prefix.jsonを開く
 1. ソースを表示する
 1. namespace に id を追加していないこと
 
@@ -65,11 +65,11 @@
 1. 高さが再計算されること
 1. 下側の隙間が狭いこと
 
-## anntations validator
+## annotations validator
 ### 背景
 
-1. anntation.jsonに不正なデータが入っていた場合にエラーがおきていました
-1. 4.1.8でanntation.jsonのデータチェック機能を追加しました
+1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+1. 4.1.8でannotation.jsonのデータチェック機能を追加しました
 1. 元のデータを修正しているので、保存ボタンを有効にします。
 
 ### 手段
@@ -315,9 +315,9 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 #### 手段
 1. annotationを保存する
-1. 右上に`anntation saved`と緑色のトースト表示がされること
+1. 右上に`annotation saved`と緑色のトースト表示がされること
 1. サーバを落とす
-1. サーバにanntationを保存する
+1. サーバにannotationを保存する
 1. 右上に`could not save`と赤色のトースト表示がされること
 
 ## ダイアログ表示時のベールが欠けない
