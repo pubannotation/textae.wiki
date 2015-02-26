@@ -3,6 +3,16 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 読み込み失敗メッセージ
+### 背景
+1. 読み込み失敗時のメッセージが素っ気なかった
+1. 4.1.12から優しくなりました
+
+### 手段
+1. 存在しないファイルを読み込む
+1. 赤いトーストが表示されること
+1. `Could not load the target.`が表示されること
+
 ## namespase
 ### 背景
 1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
@@ -11,7 +21,7 @@
 1. prefixが_http以外はprefixと一致した部分が置きかわります。
 
 ### 手段
-1. ビューモードでprefix.jsonを開く
+1. ビューモードでprefix.jsonを開く `open http://localhost:8000/src/development.html?config=1_config.json&target=prefix.json&mode=view`
 1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
 1. 第二のspanのtypeがgoogleへのリンクになっていること
 1. 第三のspanのtypeがabc.comへのリンクになっていること
@@ -267,32 +277,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. typeを`httphoge`に変更する
 1. typeの表示がhttphogeになること
 
-## TypeGap
-### TypeGapのデフォルト値
-1. Settingダイアログを開く
-1. Instance-Relationモードが2
-1. Term-Centricモードが0
-
-### TypeGapを変更したらLineHeightを自動計算する
-1. TypeGapを変更したらLineHeightを自動計算する
-1. Setting DialogのLineHeightの値が更新されること
-1. Gridが正しい位置に表示されること
-
-### TypeGapの値が保存されている
-
-#### 背景
-1. typeGapの値を保存しなくなっていた。
-1. 4.1.8で修正
-
-#### 手段
-1. instance-relationモードにする
-1. TypeGapを3にする
-1. term-centricモードにする
-1. TypeGapが0になること
-1. relation-editモードにする
-1. TypeGapが3になること
-
-
 ## メッセージをtoastrで表示
 ### term-centricモードでのentity追加
 #### 背景
@@ -319,15 +303,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. サーバを落とす
 1. サーバにannotationを保存する
 1. 右上に`could not save`と赤色のトースト表示がされること
-
-## ダイアログ表示時のベールが欠けない
-### 背景
-1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
-
-### 手段
-1. `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
-1. Settingダイアログを開く
-1. ベールが欠けないこと
 
 ## idなしdenotationへのid自動採番
 ### idなしdenotationの読み込み

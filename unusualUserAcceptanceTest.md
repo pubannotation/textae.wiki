@@ -1,5 +1,39 @@
 # たまにやるテスト
 
+## ダイアログ表示時のベールが欠けない
+### 背景
+1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
+
+### 手段
+1. `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
+1. Settingダイアログを開く
+1. ベールが欠けないこと
+
+## TypeGap
+### TypeGapのデフォルト値
+1. Settingダイアログを開く
+1. Instance-Relationモードが2
+1. Term-Centricモードが0
+
+### TypeGapを変更したらLineHeightを自動計算する
+1. TypeGapを変更したらLineHeightを自動計算する
+1. Setting DialogのLineHeightの値が更新されること
+1. Gridが正しい位置に表示されること
+
+### TypeGapの値が保存されている
+
+#### 背景
+1. typeGapの値を保存しなくなっていた。
+1. 4.1.8で修正
+
+#### 手段
+1. instance-relationモードにする
+1. TypeGapを3にする
+1. term-centricモードにする
+1. TypeGapが0になること
+1. relation-editモードにする
+1. TypeGapが3になること
+
 ## レプリケーション機能
 ### 手動replicate
 #### Boundary Detection有効時の動作
