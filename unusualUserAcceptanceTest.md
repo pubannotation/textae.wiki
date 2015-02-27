@@ -472,41 +472,6 @@
 1. spanの他にentityを選択していても選ばれる
 1. パラグラフが違っても選ばれる
 
-## Relation描画は非同期
-### 高速にrelationを作ってrelationを作る
-#### 背景
-1. Relation描画は非同期です
-1. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
-
-#### 手順
-1. relationを作る
-1. relationを作る
-1. z, z, y, yを10回なるべく高速に繰り返す
-
-### 高速にrelationを作ってmodificationを作る
-#### 背景
-1. Modificationの描画はRelation描画後に行います
-1. Relation描画は非同期です
-1. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのmodificationのレンダリングをスキップしています
-
-#### 手順
-1. relationを作る
-1. modificationを足す
-1. z, z, y, yを10回なるべく高速に繰り返す
-
-### relationのあるspanを連続してサイズ変更
-#### 背景
-1. Relation描画は非同期です
-1. Relation描画開始前にEntityを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
-
-#### 手段
-1. instance-relationモードにする
-1. relationのあるspanを4回サイズ変更する
-1. z,yで瞬時に繰り返し移動する
-
 ## Firofoxでのみ起こるバグ
 ### 背景
 1. Firofoxでのみ起こるバグがありました。

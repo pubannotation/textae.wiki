@@ -3,6 +3,56 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Relation描画は非同期
+### 高速にRelationのあるSpanを削除して戻す
+#### 背景
+1. Relationの移動時にRelationのカーブを修正しています
+1. RelationのカーブはEntityの位置から決めます
+1. Relationの移動が非同期です
+1. Relationを作ってから移動するまでの間にEntityが削除されることがある
+1. RelationはModelからは削除されない（？）
+1. removedフラグをチエックする必要があります
+
+#### 手段
+1. Relationのあるspanを削除する
+1. `z`と`y`をできる限り高速に連打する
+1. 30回、undo/redoを繰り返しても、エラーがでないこと
+
+
+### 高速にrelationを作ってrelationを作る
+#### 背景
+1. Relation描画は非同期です
+1. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
+
+#### 手順
+1. relationを作る
+1. relationを作る
+1. z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にrelationを作ってmodificationを作る
+#### 背景
+1. Modificationの描画はRelation描画後に行います
+1. Relation描画は非同期です
+1. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのmodificationのレンダリングをスキップしています
+
+#### 手順
+1. relationを作る
+1. modificationを足す
+1. z, z, y, yを10回なるべく高速に繰り返す
+
+### relationのあるspanを連続してサイズ変更
+#### 背景
+1. Relation描画は非同期です
+1. Relation描画開始前にEntityを削除するとエラーが起きます
+1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
+
+#### 手段
+1. instance-relationモードにする
+1. relationのあるspanを4回サイズ変更する
+1. z,yで瞬時に繰り返し移動する
+
 ## 読み込み失敗メッセージ
 ### 背景
 1. 読み込み失敗時のメッセージが素っ気なかった
