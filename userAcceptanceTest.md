@@ -3,6 +3,35 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## annotations validator
+### 背景
+
+1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+1. 4.1.8でannotation.jsonのデータチェック機能を追加しました
+1. 元のデータを修正しているので、保存ボタンを有効にします
+1. 4.1.12でクロスするspanの検出機能を追加しました
+
+### 手段
+
+1. invalid.jsonを読みこむ
+1. 不正なデータを検出して表示すること
+1. `Spans with boundary-cross.`に`T5`が表示されること
+1. 保存ボタンが有効になること
+1. 編集して戻す
+1. 保存ボタンが有効なままであること
+1. 保存する
+1. 保存ボタンが無効になること
+
+### 表示内容の更新
+#### 背景
+1. 4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
+1. 4.1.10で修正しました。
+
+#### 手段
+1. invalid.jsonを読む
+1. invalid_multi.jsonを読む
+1. invalid_multiの不正内容が表示されること
+
 ## Relation描画は非同期
 ### 高速にRelationのあるSpanを削除して戻す
 #### 背景
@@ -124,34 +153,6 @@
 1. multi_tracks.jsonを開く
 1. 高さが再計算されること
 1. 下側の隙間が狭いこと
-
-## annotations validator
-### 背景
-
-1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-1. 4.1.8でannotation.jsonのデータチェック機能を追加しました
-1. 元のデータを修正しているので、保存ボタンを有効にします。
-
-### 手段
-
-1. invalid.jsonを読みこむ
-1. 不正なデータを検出して表示すること
-1. 保存ボタンが有効になること
-1. 編集して戻す
-1. 保存ボタンが有効なままであること
-1. 保存する
-1. 保存ボタンが無効になること
-
-### 表示内容の更新
-#### 背景
-1. 4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-1. 4.1.10で修正しました。
-
-#### 手段
-1. invalid.jsonを読む
-1. invalid_multi.jsonを読む
-1. invalid_multiの不正内容が表示されること
-
 
 ## multi tracks
 ### 正常系
@@ -353,39 +354,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. サーバを落とす
 1. サーバにannotationを保存する
 1. 右上に`could not save`と赤色のトースト表示がされること
-
-## idなしdenotationへのid自動採番
-### idなしdenotationの読み込み
-#### 背景
-
-1. annotation.jsonに記載するdenotationはidが必須でした
-1. idがない場合に、自動でidを振る機能を4.1.8で追加しました
-
-#### 手段
-
-1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotation.json)
-1. `no id`エンティティをホバーしたらTxxなidが表示されること
-1. idがないrelationにidが表示されること（1_annotation.jsonの場合はR13）
-1. annotationをソース表示する
-1. idがないmodificationにidが設定されていること（1_annotation.jsonの場合はM12）
-
-### idなしdenotation入りのmultitrack読み込み
-
-#### 背景
-
-1. multitrackのannotation.jsonでもidを自動採番します
-1. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-1. entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-1. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
-
-#### 手段
-
-1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
-1. `no id t2`エンティティをホバーしたら`T2`が表示されること
-1. `no id t1`エンティティをホバーしたら`T1`が表示されること
-1. idがないrelationにid`R1`が表示されること
-1. annotationをソース表示する
-1. idがないmodificationにid`M1`が設定されていること
 
 ## spanは必ずentityを持つ
 

@@ -1,5 +1,38 @@
 # たまにやるテスト
 
+## idなしdenotationへのid自動採番
+### idなしdenotationの読み込み
+#### 背景
+
+1. annotation.jsonに記載するdenotationはidが必須でした
+1. idがない場合に、自動でidを振る機能を4.1.8で追加しました
+
+#### 手段
+
+1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotation.json)
+1. `no id`エンティティをホバーしたらTxxなidが表示されること
+1. idがないrelationにidが表示されること（1_annotation.jsonの場合はR13）
+1. annotationをソース表示する
+1. idがないmodificationにidが設定されていること（1_annotation.jsonの場合はM12）
+
+### idなしdenotation入りのmultitrack読み込み
+
+#### 背景
+
+1. multitrackのannotation.jsonでもidを自動採番します
+1. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+1. entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+1. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+
+#### 手段
+
+1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
+1. `no id t2`エンティティをホバーしたら`T2`が表示されること
+1. `no id t1`エンティティをホバーしたら`T1`が表示されること
+1. idがないrelationにid`R1`が表示されること
+1. annotationをソース表示する
+1. idがないmodificationにid`M1`が設定されていること
+
 ## ダイアログ表示時のベールが欠けない
 ### 背景
 1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
