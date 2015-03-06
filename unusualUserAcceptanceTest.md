@@ -157,26 +157,6 @@
 1. 最後の単語（ピリオドなどがあれば含む）をspanにする
 1. 全て戻す
 
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### iアイコン
-#### 背景
-1. 以前はありました
-1. 削除しました
-
-#### 手段
-1. 一番右に`i`アイコンが表示されないこと
-
-### Relation Edit Mode
-#### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
-
-#### 手段
-1. Relation Edit Modeをホバーする
-1. tooltipが`Relation Edit Mode`であること
-
 ## 読み込み
 ### ファイル読み込み時のGridを再配置
 #### 背景

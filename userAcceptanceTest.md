@@ -3,6 +3,90 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### iアイコン
+#### 背景
+1. 以前はありました
+1. 削除しました
+
+#### 手段
+1. 一番右に`i`アイコンが表示されないこと
+
+### Relation Edit Mode
+#### 背景
+1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
+
+#### 手段
+1. Relation Edit Modeをホバーする
+1. tooltipが`Relation Edit Mode`であること
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### line-height変更
+1. Setingダイアログを開く
+1. line-heightを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### 手段
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### 手段
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+## annotationなし
+
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### 手段
+1. annotationなしでeditorを開く
+1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keybord
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. relation-edit-mode
+
 ## annotations validator
 ### 背景
 
@@ -80,7 +164,7 @@
 #### 手段
 1. instance-relationモードにする
 1. relationのあるspanを4回サイズ変更する
-1. z,yで瞬時に繰り返し移動する
+1. z4回,y４回を繰り返す
 
 ## 読み込み失敗メッセージ
 ### 背景
@@ -110,50 +194,6 @@
 1. ソースを表示する
 1. namespace に id を追加していないこと
 
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### line-height変更
-1. Setingダイアログを開く
-1. line-heightを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-#### 背景
-1. リサイズすると行数が変わるので、高さを再計算します。
-1. 4.1.11で対応しました。
-
-#### 手段
-1. 1_annotation.jsonを開く
-1. リサイズする
-1. 下側の隙間が狭いこと
-
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### 手段
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
 ## multi tracks
 ### 正常系
 #### 背景1
@@ -173,9 +213,9 @@
 #### 手順
 
 1. multi_tracks.jsonが読み込めること
-1. relationにtrack idが表示されること
 1. 読み込んだ時にトーストが表示されること
 1. 文面は`track annotations have been merged to root annotations.`
+1. relationにtrack idが表示されること
 
 ### 非multi tracks
 #### 背景
@@ -183,8 +223,8 @@
 
 #### 手順
 1. 通常のjsonを読み込む(1_annotations.json)
-1. relationにundefinedが表示されないこと
 1. トーストが表示されないこと
+1. relationに`undefined`が表示されないこと(idとtypeを表示)
 
 ## リサイズするとGridを移動する
 
@@ -203,10 +243,11 @@
 
 #### 手順
 1. spanを覆うspanを作る
-1. 削除する
+1. 作ったspanを削除する
 1. リサイズするとgridが移動すること
 
 ### Relationを選択してリサイズする
+1. relation-editモードにする
 1. Relationを選択
 1. リサイズして選択したRelationを移動する
 1. 矢印が小さくならないこと
@@ -215,13 +256,14 @@
 ## Block span
 
 ### 作る
+1. instance-relationモードにする
 1. 通常のspanを作る
 1. typeをSentenceに変える
 1. Block spanに変わる
 
 ### 表示
 1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること
+1. Block spanが改行されること（一語は改行しない）
 
 ### block spanに他のtypeをつけたら折り返しをやめる
 #### 背景
@@ -254,26 +296,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ### 選択
 1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
 1. shiftを押してspanを範囲選択できる
-
-## annotationなし
-
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### 手段
-1. annotationなしでeditorを開く
-1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keybord
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. replicate-auto
-    1. boundary-detection
-    1. relation-edit-mode
 
 ## modificationのあるオブジェクトを削除
 ### 背景
@@ -362,6 +384,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
 
 #### 手段
+1. instance-relationモードにする
 1. spanを作成する
 1. defaultのtypeのentityができること
 1. entityのidが`T`で始まること
