@@ -1,5 +1,67 @@
 # たまにやるテスト
 
+## Block span
+
+### 作る
+1. instance-relationモードにする
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること（一語は改行しない）
+
+### block spanに他のtypeをつけたら折り返しをやめる
+#### 背景
+block spanにSentence以外のtypeを作ると上手く表示できない。
+1. gridはdivなので折り返せない。位置がズレる
+1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
+1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+1. 行を越えるspanを作る
+1. 折り返さないこと
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. 折り返すこと
+1. 他のtypeを追加する
+1. 折り返しをやめること
+1. 追加したtypeの高さがBlock Spanの真上であること
+1. 追加したtypeの幅がBlock Spanと同じであること
+1. 追加したtypeの左端がBlock Spanと同じであること
+1. 色はピンクのままであること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできる
+1. 貼付けできる
+1. 削除できる
+1. typeを変えられる
+
+### 選択
+1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
+1. shiftを押してspanを範囲選択できる
+
+## namespase
+### 背景
+1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
+1. uriで指定した値とtypeが結合して、uriになります。
+1. prefixが_http以外はprefixと一致した部分が置きかわります。
+
+### -- 手段 --
+1. ビューモードでprefix.jsonを開く `open http://localhost:8000/src/development.html?config=1_config.json&target=prefix.json&mode=view`
+1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
+1. 第二のspanのtypeがgoogleへのリンクになっていること
+1. 第三のspanのtypeがabc.comへのリンクになっていること
+
+### namespaceを更新しない
+1. prefix.jsonを開く
+1. ソースを表示する
+1. namespace に id を追加していないこと
+
 ## idなしdenotationへのid自動採番
 ### idなしdenotationの読み込み
 #### 背景
@@ -7,7 +69,7 @@
 1. annotation.jsonに記載するdenotationはidが必須でした
 1. idがない場合に、自動でidを振る機能を4.1.8で追加しました
 
-#### 手段
+#### -- 手段 --
 
 1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotation.json)
 1. `no id`エンティティをホバーしたらTxxなidが表示されること
@@ -24,7 +86,7 @@
 1. entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
 1. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
 
-#### 手段
+#### -- 手段 --
 
 1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
 1. `no id t2`エンティティをホバーしたら`T2`が表示されること
@@ -37,7 +99,7 @@
 ### 背景
 1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
 
-### 手段
+### -- 手段 --
 1. `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
 1. Settingダイアログを開く
 1. ベールが欠けないこと
@@ -59,7 +121,7 @@
 1. typeGapの値を保存しなくなっていた。
 1. 4.1.8で修正
 
-#### 手段
+#### -- 手段 --
 1. instance-relationモードにする
 1. TypeGapを3にする
 1. term-centricモードにする
@@ -97,7 +159,7 @@
 1. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
 1. ショートカットキーは`b`です
 
-### 手段
+### -- 手段 --
 1. `Boundary Detection`ボタンを押下状態にする
 1. 単語の一部を選択する
 1. 単語全体がspanになること
@@ -127,7 +189,7 @@
 1. 前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
 1. 4.1.8で対応しました。
 
-#### 手段
+#### -- 手段 --
 1. 最初の単語を区切り文字を含めずにspanにする
 1. 後ろから前に縮める
 1. 無限ループになって固まらないこと
@@ -150,7 +212,7 @@
 1. paragraphの境界判定に失敗するバグがあった気がする
 1. 続く文字が無い場合の境界判定に失敗して無限ループになったことがある
 
-#### 手段
+#### -- 手段 --
 1. `Boundary Detection`ボタンを押下状態にする
 1. 最初の単語をspanにする
 1. paragraphの最後の単語をspanにする
@@ -165,7 +227,7 @@
 1. 前：typeGapを-1以外に設定した時
 1. 今：anntationDataが`all.change`イベントを出した時
 
-#### 手段
+#### -- 手段 --
 1. 読込みダイアログを表示
 1. URLからannotationを読み込む
 1. Gridが正しい位置に表示されること
@@ -181,7 +243,7 @@
 #### 背景
 1. ショートカットキーを見直したので動作確認
 
-#### 手段
+#### -- 手段 --
 1. 図が正しくでること
 1. 図の通りに動作すること
 
@@ -189,7 +251,7 @@
 #### 背景
 1. EntityをEntryと間違えて書いた
 
-#### 手段
+#### -- 手段 --
 1. ショートカットキー図を表示する
 1. `E`の説明が`New Entity`であること
 
@@ -197,7 +259,7 @@
 #### 背景
 1. Switch view mode を Switch edit mode に変えた
 
-#### 手段
+#### -- 手段 --
 1. ショートカットキー図を表示する
 1. `F`と`M`の説明が`Switch edit mode`であること
 
@@ -257,7 +319,7 @@
 1. status_barオプションで切り替えます
 1. 値はonとoffの２つです
 
-#### 手段
+#### -- 手段 --
 1. 属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
 1. 属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
 1. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
@@ -394,7 +456,7 @@
 1. ショートカットキーでダイアログが開けます
 1. ダイアログ表示中にショートカットキーの動作を止めないとダイアログが多重に開きます
 
-### 手段
+### -- 手段 --
 #### 保存ダイアログ
 1. 保存ダイアログを開く
 1. `i`,`u`,`h`を入力する
@@ -466,7 +528,7 @@
 1. URLパラメーターのsource
 1. URLパラメーターのtarget
 
-### 手段
+### -- 手段 --
 1. targetを使ってannotationが読み込めること(editor1)
 1. sourceとtargetを両方していしたらsourceが読み込まれること(editor2)
 
@@ -474,7 +536,7 @@
 ### 背景
 1. ubuntuでだgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
 
-### 手段
+### -- 手段 --
 1. ubuntuで`grunt dev`できること
 
 ## shiftを押してspanを選択
@@ -489,7 +551,7 @@
 ### 背景
 1. Firofoxでのみ起こるバグがありました。
 
-### 手段
+### -- 手段 --
 1. Firefoxでrelationを作る
 1. Firefoxでinline anntationを開く(editor4)
 1. controlバーのアイコンに無効のものがあること
@@ -500,7 +562,7 @@
 #### 背景
 1. タイトルを変更しました。
 
-#### 手段
+#### -- 手段 --
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
 
@@ -524,7 +586,7 @@
 ### 背景
 1. modificationの表示だけ消してモデルから消さないと。同じIDのrelationを作った時に最初からmodificationがついてしまいます。
 
-### 手段
+### -- 手段 --
 1. relationを作る
 1. modificationを作る
 1. relationを消す
