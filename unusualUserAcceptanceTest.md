@@ -323,7 +323,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
 1. 属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
 1. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
-1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor3）
+1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor4）
 
 ## term-centric-view
 ### term-centricになるannotaionの初期表示
@@ -336,7 +336,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 
 ## view-mode
 ### 設定方法
-1. htmlでもurlでも`mode="edit"`が指定されてない（editor3）
+1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
 1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
 
 ### 振る舞い

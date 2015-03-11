@@ -3,7 +3,19 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 高さの手動調整
+## 行の高さのスタイル指定
+### 背景
+1. 4.1.11でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+
+### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が32pxであること
+1. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+1. editor2でspanを複数行に作ると、entityがspanにかぶさること
+1. editor3でspanを複数行に作ると、entityがspanにかぶさらないこと
+1. editor2でspanを作って、行の高さを手動調整すると71pxになること
+1. editor3でspanを作って、行の高さを手動調整すると71pxになること
+
+## 行の高さの手動調整
 ### 背景
 1. 4.1.11で高さの手動調整機能を追加しました。
 
@@ -55,7 +67,7 @@
     1. replicate-auto
     1. boundary-detection
     1. relation-edit-mode
-    1. line-height
+    1. Adapt LineHeight
 
 ## text-boxの下側の空白が狭い
 ### 背景
@@ -196,11 +208,6 @@
 
 1. multi tracksでもannotation.textの位置は変わりません。
 1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-1. 保存ボタンが有効になること
-1. 編集して戻す
-1. 保存ボタンが有効なままであること
-1. 保存する
-1. 保存ボタンが無効になること
 
 #### 背景2
 1. 一度alertを表示する実装にしました
