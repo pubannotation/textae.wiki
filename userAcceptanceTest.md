@@ -3,9 +3,40 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Rockなannotationを開く
+1. 行がたくさん
+http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
+1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
+## Setting Dialog
+### Line Heightをpxで指定
+#### 背景
+1. 4.1.12でLine Heightの単位をpxに変えました
+1. 4.1.11までは指定値x16pxを行の高さに設定していました
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 行の高さがpx単位で変更できること
+1. 最大500pxまで選べること
+
+### タイトル
+#### 背景
+1. タイトルを変更しました。
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Setting Dialogのタイトルが`Setting`であること
+
 ## 行の高さのスタイル指定
 ### 背景
-1. 4.1.11でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
 
 ### -- 手段 --
 1. editor2の`textae-editor__body__text-box`の`line-height`が32pxであること
@@ -17,7 +48,7 @@
 
 ## 行の高さの手動調整
 ### 背景
-1. 4.1.11で高さの手動調整機能を追加しました。
+1. 4.1.12で高さの手動調整機能を追加しました。
 
 ### -- 手段 --
 1. もっとも高いgridを削除する
@@ -34,19 +65,22 @@
 ### アイコンの有無
 #### 背景
 1. 以前は`i`がありました。削除しました
-1. 4.1.11で高さ調整アイコンを追加しました
+1. 4.1.12で高さ調整アイコンを追加しました
 
 #### -- 手段 --
 1. 一番右に`i`アイコンが表示されないこと
 1. 一番右にリフレッシュっぽいアイコンが表示されること
 
-### Relation Edit Mode
+### tool tip
 #### 背景
 1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
+1. 4.1.12で高さ調整アイコンを追加しました
 
 #### -- 手段 --
 1. Relation Edit Modeをホバーする
 1. tooltipが`Relation Edit Mode`であること
+1. リフレッシュアイコンをホバーする
+1. tooltipが`Auto Adjust LineHeight`であること
 
 ## annotationなし
 
@@ -202,33 +236,6 @@
 1. 赤いトーストが表示されること
 1. `Could not load the target.`が表示されること
 
-## multi tracks
-### 正常系
-#### 背景1
-
-1. multi tracksでもannotation.textの位置は変わりません。
-1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-
-#### 背景2
-1. 一度alertを表示する実装にしました
-1. 4.1.10でトースト表示に変更しました
-
-#### -- 手段 --
-
-1. multi_tracks.jsonが読み込めること
-1. 読み込んだ時にトーストが表示されること
-1. 文面は`track annotations have been merged to root annotations.`
-1. relationにtrack idが表示されること
-
-### 非multi tracks
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### -- 手段 --
-1. 通常のjsonを読み込む(1_annotations.json)
-1. トーストが表示されないこと
-1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
 ## リサイズするとGridを移動する
 
 ### 背景
@@ -279,14 +286,6 @@
 1. spanを作る
 1. 戻す
 
-## Rockなannotationを開く
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
-
 ## typeの編集
 ### ドメイン/な文字列
 #### 背景
@@ -306,38 +305,10 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 ### httpで始まるURLではない文字列
 1. 既存のentityを選択する
-1. typeを`httphoge`に変更する
-1. typeの表示がhttphogeになること
-
-## メッセージをtoastrで表示
-### term-centricモードでのentity追加
-#### 背景
-1. term-centricモードではentityを追加しても反応がありません
-1. 4.1.8で追加時にトースト表示することにしました
-
-#### -- 手段 --
-1. term-centricモードにする
-1. 既存のspanを選択する
-1. `E`キーを連打する
-1. トーストメッセージが表示されること
-1. 戻してやり直す
-1. トーストメッセージが表示されないこと
-
-### 保存時メッセージ
-#### 背景
-1. ステータスバーにメッセージを表示していました。
-1. editorが大きいと隠れていた
-1. トーストを使って表示します
-
-#### -- 手段 --
-1. annotationを保存する
-1. 右上に`annotation saved`と緑色のトースト表示がされること
-1. サーバを落とす
-1. サーバにannotationを保存する
-1. 右上に`could not save`と赤色のトースト表示がされること
+1. typeを`http://hoge`に変更する
+1. typeの表示が`htt://hoge`になること
 
 ## spanは必ずentityを持つ
-
 ### entityを自動作成
 #### 背景
 1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
