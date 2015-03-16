@@ -3,16 +3,31 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Rockなannotationを開く
-1. 行がたくさん
-http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
-1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### アイコンの有無
+#### 背景
+1. 以前は`i`がありました。削除しました
+1. 4.1.12で高さ調整アイコンを追加しました
+1. 4.1.13で`setting`アイコンをギアに変更しました
+
+#### -- 手段 --
+1. 一番右に`i`アイコンが表示されないこと
+1. 一番右にリフレッシュっぽいアイコンが表示されること
+1. 右から３番目にギアのアイコンが表示されること
+
+### tool tip
+#### 背景
+1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
+1. 4.1.12で高さ調整アイコンを追加しました
+
+#### -- 手段 --
+1. Relation Edit Modeをホバーする
+1. tooltipが`Relation Edit Mode`であること
+1. リフレッシュアイコンをホバーする
+1. tooltipが`Auto Adjust LineHeight`であること
 
 ## Setting Dialog
 ### Line Heightをpxで指定
@@ -34,6 +49,17 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
 
+## Rockなannotationを開く
+1. 行がたくさん
+http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
+1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
 ## 行の高さのスタイル指定
 ### 背景
 1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
@@ -46,9 +72,16 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. editor2でspanを作って、行の高さを手動調整すると71pxになること
 1. editor3でspanを作って、行の高さを手動調整すると71pxになること
 
-## 行の高さの手動調整
+### grunt distしたら
+
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+1. `2_annotation.json`を開く
+1. `textae-editor__body__text-box`の`line-height`が60pxであること
+
+
+## 行の高さ調整アイコン
 ### 背景
-1. 4.1.12で高さの手動調整機能を追加しました。
+1. 4.1.12で行の高さい調整アイコンを追加しました。
 
 ### -- 手段 --
 1. もっとも高いgridを削除する
@@ -57,30 +90,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. もっとも高いgridより高いgridを作る
 1. リフレッシュアイコンをクリックする
 1. 高さが調整されること
-
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### アイコンの有無
-#### 背景
-1. 以前は`i`がありました。削除しました
-1. 4.1.12で高さ調整アイコンを追加しました
-
-#### -- 手段 --
-1. 一番右に`i`アイコンが表示されないこと
-1. 一番右にリフレッシュっぽいアイコンが表示されること
-
-### tool tip
-#### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
-1. 4.1.12で高さ調整アイコンを追加しました
-
-#### -- 手段 --
-1. Relation Edit Modeをホバーする
-1. tooltipが`Relation Edit Mode`であること
-1. リフレッシュアイコンをホバーする
-1. tooltipが`Auto Adjust LineHeight`であること
 
 ## annotationなし
 
