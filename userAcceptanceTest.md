@@ -3,6 +3,71 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## typeの編集
+### 編集前の文字列を表示
+#### 背景
+1. 4.1.13で編集時に元の文字列を表示できるようになりました。
+
+#### -- 手段 --
+1. intstanceモードにする
+1. entityを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+1. relationモードにする
+1. relationを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+
+### 複数選択時は元の文字列は表示されない
+#### 背景
+1. どの要素のtypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+1. intstanceモードにする
+1. 複数entityを選択する
+1. typeを編集する
+1. 空文字が表示されること
+1. relationモードにする
+1. 複数relationを選択する
+1. typeを編集する
+1. 空文字が表示されること
+
+### entityとrelationを同時に選択した時はrelationのtypeを表示
+#### 背景
+1. selectionModelはidだけを保持しています
+1. idは外部（anntation.js）から指定されることがあります
+1. idだけでは何を選択しているかわかりません
+1. selectionModelはentityとrelationに分かれています
+1. 編集モードに応じて参照するselectionModelを切り替えます
+
+#### -- 手段 --
+1. relationモードにする
+1. entityを選択する
+1. Ctrlを押しながらrelationを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+
+### ドメイン/な文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
+
+#### -- 手段 --
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`http://hoge`に変更する
+1. typeの表示が`htt://hoge`になること
+
 ## Rockなannotationを開く
 ### Firefox用
 #### 背景
@@ -305,28 +370,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 #### -- 手段 --
 1. spanを作る
 1. 戻す
-
-## typeの編集
-### ドメイン/な文字列
-#### 背景
-1. typeにurlを指定した場合は短縮してラベルに表示します
-1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-1. ラベルが空だと正しくレンダリングできません
-1. 4.1.8で対応しました
-
-#### -- 手段 --
-1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
-1. typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-1. 既存のentityを選択する
-1. typeを`http://hoge`に変更する
-1. typeの表示が`htt://hoge`になること
 
 ## spanは必ずentityを持つ
 ### entityを自動作成
