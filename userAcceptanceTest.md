@@ -3,6 +3,28 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Rockなannotationを開く
+### Firefox用
+#### 背景
+1. Firefoxでは大量のspanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+1. 代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Gridの位置がずれないこと
+
+### 一般的な
+1. 行がたくさん
+http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
+1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
 ## コントロールバー
 ### TextAE
 1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
@@ -48,17 +70,6 @@
 #### -- 手段 --
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
-
-## Rockなannotationを開く
-1. 行がたくさん
-http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
-1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 ## 行の高さのスタイル指定
 ### 背景
