@@ -3,6 +3,91 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## multi tracks
+### viewモード
+#### 背景
+1. 4.1.13からviewモードでは、トーストを表示しません。
+1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
+
+#### -- 手段 --
+1. viewモードにする
+1. multi_tracks.jsonが読みむ
+1. 読み込んだ時にトーストが表示されないこと
+1. 保存ボタンが無効なこと
+
+### editモード
+#### 背景1
+
+1. multi tracksでもannotation.textの位置は変わりません。
+1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+
+#### 背景2
+1. 4.1.10でalertからトーストに表示方法を変更しました
+
+#### -- 手段 --
+1. editモードにする
+1. multi_tracks.jsonが読み込めること
+1. 読み込んだ時にトーストが表示されること
+1. 文面は`track annotations have been merged to root annotations.`
+1. relationにtrack idが表示されること
+1. 保存ボタンが有効なこと
+
+### 非multi tracks
+#### 背景
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+#### -- 手段 --
+1. editモードにする
+1. 通常のjsonを読み込む(1_annotations.json)
+1. トーストが表示されないこと
+1. relationに`undefined`が表示されないこと(idとtypeを表示)
+
+## annotations validator
+### 不正データの表示
+#### 背景
+
+1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+1. 4.1.8でannotation.jsonのデータチェック機能を追加しました
+1. 元のデータを修正しているので、保存ボタンを有効にします
+1. 4.1.12でクロスするspanの検出機能を追加しました
+
+#### -- 手段 --
+1. invalid.jsonを読みこむ
+1. 不正なデータを検出して表示すること
+1. `Spans with boundary-cross.`に`T5`が表示されること
+
+### editモード
+#### 背景
+1. 4.1.13からeditモードでのみ保存ボタンを有効にします
+
+#### ｰｰ 手段 --
+1. editモードにする
+1. invalid.jsonを読みこむ
+1. 保存ボタンが有効になること
+1. 編集して戻す
+1. 保存ボタンが有効なままであること
+1. 保存する
+1. 保存ボタンが無効になること
+
+### viewモード
+#### 背景
+1. 4.1.13からviewモードでは保存ボタンを無効のままにします
+
+#### ｰｰ 手段 --
+1. editモードにする
+1. invalid.jsonを読みこむ
+1. 保存ボタンが無効であること
+
+### 表示内容の更新
+#### 背景
+1. 4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
+1. 4.1.10で修正しました。
+
+#### -- 手段 --
+1. invalid.jsonを読む
+1. invalid_multi.jsonを読む
+1. invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
+
 ## typeの編集
 ### 編集前の文字列を表示
 #### 背景
@@ -231,35 +316,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. multi_tracks.jsonを開く
 1. 高さが再計算されること
 1. 下側の隙間が狭いこと
-
-## annotations validator
-### 背景
-
-1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-1. 4.1.8でannotation.jsonのデータチェック機能を追加しました
-1. 元のデータを修正しているので、保存ボタンを有効にします
-1. 4.1.12でクロスするspanの検出機能を追加しました
-
-### -- 手段 --
-
-1. invalid.jsonを読みこむ
-1. 不正なデータを検出して表示すること
-1. `Spans with boundary-cross.`に`T5`が表示されること
-1. 保存ボタンが有効になること
-1. 編集して戻す
-1. 保存ボタンが有効なままであること
-1. 保存する
-1. 保存ボタンが無効になること
-
-### 表示内容の更新
-#### 背景
-1. 4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-1. 4.1.10で修正しました。
-
-#### -- 手段 --
-1. invalid.jsonを読む
-1. invalid_multi.jsonを読む
-1. invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
 
 ## Relation描画は非同期
 ### 高速にRelationのあるSpanを削除して戻す

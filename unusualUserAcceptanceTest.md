@@ -27,33 +27,6 @@
 1. サーバにannotationを保存する
 1. 右上に`could not save`と赤色のトースト表示がされること
 
-## multi tracks
-### 正常系
-#### 背景1
-
-1. multi tracksでもannotation.textの位置は変わりません。
-1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-
-#### 背景2
-1. 一度alertを表示する実装にしました
-1. 4.1.10でトースト表示に変更しました
-
-#### -- 手段 --
-
-1. multi_tracks.jsonが読み込めること
-1. 読み込んだ時にトーストが表示されること
-1. 文面は`track annotations have been merged to root annotations.`
-1. relationにtrack idが表示されること
-
-### 非multi tracks
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### -- 手段 --
-1. 通常のjsonを読み込む(1_annotations.json)
-1. トーストが表示されないこと
-1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
 ## Block span
 
 ### 作る
