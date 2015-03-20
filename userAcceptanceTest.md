@@ -3,6 +3,37 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 行の高さのスタイル指定
+### 他のdivに影響を与えない
+#### 背景
+1. `text-editor`に`line-height`を指定すると`text-editor__entity-pane`に継承されます
+1. `text-editor`の`line-height`を48px以上にするとspanを覆います
+1. spanが選択できません
+1. 4.1.13で`text-editor__entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+1. editor2に新しいentityを追加する
+1. instanceモードに切り替える
+1. spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+#### 背景
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+
+#### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+1. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+1. editor3でspanを複数行に作ると、entityがspanにかぶさらないこと
+1. editor2でspanを作って、行の高さを手動調整すると71pxになること
+1. editor3でspanを作って、行の高さを手動調整すると71pxになること
+
+### grunt distしたら
+
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+1. `2_annotation.json`を開く
+1. `textae-editor__body__text-box`の`line-height`が60pxであること
+1. spanを選択できること
+
 ## multi tracks
 ### viewモード
 #### 背景
@@ -220,25 +251,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 #### -- 手段 --
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
-
-## 行の高さのスタイル指定
-### 背景
-1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-
-### -- 手段 --
-1. editor2の`textae-editor__body__text-box`の`line-height`が32pxであること
-1. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
-1. editor2でspanを複数行に作ると、entityがspanにかぶさること
-1. editor3でspanを複数行に作ると、entityがspanにかぶさらないこと
-1. editor2でspanを作って、行の高さを手動調整すると71pxになること
-1. editor3でspanを作って、行の高さを手動調整すると71pxになること
-
-### grunt distしたら
-
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
-1. `2_annotation.json`を開く
-1. `textae-editor__body__text-box`の`line-height`が60pxであること
-
 
 ## 行の高さ調整アイコン
 ### 背景
