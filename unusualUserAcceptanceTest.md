@@ -1,5 +1,31 @@
 # たまにやるテスト
 
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### アイコンの有無
+#### 背景
+1. 以前は`i`がありました。削除しました
+1. 4.1.12で高さ調整アイコンを追加しました
+1. 4.1.13で`setting`アイコンをギアに変更しました
+
+#### -- 手段 --
+1. 一番右に`i`アイコンが表示されないこと
+1. 一番右にリフレッシュっぽいアイコンが表示されること
+1. 右から３番目にギアのアイコンが表示されること
+
+### tool tip
+#### 背景
+1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
+1. 4.1.12で高さ調整アイコンを追加しました
+
+#### -- 手段 --
+1. Relation Edit Modeをホバーする
+1. tooltipが`Relation Edit Mode`であること
+1. リフレッシュアイコンをホバーする
+1. tooltipが`Auto Adjust LineHeight`であること
+
 ## メッセージをtoastrで表示
 ### term-centricモードでのentity追加
 #### 背景

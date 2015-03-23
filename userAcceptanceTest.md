@@ -3,6 +3,18 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 行の高さ調整アイコン
+### 背景
+1. 4.1.12で行の高さ調整アイコンを追加しました。
+
+### -- 手段 --
+1. もっとも高いgridを削除する
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+1. もっとも高いgridより高いgridを作る
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+
 ## 行の高さのスタイル指定
 ### 他のdivに影響を与えない
 #### 背景
@@ -13,6 +25,13 @@
 
 #### -- 手段 --
 1. editor2に新しいentityを追加する
+1. instanceモードに切り替える
+1. spanを選択できること
+
+### grunt distしたら
+
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+1. `2_annotation.json`を開く
 1. instanceモードに切り替える
 1. spanを選択できること
 
@@ -29,10 +48,9 @@
 
 ### grunt distしたら
 
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 1. `2_annotation.json`を開く
-1. `textae-editor__body__text-box`の`line-height`が60pxであること
-1. spanを選択できること
+1. `textae-editor__body__text-box`の`line-height`が41pxであること
 
 ## multi tracks
 ### viewモード
@@ -206,32 +224,6 @@ http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/
 1. Spanがたくさん
 http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### アイコンの有無
-#### 背景
-1. 以前は`i`がありました。削除しました
-1. 4.1.12で高さ調整アイコンを追加しました
-1. 4.1.13で`setting`アイコンをギアに変更しました
-
-#### -- 手段 --
-1. 一番右に`i`アイコンが表示されないこと
-1. 一番右にリフレッシュっぽいアイコンが表示されること
-1. 右から３番目にギアのアイコンが表示されること
-
-### tool tip
-#### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
-1. 4.1.12で高さ調整アイコンを追加しました
-
-#### -- 手段 --
-1. Relation Edit Modeをホバーする
-1. tooltipが`Relation Edit Mode`であること
-1. リフレッシュアイコンをホバーする
-1. tooltipが`Auto Adjust LineHeight`であること
-
 ## Setting Dialog
 ### Line Heightをpxで指定
 #### 背景
@@ -251,18 +243,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 #### -- 手段 --
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
-
-## 行の高さ調整アイコン
-### 背景
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-
-### -- 手段 --
-1. もっとも高いgridを削除する
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
-1. もっとも高いgridより高いgridを作る
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
 
 ## annotationなし
 
