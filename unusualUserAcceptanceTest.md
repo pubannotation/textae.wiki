@@ -657,8 +657,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. Relationモードに切り替える
 1. 同じRelationを選択できること
 
-## 選択
-### 見た目の変化
+## 選択時の見た目の変化
 1. entityを選択すると
   1. modificationが太字になる
   1. entity自信は真ん中が黄色になる

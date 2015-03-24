@@ -3,6 +3,22 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## entityを作成すると自動選択
+### 背景
+1. 新規entityのIDをanntotian.jsonのdennotationのidから連番で降っています
+1. TではじまるIDを生成したIDとして扱っていました
+1. anntotian.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+1. entityを何個作ってもTNaNが振られます
+1. 作成後IDでDOMを選択する際に、最初の一個が選択されます
+1. 4.1.14で対応しました
+1. 生成したIDをT数字のみに制限しました
+
+### -- 手段 --
+1. editモードで実施
+1. entityを作る
+1. entityを作る
+1. 二つ目に作ったentityが選択されること
+
 ## 選択
 ### 背景
 1. anntotian.jsonのidからentityのDOMのidを生成している
