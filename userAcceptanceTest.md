@@ -3,6 +3,83 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択
+### 背景
+1. anntotian.jsonのidからentityのDOMのidを生成している
+1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+1. 4.1.14で対応しました。
+1. DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+1. editモードで実施
+1. 1_annotation.jsonを読みこむ
+1. `null`のentityをクリックできること
+1. `null`のentityのidが`editor1__EE1ab`であること
+1. `null`のentityのtitleが`E1:a:b`であること
+1. `parent`のentityをクリックできること
+1. `parent`のentityのidが`editor1__ET1ab`であること
+1. `parent`のentityのtitleが`T1.a.b`であること
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+    1. span
+    1. entity
+    1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+1. 各ビューで実施（安定している時は1モードに省略する）
+    1. term-centric
+    1. instance-relation
+    1. relation-edit
+
+### Ctrl/Cmdを押して複数選択
+1. 要素を複数選択する
+    1. span
+    1. entity
+    1. relation
+1. spanとentityは同時に選択できる
+1. entityとrelationは同時に選択できる
+
+### Ctrl/Cmdを押して複数選択して編集
+1. 複数選択した要素を編集できる
+    1. spanのentityをコピー
+    1. spanへの貼付け
+    1. entityのコピー
+    1. entityのtype変更
+    1. entityのmodification追加・削除
+    1. entityの削除
+    1. relationのtype変更
+    1. relationのmodification追加・削除
+    1. relationの削除
+
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+
+## Rockなannotationを開く
+### Firefox用
+#### 背景
+1. Firefoxでは大量のspanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+1. 代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Gridの位置がずれないこと
+
+### 一般的な
+1. idにコロンを含む
+http://pubannotation.org/projects/新着論文レビュー/docs/sourcedb/FirstAuthor/sourceid/9768/divs/0/annotations.json
+1. 行がたくさん
+http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
+1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
+
 ## 行の高さ調整アイコン
 ### 背景
 1. 4.1.12で行の高さ調整アイコンを追加しました。
@@ -201,28 +278,6 @@
 1. 既存のentityを選択する
 1. typeを`http://hoge`に変更する
 1. typeの表示が`htt://hoge`になること
-
-## Rockなannotationを開く
-### Firefox用
-#### 背景
-1. Firefoxでは大量のspanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-1. 代わりにgetBoundingClientRect()を使います
-
-#### -- 手段 --
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Gridの位置がずれないこと
-
-### 一般的な
-1. 行がたくさん
-http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
-1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 ## Setting Dialog
 ### Line Heightをpxで指定

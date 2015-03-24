@@ -458,40 +458,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. spanを消す
 1. 全て戻す
 
-## 選択
-### Bodyクリックで選択解除
-1. 要素を選択する
-1. span
-1. entity
-1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-1. 安定している時は1モードに省略する
-1. term-centricモード
-1. instance-relationモード
-1. relation-editモード
-
-### Ctrl/Cmdを押して複数選択
-1. 要素を複数選択する
-1. span
-1. entity
-1. relation
-1. spanとentityは同時に選択できる
-1. 複数選択した要素を編集できる
-1. spanのentityをコピー
-1. spanへの貼付け
-1. entityのコピー
-1. entityのtype変更
-1. entityのmodification追加・削除
-1. entityの削除
-1. relationのtype変更
-1. relationのmodification追加・削除
-1. relationの削除
-
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
-
 ## 既存の要素を消す
 ### メイン
 1. relationを消す
