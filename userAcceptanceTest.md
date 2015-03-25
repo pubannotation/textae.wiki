@@ -125,6 +125,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 
 1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
 1. `2_annotation.json`を開く
+1. 新しいentityを追加する
 1. instanceモードに切り替える
 1. spanを選択できること
 
@@ -295,28 +296,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. typeを`http://hoge`に変更する
 1. typeの表示が`htt://hoge`になること
 
-## Setting Dialog
-### Line Heightをpxで指定
-#### 背景
-1. 4.1.12でLine Heightの単位をpxに変えました
-1. 4.1.11までは指定値x16pxを行の高さに設定していました
-
-#### -- 手段 --
-1. Setting Dialogを開く
-1. Line Heightを増やす
-1. 行の高さがpx単位で変更できること
-1. 最大500pxまで選べること
-
-### タイトル
-#### 背景
-1. タイトルを変更しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-1. Setting Dialogのタイトルが`Setting`であること
-
 ## annotationなし
-
 ### 背景
 1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
 
@@ -334,7 +314,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
     1. replicate-auto
     1. boundary-detection
     1. relation-edit-mode
-    1. Adapt LineHeight
+    1. Auto Adjust LineHeight
 
 ## text-boxの下側の空白が狭い
 ### 背景
@@ -344,17 +324,18 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 下の隙間を減らしたい
 1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
 
-### -- 初期表示 --
+### -- 手段 --
+#### 初期表示
 1. annotationを開く
 1. 下側の隙間が狭いこと
 
-### -- typeGap変更 --
+#### typeGap変更
 1. Setingダイアログを開く
 1. typeGapを変更する
 1. 高さが再計算されること
 1. 下側の隙間が狭いこと
 
-### -- line-height変更 --
+#### line-height変更
 1. Setingダイアログを開く
 1. line-heightを変更する
 1. 高さが再計算されること
@@ -379,56 +360,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. multi_tracks.jsonを開く
 1. 高さが再計算されること
 1. 下側の隙間が狭いこと
-
-## Relation描画は非同期
-### 高速にRelationのあるSpanを削除して戻す
-#### 背景
-1. Relationの移動時にRelationのカーブを修正しています
-1. RelationのカーブはEntityの位置から決めます
-1. Relationの移動が非同期です
-1. Relationを作ってから移動するまでの間にEntityが削除されることがある
-1. RelationはModelからは削除されない（？）
-1. removedフラグをチエックする必要があります
-
-#### -- 手段 --
-1. Relationのあるspanを削除する
-1. `z`と`y`をできる限り高速に連打する
-1. 30回、undo/redoを繰り返しても、エラーがでないこと
-
-
-### 高速にrelationを作ってrelationを作る
-#### 背景
-1. Relation描画は非同期です
-1. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
-
-#### -- 手段 --
-1. relationを作る
-1. relationを作る
-1. z, z, y, yを10回なるべく高速に繰り返す
-
-### 高速にrelationを作ってmodificationを作る
-#### 背景
-1. Modificationの描画はRelation描画後に行います
-1. Relation描画は非同期です
-1. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのmodificationのレンダリングをスキップしています
-
-#### -- 手段 --
-1. relationを作る
-1. modificationを足す
-1. z, z, y, yを10回なるべく高速に繰り返す
-
-### relationのあるspanを連続してサイズ変更
-#### 背景
-1. Relation描画は非同期です
-1. Relation描画開始前にEntityを削除するとエラーが起きます
-1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
-
-#### -- 手段 --
-1. instance-relationモードにする
-1. relationのあるspanを4回サイズ変更する
-1. z4回,y４回を繰り返す
 
 ## 読み込み失敗メッセージ
 ### 背景
@@ -477,41 +408,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 1_annotation.jsonを開く
 1. modificationを持つentityを削除します
 1. modificationを持つrelationを削除します
-
-## spanを作成
-### spanを作成して戻す
-#### 背景
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-1. 削除処理を変更するとrevert処理にまで影響が出ていました
-1. revert処理は個々のcommandの情報だけで作れる
-1. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-
-#### -- 手段 --
-1. spanを作る
-1. 戻す
-
-## spanは必ずentityを持つ
-### entityを自動作成
-#### 背景
-1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
-
-#### -- 手段 --
-1. instance-relationモードにする
-1. spanを作成する
-1. defaultのtypeのentityができること
-1. entityのidが`T`で始まること
-
-### entityが無いspanは削除する
-#### 背景
-1. entityを一つずつ消して行く場合は正常に動いていました
-1. entityを複数選択してまとめて消してspanのentityがなくなったときに、spanが残るバグがありました。
-1. 4.1.8で対応しました
-
-#### -- 手段 --
-1. spanに複数のentityを作る
-1. spanを選択解除する
-1. 全てのentityを選択し、削除
-1. spanが削除されること
 
 ## ブラウザ対応
 1. Safariで開く
