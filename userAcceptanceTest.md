@@ -15,9 +15,11 @@
 
 ### -- 手段 --
 1. editモードで実施
-1. entityを作る
-1. entityを作る
-1. 二つ目に作ったentityが選択されること
+1. spanを作る
+1. entityを追加する
+1. 二つの作ったentityが選択されること
+1. spanを作る
+1. 後に作ったspanのentityだけが選択されること
 
 ## 選択
 ### 背景
@@ -217,7 +219,7 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 4.1.13からviewモードでは保存ボタンを無効のままにします
 
 #### ｰｰ 手段 --
-1. editモードにする
+1. viewモードにする
 1. invalid.jsonを読みこむ
 1. 保存ボタンが無効であること
 
