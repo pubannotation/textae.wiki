@@ -3,6 +3,59 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択
+### 背景
+1. anntotian.jsonのidからentityのDOMのidを生成している
+1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+1. 4.1.14で対応しました。
+1. DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+1. editモードで実施
+1. 1_annotation.jsonを読みこむ
+1. `null`のentityをクリックできること
+1. `null`のentityのidが`editor1__EE1ab`であること
+1. `null`のentityのtitleが`E1:a:b`であること
+1. `parent`のentityをクリックできること
+1. `parent`のentityのidが`editor1__ET1ab`であること
+1. `parent`のentityのtitleが`T1.a.b`であること
+
+### Ctrl/Cmdを押して複数選択
+1. 要素を複数選択する
+    1. span
+    1. entity
+    1. relation
+1. spanとentityは同時に選択できる
+1. entityとrelationは同時に選択できる(entity -> relationの順のみ)
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+    1. span
+    1. entity
+    1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+1. 各ビューで実施（安定している時は1モードに省略する）
+    1. term-centric
+    1. instance-relation
+    1. relation-edit
+
+### Ctrl/Cmdを押して複数選択して編集
+1. 複数選択した要素を編集できる
+    1. spanのentityをコピー
+    1. spanへの貼付け
+    1. entityのコピー
+    1. entityのtype変更
+    1. entityのmodification追加・削除
+    1. entityの削除
+    1. relationのtype変更
+    1. relationのmodification追加・削除
+    1. relationの削除
+
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+
 ## annotations validator
 ### 不正データの表示
 #### 背景
@@ -68,59 +121,6 @@
 1. 二つの作ったentityが選択されること
 1. spanを作る
 1. 後に作ったspanのentityだけが選択されること
-
-## 選択
-### 背景
-1. anntotian.jsonのidからentityのDOMのidを生成している
-1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
-1. 4.1.14で対応しました。
-1. DOMのidからidの`:`または`.`を削除します。
-
-### -- 手段 --
-1. editモードで実施
-1. 1_annotation.jsonを読みこむ
-1. `null`のentityをクリックできること
-1. `null`のentityのidが`editor1__EE1ab`であること
-1. `null`のentityのtitleが`E1:a:b`であること
-1. `parent`のentityをクリックできること
-1. `parent`のentityのidが`editor1__ET1ab`であること
-1. `parent`のentityのtitleが`T1.a.b`であること
-
-### Bodyクリックで選択解除
-1. 要素を選択する
-    1. span
-    1. entity
-    1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-1. 各ビューで実施（安定している時は1モードに省略する）
-    1. term-centric
-    1. instance-relation
-    1. relation-edit
-
-### Ctrl/Cmdを押して複数選択
-1. 要素を複数選択する
-    1. span
-    1. entity
-    1. relation
-1. spanとentityは同時に選択できる
-1. entityとrelationは同時に選択できる
-
-### Ctrl/Cmdを押して複数選択して編集
-1. 複数選択した要素を編集できる
-    1. spanのentityをコピー
-    1. spanへの貼付け
-    1. entityのコピー
-    1. entityのtype変更
-    1. entityのmodification追加・削除
-    1. entityの削除
-    1. relationのtype変更
-    1. relationのmodification追加・削除
-    1. relationの削除
-
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
 
 ## Rockなannotationを開く
 ### Firefox用
