@@ -3,14 +3,80 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 選択
+## text-boxの下側の空白が狭い
 ### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+#### line-height変更
+1. Setingダイアログを開く
+1. line-heightを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+## 行の高さ調整アイコン
+### 背景
+1. 4.1.12で行の高さ調整アイコンを追加しました。
+
+### -- 手段 --
+1. もっとも高いgridを削除する
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+1. もっとも高いgridより高いgridを作る
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+
+## 選択
+### Ctrl/Cmdを押して複数選択
+1. 要素を複数選択する
+    1. span
+    1. entity
+    1. relation
+1. spanとentityは同時に選択できる
+1. entityとrelationは同時に選択できる(entity -> relationの順のみ)
+
+### DOMのidからidの`:`または`.`を削除
+#### 背景
 1. anntotian.jsonのidからentityのDOMのidを生成している
 1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
 1. 4.1.14で対応しました。
 1. DOMのidからidの`:`または`.`を削除します。
 
-### -- 手段 --
+#### -- 手段 --
 1. editモードで実施
 1. 1_annotation.jsonを読みこむ
 1. `null`のentityをクリックできること
@@ -19,14 +85,6 @@
 1. `parent`のentityをクリックできること
 1. `parent`のentityのidが`editor1__ET1ab`であること
 1. `parent`のentityのtitleが`T1.a.b`であること
-
-### Ctrl/Cmdを押して複数選択
-1. 要素を複数選択する
-    1. span
-    1. entity
-    1. relation
-1. spanとentityは同時に選択できる
-1. entityとrelationは同時に選択できる(entity -> relationの順のみ)
 
 ### Bodyクリックで選択解除
 1. 要素を選択する
@@ -120,7 +178,7 @@
 1. entityを追加する
 1. 二つの作ったentityが選択されること
 1. spanを作る
-1. 後に作ったspanのentityだけが選択されること
+1. 後に作ったspanのentityだけが選択されること(前に作ったspanのentityが選択されないこと)
 
 ## Rockなannotationを開く
 ### Firefox用
@@ -135,7 +193,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 
 ### 一般的な
 1. idにコロンを含む
-http://pubannotation.org/projects/新着論文レビュー/docs/sourcedb/FirstAuthor/sourceid/9768/divs/0/annotations.json
+http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json
 1. 行がたくさん
 http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
 1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
@@ -144,19 +202,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. Relationがたくさん
 http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
 1. Spanがたくさん
-http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
-
-## 行の高さ調整アイコン
-### 背景
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-
-### -- 手段 --
-1. もっとも高いgridを削除する
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
-1. もっとも高いgridより高いgridを作る
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
+http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
 
 ## 行の高さのスタイル指定
 ### 他のdivに影響を与えない
@@ -320,51 +366,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
     1. relation-edit-mode
     1. Auto Adjust LineHeight
 
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### -- 手段 --
-#### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-#### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-#### line-height変更
-1. Setingダイアログを開く
-1. line-heightを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-#### 背景
-1. リサイズすると行数が変わるので、高さを再計算します。
-1. 4.1.11で対応しました。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. リサイズする
-1. 下側の隙間が狭いこと
-
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
 ## 読み込み失敗メッセージ
 ### 背景
 1. 読み込み失敗時のメッセージが素っ気なかった
@@ -374,44 +375,6 @@ http://pubannotation.org/docs/sourcedb/PubMed/sourceid/10022882/spans.json
 1. 存在しないファイルを読み込む
 1. 赤いトーストが表示されること
 1. `Could not load the target.`が表示されること
-
-## リサイズするとGridを移動する
-
-### 背景
-1. 4.1.10の修正中に、リサイズしても、二段目より上のtypeが横に移動するだけで縦に移動しなくなりました。
-
-### -- 手段 --
-1. ウインドウをリサイズする
-1. gridがspanに追従して移動すること
-
-### 親spanを消したあともGridが移動する
-#### 背景
-1. gridの位置変更はspanの親子をたどって計算しています
-1. 親spanを消した時に子から親の参照を消しを忘れるバグがありました
-1. 親を持つspanは位置変更が掛からなくなっていました
-
-#### -- 手段 --
-1. spanを覆うspanを作る
-1. 作ったspanを削除する
-1. リサイズするとgridが移動すること
-
-### Relationを選択してリサイズする
-1. relation-editモードにする
-1. Relationを選択
-1. リサイズして選択したRelationを移動する
-1. 矢印が小さくならないこと
-1. ホバーしても、線が細くならないこと
-
-## modificationのあるオブジェクトを削除
-### 背景
-1. modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
-1. renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
-1. 4.1.8の開発中に発生して修正しました
-
-### -- 手段 --
-1. 1_annotation.jsonを開く
-1. modificationを持つentityを削除します
-1. modificationを持つrelationを削除します
 
 ## ブラウザ対応
 1. Safariで開く
