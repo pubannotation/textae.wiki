@@ -520,15 +520,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
 1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor4）
 
-## term-centric-view
-### term-centricになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
-
-### 動作確認
-1. term-centric-viewに切り替える
-1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にrelationが表示されないこと
-
 ## view-mode
 ### 設定方法
 1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）

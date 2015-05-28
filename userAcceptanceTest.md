@@ -3,6 +3,70 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+1. 4.1.16でモード切り替え用のボタンを追加しました。
+
+### Viewボタン
+1. 編集モードで開く
+1. Viewボタンを押す
+1. Viewモードになること
+1. Viewモードで開く
+1. Viewボタンをが押下状態であること
+1. Viewボタンを押す
+1. 編集モードになること
+
+### Relationボタン
+1. 編集モードで開く
+1. Relationボタンを押す
+1. Relationモードになること
+1. Viewモードで開く
+1. Relationボタンを押す
+1. （編集可能な）Relationモードになること
+
+### Simpleボタン
+1. 編集モードで開く
+1. Simpleボタンを押す
+1. term-centricモードになること
+1. Viewモードで開く
+1. Simpleボタンを押す
+1. （編集不可能な）term-centricモードになること
+
+## term-centric-view
+### term-centricになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
+
+### 動作確認
+1. term-centric-viewに切り替える
+1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+1. editor上にintstanceが表示されないこと
+1. editor上にrelationが表示されないこと
+1. Simpleボタンが押下状態になること
+
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### -- 手段 --
+1. annotationなしでeditorを開く
+1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keybord
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. view
+    1. relation
+    1. simple
+    1. replicate-auto
+    1. boundary-detection
+    1. relation-edit-mode
+    1. Auto Adjust LineHeight
+
 ## line-height変更
 ### 背景
 1. 4.1.8でtext−boxの下の隙間を小さくした
@@ -351,26 +415,6 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 1. 既存のentityを選択する
 1. typeを`http://hoge`に変更する
 1. typeの表示が`htt://hoge`になること
-
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### -- 手段 --
-1. annotationなしでeditorを開く
-1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keybord
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. replicate-auto
-    1. boundary-detection
-    1. relation-edit-mode
-    1. Auto Adjust LineHeight
 
 ## 読み込み失敗メッセージ
 ### 背景
