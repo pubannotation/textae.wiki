@@ -3,141 +3,17 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## モード切り替えボタン
-### 背景
-1. モード切り替えが分かりずらい
-1. 4.1.16でモード切り替え用のボタンを追加しました。
-
-### Viewボタン
-1. 編集モードで開く
-1. Viewボタンを押す
-1. Viewモードになること
-1. Viewモードで開く
-1. Viewボタンをが押下状態であること
-1. Viewボタンを押す
-1. 編集モードになること
-
-### Relationボタン
-1. 編集モードで開く
-1. Relationボタンを押す
-1. Relationモードになること
-1. Viewモードで開く
-1. Relationボタンを押す
-1. （編集可能な）Relationモードになること
-
-### Simpleボタン
-1. 編集モードで開く
-1. Simpleボタンを押す
-1. term-centricモードになること
-1. Viewモードで開く
-1. Simpleボタンを押す
-1. （編集不可能な）term-centricモードになること
-
-## term-centric-view
-### term-centricになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
-
-### 動作確認
-1. term-centric-viewに切り替える
-1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にintstanceが表示されないこと
-1. editor上にrelationが表示されないこと
-1. Simpleボタンが押下状態になること
-
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### -- 手段 --
-1. annotationなしでeditorを開く
-1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keybord
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. view
-    1. relation
-    1. simple
-    1. replicate-auto
-    1. boundary-detection
-    1. relation-edit-mode
-    1. Auto Adjust LineHeight
-
-## line-height変更
-### 背景
-1. 4.1.8でtext−boxの下の隙間を小さくした
-1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-1. Setingダイアログを開く
-1. line-heightを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-## 行の高さ調整アイコン
-### 背景
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-1. もっとも高いgridを削除する
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
-1. もっとも高いgridより高いgridを作る
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
-
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### -- 手段 --
-#### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-#### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-#### 背景
-1. リサイズすると行数が変わるので、高さを再計算します。
-1. 4.1.11で対応しました。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. リサイズする
-1. 下側の隙間が狭いこと
-
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
 ## 選択
-### Ctrl/Cmdを押して複数選択
-1. 要素を複数選択する
-    1. span
-    1. entity
-    1. relation
-1. spanとentityは同時に選択できる
-1. entityとrelationは同時に選択できる(entity -> relationの順のみ)
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+
+### モード変更時は選択を解除
+1. instance-modeにする
+1. typeの全てのentityを選択する
+1. ラベルに赤いシャドウがつくこと
+1. term-centricモードにする
+1. ラベルの赤いシャドウが消えること
 
 ### DOMのidからidの`:`または`.`を削除
 #### 背景
@@ -180,9 +56,189 @@
     1. relationのmodification追加・削除
     1. relationの削除
 
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
+## typeの編集
+### 編集後も選択状態を保持
+1. term-centricモードにする
+1. typeを選択する
+1. typeを編集する
+1. type編集後もラベルに赤いシャドウがつくこと
+
+### 編集前の文字列を表示
+#### 背景
+1. 4.1.13で編集時に元の文字列を表示できるようになりました。
+
+#### -- 手段 --
+1. intstanceモードにする
+1. entityを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+1. relationモードにする
+1. relationを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+
+### 複数選択時は元の文字列は表示されない
+#### 背景
+1. どの要素のtypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+1. intstanceモードにする
+1. 複数entityを選択する
+1. typeを編集する
+1. 空文字が表示されること
+1. relationモードにする
+1. 複数relationを選択する
+1. typeを編集する
+1. 空文字が表示されること
+
+### entityとrelationを同時に選択した時はrelationのtypeを表示
+#### 背景
+1. selectionModelはidだけを保持しています
+1. idは外部（anntation.js）から指定されることがあります
+1. idだけでは何を選択しているかわかりません
+1. selectionModelはentityとrelationに分かれています
+1. 編集モードに応じて参照するselectionModelを切り替えます
+
+#### -- 手段 --
+1. relationモードにする
+1. entityを選択する
+1. Ctrlを押しながらrelationを選択する
+1. typeを編集する
+1. relationの元の文字列が表示されること
+
+### ドメインな文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
+
+#### -- 手段 --
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`http://hoge`に変更する
+1. typeの表示が`http://hoge`になること
+
+## view-mode
+### 背景
+1. 4.1.6開発中にurlにmodeパラメーターをつけるとviewモードにならなくなりました。
+
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
+1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
+
+### 振る舞い
+1. 要素を選択できない
+    1. span
+    1. type
+    1. entity
+    1. relation
+1. Typeラベルがリンクになる
+1. saveできる
+1. loadできる
+1. instance-mode、term-centric-modeを切り替えられる
+1. TypeGapを変更できる
+1. LineHeightを変更できる
+1. entityをホバーするとrelationも強調される
+
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+1. 4.1.16でモード切り替え用のボタンを追加しました。
+
+### Viewボタン
+1. titleが`View Mode`であること
+1. 編集モードで開く
+1. Viewボタンを押す
+1. Viewモードになること
+1. Viewモードで開く
+1. Viewボタンをが押下状態であること
+1. Viewボタンを押す
+1. 編集モードになること
+
+### Relationボタン
+1. titleが`Relation Edit Mode`であること
+1. 編集モードで開く
+1. Relationボタンを押す
+1. Relationモードになること
+1. Viewモードで開く
+1. Relationボタンを押す
+1. （編集可能な）Relationモードになること
+
+### Simpleボタン
+1. titleが`Simple Mode`であること
+1. 編集モードで開く
+1. Simpleボタンを押す
+1. term-centricモードになること
+1. Viewモードで開く
+1. Simpleボタンを押す
+1. （編集不可能な）term-centricモードになること
+
+## term-centric-view
+### term-centricになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
+
+### 動作確認
+1. term-centric-viewに切り替える
+1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+1. editor上にintstanceが表示されないこと
+1. editor上にrelationが表示されないこと
+1. Simpleボタンが押下状態になること
+
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### -- 手段 --
+1. annotationなしでeditorを開く
+1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keybord
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+    1. setting
+    1. view
+    1. relation
+    1. simple
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. relation-edit-mode
+    1. Auto Adjust LineHeight
+
+## line-height変更
+### 背景
+1. 4.1.8でtext−boxの下の隙間を小さくした
+1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+1. Setingダイアログを開く
+1. line-heightを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+## 行の高さ調整アイコン
+### 背景
+1. 4.1.12で行の高さ調整アイコンを追加しました。
+1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+1. もっとも高いgridを削除する
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+1. もっとも高いgridより高いgridを作る
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
 
 ## annotations validator
 ### 不正データの表示
@@ -311,110 +367,6 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 1. `2_annotation.json`を開く
 1. `textae-editor__body__text-box`の`line-height`が41pxであること
-
-## multi tracks
-### viewモード
-#### 背景
-1. 4.1.13からviewモードでは、トーストを表示しません。
-1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
-
-#### -- 手段 --
-1. viewモードにする
-1. multi_tracks.jsonが読みむ
-1. 読み込んだ時にトーストが表示されないこと
-1. 保存ボタンが無効なこと
-
-### editモード
-#### 背景1
-
-1. multi tracksでもannotation.textの位置は変わりません。
-1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-
-#### 背景2
-1. 4.1.10でalertからトーストに表示方法を変更しました
-
-#### -- 手段 --
-1. editモードにする
-1. multi_tracks.jsonが読み込めること
-1. 読み込んだ時にトーストが表示されること
-1. 文面は`track annotations have been merged to root annotations.`
-1. relationにtrack idが表示されること
-1. 保存ボタンが有効なこと
-
-### 非multi tracks
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### -- 手段 --
-1. editモードにする
-1. 通常のjsonを読み込む(1_annotations.json)
-1. トーストが表示されないこと
-1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## typeの編集
-### 編集前の文字列を表示
-#### 背景
-1. 4.1.13で編集時に元の文字列を表示できるようになりました。
-
-#### -- 手段 --
-1. intstanceモードにする
-1. entityを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-1. relationモードにする
-1. relationを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-
-### 複数選択時は元の文字列は表示されない
-#### 背景
-1. どの要素のtypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-1. intstanceモードにする
-1. 複数entityを選択する
-1. typeを編集する
-1. 空文字が表示されること
-1. relationモードにする
-1. 複数relationを選択する
-1. typeを編集する
-1. 空文字が表示されること
-
-### entityとrelationを同時に選択した時はrelationのtypeを表示
-#### 背景
-1. selectionModelはidだけを保持しています
-1. idは外部（anntation.js）から指定されることがあります
-1. idだけでは何を選択しているかわかりません
-1. selectionModelはentityとrelationに分かれています
-1. 編集モードに応じて参照するselectionModelを切り替えます
-
-#### -- 手段 --
-1. relationモードにする
-1. entityを選択する
-1. Ctrlを押しながらrelationを選択する
-1. typeを編集する
-1. relationの元の文字列が表示されること
-
-### ドメインな文字列
-#### 背景
-1. typeにurlを指定した場合は短縮してラベルに表示します
-1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-1. ラベルが空だと正しくレンダリングできません
-1. 4.1.8で対応しました
-
-#### -- 手段 --
-1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
-1. typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-1. 既存のentityを選択する
-1. typeを`http://hoge`に変更する
-1. typeの表示が`htt://hoge`になること
 
 ## 読み込み失敗メッセージ
 ### 背景

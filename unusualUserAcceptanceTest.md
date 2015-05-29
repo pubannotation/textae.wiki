@@ -1,5 +1,91 @@
 # たまにやるテスト
 
+## multi tracks
+### viewモード
+#### 背景
+1. 4.1.13からviewモードでは、トーストを表示しません。
+1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
+
+#### -- 手段 --
+1. viewモードにする
+1. multi_tracks.jsonが読みむ
+1. 読み込んだ時にトーストが表示されないこと
+1. 保存ボタンが無効なこと
+
+### editモード
+#### 背景1
+
+1. multi tracksでもannotation.textの位置は変わりません。
+1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+
+#### 背景2
+1. 4.1.10でalertからトーストに表示方法を変更しました
+
+#### -- 手段 --
+1. editモードにする
+1. multi_tracks.jsonが読み込めること
+1. 読み込んだ時にトーストが表示されること
+1. 文面は`track annotations have been merged to root annotations.`
+1. relationにtrack idが表示されること
+1. 保存ボタンが有効なこと
+
+### 非multi tracks
+#### 背景
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+#### -- 手段 --
+1. editモードにする
+1. 通常のjsonを読み込む(1_annotations.json)
+1. トーストが表示されないこと
+1. relationに`undefined`が表示されないこと(idとtypeを表示)
+
+## Ctrl/Cmdを押して複数選択
+1. 要素を複数選択する
+    1. span
+    1. entity
+    1. relation
+1. spanとentityは同時に選択できる
+1. entityとrelationは同時に選択できる(entity -> relationの順のみ)
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
 ## modificationのあるオブジェクトを削除
 ### 背景
 1. modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
@@ -519,25 +605,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
 1. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
 1. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor4）
-
-## view-mode
-### 設定方法
-1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
-1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
-
-### 振る舞い
-1. 要素を選択できない
-    1. span
-    1. type
-    1. entity
-    1. relation
-1. Typeラベルがリンクになる
-1. saveできる
-1. loadできる
-1. instance-mode、term-centric-modeを切り替えられる
-1. TypeGapを変更できる
-1. LineHeightを変更できる
-1. entityをホバーするとrelationも強調される
 
 ## paragraph
 ### paragraphをまたいでspanを作成できない
