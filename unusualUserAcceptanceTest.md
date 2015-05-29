@@ -1,44 +1,5 @@
 # たまにやるテスト
 
-## multi tracks
-### viewモード
-#### 背景
-1. 4.1.13からviewモードでは、トーストを表示しません。
-1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
-
-#### -- 手段 --
-1. viewモードにする
-1. multi_tracks.jsonが読みむ
-1. 読み込んだ時にトーストが表示されないこと
-1. 保存ボタンが無効なこと
-
-### editモード
-#### 背景1
-
-1. multi tracksでもannotation.textの位置は変わりません。
-1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-
-#### 背景2
-1. 4.1.10でalertからトーストに表示方法を変更しました
-
-#### -- 手段 --
-1. editモードにする
-1. multi_tracks.jsonが読み込めること
-1. 読み込んだ時にトーストが表示されること
-1. 文面は`track annotations have been merged to root annotations.`
-1. relationにtrack idが表示されること
-1. 保存ボタンが有効なこと
-
-### 非multi tracks
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### -- 手段 --
-1. editモードにする
-1. 通常のjsonを読み込む(1_annotations.json)
-1. トーストが表示されないこと
-1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
 ## Ctrl/Cmdを押して複数選択
 1. 要素を複数選択する
     1. span
