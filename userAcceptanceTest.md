@@ -3,167 +3,6 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## モード切り替えボタン
-### 背景
-1. モード切り替えが分かりずらい
-1. 4.1.16でモード切り替え用のボタンを追加しました。
-
-### Viewボタン
-1. titleが`View Mode`であること
-1. 編集モードで開く
-1. Viewボタンを押す
-1. Viewモードになること
-1. Viewモードで開く
-1. Viewボタンをが押下状態であること
-1. Viewボタンを押す
-1. 編集モードになること
-
-### viewモードにすると保存ボタンが無効になる
-1. 編集モードで開く
-1. multitrack.jsonを開く
-1. 保存ボタンが有効になること
-1. viewボタンを押す
-1. 保存ボタンが無効になること
-
-### Relationボタン
-1. titleが`Relation Edit Mode`であること
-1. 編集モードで開く
-1. Relationボタンを押す
-1. Relationモードになること
-1. Viewモードで開く
-1. Relationボタンを押す
-1. （編集可能な）Relationモードになること
-
-### Simpleボタン
-1. titleが`Simple Mode`であること
-1. 編集モードで開く
-1. Simpleボタンを押す
-1. term-centricモードになること
-1. Viewモードで開く
-1. Simpleボタンを押す
-1. （編集不可能な）term-centricモードになること
-
-## multi tracks
-### viewモード
-#### 背景
-1. 4.1.13からviewモードでは、トーストを表示しません。
-1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
-
-#### -- 手段 --
-1. viewモードにする
-1. multi_tracks.jsonが読みむ
-1. 読み込んだ時にトーストが表示されないこと
-1. 保存ボタンが無効なこと
-
-### editモード
-#### 背景1
-
-1. multi tracksでもannotation.textの位置は変わりません。
-1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-
-#### 背景2
-1. 4.1.10でalertからトーストに表示方法を変更しました
-
-#### -- 手段 --
-1. editモードにする
-1. multi_tracks.jsonが読み込めること
-1. 読み込んだ時にトーストが表示されること
-1. 文面は`track annotations have been merged to root annotations.`
-1. relationにtrack idが表示されること
-1. 保存ボタンが有効なこと
-
-### 非multi tracks
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### -- 手段 --
-1. editモードにする
-1. 通常のjsonを読み込む(1_annotations.json)
-1. トーストが表示されないこと
-1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## view-mode
-### 背景
-1. 4.1.6開発中にurlにmodeパラメーターをつけるとviewモードにならなくなりました。
-
-### 設定方法
-1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
-1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
-
-### 振る舞い
-1. 要素を選択できない
-    1. span
-    1. type
-    1. entity
-    1. relation
-1. Typeラベルがリンクになる
-1. saveできる
-1. loadできる
-1. instance-mode、term-centric-modeを切り替えられる
-1. TypeGapを変更できる
-1. LineHeightを変更できる
-1. entityをホバーするとrelationも強調される
-
-### 保存できない
-1. viewモードで開く
-1. invalid.jsonを読み込む
-1. 保存ボタンが有効にならないこと
-1. editモードに変更する
-1. 保存ボタンが有効になること
-
-## 選択
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
-
-### モード変更時は選択を解除
-1. instance-modeにする
-1. typeの全てのentityを選択する
-1. ラベルに赤いシャドウがつくこと
-1. term-centricモードにする
-1. ラベルの赤いシャドウが消えること
-
-### DOMのidからidの`:`または`.`を削除
-#### 背景
-1. anntotian.jsonのidからentityのDOMのidを生成している
-1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
-1. 4.1.14で対応しました。
-1. DOMのidからidの`:`または`.`を削除します。
-
-#### -- 手段 --
-1. editモードで実施
-1. 1_annotation.jsonを読みこむ
-1. `null`のentityをクリックできること
-1. `null`のentityのidが`editor1__EE1ab`であること
-1. `null`のentityのtitleが`E1:a:b`であること
-1. `parent`のentityをクリックできること
-1. `parent`のentityのidが`editor1__ET1ab`であること
-1. `parent`のentityのtitleが`T1.a.b`であること
-
-### Bodyクリックで選択解除
-1. 要素を選択する
-    1. span
-    1. entity
-    1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-1. 各ビューで実施（安定している時は1モードに省略する）
-    1. term-centric
-    1. instance-relation
-    1. relation-edit
-
-### Ctrl/Cmdを押して複数選択して編集
-1. 複数選択した要素を編集できる
-    1. spanのentityをコピー
-    1. spanへの貼付け
-    1. entityのコピー
-    1. entityのtype変更
-    1. entityのmodification追加・削除
-    1. entityの削除
-    1. relationのtype変更
-    1. relationのmodification追加・削除
-    1. relationの削除
-
 ## typeの編集
 ### 編集後も選択状態を保持
 1. term-centricモードにする
@@ -235,6 +74,158 @@
 1. typeを`http://hoge`に変更する
 1. typeの表示が`http://hoge`になること
 
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+1. 4.1.16でモード切り替え用のボタンを追加しました。
+
+### Viewボタン
+1. titleが`View Mode`であること
+1. 編集モードで開く
+1. Viewボタンを押す
+1. Viewモードになること
+1. Viewモードで開く
+1. Viewボタンをが押下状態であること
+1. Viewボタンを押す
+1. 編集モードになること
+
+### viewモードにすると保存ボタンが無効になる
+1. 編集モードで開く
+1. `invalid.json`を開く
+1. 保存ボタンが有効になること
+1. viewボタンを押す
+1. 保存ボタンが無効になること
+
+### Relationボタン
+1. titleが`Relation Edit Mode`であること
+1. 編集モードで開く
+1. Relationボタンを押す
+1. Relationモードになること
+1. Viewモードで開く
+1. Relationボタンを押す
+1. （編集可能な）Relationモードになること
+
+### Simpleボタン
+1. titleが`Simple Mode`であること
+1. 編集モードで開く
+1. Simpleボタンを押す
+1. term-centricモードになること
+1. Viewモードで開く
+1. Simpleボタンを押す
+1. （編集不可能な）term-centricモードになること
+
+## multi tracks
+### viewモード
+#### 背景
+1. 4.1.13からviewモードでは、トーストを表示しません。
+1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
+
+#### -- 手段 --
+1. viewモードにする
+1. `multi_tracks.json`を開く
+1. 読み込んだ時にトーストが表示されないこと
+1. 保存ボタンが無効なこと
+
+### editモード
+#### 背景
+
+1. multi tracksでもannotation.textの位置は変わりません。
+1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+1. 4.1.10でalertからトーストに表示方法を変更しました
+
+#### -- 手段 --
+1. editモードにする
+1. multi_tracks.jsonが読み込めること
+1. 読み込んだ時にトーストが表示されること
+1. 文面は`track annotations have been merged to root annotations.`
+1. relationにtrack idが表示されること
+1. 保存ボタンが有効なこと
+
+## view-mode
+### 背景
+1. 4.1.6開発中にurlにmodeパラメーターをつけるとviewモードにならなくなりました。
+
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
+1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
+
+### 振る舞い
+1. 要素を選択できない
+    1. span
+    1. type
+    1. entity
+    1. relation
+1. Typeラベルがリンクになる
+1. saveできる（`u`キーを押したときのみ）
+1. loadできる
+1. instance-mode、term-centric-modeを切り替えられる
+1. TypeGapを変更できる
+1. LineHeightを変更できる
+1. entityをホバーするとrelationも強調される
+
+### annotationファイルの自動修正時に保存ボタンが有効にならない
+1. viewモードで開く
+1. invalid.jsonを読み込む
+1. 保存ボタンが有効にならないこと
+1. editモードに変更する
+1. 保存ボタンが有効になること
+
+## 選択
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+
+### モード変更時は選択を解除
+1. instance-modeにする
+1. typeの全てのentityを選択する
+1. ラベルに赤いシャドウがつくこと
+1. term-centricモードにする
+1. ラベルの赤いシャドウが消えること
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+    1. span
+    1. entity
+    1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+1. 各ビューで実施（安定している時は1モードに省略する）
+    1. term-centric
+    1. instance-relation
+    1. relation-edit
+
+### Ctrl/Cmdを押して複数選択して編集
+1. 複数選択した要素を編集できる
+    1. spanのentityをコピー
+    1. spanへの貼付け
+    1. entityのコピー
+    1. entityのtype変更
+    1. entityのmodification追加・削除
+    1. entityの削除
+    1. relationのtype変更
+    1. relationのmodification追加・削除
+    1. relationの削除
+
+## Setting Dialog
+### Line Heightをpxで指定
+#### 背景
+1. 4.1.12でLine Heightの単位をpxに変えました
+1. 4.1.11までは指定値x16pxを行の高さに設定していました
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 行の高さがpx単位で変更できること
+1. 最大500pxまで選べること
+
+### タイトル
+#### 背景
+1. タイトルを変更しました。
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Setting Dialogのタイトルが`Setting`であること
+
 ## term-centric-view
 ### term-centricになるannotaionの初期表示
 1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
@@ -259,14 +250,13 @@
     1. keybord
 1. annotationを読み込む
 1. controlバーのアイコンが有効になる
-    1. setting
     1. view
     1. relation
     1. simple
+    1. setting
 1. editモードの場合は次のアイコンも有効になる
     1. replicate-auto
     1. boundary-detection
-    1. relation-edit-mode
     1. Auto Adjust LineHeight
 
 ## line-height変更
@@ -382,54 +372,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
 1. Spanがたくさん
 http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
-
-## 行の高さのスタイル指定
-### 他のdivに影響を与えない
-#### 背景
-1. `text-editor`に`line-height`を指定すると`text-editor__entity-pane`に継承されます
-1. `text-editor`の`line-height`を48px以上にするとspanを覆います
-1. spanが選択できません
-1. 4.1.13で`text-editor__entity-pane`の`line-height`の初期値を`normal`にしました。
-
-#### -- 手段 --
-1. editor2に新しいentityを追加する
-1. instanceモードに切り替える
-1. spanを選択できること
-
-### grunt distしたら
-
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
-1. `2_annotation.json`を開く
-1. 新しいentityを追加する
-1. instanceモードに切り替える
-1. spanを選択できること
-
-### line-heightを指定しない時の最低値は41px
-#### 背景
-1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-
-#### -- 手段 --
-1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
-1. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
-1. editor3でspanを複数行に作ると、entityがspanにかぶさらないこと
-1. editor2でspanを作って、行の高さを手動調整すると71pxになること
-1. editor3でspanを作って、行の高さを手動調整すると71pxになること
-
-### grunt distしたら
-
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. `2_annotation.json`を開く
-1. `textae-editor__body__text-box`の`line-height`が41pxであること
-
-## 読み込み失敗メッセージ
-### 背景
-1. 読み込み失敗時のメッセージが素っ気なかった
-1. 4.1.12から優しくなりました
-
-### -- 手段 --
-1. 存在しないファイルを読み込む
-1. 赤いトーストが表示されること
-1. `Could not load the target.`が表示されること
 
 ## ブラウザ対応
 1. Safariで開く

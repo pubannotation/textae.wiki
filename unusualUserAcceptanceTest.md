@@ -1,5 +1,70 @@
 # たまにやるテスト
 
+## 読み込み失敗メッセージ
+### 背景
+1. 読み込み失敗時のメッセージが素っ気なかった
+1. 4.1.12から優しくなりました
+
+### -- 手段 --
+1. 存在しないファイルを読み込む
+1. 赤いトーストが表示されること
+1. `Could not load the target.`が表示されること
+
+## 行の高さのスタイル指定
+### 他のdivに影響を与えない
+#### 背景
+1. `text-editor`に`line-height`を指定すると`text-editor__entity-pane`に継承されます
+1. `text-editor`の`line-height`を48px以上にするとspanを覆います
+1. spanが選択できません
+1. 4.1.13で`text-editor__entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+1. editor2に新しいentityを追加する
+1. instanceモードに切り替える
+1. spanを選択できること
+
+### grunt distしたら
+
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+1. `2_annotation.json`を開く
+1. 新しいentityを追加する
+1. instanceモードに切り替える
+1. spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+#### 背景
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+
+#### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+1. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+1. editor3でspanを複数行に作ると、entityがspanにかぶさらないこと
+1. editor2でspanを作って、行の高さを手動調整すると71pxになること
+1. editor3でspanを作って、行の高さを手動調整すると71pxになること
+
+### grunt distしたら
+
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. `2_annotation.json`を開く
+1. `textae-editor__body__text-box`の`line-height`が41pxであること
+
+## DOMのidからidの`:`または`.`を削除
+### 背景
+1. anntotian.jsonのidからentityのDOMのidを生成している
+1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+1. 4.1.14で対応しました。
+1. DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+1. editモードで実施
+1. 1_annotation.jsonを読みこむ
+1. `null`のentityをクリックできること
+1. `null`のentityのidが`editor1__EE1ab`であること
+1. `null`のentityのtitleが`E1:a:b`であること
+1. `parent`のentityをクリックできること
+1. `parent`のentityのidが`editor1__ET1ab`であること
+1. `parent`のentityのtitleが`T1.a.b`であること
+
 ## Ctrl/Cmdを押して複数選択
 1. 要素を複数選択する
     1. span
@@ -168,26 +233,6 @@
 1. instance-relationモードにする
 1. relationのあるspanを4回サイズ変更する
 1. z4回,y４回を繰り返す
-
-## Setting Dialog
-### Line Heightをpxで指定
-#### 背景
-1. 4.1.12でLine Heightの単位をpxに変えました
-1. 4.1.11までは指定値x16pxを行の高さに設定していました
-
-#### -- 手段 --
-1. Setting Dialogを開く
-1. Line Heightを増やす
-1. 行の高さがpx単位で変更できること
-1. 最大500pxまで選べること
-
-### タイトル
-#### 背景
-1. タイトルを変更しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-1. Setting Dialogのタイトルが`Setting`であること
 
 ## コントロールバー
 ### TextAE
@@ -480,6 +525,16 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. URLが空の時はOKボタンは無効
 1. Localのファイルが選択されていない時はOKボタンは無効
 
+### 非multi trackファイル読み込み
+#### 背景
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+#### -- 手段 --
+1. editモードにする
+1. 通常のjsonを読み込む(1_annotations.json)
+1. トーストが表示されないこと
+1. relationに`undefined`が表示されないこと(idとtypeを表示)
+
 ## ショートカットキー
 ### 動作確認
 #### 背景
@@ -714,7 +769,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 
 ## grunt dev
 ### 背景
-1. ubuntuでだgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
+1. ubuntuでgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
 
 ### -- 手段 --
 1. ubuntuで`grunt dev`できること
