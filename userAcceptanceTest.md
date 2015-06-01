@@ -74,6 +74,42 @@
 1. typeを`http://hoge`に変更する
 1. typeの表示が`http://hoge`になること
 
+## 選択
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
+1. ラベルを選択すると全てのentityが選択される
+
+### モード変更時は選択を解除
+1. instance-modeにする
+1. typeの全てのentityを選択する
+1. ラベルに赤いシャドウがつくこと
+1. term-centricモードにする
+1. ラベルの赤いシャドウが消えること
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+    1. span
+    1. entity
+    1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+1. 各ビューで実施（安定している時は1モードに省略する）
+    1. term-centric
+    1. instance-relation
+    1. relation-edit
+
+### Ctrl/Cmdを押して複数選択して編集
+1. 複数選択した要素を編集できる
+    1. spanのentityをコピー
+    1. spanへの貼付け
+    1. entityのコピー
+    1. entityのtype変更
+    1. entityのmodification追加・削除
+    1. entityの削除
+    1. relationのtype変更
+    1. relationのmodification追加・削除
+    1. relationの削除
+
 ## モード切り替えボタン
 ### 背景
 1. モード切り替えが分かりずらい
@@ -169,42 +205,6 @@
 1. 保存ボタンが有効にならないこと
 1. editモードに変更する
 1. 保存ボタンが有効になること
-
-## 選択
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
-
-### モード変更時は選択を解除
-1. instance-modeにする
-1. typeの全てのentityを選択する
-1. ラベルに赤いシャドウがつくこと
-1. term-centricモードにする
-1. ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-1. 要素を選択する
-    1. span
-    1. entity
-    1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-1. 各ビューで実施（安定している時は1モードに省略する）
-    1. term-centric
-    1. instance-relation
-    1. relation-edit
-
-### Ctrl/Cmdを押して複数選択して編集
-1. 複数選択した要素を編集できる
-    1. spanのentityをコピー
-    1. spanへの貼付け
-    1. entityのコピー
-    1. entityのtype変更
-    1. entityのmodification追加・削除
-    1. entityの削除
-    1. relationのtype変更
-    1. relationのmodification追加・削除
-    1. relationの削除
 
 ## Setting Dialog
 ### Line Heightをpxで指定
