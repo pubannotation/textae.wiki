@@ -3,6 +3,33 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## ショートカットキー
+### 動作確認
+#### 背景
+1. ショートカットキーを見直したので動作確認
+
+#### -- 手段 --
+1. 図が正しくでること
+1. 図の通りに動作すること
+
+### New Entity
+#### 背景
+1. EntityをEntryと間違えて書いた
+
+#### -- 手段 --
+1. ショートカットキー図を表示する
+1. `E`の説明が`New Entity`であること
+
+### switch edit mode
+#### 背景
+1. Switch view mode を Switch edit mode に変えた
+1. 4.1.16でアイコンを変更した
+
+#### -- 手段 --
+1. ショートカットキー図を表示する
+1. `F`と`M`の説明が`Switch edit mode`であること
+1. `F`と`M`のアイコンが`T/R`アイコンであること
+
 ## typeの編集
 ### 編集後も選択状態を保持
 1. term-centricモードにする
@@ -80,10 +107,14 @@
 1. ラベルを選択すると全てのentityが選択される
 
 ### モード変更時は選択を解除
+#### 背景
+1. 4.1.16の開発中にrelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
+
+#### -- 手段 --
 1. instance-modeにする
 1. typeの全てのentityを選択する
 1. ラベルに赤いシャドウがつくこと
-1. term-centricモードにする
+1. relationモードにする
 1. ラベルの赤いシャドウが消えること
 
 ### Bodyクリックで選択解除
@@ -229,6 +260,9 @@
 ## term-centric-view
 ### term-centricになるannotaionの初期表示
 1. relationがなく同一typeのentityを複数もつspanがないannotationを指定して初期表示する（editor2）
+1. distでは
+ 1.  `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+ 1. 2_annotations.jsonを読み込む
 
 ### 動作確認
 1. term-centric-viewに切り替える
@@ -330,24 +364,6 @@
 1. invalid.jsonを読む
 1. invalid_multi.jsonを読む
 1. invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
-## entityを作成すると自動選択
-### 背景
-1. 新規entityのIDをanntotian.jsonのdennotationのidから連番で降っています
-1. TではじまるIDを生成したIDとして扱っていました
-1. anntotian.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
-1. entityを何個作ってもTNaNが振られます
-1. 作成後IDでDOMを選択する際に、最初の一個が選択されます
-1. 4.1.14で対応しました
-1. 生成したIDをT数字のみに制限しました
-
-### -- 手段 --
-1. editモードで実施
-1. spanを作る
-1. entityを追加する
-1. 二つの作ったentityが選択されること
-1. spanを作る
-1. 後に作ったspanのentityだけが選択されること(前に作ったspanのentityが選択されないこと)
 
 ## Rockなannotationを開く
 ### Firefox用

@@ -1,5 +1,23 @@
 # たまにやるテスト
 
+## entityを作成すると自動選択
+### 背景
+1. 新規entityのIDをanntotian.jsonのdennotationのidから連番で降っています
+1. TではじまるIDを生成したIDとして扱っていました
+1. anntotian.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+1. entityを何個作ってもTNaNが振られます
+1. 作成後IDでDOMを選択する際に、最初の一個が選択されます
+1. 4.1.14で対応しました
+1. 生成したIDをT数字のみに制限しました
+
+### -- 手段 --
+1. editモードで実施
+1. spanを作る
+1. entityを追加する
+1. 二つの作ったentityが選択されること
+1. spanを作る
+1. 後に作ったspanのentityだけが選択されること(前に作ったspanのentityが選択されないこと)
+
 ## 読み込み失敗メッセージ
 ### 背景
 1. 読み込み失敗時のメッセージが素っ気なかった
@@ -534,31 +552,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 通常のjsonを読み込む(1_annotations.json)
 1. トーストが表示されないこと
 1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## ショートカットキー
-### 動作確認
-#### 背景
-1. ショートカットキーを見直したので動作確認
-
-#### -- 手段 --
-1. 図が正しくでること
-1. 図の通りに動作すること
-
-### New Entity
-#### 背景
-1. EntityをEntryと間違えて書いた
-
-#### -- 手段 --
-1. ショートカットキー図を表示する
-1. `E`の説明が`New Entity`であること
-
-### switch edit mode
-#### 背景
-1. Switch view mode を Switch edit mode に変えた
-
-#### -- 手段 --
-1. ショートカットキー図を表示する
-1. `F`と`M`の説明が`Switch edit mode`であること
 
 ## 親子span編集
 ### typeを２つ持つspanに親を作る
