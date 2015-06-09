@@ -3,24 +3,122 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## simple-viewモード
+### 動作確認
+1. 編集モードで開く
+1. Simpleボタンをおして、simple-viewモードに切り替える
+1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+1. editor上にintstanceが表示されないこと
+1. editor上にrelationが表示されないこと
+
+## intstanceモード
+### 背景
+1. 4.1.18でtextをrelationより前に表示するようにしました。
+
+### -- 手段 --
+1. 編集モードで開く
+1. Termボタンをおして、intstanceモードに切り替える
+1. textがrelationの手前に表示されること
+
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### アイコンの有無
+#### 背景
+1. 以前は`i`がありました。削除しました
+1. 4.1.12で高さ調整アイコンを追加しました
+1. 4.1.13で`setting`アイコンをギアに変更しました
+1. 4.1.17でアイコンの並び順を変更しました
+
+#### -- 手段 --
+1. 一番右に`i`アイコンが表示されないこと
+1. 左から次の順でアイコンが並ぶこと
+  1. Import
+  1. Upload
+  1. View Mode
+  1. Term Edit Mode
+  1. Relation Edit Mode
+  1. Simple View
+  1. Adjust LineHeight
+1. 一番右にキーボードヘルプアイコンが表示されること
+1. 右から2番目にギアのアイコンが表示されること
+
+### tooltip
+#### 背景
+1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+1. 4.1.12で高さ調整アイコンを追加しました
+1. 4.1.17で`Simple Mode`を`Simple View`に修正しました
+1. 4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+
+#### -- 手段 --
+1. Relation Edit Modeをホバーする
+1. tooltipが`Relation Edit Mode`であること
+1. Simple Viewをホバーする
+1. tooltipが`Simple View`であること
+1. リフレッシュアイコンをホバーする
+1. tooltipが`Adjust LineHeight`であること
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+### 別のannotatianを開いて高さが再計算されること
+#### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+## 行の高さ調整アイコン
+### 背景
+1. 4.1.12で行の高さ調整アイコンを追加しました。
+1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+1. もっとも高いgridを削除する
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+1. もっとも高いgridより高いgridを作る
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+
 ## モード切り替えボタン
 ### 背景
 1. モード切り替えが分かりずらい
 1. 4.1.16でモード切り替え用のボタンを追加しました。
 
 ### Viewボタン
-1. titleが`View Mode`であること
 1. Viewモードで開く
 1. Viewボタンをが押下状態であること
-
-### Termボタン
-1. titleが`Term Edit Mode`であること
-
-### Relationボタン
-1. titleが`Relation Edit Mode`であること
-
-### Simpleボタン
-1. titleが`Simple Mode`であること
 
 ### モード切り替えシナリオ
 1. 編集モードで開く
@@ -40,18 +138,18 @@
 1. Termボタンを押す
 1. instanceモードになること
 1. Simpleボタンを押す
-1. term-centricモードになること
+1. simple-viewモードになること
 1. Viewボタンを押す
-1. view-termモードになること
+1. view-simpleモードになること
 1. Termボタンを押す
 1. instanceモードになること
-1. term-centricモードになること
+1. simple-viewモードになること
 1. Relationボタンを押す
 1. Relationモードになること
 1. Viewボタンを押す
 1. view-intstanceモードになること
 1. Simpleボタンを押す
-1. view-termモードになること
+1. view-simpleモードになること
 
 ### viewモードにすると保存ボタンが無効になる
 1. 編集モードで開く
@@ -60,9 +158,9 @@
 1. viewボタンを押す
 1. 保存ボタンが無効になること
 
-## intstance/term-centric 自動切り替え
+## intstance/simple-view 自動切り替え
 
-### term-centricモードになるannotaionの初期表示
+### simple-viewモードになるannotaionの初期表示
 1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 （devではeditor2、distでは2_annotations.jsonを読み込む）
 1. Termボタンが押下状態であること
@@ -73,14 +171,6 @@
 1. relationのあるannotationを読み込む
 （devではeditor1、distでは1_annotations.jsonを読み込む）
 1. Relationボタンが押下状態であること
-
-## term-centricモード
-### 動作確認
-1. 編集モードで開く
-1. Simpleボタンをおして、term-centricモードに切り替える
-1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にintstanceが表示されないこと
-1. editor上にrelationが表示されないこと
 
 ## view-mode
 ### 背景
@@ -141,7 +231,7 @@
 
 ## typeの編集
 ### 編集後も選択状態を保持
-1. term-centricモードにする
+1. simple-viewモードにする
 1. typeを選択する
 1. typeを編集する
 1. type編集後もラベルに赤いシャドウがつくこと
@@ -234,7 +324,7 @@
 1. Bodyをクリックする
 1. 選択が解除される
 1. 各ビューで実施（安定している時は1モードに省略する）
-    1. term-centric
+    1. simple-view
     1. instance-relation
     1. relation-edit
 
@@ -289,7 +379,7 @@
 
 ### 設定項目
 #### 背景
-1. 4.1.16でinstance/termモードの切り替えチェックボックスを消しました。
+1. 4.1.16でinstance/simple-viewモードの切り替えチェックボックスを消しました。
 
 #### -- 手段 --
 1. Setting Dialogを開く

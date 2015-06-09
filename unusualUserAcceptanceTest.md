@@ -48,19 +48,6 @@
 1. invalid_multi.jsonを読む
 1. invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
 
-## 行の高さ調整アイコン
-### 背景
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-1. もっとも高いgridを削除する
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
-1. もっとも高いgridより高いgridを作る
-1. リフレッシュアイコンをクリックする
-1. 高さが調整されること
-
 ## entityを作成すると自動選択
 ### 背景
 1. 新規entityのIDをanntotian.jsonのdennotationのidから連番で降っています
@@ -151,45 +138,6 @@
     1. relation
 1. spanとentityは同時に選択できる
 1. entityとrelationは同時に選択できる(entity -> relationの順のみ)
-
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### -- 手段 --
-#### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-#### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-#### 背景
-1. リサイズすると行数が変わるので、高さを再計算します。
-1. 4.1.11で対応しました。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. リサイズする
-1. 下側の隙間が狭いこと
-
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
 
 ## modificationのあるオブジェクトを削除
 ### 背景
@@ -313,40 +261,14 @@
 1. relationのあるspanを4回サイズ変更する
 1. z4回,y４回を繰り返す
 
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### アイコンの有無
-#### 背景
-1. 以前は`i`がありました。削除しました
-1. 4.1.12で高さ調整アイコンを追加しました
-1. 4.1.13で`setting`アイコンをギアに変更しました
-
-#### -- 手段 --
-1. 一番右に`i`アイコンが表示されないこと
-1. 一番右にリフレッシュっぽいアイコンが表示されること
-1. 右から３番目にギアのアイコンが表示されること
-
-### tool tip
-#### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正した
-1. 4.1.12で高さ調整アイコンを追加しました
-
-#### -- 手段 --
-1. Relation Edit Modeをホバーする
-1. tooltipが`Relation Edit Mode`であること
-1. リフレッシュアイコンをホバーする
-1. tooltipが`Auto Adjust LineHeight`であること
-
 ## メッセージをtoastrで表示
-### term-centricモードでのentity追加
+### simple-viewモードでのentity追加
 #### 背景
-1. term-centricモードではentityを追加しても反応がありません
+1. simple-viewモードではentityを追加しても反応がありません
 1. 4.1.8で追加時にトースト表示することにしました
 
 #### -- 手段 --
-1. term-centricモードにする
+1. simple-viewモードにする
 1. 既存のspanを選択する
 1. `E`キーを連打する
 1. トーストメッセージが表示されること
@@ -474,7 +396,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ### TypeGapのデフォルト値
 1. Settingダイアログを開く
 1. Instance-Relationモードが2
-1. Term-Centricモードが0
 
 ### TypeGapを変更したらLineHeightを自動計算する
 1. TypeGapを変更したらLineHeightを自動計算する
@@ -490,7 +411,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 #### -- 手段 --
 1. instance-relationモードにする
 1. TypeGapを3にする
-1. term-centricモードにする
+1. simple-viewモードにする
 1. TypeGapが0になること
 1. relation-editモードにする
 1. TypeGapが3になること
@@ -712,7 +633,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 初回読み込み
 1. annotaitonデータ読込み時
 1. リサイズ時
-1. term-centricモードとその他のモード切り替え時
+1. simple-viewモードとその他のモード切り替え時
 
 ## Relationの編集
 ### 作る、変える、消す
@@ -1039,7 +960,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. configを指定せずにひらく
 
 ## パレット
-1. term-centric/instance-relation modeではentityのtypeが表示される
+1. simple-view/instance-relation modeではentityのtypeが表示される
 1. relaiton-edit modeではrelationのtypeが表示される
 
 ## コピー&ペースト
