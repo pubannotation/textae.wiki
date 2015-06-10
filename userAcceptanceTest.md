@@ -17,14 +17,14 @@
 
 ### -- 手段 --
 1. 編集モードで開く
-1. Termボタンをおして、intstanceモードに切り替える
-1. textがrelationの手前に表示されること
+1. Termボタンをおして(Simpleボタンは押し下げない)、intstanceモードに切り替える
+1. textがrelationとrelationのラベルの手前に表示されること
 
 ## コントロールバー
 ### TextAE
 1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
 
-### アイコンの有無
+### アイコンの並び順
 #### 背景
 1. 以前は`i`がありました。削除しました
 1. 4.1.12で高さ調整アイコンを追加しました
@@ -44,7 +44,7 @@
 1. 一番右にキーボードヘルプアイコンが表示されること
 1. 右から2番目にギアのアイコンが表示されること
 
-### tooltip
+### アイコンのtooltip
 #### 背景
 1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
 1. 4.1.12で高さ調整アイコンを追加しました
@@ -142,7 +142,6 @@
 1. Viewボタンを押す
 1. view-simpleモードになること
 1. Termボタンを押す
-1. instanceモードになること
 1. simple-viewモードになること
 1. Relationボタンを押す
 1. Relationモードになること
@@ -170,7 +169,8 @@
 1. 編集モードで開く
 1. relationのあるannotationを読み込む
 （devではeditor1、distでは1_annotations.jsonを読み込む）
-1. Relationボタンが押下状態であること
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態でないこと
 
 ## view-mode
 ### 背景
@@ -191,6 +191,7 @@
 1. Typeラベルがリンクになる
 1. saveできる（`u`キーを押したときのみ）
 1. loadできる
+1. モードを変更できる
 1. TypeGapを変更できる
 1. LineHeightを変更できる
 1. entityをホバーするとrelationも強調される
@@ -201,33 +202,6 @@
 1. 保存ボタンが有効にならないこと
 1. instanceモードに変更する
 1. 保存ボタンが有効になること
-
-## ショートカットキー
-### 動作確認
-#### 背景
-1. ショートカットキーを見直したので動作確認
-
-#### -- 手段 --
-1. 図が正しくでること
-1. 図の通りに動作すること
-
-### New Entity
-#### 背景
-1. EntityをEntryと間違えて書いた
-
-#### -- 手段 --
-1. ショートカットキー図を表示する
-1. `E`の説明が`New Entity`であること
-
-### switch edit mode
-#### 背景
-1. Switch view mode を Switch edit mode に変えた
-1. 4.1.16でアイコンを変更した
-
-#### -- 手段 --
-1. ショートカットキー図を表示する
-1. `F`と`M`の説明が`Switch edit mode`であること
-1. `F`と`M`のアイコンが`T/R`アイコンであること
 
 ## typeの編集
 ### 編集後も選択状態を保持
@@ -417,7 +391,7 @@
 1. editモードの場合は次のアイコンも有効になる
     1. replicate-auto
     1. boundary-detection
-    1. Auto Adjust LineHeight
+    1. Adjust LineHeight
 
 ## line-height変更
 ### 背景
