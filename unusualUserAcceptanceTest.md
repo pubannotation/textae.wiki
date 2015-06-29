@@ -533,35 +533,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 最後の単語（ピリオドなどがあれば含む）をspanにする
 1. 全て戻す
 
-## 読み込み
-### ファイル読み込み時のGridを再配置
-#### 背景
-
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-1. 前：typeGapを-1以外に設定した時
-1. 今：anntationDataが`all.change`イベントを出した時
-
-#### -- 手段 --
-1. 読込みダイアログを表示
-1. URLからannotationを読み込む
-1. Gridが正しい位置に表示されること
-1. ローカルファイルからannotationを読み込む
-1. Gridが正しい位置に表示されること
-
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
-
-### 非multi trackファイル読み込み
-#### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-#### -- 手段 --
-1. editモードにする
-1. 通常のjsonを読み込む(1_annotations.json)
-1. トーストが表示されないこと
-1. relationに`undefined`が表示されないこと(idとtypeを表示)
-
 ## 親子span編集
 ### typeを２つ持つspanに親を作る
 #### 背景

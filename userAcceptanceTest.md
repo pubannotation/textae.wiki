@@ -3,6 +3,72 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Rockなannotationを開く
+### 一般的な
+1. Basic認証（Jin-Dong Kim:passpass）
+http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json
+1. idにコロンを含む
+http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json
+1. 行がたくさん(不正データあり)
+http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
+1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
+1. Multi tracks（よく行がズレる）
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
+
+### Firefox用
+#### 背景
+1. Firefoxでは大量のspanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+1. 代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Gridの位置がずれないこと
+
+## 読み込み
+### ファイル読み込み時の認証情報入力
+#### 背景
+1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
+
+#### -- 手段 --
+1. http://127.0.0.1:8000/src/private.json を読み込む
+1. 認証ダイアログが開くこと
+1. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
+1. annotations.jsonを読み込めること
+1. 一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
+
+### ファイル読み込み時のGridを再配置
+#### 背景
+
+ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
+1. 前：typeGapを-1以外に設定した時
+1. 今：anntationDataが`all.change`イベントを出した時
+
+#### -- 手段 --
+1. 読込みダイアログを表示
+1. URLからannotationを読み込む
+1. Gridが正しい位置に表示されること
+1. ローカルファイルからannotationを読み込む
+1. Gridが正しい位置に表示されること
+
+### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
+### 非multi trackファイル読み込み
+#### 背景
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+#### -- 手段 --
+1. editモードにする
+1. 通常のjsonを読み込む(1_annotations.json)
+1. トーストが表示されないこと
+1. relationに`undefined`が表示されないこと(idとtypeを表示)
+
 ## simple-viewモード
 ### 動作確認
 1. 編集モードで開く
@@ -403,30 +469,6 @@
 1. line-heightを変更する
 1. 高さが再計算されること
 1. 下側の隙間が狭いこと
-
-## Rockなannotationを開く
-### Firefox用
-#### 背景
-1. Firefoxでは大量のspanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-1. 代わりにgetBoundingClientRect()を使います
-
-#### -- 手段 --
-1. Multi tracks
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Gridの位置がずれないこと
-
-### 一般的な
-1. idにコロンを含む
-http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json
-1. 行がたくさん(不正データあり)
-http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
-1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
-1. Multi tracks（よく行がズレる）
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
 
 ## ブラウザ対応
 1. Safariで開く
