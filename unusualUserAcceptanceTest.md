@@ -1,5 +1,46 @@
 # たまにやるテスト
 
+## 別のannotatianを開いて高さが再計算されること
+### 背景
+1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+### -- 手段 --
+1. 1_annotation.jsonを開く
+1. multi_tracks.jsonを開く
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+## 特殊なtype文字列
+### ドメインな文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
+
+#### -- 手段 --
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`http://hoge`に変更する
+1. typeの表示が`http://hoge`になること
+
+## Setting Dialog
+### タイトル
+#### 背景
+1. タイトルを変更しました。
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Setting Dialogのタイトルが`Setting`であること
+
 ## 選択
 ### 連動
 1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される

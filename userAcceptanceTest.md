@@ -3,6 +3,14 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 上下キーでspanとentityの選択を切り替える
+1. spanを選択する
+1. `上キー`を押す
+1. spanの一番先頭のentityが選択されること
+1. entityを選択する
+1. `下キー`を押す
+1. entityのspanが選択されること
+
 ## 左右キーで選択entityを変更するときblock spanを飛ばす
 1. block spanの右隣のspanのentityを選択する
 1. `左キー`を押す
@@ -264,16 +272,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. リサイズする
 1. 下側の隙間が狭いこと
 
-### 別のannotatianを開いて高さが再計算されること
-#### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. multi_tracks.jsonを開く
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
 ## 行の高さ調整アイコン
 ### 背景
 1. 4.1.12で行の高さ調整アイコンを追加しました。
@@ -429,37 +427,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. typeを編集する
 1. relationの元の文字列が表示されること
 
-### ドメインな文字列
-#### 背景
-1. typeにurlを指定した場合は短縮してラベルに表示します
-1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-1. ラベルが空だと正しくレンダリングできません
-1. 4.1.8で対応しました
-
-#### -- 手段 --
-1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
-1. typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-1. 既存のentityを選択する
-1. typeを`http://hoge`に変更する
-1. typeの表示が`http://hoge`になること
-
 ## Setting Dialog
-### Line Heightをpxで指定
-### タイトル
-#### 背景
-1. タイトルを変更しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-1. Setting Dialogのタイトルが`Setting`であること
-
 ### 設定項目
 #### 背景
 1. 4.1.16でinstance/simple-viewモードの切り替えチェックボックスを消しました。
@@ -469,6 +437,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. Type Gapがあること
 1. Line Heightがあること
 
+### Line Heightをpxで指定
 #### 背景
 1. 4.1.12でLine Heightの単位をpxに変えました
 1. 4.1.11までは指定値x16pxを行の高さに設定していました
