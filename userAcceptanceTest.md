@@ -3,13 +3,21 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 上下キーでspanとentityの選択を切り替える
+## 上キーでspanとentityの選択を切り替える
 1. spanを選択する
 1. `上キー`を押す
-1. spanの一番先頭のentityが選択されること
-1. entityを選択する
+1. spanの一番先頭のtypeのすべてのentityが選択されること
+1. 複数entityがあるtypeのすべてのentityを選択する
+1. `上キー`を押す
+1. typeの一番先頭のentityが選択されること
+
+## 上下キーでspanとentityの選択を切り替える
+1. 複数entityがあるtypeの一つのentityを選択する
 1. `下キー`を押す
-1. entityのspanが選択されること
+1. typeのすべてのentityが選択されること
+1. 複数entityがあるtypeのすべてのentityを選択する
+1. `下キー`を押す
+1. typeのspanが選択されること
 
 ## 左右キーで選択entityを変更するときblock spanを飛ばす
 1. block spanの右隣のspanのentityを選択する
@@ -106,7 +114,7 @@
 ### -- 手段 --
 1. spanに複数のentityを作る
 1. spanを選択解除する
-1. 全てのentityを選択し、削除
+1. すべてのentityを選択し、削除
 1. spanが削除されること
 
 ## spanを作成して戻す
