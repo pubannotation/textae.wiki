@@ -11,7 +11,7 @@
 1. `上キー`を押す
 1. typeの一番先頭のentityが選択されること
 
-## 上下キーでspanとentityの選択を切り替える
+## 下キーでspanとentityの選択を切り替える
 1. 複数entityがあるtypeの一つのentityを選択する
 1. `下キー`を押す
 1. typeのすべてのentityが選択されること
