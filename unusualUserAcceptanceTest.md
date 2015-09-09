@@ -1,5 +1,172 @@
 # たまにやるテスト
 
+## Setting Dialog
+### 設定項目
+#### 背景
+1. 4.1.16でinstance/simple-viewモードの切り替えチェックボックスを消しました。
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Type Gapがあること
+1. Line Heightがあること
+
+### Line Heightをpxで指定
+#### 背景
+1. 4.1.12でLine Heightの単位をpxに変えました
+1. 4.1.11までは指定値x16pxを行の高さに設定していました
+
+#### -- 手段 --
+1. Setting Dialogを開く
+1. Line Heightを増やす
+1. 行の高さがpx単位で変更できること
+1. 最大500pxまで選べること
+
+## view-mode
+### 背景
+1. 4.1.6開発中にurlにmodeパラメーターをつけるとviewモードにならなくなりました。
+
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
+1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
+
+### 振る舞い
+1. viewモードで開く
+1. Viewボタンが押下状態であること
+1. 要素を選択できない
+    1. span
+    1. type
+    1. entity
+    1. relation
+1. Typeラベルがリンクになる
+1. saveできる（`u`キーを押したときのみ）
+1. loadできる
+1. モードを変更できる
+1. TypeGapを変更できる
+1. LineHeightを変更できる
+1. entityをホバーするとrelationも強調される
+
+### annotationファイルの自動修正時に保存ボタンが有効にならない
+1. viewモードで開く
+1. invalid.jsonを読み込む
+1. 保存ボタンが有効にならないこと
+1. instanceモードに変更する
+1. 保存ボタンが有効になること
+
+## 行の高さ調整アイコン
+### 背景
+1. 4.1.12で行の高さ調整アイコンを追加しました。
+1. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+1. もっとも高いgridを削除する
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+1. もっとも高いgridより高いgridを作る
+1. リフレッシュアイコンをクリックする
+1. 高さが調整されること
+
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+## コントロールバーのアイコンのtooltip
+### 背景
+1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+1. 4.1.12で高さ調整アイコンを追加しました
+1. 4.1.17で`Simple Mode`を`Simple View`に修正しました
+1. 4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+
+### -- 手段 --
+1. Relation Edit Modeをホバーする
+1. tooltipが`Relation Edit Mode`であること
+1. Simple Viewをホバーする
+1. tooltipが`Simple View`であること
+1. リフレッシュアイコンをホバーする
+1. tooltipが`Adjust LineHeight`であること
+
+## 非multi trackファイル読み込み
+### 背景
+1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+### -- 手段 --
+1. editモードにする
+1. 通常のjsonを読み込む(1_annotations.json)
+1. トーストが表示されないこと
+1. relationに`undefined`が表示されないこと(idとtypeを表示)
+
+## ファイル読み込み時のGridを再配置
+### 背景
+
+ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
+1. 前：typeGapを-1以外に設定した時
+1. 今：anntationDataが`all.change`イベントを出した時
+
+### -- 手段 --
+1. 読込みダイアログを表示
+1. URLからannotationを読み込む
+1. Gridが正しい位置に表示されること
+1. ローカルファイルからannotationを読み込む
+1. Gridが正しい位置に表示されること
+
+## ファイル読み込み時の認証情報入力
+### 背景
+1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
+
+### -- 手段 --
+1. http://127.0.0.1:8000/src/private.json を読み込む
+1. 認証ダイアログが開くこと
+1. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
+1. annotations.jsonを読み込めること
+1. 一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
+
+## Firefox用
+### 背景
+1. Firefoxでは大量のspanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+1. 代わりにgetBoundingClientRect()を使います
+
+### -- 手段 --
+1. Multi tracks
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Gridの位置がずれないこと
+
+## spanを削除して左右キー選択を変更
+### 背景
+1. 4.1.20の開発中に判明。span削除時にspanTreeを更新しておらず、
+左右spanが削除後のspanを参照していた。
+
+### -- 手段 --
+1. spanを選択する
+1. `Dキー`を押す
+1. 選択したspanが削除されること
+1. 削除したspanの左隣のspanを選択する
+1. `右キー`を押す
+1. 右隣のspanが選択されること
+
 ## 別のannotatianを開いて高さが再計算されること
 ### 背景
 1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
