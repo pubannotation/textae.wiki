@@ -8,19 +8,29 @@
 1. `上キー`を押す
 1. block spanが選択されたままであること
 
+## spanを選んで上キーを押すと表示順で一番上のtypeを選択
+1. spanを作る
+1. spanにtype1を追加する
+1. spanにtype2を追加する
+1. type1をtype3に変更する
+1. type2, type3の順に並ぶこと
+1. spanを選択する
+1. `上キー`を押す
+1. type2が選択されること
+
 ## 上キーでspanとentityの選択を切り替える
 1. spanを選択する
 1. `上キー`を押す
-1. spanの一番先頭のtypeのすべてのentityが選択されること
-1. 複数entityがあるtypeのすべてのentityを選択する
+1. spanの一番先頭のtypeのlabelが選択されること
+1. 複数entityがあるtypeのlabelを選択する
 1. `上キー`を押す
 1. typeの一番先頭のentityが選択されること
 
 ## 下キーでspanとentityの選択を切り替える
 1. 複数entityがあるtypeの一つのentityを選択する
 1. `下キー`を押す
-1. typeのすべてのentityが選択されること
-1. 複数entityがあるtypeのすべてのentityを選択する
+1. typeのlabelが選択されること
+1. 複数entityがあるtypeのlabelを選択する
 1. `下キー`を押す
 1. typeのspanが選択されること
 
