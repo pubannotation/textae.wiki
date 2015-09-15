@@ -20,6 +20,11 @@
 1. 選択したentityが表示される位置に表示されること
 
 ### Term Edit Mode + Simple Viewのentity
+#### 背景
+1. Simple Viewではentityが非表示のためfocusが当たらない
+1. entityを選んだ時はlabelをfocusを当てて対応した
+
+#### 手段
 1. Term Edit ModeのSimple Viewにする
 1. entityを選択する
 1. `左キー`を何回も押して、表示領域外のentityを選択する
