@@ -4,17 +4,22 @@
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
 ## 左右キーに連動してスクロールすること
+### span
 1. spanを選択する
 1. `左キー`を何回も押して、表示領域外のspanを選択する
 1. 選択したspanが表示される位置に表示されること
 1. `右キー`を何回も押して、表示領域外のspanを選択する
 1. 選択したspanが表示される位置に表示されること
+
+### Term Edit Modeのentity 
 1. Term Edit Modeにする
 1. entityを選択する
 1. `左キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
 1. `右キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
+
+### Term Edit Mode + Simple Viewのentity
 1. Term Edit ModeのSimple Viewにする
 1. entityを選択する
 1. `左キー`を何回も押して、表示領域外のentityを選択する
