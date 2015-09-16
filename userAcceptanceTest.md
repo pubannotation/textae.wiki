@@ -3,6 +3,21 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## block spanで上キーを押しても選択が切り替わらない
+1. block spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+
+## spanを選んで上キーを押すと表示順で一番上のtypeを選択
+1. spanを作る
+1. spanに`Protein`を追加する
+1. spanに`Gene_expression`を追加する
+1. `Protein`を`Regulation`に変更する
+1. labelが`Gene_expression`, `Regulation`の順に並ぶこと
+1. spanを選択する
+1. `上キー`を押す
+1. `Gene_expression`が選択されること
+
 ## 左右キーで端っこより先に選択を変更できない
 ### Term Edit Mode
 1. 先頭のspanを選択する
@@ -54,21 +69,6 @@
 1. 選択したentityが表示される位置に表示されること
 1. `右キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
-
-## block spanで上キーを押しても選択が切り替わらない
-1. block spanを選択する
-1. `上キー`を押す
-1. block spanが選択されたままであること
-
-## spanを選んで上キーを押すと表示順で一番上のtypeを選択
-1. spanを作る
-1. spanにtype1を追加する
-1. spanにtype2を追加する
-1. type1をtype3に変更する
-1. type2, type3の順に並ぶこと
-1. spanを選択する
-1. `上キー`を押す
-1. type2が選択されること
 
 ## 上キーでspanとentityの選択を切り替える
 1. spanを選択する
