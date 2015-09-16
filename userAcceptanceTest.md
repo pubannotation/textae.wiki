@@ -3,6 +3,29 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択中に削除すると右の要素を選択する
+1. spanを選択する
+1. spanを削除する
+1. 右のspanが選択されること
+1. entity labelを選択する
+1. entity labelを削除する
+1. 右のentity labelが選択されること
+1. entityを選択する
+1. entityを削除する
+1. 右のentityが選択されること
+
+## block spanで下キーを押しても選択が切り替わらない
+### 背景
+1. 4.1.20の開発中
+1. selectionModel中ではblock spanのentityも選択する
+1. 選択entityをselectionModelから取得したら、選択できていることになった
+1. 選択entityをDOMから取得することにした
+
+### 手段
+1. block spanを選択する
+1. `下キー`を押す
+1. block spanが選択されたままであること
+
 ## block spanで上キーを押しても選択が切り替わらない
 1. block spanを選択する
 1. `上キー`を押す
