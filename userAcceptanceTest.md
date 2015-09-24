@@ -3,6 +3,52 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+1. 4.1.16でモード切り替え用のボタンを追加しました。
+
+### Viewボタン
+1. Viewモードで開く
+1. Viewボタンをが押下状態であること
+
+### モード切り替えシナリオ
+1. 編集モードで開く
+1. Termボタンを押す
+1. instanceモードになること（既になっている場合は変わらないこと）
+1. Viewボタンを押す
+1. view-intstanceモードになること
+1. Termボタンを押す
+1. instanceモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Simpleボタンが無効になること
+1. Viewボタンを押す
+1. view-intstanceモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. instanceモードになること
+1. Simpleボタンを押す
+1. simple-viewモードになること
+1. Viewボタンを押す
+1. view-simpleモードになること
+1. Termボタンを押す
+1. simple-viewモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Viewボタンを押す
+1. view-intstanceモードになること
+1. Simpleボタンを押す
+1. view-simpleモードになること
+
+### viewモードにすると保存ボタンが無効になる
+1. 編集モードで開く
+1. `invalid.json`を開く
+1. 保存ボタンが有効になること
+1. viewボタンを押す
+1. 保存ボタンが無効になること
+
 ## simple-viewモード
 ### 動作確認
 1. 編集モードで開く
@@ -242,52 +288,6 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
   1. Adjust LineHeight
 1. 一番右にキーボードヘルプアイコンが表示されること
 1. 右から2番目にギアのアイコンが表示されること
-
-## モード切り替えボタン
-### 背景
-1. モード切り替えが分かりずらい
-1. 4.1.16でモード切り替え用のボタンを追加しました。
-
-### Viewボタン
-1. Viewモードで開く
-1. Viewボタンをが押下状態であること
-
-### モード切り替えシナリオ
-1. 編集モードで開く
-1. Termボタンを押す
-1. instanceモードになること（既になっている場合は変わらないこと）
-1. Viewボタンを押す
-1. view-intstanceモードになること
-1. Termボタンを押す
-1. instanceモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Simpleボタンが無効になること
-1. Viewボタンを押す
-1. view-intstanceモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. instanceモードになること
-1. Simpleボタンを押す
-1. simple-viewモードになること
-1. Viewボタンを押す
-1. view-simpleモードになること
-1. Termボタンを押す
-1. simple-viewモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Viewボタンを押す
-1. view-intstanceモードになること
-1. Simpleボタンを押す
-1. view-simpleモードになること
-
-### viewモードにすると保存ボタンが無効になる
-1. 編集モードで開く
-1. `invalid.json`を開く
-1. 保存ボタンが有効になること
-1. viewボタンを押す
-1. 保存ボタンが無効になること
 
 ## intstance/simple-view 自動切り替え
 
