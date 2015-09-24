@@ -3,6 +3,23 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## simple-viewモード
+### 動作確認
+1. 編集モードで開く
+1. Simpleボタンをおして、simple-viewモードに切り替える
+1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+1. editor上にintstanceが表示されないこと
+1. editor上にrelationが表示されないこと
+
+## intstanceモード
+### 背景
+1. 4.1.18でtextをrelationより前に表示するようにしました。
+
+### -- 手段 --
+1. 編集モードで開く
+1. Termボタンをおして(Simpleボタンは押し下げない)、intstanceモードに切り替える
+1. textがrelationとrelationのラベルの手前に表示されること
+
 ## 選択中に削除すると右の要素を選択する
 1. spanを選択する
 1. spanを削除する
@@ -201,23 +218,6 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 ### openボタン制御
 1. URLが空の時はOKボタンは無効
 1. Localのファイルが選択されていない時はOKボタンは無効
-
-## simple-viewモード
-### 動作確認
-1. 編集モードで開く
-1. Simpleボタンをおして、simple-viewモードに切り替える
-1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にintstanceが表示されないこと
-1. editor上にrelationが表示されないこと
-
-## intstanceモード
-### 背景
-1. 4.1.18でtextをrelationより前に表示するようにしました。
-
-### -- 手段 --
-1. 編集モードで開く
-1. Termボタンをおして(Simpleボタンは押し下げない)、intstanceモードに切り替える
-1. textがrelationとrelationのラベルの手前に表示されること
 
 ## コントロールバー
 ### TextAE
