@@ -3,19 +3,34 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## intstance/simple-view 自動切り替え
+
+### simple-viewモードになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態であること
+
+### intstanceモードになるannotationの初期表示
+1. 編集モードで開く
+1. relationのあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態でないこと
+
 ## モード切り替えボタン
 ### 背景
 1. モード切り替えが分かりずらい
-1. 4.1.16でモード切り替え用のボタンを追加しました。
+1. 4.1.16でモード切り替え用のボタンを追加しました
 
 ### Viewボタン
 1. Viewモードで開く
 1. Viewボタンをが押下状態であること
 
 ### モード切り替えシナリオ
-1. 編集モードで開く
+1. instanceモードになるannotationを編集モードで開く（devではeditor1）
 1. Termボタンを押す
-1. instanceモードになること（既になっている場合は変わらないこと）
+1. instanceモードに既になっていて、変わらないこと
 1. Viewボタンを押す
 1. view-intstanceモードになること
 1. Termボタンを押す
@@ -288,21 +303,6 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
   1. Adjust LineHeight
 1. 一番右にキーボードヘルプアイコンが表示されること
 1. 右から2番目にギアのアイコンが表示されること
-
-## intstance/simple-view 自動切り替え
-
-### simple-viewモードになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態であること
-
-### intstanceモードになるannotationの初期表示
-1. 編集モードで開く
-1. relationのあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態でないこと
 
 ## typeの編集
 ### 編集後も選択状態を保持
