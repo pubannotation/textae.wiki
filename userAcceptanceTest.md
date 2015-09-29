@@ -104,15 +104,6 @@
 1. editor上にintstanceが表示されないこと
 1. editor上にrelationが表示されないこと
 
-## intstanceモード
-### 背景
-1. 4.1.18でtextをrelationより前に表示するようにしました。
-
-### -- 手段 --
-1. 編集モードで開く
-1. Termボタンをおして(Simpleボタンは押し下げない)、intstanceモードに切り替える
-1. textがrelationとrelationのラベルの手前に表示されること
-
 ## 選択中に削除すると右の要素を選択する
 1. spanを選択する
 1. spanを削除する
@@ -124,21 +115,22 @@
 1. entityを削除する
 1. 右のentityが選択されること
 
-## block spanで下キーを押しても選択が切り替わらない
-### 背景
+## block spanを選んで上下キー
+### 上キーを押しても選択が切り替わらない
+1. block spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+
+### 下キーを押しても選択が切り替わらない
+#### 背景
 1. 4.1.20の開発中
 1. selectionModel中ではblock spanのentityも選択する
 1. 選択entityをselectionModelから取得したら、選択できていることになった
 1. 選択entityをDOMから取得することにした
 
-### 手段
+#### 手段
 1. block spanを選択する
 1. `下キー`を押す
-1. block spanが選択されたままであること
-
-## block spanで上キーを押しても選択が切り替わらない
-1. block spanを選択する
-1. `上キー`を押す
 1. block spanが選択されたままであること
 
 ## spanを選んで上キーを押すと表示順で一番上のtypeを選択
@@ -166,6 +158,20 @@
 1. `右キー`を押す
 1. 選択するentityが変わらないこと
 
+### Simple Edit Mode
+1. 先頭のspanを選択する
+1. `左キー`を押す
+1. 選択するspanが変わらないこと
+1. 先頭のentity labelを選択する
+1. `左キー`を押す
+1. 選択するentity labelが変わらないこと
+1. 最後のspanを選択する
+1. `右キー`を押す
+1. 選択するspanが変わらないこと
+1. 最後のentity labelを選択する
+1. `右キー`を押す
+1. 選択するentityが変わらないこと
+
 ### Relation Edit Mode
 1. 先頭のentityを選択する
 1. `左キー`を押す
@@ -182,7 +188,7 @@
 1. `右キー`を何回も押して、表示領域外のspanを選択する
 1. 選択したspanが表示される位置に表示されること
 
-### Term Edit Modeのentity 
+### Term Edit Modeのentity
 1. Term Edit Modeにする
 1. entityを選択する
 1. `左キー`を何回も押して、表示領域外のentityを選択する
@@ -190,7 +196,7 @@
 1. `右キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
 
-### Term Edit Mode + Simple Viewのentity
+### Simple Edit Modeのentity
 #### 背景
 1. Simple Viewではentityが非表示のためfocusが当たらない
 1. entityを選んだ時はlabelをfocusを当てて対応した
@@ -219,53 +225,6 @@
 1. `下キー`を押す
 1. typeのspanが選択されること
 
-## 左右キーで選択entityを変更
-### 通常
-1. entityを選択する
-1. `左キー`を押す
-1. 左隣のentityが選択されること
-1. `右キー`を押す
-1. 右隣のentityが選択されること
-
-### 左右キーで選択entityを変更するときblock spanを飛ばす
-1. block spanの右隣のspanのentityを選択する
-1. `左キー`を押す
-1. 左隣のentityが選択されること
-1. block spanの左隣のspanのentityを選択する
-1. `右キー`を押す
-1. 右隣のentityが選択されること
-
-## 左右キーで選択spanを変更
-1. spanを選択する
-1. `左キー`を押す
-1. 左隣のspanが選択されること
-1. `右キー`を押す
-1. 右隣のspanが選択されること
-
-## 複数のspanを選択したら左右キーで選択を変更できない
-1. CtrlかShiftを使って複数のspanを選択する
-1. `左キー`を押す
-1. 選択するspanが変わらないこと
-1. `右キー`を押す
-
-## 複数のentityを選択したら左右キーで選択を変更できない
-1. CtrlかShiftを使って複数のentityを選択する
-1. `左キー`を押す
-1. 選択するentityが変わらないこと
-1. `右キー`を押す
-
-## spanを選択して削除
-### 背景
-1. 4.1.20の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. spanを選択する
-1. `Dキー`を押す
-1. 選択したspanが削除されること
-1. spanを選択する
-1. `Deleteボタン`（ゴミ箱アイコン）を押す
-1. 選択したspanが削除されること
-
 ## entityが無いspanは削除する
 ### 背景
 1. entityを一つずつ消して行く場合は正常に動いていました
@@ -278,18 +237,6 @@
 1. spanを選択解除する
 1. すべてのentityを選択し、削除
 1. spanが削除されること
-
-## spanを作成して戻す
-### 背景
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-1. 削除処理を変更するとrevert処理にまで影響が出ていました
-1. revert処理は個々のcommandの情報だけで作れる
-1. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-1. 4.1.20の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. spanを作る
-1. 戻す
 
 ## Rockなannotationを開く
 ### 一般的な
@@ -306,35 +253,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
 1. Spanがたくさん
 http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
-
-## 読み込み
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-1. Localのファイルが選択されていない時はOKボタンは無効
-
-## コントロールバー
-### TextAE
-1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-### アイコンの並び順
-#### 背景
-1. 以前は`i`がありました。削除しました
-1. 4.1.12で高さ調整アイコンを追加しました
-1. 4.1.13で`setting`アイコンをギアに変更しました
-1. 4.1.17でアイコンの並び順を変更しました
-
-#### -- 手段 --
-1. 一番右に`i`アイコンが表示されないこと
-1. 左から次の順でアイコンが並ぶこと
-  1. Import
-  1. Upload
-  1. View Mode
-  1. Term Edit Mode
-  1. Relation Edit Mode
-  1. Simple View
-  1. Adjust LineHeight
-1. 一番右にキーボードヘルプアイコンが表示されること
-1. 右から2番目にギアのアイコンが表示されること
 
 ## typeの編集
 ### 編集後も選択状態を保持
@@ -392,7 +310,7 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 
 ### -- 手段 --
 1. annotationなしでviewモードでeditorを開く
-1. devでは `open "http://localhost:8000/src/development.html?config=1_config.json&mode=view"`
+1. devでは `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=view"`
 1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
 1. controlバーのアイコンが有効になる
     1. load
@@ -411,9 +329,9 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 
 ## ブラウザ対応
 1. Safariで開く
-`open -a Safari "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
+`open -a Safari "http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json"`
 1. Firefoxで開く
-`open -a Firefox "http://localhost:8000/src/development.html?config=1_config.json&target=1_annotations.json"`
+`open -a Firefox "http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json"`
 1. Google Chromeで開く
 
 ### grunt distしたら

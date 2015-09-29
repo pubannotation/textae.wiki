@@ -1,5 +1,90 @@
 # たまにやるテスト
 
+## コントロールバー
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### アイコンの並び順
+#### 背景
+1. 以前は`i`がありました。削除しました
+1. 4.1.12で高さ調整アイコンを追加しました
+1. 4.1.13で`setting`アイコンをギアに変更しました
+1. 4.1.17でアイコンの並び順を変更しました
+
+#### -- 手段 --
+1. 一番右に`i`アイコンが表示されないこと
+1. 左から次の順でアイコンが並ぶこと
+  1. Import
+  1. Upload
+  1. View Mode
+  1. Term Edit Mode
+  1. Relation Edit Mode
+  1. Simple View
+  1. Adjust LineHeight
+1. 一番右にキーボードヘルプアイコンが表示されること
+1. 右から2番目にギアのアイコンが表示されること
+
+## 読み込み
+### openボタン制御
+1. URLが空の時はOKボタンは無効
+1. Localのファイルが選択されていない時はOKボタンは無効
+
+## spanを作成して戻す
+### 背景
+1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
+1. 削除処理を変更するとrevert処理にまで影響が出ていました
+1. revert処理は個々のcommandの情報だけで作れる
+1. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
+1. 4.1.20の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. spanを作る
+1. 戻す
+
+## spanを選択して削除
+### 背景
+1. 4.1.20の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. spanを選択する
+1. `Dキー`を押す
+1. 選択したspanが削除されること
+1. spanを選択する
+1. `Deleteボタン`（ゴミ箱アイコン）を押す
+1. 選択したspanが削除されること
+
+## 左右キーで選択entityを変更
+### 通常
+1. entityを選択する
+1. `左キー`を押す
+1. 左隣のentityが選択されること
+1. `右キー`を押す
+1. 右隣のentityが選択されること
+
+### 左右キーで選択entityを変更するときblock spanを飛ばす
+1. block spanの右隣のspanのentityを選択する
+1. `左キー`を押す
+1. 左隣のentityが選択されること
+1. block spanの左隣のspanのentityを選択する
+1. `右キー`を押す
+1. 右隣のentityが選択されること
+
+## 左右キーで選択spanを変更
+1. spanを選択する
+1. `左キー`を押す
+1. 左隣のspanが選択されること
+1. `右キー`を押す
+1. 右隣のspanが選択されること
+
+## intstanceモード
+### 背景
+1. 4.1.18でtextをrelationより前に表示するようにしました。
+
+### -- 手段 --
+1. 編集モードで開く
+1. Termボタンをおして(Simpleボタンは押し下げない)、intstanceモードに切り替える
+1. textがrelationとrelationのラベルの手前に表示されること
+
 ## Setting Dialog
 ### 設定項目
 #### 背景
@@ -138,7 +223,7 @@
 1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
 
 ### -- 手段 --
-1. http://127.0.0.1:8000/src/private.json を読み込む
+1. http://127.0.0.1:8000/dev/private.json を読み込む
 1. 認証ダイアログが開くこと
 1. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
 1. annotations.jsonを読み込めること
@@ -629,7 +714,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. prefixが_http以外はprefixと一致した部分が置きかわります。
 
 ### -- 手段 --
-1. ビューモードでprefix.jsonを開く `open http://localhost:8000/src/development.html?config=1_config.json&target=prefix.json&mode=view`
+1. ビューモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
 1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
 1. 第二のspanのtypeがgoogleへのリンクになっていること
 1. 第三のspanのtypeがabc.comへのリンクになっていること
