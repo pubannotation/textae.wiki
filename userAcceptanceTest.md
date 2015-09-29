@@ -4,20 +4,37 @@
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
 ## relaitonモードからintstance/simpleへの自動切り替え
+### Simpleになる場合
 1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 （devではeditor2、distでは2_annotations.jsonを読み込む）
 1. Relationボタンを押す
 1. relationモードになること
 1. Termボタンを押す
 1. simpleモードになること
-1. Relationボタンを押す
+1. Fキーを押す
 1. relationモードになること
 1. Fキーを押す
 1. simpleモードになること
-1. Relationボタンを押す
+1. Mキーを押す
 1. relationモードになること
 1. Mキーを押す
 1. simpleモードになること
+
+### Simpleにならない場合
+1. relationがあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. Relationボタンを押す
+1. relationモードになること
+1. Termボタンを押す
+1. Termモードになること
+1. Fキーを押す
+1. relationモードになること
+1. Fキーを押す
+1. Termモードになること
+1. Mキーを押す
+1. relationモードになること
+1. Mキーを押す
+1. Termモードになること
 
 ## intstance/simple 自動切り替え
 ### simple-viewモードになるannotaionの初期表示
