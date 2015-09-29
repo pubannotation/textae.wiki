@@ -77,11 +77,11 @@
 1. Termボタンを押す
 1. instanceモードになること
 1. Simpleボタンを押す
-1. simpleモードになること
+1. Simpleモードになること
 1. Viewボタンを押す
 1. view-simpleモードになること
 1. Termボタンを押す
-1. simple-viewモードになること
+1. Simpleモードになること
 1. Relationボタンを押す
 1. Relationモードになること
 1. Viewボタンを押す
