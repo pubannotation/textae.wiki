@@ -1,5 +1,51 @@
 # たまにやるテスト
 
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+1. 4.1.16でモード切り替え用のボタンを追加しました
+
+### Viewボタン
+1. Viewモードで開く
+1. Viewボタンをが押下状態であること
+
+### モード切り替えシナリオ
+1. Termモードになるannotationを編集モードで開く（devではeditor1）
+1. Termボタンを押す
+1. Termモードに既になっていて、変わらないこと
+1. Viewボタンを押す
+1. Readonly-Termモードになること
+1. Termボタンを押す
+1. Termモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Simpleボタンが無効になること
+1. Viewボタンを押す
+1. Readonly-Termモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Termモードになること
+1. Simpleボタンを押す
+1. Simpleモードになること
+1. Viewボタンを押す
+1. Readonly-Simpleモードになること
+1. Termボタンを押す
+1. Simpleモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Viewボタンを押す
+1. Readonly-Termモードになること
+1. Simpleボタンを押す
+1. View-Simpleモードになること
+
+### Viewモードにすると保存ボタンが無効になる
+1. 編集モードで開く
+1. `invalid.json`を開く
+1. 保存ボタンが有効になること
+1. viewボタンを押す
+1. 保存ボタンが無効になること
+
 ## コントロールバー
 ### TextAE
 1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
@@ -76,19 +122,19 @@
 1. `右キー`を押す
 1. 右隣のspanが選択されること
 
-## intstanceモード
+## Termモード
 ### 背景
 1. 4.1.18でtextをrelationより前に表示するようにしました。
 
 ### -- 手段 --
 1. 編集モードで開く
-1. Termボタンをおして(Simpleボタンは押し下げない)、intstanceモードに切り替える
+1. Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
 1. textがrelationとrelationのラベルの手前に表示されること
 
 ## Setting Dialog
 ### 設定項目
 #### 背景
-1. 4.1.16でinstance/simple-viewモードの切り替えチェックボックスを消しました。
+1. 4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
 
 #### -- 手段 --
 1. Setting Dialogを開く
@@ -106,16 +152,16 @@
 1. 行の高さがpx単位で変更できること
 1. 最大500pxまで選べること
 
-## view-mode
+## Viewモード
 ### 背景
-1. 4.1.6開発中にurlにmodeパラメーターをつけるとviewモードにならなくなりました。
+1. 4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました。
 
 ### 設定方法
 1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
 1. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
 
 ### 振る舞い
-1. viewモードで開く
+1. Viewモードで開く
 1. Viewボタンが押下状態であること
 1. 要素を選択できない
     1. span
@@ -131,10 +177,10 @@
 1. entityをホバーするとrelationも強調される
 
 ### annotationファイルの自動修正時に保存ボタンが有効にならない
-1. viewモードで開く
+1. Viewモードで開く
 1. invalid.jsonを読み込む
 1. 保存ボタンが有効にならないこと
-1. instanceモードに変更する
+1. Termモードに変更する
 1. 保存ボタンが有効になること
 
 ## 行の高さ調整アイコン
@@ -199,7 +245,7 @@
 1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
 
 ### -- 手段 --
-1. editモードにする
+1. Editモードにする
 1. 通常のjsonを読み込む(1_annotations.json)
 1. トーストが表示されないこと
 1. relationに`undefined`が表示されないこと(idとtypeを表示)
@@ -300,13 +346,13 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 
 ### モード変更時は選択を解除
 #### 背景
-1. 4.1.16の開発中にrelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
+1. 4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
 
 #### -- 手段 --
-1. instance-modeにする
+1. Termモードにする
 1. typeの全てのentityを選択する
 1. ラベルに赤いシャドウがつくこと
-1. relationモードにする
+1. Relationモードにする
 1. ラベルの赤いシャドウが消えること
 
 ### Bodyクリックで選択解除
@@ -334,18 +380,18 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
     1. relationの削除
 
 ## multi tracks
-### viewモード
+### Viewモード
 #### 背景
-1. 4.1.13からviewモードでは、トーストを表示しません。
-1. 4.1.13からviewモードでは、保存ボタンを有効にしません。
+1. 4.1.13からViewモードでは、トーストを表示しません。
+1. 4.1.13からViewモードでは、保存ボタンを有効にしません。
 
 #### -- 手段 --
-1. viewモードにする
+1. Viewモードにする
 1. `multi_tracks.json`を開く
 1. 読み込んだ時にトーストが表示されないこと
 1. 保存ボタンが無効なこと
 
-### editモード
+### Editモード
 #### 背景
 
 1. multi tracksでもjson上のannotation.textの位置は変わりません。
@@ -353,7 +399,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. 4.1.10でalertからトーストに表示方法を変更しました
 
 #### -- 手段 --
-1. editモードにする
+1. Editモードにする
 1. multi_tracks.jsonが読み込めること
 1. 読み込んだ時にトーストが表示されること
 1. 文面は`track annotations have been merged to root annotations.`
@@ -388,9 +434,9 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. ショートカットキー図を表示する
 1. `E`の説明が`New Entity`であること
 
-### switch edit mode
+### Switch edit mode
 #### 背景
-1. Switch view mode を Switch edit mode に変えた
+1. `Switch view mode` を `Switch edit mode` に変えた
 1. 4.1.16でアイコンを変更した
 
 #### -- 手段 --
@@ -414,12 +460,12 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. ダイアログのタイトルが`The following erroneous annotations ignored`であること
 1. `Spans with boundary-cross.`に`T5`が表示されること
 
-### editモード
+### Editモード
 #### 背景
-1. 4.1.13からeditモードでのみ保存ボタンを有効にします
+1. 4.1.13からEditモードでのみ保存ボタンを有効にします
 
 #### ｰｰ 手段 --
-1. editモードにする
+1. Editモードにする
 1. invalid.jsonを読みこむ
 1. 保存ボタンが有効になること
 1. 編集して戻す
@@ -427,12 +473,12 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. 保存する
 1. 保存ボタンが無効になること
 
-### viewモード
+### Viewモード
 #### 背景
-1. 4.1.13からviewモードでは保存ボタンを無効のままにします
+1. 4.1.13からViewモードでは保存ボタンを無効のままにします
 
 #### ｰｰ 手段 --
-1. viewモードにする
+1. Viewモードにする
 1. invalid.jsonを読みこむ
 1. 保存ボタンが無効であること
 
@@ -457,7 +503,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. 生成したIDをT数字のみに制限しました
 
 ### -- 手段 --
-1. editモードで実施
+1. Editモードで実施
 1. spanを作る
 1. entityを追加する
 1. 二つの作ったentityが選択されること
@@ -484,7 +530,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 
 #### -- 手段 --
 1. editor2に新しいentityを追加する
-1. instanceモードに切り替える
+1. Termモードに切り替える
 1. spanを選択できること
 
 ### grunt distしたら
@@ -492,7 +538,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
 1. `2_annotation.json`を開く
 1. 新しいentityを追加する
-1. instanceモードに切り替える
+1. Termモードに切り替える
 1. spanを選択できること
 
 ### line-heightを指定しない時の最低値は41px
@@ -520,7 +566,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. DOMのidからidの`:`または`.`を削除します。
 
 ### -- 手段 --
-1. editモードで実施
+1. Editモードで実施
 1. 1_annotation.jsonを読みこむ
 1. `null`のentityをクリックできること
 1. `null`のentityのidが`editor1__EE1ab`であること
@@ -568,7 +614,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. リサイズするとgridが移動すること
 
 ### Relationを選択してリサイズする
-1. relation-editモードにする
+1. Relationモードにする
 1. Relationを選択
 1. リサイズして選択したRelationを移動する
 1. 矢印が小さくならないこと
@@ -580,7 +626,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
 
 #### -- 手段 --
-1. instance-relationモードにする
+1. Relationモードにする
 1. spanを作成する
 1. defaultのtypeのentityができること
 1. entityのidが`T`で始まること
@@ -631,18 +677,18 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. Undo/Redo時は一連の処理が終わるまでrelationのレンダリングをスキップしています
 
 #### -- 手段 --
-1. instance-relationモードにする
+1. Relationモードにする
 1. relationのあるspanを4回サイズ変更する
 1. z4回,y４回を繰り返す
 
 ## メッセージをtoastrで表示
-### simple-viewモードでのentity追加
+### Simpleモードでのentity追加
 #### 背景
-1. simple-viewモードではentityを追加しても反応がありません
+1. Simpleモードではentityを追加しても反応がありません
 1. 4.1.8で追加時にトースト表示することにしました
 
 #### -- 手段 --
-1. simple-viewモードにする
+1. Simpleモードにする
 1. 既存のspanを選択する
 1. `E`キーを連打する
 1. トーストメッセージが表示されること
@@ -665,7 +711,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ## Block span
 
 ### 作る
-1. instance-relationモードにする
+1. Relationモードにする
 1. 通常のspanを作る
 1. typeをSentenceに変える
 1. Block spanに変わる
@@ -769,7 +815,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ## TypeGap
 ### TypeGapのデフォルト値
 1. Settingダイアログを開く
-1. Instance-Relationモードが2
+1. Relationモードが2
 
 ### TypeGapを変更したらLineHeightを自動計算する
 1. TypeGapを変更したらLineHeightを自動計算する
@@ -783,11 +829,11 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 4.1.8で修正
 
 #### -- 手段 --
-1. instance-relationモードにする
+1. Relationモードにする
 1. TypeGapを3にする
-1. simple-viewモードにする
+1. Simpleモードにする
 1. TypeGapが0になること
-1. relation-editモードにする
+1. Relationモードにする
 1. TypeGapが3になること
 
 ## レプリケーション機能
@@ -964,7 +1010,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. relationのラベルをクリックするとrelationが選択される
 1. relationのラベルをホバーするとrelationがホバーされる
 
-## relation-editモード
+## Relationモード
 ### 背景色
 1. 背景が薄ピンク色になること
 
@@ -978,12 +1024,12 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 初回読み込み
 1. annotaitonデータ読込み時
 1. リサイズ時
-1. simple-viewモードとその他のモード切り替え時
+1. Simpleモードとその他のモード切り替え時
 
 ## Relationの編集
 ### 作る、変える、消す
 1. spanを２つ作る
-1. relation-editモードにする
+1. Relationモードにする
 1. relationを作る
 1. 作ったrelationが選択される
 1. relationのpredicateを変更する
@@ -1182,14 +1228,14 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 
 ## Relationの選択状態
 ### メイン
-1. Relation-Editモードに変更
+1. Relationモードに変更
 1. Relationをホーバーしながら選択
 1. 選択を解除
 1. 大きい矢印が残らないこと
 
-### Relationを選択してInstanceモードに切り替える
+### Relationを選択してTermモードに切り替える
 1. Relationを選択
-1. Instanceモードに切り替える
+1. Termモードに切り替える
 1. Relationモードに切り替える
 1. 同じRelationを選択できること
 
@@ -1197,14 +1243,14 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. entityを選択すると
   1. modificationが太字になる
   1. entity自信は真ん中が黄色になる
-1. instanceモードでentityを選択するとcontrolバーのアイコンが有効になる
+1. Termモードでentityを選択するとcontrolバーのアイコンが有効になる
   1. label変更
   1. label入力
   1. negation
   1. speculation
   1. delete
   1. copy
-1. relationモードでrelationを選択すると
+1. Relationモードでrelationを選択すると
   1. modificationが太字になる
   1. relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
   1. relationを選択したときに、speculationが隠れないこと
@@ -1238,8 +1284,8 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. negation/speculationボタンを押下状態を解除するとx/?が外れる
 
 ### revert
-1. relation-editモードでentityのmodification編集を戻す
-1. instance-relationモードでrelationのmodification編集を戻す
+1. Relationモードでentityのmodification編集を戻す
+1. Relationモードでrelationのmodification編集を戻す
 
 ## ダイアログ
 1. keyboard help ダイアログがjQueryダイアログで表示されること
@@ -1305,8 +1351,8 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. configを指定せずにひらく
 
 ## パレット
-1. simple-view/instance-relation modeではentityのtypeが表示される
-1. relaiton-edit modeではrelationのtypeが表示される
+1. Termモード、Simpleモードではentityのtypeが表示される
+1. Relaitonモードではrelationのtypeが表示される
 
 ## コピー&ペースト
 1. 選択してコピーする

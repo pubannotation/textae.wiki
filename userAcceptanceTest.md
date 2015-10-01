@@ -3,103 +3,65 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## relaitonモードからintstance/simpleへの自動切り替え
-### Simpleになる場合
+## `F`と`M`キーでの切り替え
+### Fキー
 1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 （devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Relationボタンを押す
-1. relationモードになること
-1. Termボタンを押す
-1. simpleモードになること
 1. Fキーを押す
-1. relationモードになること
+1. Simpleモードのままであること
+1. Simpleボタンを押す
+1. Termモードになること
 1. Fキーを押す
 1. simpleモードになること
+
+### Mキー
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
 1. Mキーを押す
-1. relationモードになること
+1. Simpleモードのままであること
+1. Simpleボタンを押す
+1. Termモードになること
+1. Mキーを押す
+1. Relationモードになること
 1. Mキーを押す
 1. simpleモードになること
 
-### Simpleにならない場合
+## RelaitonモードからTerm/Simpleへの自動切り替え
+### Termモードになる場合
 1. relationがあるannotationを読み込む
 （devではeditor1、distでは1_annotations.jsonを読み込む）
 1. Relationボタンを押す
-1. relationモードになること
+1. Relationモードになること
 1. Termボタンを押す
 1. Termモードになること
-1. Fキーを押す
-1. relationモードになること
-1. Fキーを押す
-1. Termモードになること
-1. Mキーを押す
-1. relationモードになること
-1. Mキーを押す
-1. Termモードになること
 
-## intstance/simple 自動切り替え
-### simple-viewモードになるannotaionの初期表示
+### Simpleモードになる場合
 1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 （devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態であること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Simpleモードになること
 
-### intstanceモードになるannotationの初期表示
+
+## Term/Simple 自動切り替え
+### Termモードになるannotationの初期表示
 1. 編集モードで開く
 1. relationのあるannotationを読み込む
 （devではeditor1、distでは1_annotations.jsonを読み込む）
 1. Termボタンが押下状態であること
 1. Simpleボタンが押下状態でないこと
 
-## モード切り替えボタン
-### 背景
-1. モード切り替えが分かりずらい
-1. 4.1.16でモード切り替え用のボタンを追加しました
+### Simpleモードになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態であること
 
-### Viewボタン
-1. Viewモードで開く
-1. Viewボタンをが押下状態であること
-
-### モード切り替えシナリオ
-1. instanceモードになるannotationを編集モードで開く（devではeditor1）
-1. Termボタンを押す
-1. instanceモードに既になっていて、変わらないこと
-1. Viewボタンを押す
-1. view-intstanceモードになること
-1. Termボタンを押す
-1. instanceモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Simpleボタンが無効になること
-1. Viewボタンを押す
-1. view-intstanceモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. instanceモードになること
-1. Simpleボタンを押す
-1. Simpleモードになること
-1. Viewボタンを押す
-1. view-simpleモードになること
-1. Termボタンを押す
-1. Simpleモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Viewボタンを押す
-1. view-intstanceモードになること
-1. Simpleボタンを押す
-1. view-simpleモードになること
-
-### viewモードにすると保存ボタンが無効になる
-1. 編集モードで開く
-1. `invalid.json`を開く
-1. 保存ボタンが有効になること
-1. viewボタンを押す
-1. 保存ボタンが無効になること
-
-## simple-viewモード
+## Simpleモード
 ### 動作確認
 1. 編集モードで開く
-1. Simpleボタンをおして、simple-viewモードに切り替える
+1. Simpleボタンをおして、Simpleモードに切り替える
 1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
 1. editor上にintstanceが表示されないこと
 1. editor上にrelationが表示されないこと
@@ -144,7 +106,7 @@
 1. `Gene_expression`が選択されること
 
 ## 左右キーで端っこより先に選択を変更できない
-### Term Edit Mode
+### Termモード
 1. 先頭のspanを選択する
 1. `左キー`を押す
 1. 選択するspanが変わらないこと
@@ -158,7 +120,7 @@
 1. `右キー`を押す
 1. 選択するentityが変わらないこと
 
-### Simple Edit Mode
+### Simpleモード
 1. 先頭のspanを選択する
 1. `左キー`を押す
 1. 選択するspanが変わらないこと
@@ -172,7 +134,7 @@
 1. `右キー`を押す
 1. 選択するentityが変わらないこと
 
-### Relation Edit Mode
+### Relationモード
 1. 先頭のentityを選択する
 1. `左キー`を押す
 1. 選択するentityが変わらないこと
@@ -188,21 +150,21 @@
 1. `右キー`を何回も押して、表示領域外のspanを選択する
 1. 選択したspanが表示される位置に表示されること
 
-### Term Edit Modeのentity
-1. Term Edit Modeにする
+### Termモードのentity
+1. Termモードにする
 1. entityを選択する
 1. `左キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
 1. `右キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
 
-### Simple Edit Modeのentity
+### Simpleモードのentity
 #### 背景
-1. Simple Viewではentityが非表示のためfocusが当たらない
+1. Simpleモードではentityが非表示のためfocusが当たらない
 1. entityを選んだ時はlabelをfocusを当てて対応した
 
 #### 手段
-1. Term Edit ModeのSimple Viewにする
+1. Simpleモードにする
 1. entityを選択する
 1. `左キー`を何回も押して、表示領域外のentityを選択する
 1. 選択したentityが表示される位置に表示されること
@@ -256,21 +218,21 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 
 ## typeの編集
 ### 編集後も選択状態を保持
-1. simple-viewモードにする
+1. Simpleモードにする
 1. typeを選択する
 1. typeを編集する
-1. type編集後もラベルに赤いシャドウがつくこと
+1. type編集後もラベルが選択されていること
 
 ### 編集前の文字列を表示
 #### 背景
 1. 4.1.13で編集時に元の文字列を表示できるようになりました。
 
 #### -- 手段 --
-1. intstanceモードにする
+1. Termモードにする
 1. entityを選択する
 1. typeを編集する
 1. 元の文字列が表示されること
-1. relationモードにする
+1. Relationモードにする
 1. relationを選択する
 1. typeを編集する
 1. 元の文字列が表示されること
@@ -280,11 +242,11 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 1. どの要素のtypeを表示すればいいのかわからないので
 
 #### -- 手段 --
-1. intstanceモードにする
+1. Termモードにする
 1. 複数entityを選択する
 1. typeを編集する
 1. 空文字が表示されること
-1. relationモードにする
+1. Relationモードにする
 1. 複数relationを選択する
 1. typeを編集する
 1. 空文字が表示されること
@@ -298,7 +260,7 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
 1. 編集モードに応じて参照するselectionModelを切り替えます
 
 #### -- 手段 --
-1. relationモードにする
+1. Relationモードにする
 1. entityを選択する
 1. Ctrlを押しながらrelationを選択する
 1. typeを編集する
