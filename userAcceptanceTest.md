@@ -3,10 +3,30 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## block spanを選んで上下キー
+### 上キーを押しても選択が切り替わらない
+1. block spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+
+### 下キーを押しても選択が切り替わらない
+#### 背景
+1. 4.1.20の開発中
+1. selectionModel中ではblock spanのentityも選択する
+1. 選択entityをselectionModelから取得したら、選択できていることになった
+1. 選択entityをDOMから取得することにした
+
+#### 手段
+1. block spanを選択する
+1. `下キー`を押す
+1. block spanが選択されたままであること
+
 ## `F`と`M`キーでの切り替え
 ### Fキー
+1.
 1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
 （devではeditor2、distでは2_annotations.jsonを読み込む）
+
 1. Fキーを押す
 1. Simpleモードのままであること
 1. Simpleボタンを押す
@@ -58,14 +78,6 @@
 1. Termボタンが押下状態であること
 1. Simpleボタンが押下状態であること
 
-## Simpleモード
-### 動作確認
-1. 編集モードで開く
-1. Simpleボタンをおして、Simpleモードに切り替える
-1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にintstanceが表示されないこと
-1. editor上にrelationが表示されないこと
-
 ## 選択中に削除すると右の要素を選択する
 1. spanを選択する
 1. spanを削除する
@@ -76,24 +88,9 @@
 1. entityを選択する
 1. entityを削除する
 1. 右のentityが選択されること
-
-## block spanを選んで上下キー
-### 上キーを押しても選択が切り替わらない
-1. block spanを選択する
-1. `上キー`を押す
-1. block spanが選択されたままであること
-
-### 下キーを押しても選択が切り替わらない
-#### 背景
-1. 4.1.20の開発中
-1. selectionModel中ではblock spanのentityも選択する
-1. 選択entityをselectionModelから取得したら、選択できていることになった
-1. 選択entityをDOMから取得することにした
-
-#### 手段
-1. block spanを選択する
-1. `下キー`を押す
-1. block spanが選択されたままであること
+1. relationを選択する
+1. relationを削除する
+1. 選択解除されること
 
 ## spanを選んで上キーを押すと表示順で一番上のtypeを選択
 1. spanを作る
@@ -187,19 +184,6 @@
 1. `下キー`を押す
 1. typeのspanが選択されること
 
-## entityが無いspanは削除する
-### 背景
-1. entityを一つずつ消して行く場合は正常に動いていました
-1. entityを複数選択してまとめて消してspanのentityがなくなったときに、spanが残るバグがありました。
-1. 4.1.8で対応しました
-1. 4.1.20の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. spanに複数のentityを作る
-1. spanを選択解除する
-1. すべてのentityを選択し、削除
-1. spanが削除されること
-
 ## Rockなannotationを開く
 ### 一般的な
 1. Basic認証（Jin-Dong Kim:passpass）
@@ -215,56 +199,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
 1. Spanがたくさん
 http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
-
-## typeの編集
-### 編集後も選択状態を保持
-1. Simpleモードにする
-1. typeを選択する
-1. typeを編集する
-1. type編集後もラベルが選択されていること
-
-### 編集前の文字列を表示
-#### 背景
-1. 4.1.13で編集時に元の文字列を表示できるようになりました。
-
-#### -- 手段 --
-1. Termモードにする
-1. entityを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-1. Relationモードにする
-1. relationを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-
-### 複数選択時は元の文字列は表示されない
-#### 背景
-1. どの要素のtypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-1. Termモードにする
-1. 複数entityを選択する
-1. typeを編集する
-1. 空文字が表示されること
-1. Relationモードにする
-1. 複数relationを選択する
-1. typeを編集する
-1. 空文字が表示されること
-
-### entityとrelationを同時に選択した時はrelationのtypeを表示
-#### 背景
-1. selectionModelはidだけを保持しています
-1. idは外部（anntation.js）から指定されることがあります
-1. idだけでは何を選択しているかわかりません
-1. selectionModelはentityとrelationに分かれています
-1. 編集モードに応じて参照するselectionModelを切り替えます
-
-#### -- 手段 --
-1. Relationモードにする
-1. entityを選択する
-1. Ctrlを押しながらrelationを選択する
-1. typeを編集する
-1. relationの元の文字列が表示されること
 
 ## annotationなし
 ### 背景
@@ -290,13 +224,11 @@ http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourcei
     1. Adjust LineHeight
 
 ## ブラウザ対応
-1. Safariで開く
-`open -a Safari "http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json"`
-1. Firefoxで開く
-`open -a Firefox "http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json"`
-1. Google Chromeで開く
+### dev
+1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
+1. Firefox
+http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json で開く
 
-### grunt distしたら
-
-1. `open -a Safari "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
-1. `open -a Firefox "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+### dist
+1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
+1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
