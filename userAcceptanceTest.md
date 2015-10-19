@@ -3,6 +3,94 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## typeの編集
+### spanにentityが一つの時、entityのtypeを変えても消えない
+#### 背景
+1. 4.2.1で、spanにentityが一つの時、entityのtypeを変えると消えました
+1. entity変更時の処理順が古いentity削除、新しいentity追加でした
+1. entityを削除して、entityが0個になるとgridを削除します
+（block span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+1. 新しいentityを追加する時に、gridを追加します。
+1. gridの配置を設定しないためgridが表示領域外にあり、entityが消えたように見えます
+1. 処理順を新しいentity追加、古いentity削除に変えて、entity数が0にならないようにしました
+
+#### -- 手段 --
+1. relationがあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. `T1.a.b`のtypeを変更
+1. 表示されていること
+
+### 編集前の文字列を表示
+#### 背景
+1. 4.1.13で編集時に元の文字列を表示できるようになりました。
+
+#### -- 手段 --
+1. Termモードにする
+1. entityを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+1. Relationモードにする
+1. relationを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+
+### 編集後も選択状態を保持
+1. Simpleモードにする
+1. typeを選択する
+1. typeを編集する
+1. type編集後もラベルが選択されていること
+
+### 複数選択時は元の文字列は表示されない
+#### 背景
+1. どの要素のtypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+1. Termモードにする
+1. 複数entityを選択する
+1. typeを編集する
+1. 空文字が表示されること
+1. Relationモードにする
+1. 複数relationを選択する
+1. typeを編集する
+1. 空文字が表示されること
+
+### entityとrelationを同時に選択した時はrelationのtypeを表示
+#### 背景
+1. selectionModelはidだけを保持しています
+1. idは外部（anntation.js）から指定されることがあります
+1. idだけでは何を選択しているかわかりません
+1. selectionModelはentityとrelationに分かれています
+1. 編集モードに応じて参照するselectionModelを切り替えます
+
+#### -- 手段 --
+1. Relationモードにする
+1. entityを選択する
+1. Ctrlを押しながらrelationを選択する
+1. typeを編集する
+1. relationの元の文字列が表示されること
+
+## 特殊なtype文字列
+### ドメインな文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
+
+#### -- 手段 --
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`http://hoge`に変更する
+1. typeの表示が`http://hoge`になること
+
 ## block spanを選んで上下キー
 ### block spanに変更して上を押しても選択が切り替わらない
 #### 背景
@@ -35,6 +123,20 @@
 1. block spanを選択する
 1. `下キー`を押す
 1. block spanが選択されたままであること
+
+## Term/Simple 自動切り替え
+### Termモードになるannotationの初期表示
+1. 編集モードで開く
+1. relationのあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態であること
 
 ## `F`と`M`キーでの切り替え
 ### Fキー
@@ -78,31 +180,23 @@
 1. Termボタンを押す
 1. Simpleモードになること
 
-
-## Term/Simple 自動切り替え
-### Termモードになるannotationの初期表示
-1. 編集モードで開く
-1. relationのあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態であること
-
 ## 選択中に削除すると右の要素を選択する
+### span
 1. spanを選択する
 1. spanを削除する
 1. 右のspanが選択されること
+
+### entity label
 1. entity labelを選択する
 1. entity labelを削除する
 1. 右のentity labelが選択されること
+
+### entity
 1. entityを選択する
 1. entityを削除する
 1. 右のentityが選択されること
+
+### relationは選択解除
 1. relationを選択する
 1. relationを削除する
 1. 選択解除されること
