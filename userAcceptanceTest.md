@@ -3,36 +3,20 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## text-boxの下側の空白が狭い
+## configのlabel属性
 ### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+1. 5.0.0からconfigにlabelを設定できるようになりました
 
 ### -- 手段 --
-#### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. entityを選択する
+1. `w`キーを押して、typeを`http://www.yahoo.co.jp`に変更します
+1. typeの表示が`Regulation`になること
+1. Vアイコンを押してReadonly-Termモードに切り替える
+1. typeのラベルがリンクになること
+1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
 
-#### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-#### 背景
-1. リサイズすると行数が変わるので、高さを再計算します。
-1. 4.1.11で対応しました。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. リサイズする
-1. 下側の隙間が狭いこと
-
-## config
+## config指定
 ### urlよりannotationファイル内を優先
 1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
 1. spanを作る
@@ -45,9 +29,9 @@
 1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
 
 ### urlでconfigを指定しない
-1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
+1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく(1_annotation.json)
 1. spanを作る
-1. annotation内のconfigが使用されること
+1. annotation内のconfigが使用され、Proteinがピンクであること
 1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. typeが`something`であること
@@ -55,35 +39,40 @@
 1. spanを作る
 1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
 
-### パラメータなし
+### urlのパラメータなし
 1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
 1. alertが表示されないこと
 1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. typeが`something`であること
 
-## namespace
-### 背景
-1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
-1. uriで指定した値とtypeが結合して、uriになります。
-1. prefixが_http以外はprefixと一致した部分が置きかわります。
+## 特殊なtype文字列
+### ドメインな文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
 
-### -- 手段 --
-1. ビューモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
-1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
-1. 第二のspanのtypeがgoogleへのリンクになっていること
-1. 第三のspanのtypeがabc.comへのリンクになっていること
+#### -- 手段 --
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
 
-### namespaceを更新しない
-1. prefix.jsonを開く
-1. ソースを表示する
-1. namespace に id を追加していないこと
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`http://hoge`に変更する
+1. typeの表示が`http://hoge`になること
 
 ## typeの編集
 ### spanのentityを同じものに変更してもentityが消えない
 #### 背景
 1. 4.2.2でspanのentityを同じものに変えると消えました
+1. typeを同じものに変更した場合は、実行しません
 
 #### -- 手段 --
 1. entityを一つ選択する
@@ -156,27 +145,52 @@
 1. typeを編集する
 1. relationの元の文字列が表示されること
 
-## 特殊なtype文字列
-### ドメインな文字列
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
 #### 背景
-1. typeにurlを指定した場合は短縮してラベルに表示します
-1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-1. ラベルが空だと正しくレンダリングできません
-1. 4.1.8で対応しました
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
 
 #### -- 手段 --
-1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
-1. typeの表示が`pubmed.org`になること
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
 
-### ドメインがlocalhost
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
+## namespace
+### 背景
+1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
+1. uriで指定した値とtypeが結合して、uriになります。
+1. prefixが_http以外はprefixと一致した部分が置きかわります。
 
-### httpで始まるURLではない文字列
-1. 既存のentityを選択する
-1. typeを`http://hoge`に変更する
-1. typeの表示が`http://hoge`になること
+### -- 手段 --
+1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
+1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
+1. 第二のspanのtypeがgoogleへのリンクになっていること
+1. 第三のspanのtypeがabc.comへのリンクになっていること
+
+### namespaceを更新しない
+1. prefix.jsonを開く
+1. ソースを表示する
+1. namespace に id を追加していないこと
 
 ## block spanを選んで上下キー
 ### block spanに変更して上を押しても選択が切り替わらない
