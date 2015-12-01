@@ -3,6 +3,83 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+## config
+### urlよりannotationファイル内を優先
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
+1. spanを作る
+1. annotation内のconfigが使用され、Proteinがピンクであること
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. urlのconfigが使用され、Proteinが青であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
+
+### urlでconfigを指定しない
+1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく
+1. spanを作る
+1. annotation内のconfigが使用されること
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. typeが`something`であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
+
+### パラメータなし
+1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
+1. alertが表示されないこと
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. typeが`something`であること
+
+## namespace
+### 背景
+1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
+1. uriで指定した値とtypeが結合して、uriになります。
+1. prefixが_http以外はprefixと一致した部分が置きかわります。
+
+### -- 手段 --
+1. ビューモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
+1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
+1. 第二のspanのtypeがgoogleへのリンクになっていること
+1. 第三のspanのtypeがabc.comへのリンクになっていること
+
+### namespaceを更新しない
+1. prefix.jsonを開く
+1. ソースを表示する
+1. namespace に id を追加していないこと
+
 ## typeの編集
 ### spanのentityを同じものに変更してもentityが消えない
 #### 背景
@@ -222,72 +299,6 @@
 1. spanを選択する
 1. `上キー`を押す
 1. `Gene_expression`が選択されること
-
-## 左右キーで端っこより先に選択を変更できない
-### Termモード
-1. 先頭のspanを選択する
-1. `左キー`を押す
-1. 選択するspanが変わらないこと
-1. 先頭のentityを選択する
-1. `左キー`を押す
-1. 選択するentityが変わらないこと
-1. 最後のspanを選択する
-1. `右キー`を押す
-1. 選択するspanが変わらないこと
-1. 最後のentityを選択する
-1. `右キー`を押す
-1. 選択するentityが変わらないこと
-
-### Simpleモード
-1. 先頭のspanを選択する
-1. `左キー`を押す
-1. 選択するspanが変わらないこと
-1. 先頭のentity labelを選択する
-1. `左キー`を押す
-1. 選択するentity labelが変わらないこと
-1. 最後のspanを選択する
-1. `右キー`を押す
-1. 選択するspanが変わらないこと
-1. 最後のentity labelを選択する
-1. `右キー`を押す
-1. 選択するentityが変わらないこと
-
-### Relationモード
-1. 先頭のentityを選択する
-1. `左キー`を押す
-1. 選択するentityが変わらないこと
-1. 最後のentityを選択する
-1. `右キー`を押す
-1. 選択するentityが変わらないこと
-
-## 左右キーに連動してスクロールすること
-### span
-1. spanを選択する
-1. `左キー`を何回も押して、表示領域外のspanを選択する
-1. 選択したspanが表示される位置に表示されること
-1. `右キー`を何回も押して、表示領域外のspanを選択する
-1. 選択したspanが表示される位置に表示されること
-
-### Termモードのentity
-1. Termモードにする
-1. entityを選択する
-1. `左キー`を何回も押して、表示領域外のentityを選択する
-1. 選択したentityが表示される位置に表示されること
-1. `右キー`を何回も押して、表示領域外のentityを選択する
-1. 選択したentityが表示される位置に表示されること
-
-### Simpleモードのentity
-#### 背景
-1. Simpleモードではentityが非表示のためfocusが当たらない
-1. entityを選んだ時はlabelをfocusを当てて対応した
-
-#### 手段
-1. Simpleモードにする
-1. entityを選択する
-1. `左キー`を何回も押して、表示領域外のentityを選択する
-1. 選択したentityが表示される位置に表示されること
-1. `右キー`を何回も押して、表示領域外のentityを選択する
-1. 選択したentityが表示される位置に表示されること
 
 ## 上キーでspanとentityの選択を切り替える
 1. spanを選択する
