@@ -1,5 +1,50 @@
 # たまにやるテスト
 
+## text-boxの下側の空白が狭い
+### 背景
+1. line-heightで行の高さを設定すると上下に伸びる
+1. 上だけに伸びているように見せたい
+1. 上はpadding-topで隙間を開けることができる
+1. 下の隙間を減らしたい
+1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+#### 初期表示
+1. annotationを開く
+1. 下側の隙間が狭いこと
+
+#### typeGap変更
+1. Setingダイアログを開く
+1. typeGapを変更する
+1. 高さが再計算されること
+1. 下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+#### 背景
+1. リサイズすると行数が変わるので、高さを再計算します。
+1. 4.1.11で対応しました。
+
+#### -- 手段 --
+1. 1_annotation.jsonを開く
+1. リサイズする
+1. 下側の隙間が狭いこと
+
+## Rockなannotationを開く
+### 一般的な
+1. Basic認証（Jin-Dong Kim:passpass）
+http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json
+1. idにコロンを含む
+http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json
+1. 行がたくさん(不正データあり)
+http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
+1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
+1. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
+http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
+1. Relationがたくさん
+http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
+1. Spanがたくさん
+http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
+
 ## 左右キーで端っこより先に選択を変更できない
 ### Termモード
 1. 先頭のspanを選択する
@@ -173,18 +218,6 @@
 ### -- 手段 --
 1. spanを作る
 1. 戻す
-
-## spanを選択して削除
-### 背景
-1. 4.2.1の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. spanを選択する
-1. `Dキー`を押す
-1. 選択したspanが削除されること
-1. spanを選択する
-1. `Deleteボタン`（ゴミ箱アイコン）を押す
-1. 選択したspanが削除されること
 
 ## 左右キーで選択entityを変更
 ### 通常
@@ -1334,10 +1367,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 他のrelationを選択
 1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
 1. 両方のrelaitonが選択されること
-
-## パレット
-1. Termモード、Simpleモードではentityのtypeが表示される
-1. Relaitonモードではrelationのtypeが表示される
 
 ## コピー&ペースト
 1. 選択してコピーする

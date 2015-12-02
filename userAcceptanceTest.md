@@ -3,6 +3,76 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## パレット
+### パレットを開く
+1. Termモードにする
+1. entityを選択する
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開くこと
+1. `Q`キーを押す
+1. パレットがマウスカーソルの近くに開くこと
+
+### モードに応じて表示するtypeを変更
+#### Termモード
+1. Termモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Simpleモード
+1. Simpleモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Relationモード
+1. Relationモードにする
+1. パレットを開く
+1. relationのtypeが表示されること
+
+### パレットの表示項目
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
+1. idがURLのtypeの右端にアイコンが表示される
+1. Relationモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+
+### typeの変更
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`http://wwww.yahoo.co.jp`のtypeのを選択する
+1. entityのラベルが`Regulation`になること
+1. Vアイコンを押してReadonly-Termモードに切り替える
+1. typeのラベルがリンクになること
+1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+### default typeの変更
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンを選択する
+1. 新しくspanを作る
+1. spanのentityのtypeが`Gene_expression`であること
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
+
+## spanを選択して削除
+### 背景
+1. 4.2.1の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. spanを選択する
+1. `Dキー`を押す
+1. 選択したspanが削除されること
+1. spanを選択する
+1. `Deleteボタン`（ゴミ箱アイコン）を押す
+1. 選択したspanが削除されること
+
 ## configのlabel属性
 ### 背景
 1. 5.0.0からconfigにlabelを設定できるようになりました
@@ -144,35 +214,6 @@
 1. Ctrlを押しながらrelationを選択する
 1. typeを編集する
 1. relationの元の文字列が表示されること
-
-## text-boxの下側の空白が狭い
-### 背景
-1. line-heightで行の高さを設定すると上下に伸びる
-1. 上だけに伸びているように見せたい
-1. 上はpadding-topで隙間を開けることができる
-1. 下の隙間を減らしたい
-1. 4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### -- 手段 --
-#### 初期表示
-1. annotationを開く
-1. 下側の隙間が狭いこと
-
-#### typeGap変更
-1. Setingダイアログを開く
-1. typeGapを変更する
-1. 高さが再計算されること
-1. 下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-#### 背景
-1. リサイズすると行数が変わるので、高さを再計算します。
-1. 4.1.11で対応しました。
-
-#### -- 手段 --
-1. 1_annotation.jsonを開く
-1. リサイズする
-1. 下側の隙間が狭いこと
 
 ## namespace
 ### 背景
@@ -329,22 +370,6 @@
 1. 複数entityがあるtypeのlabelを選択する
 1. `下キー`を押す
 1. typeのspanが選択されること
-
-## Rockなannotationを開く
-### 一般的な
-1. Basic認証（Jin-Dong Kim:passpass）
-http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json
-1. idにコロンを含む
-http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json
-1. 行がたくさん(不正データあり)
-http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json
-1. cross spanがたくさん http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json
-1. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
-http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json
-1. Relationがたくさん
-http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/spans/536-710/annotations.json
-1. Spanがたくさん
-http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json
 
 ## annotationなし
 ### 背景
