@@ -3,6 +3,215 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## typeの編集
+### 編集ダイアログ
+#### Change Label[W]ボタン
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 編集ダイアログが開くこと
+1. ダイアログのタイトルが`Please enter new id`であること
+
+#### Wキー
+1. Termモードにする
+1. entityを選択する
+1. `W`キーを押す
+1. 編集ダイアログが開くこと
+
+### Relationモード
+1. Relationモードにする
+1. relationを選択する
+1. `W`キーを押す
+1. 編集ダイアログが開くこと
+
+### 編集確定
+#### OKボタン
+1. Termモードにする
+1. entityを選択する
+1. `W`キーを押す
+1. 編集ダイアログが開くこと
+1. 文字を変更する
+1. `OK`ボタンを押す
+1. entityのidが変わること
+
+#### Enterキー
+1. Termモードにする
+1. entityを選択する
+1. `W`キーを押す
+1. 編集ダイアログが開くこと
+1. 文字を変更する
+1. `Enter`キーを押す
+1. entityのidが変わること
+
+### 編集キャンセル
+#### 閉じるボタン
+1. Termモードにする
+1. entityを選択する
+1. `W`キーを押す
+1. 編集ダイアログが開くこと
+1. 文字を変更する
+1. `X`ボタンを押す
+1. entityのidが変わらないこと
+
+#### Escキー
+1. Termモードにする
+1. entityを選択する
+1. `W`キーを押す
+1. 編集ダイアログが開くこと
+1. 文字を変更する
+1. `Esc`キーを押す
+1. entityのidが変わらないこと
+
+
+### 編集前の文字列を表示
+#### 背景
+1. 4.1.13で編集時に元の文字列を表示できるようになりました。
+
+#### -- 手段 --
+1. Termモードにする
+1. entityを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+1. Relationモードにする
+1. relationを選択する
+1. typeを編集する
+1. 元の文字列が表示されること
+
+### 複数選択時は元の文字列は表示されない
+#### 背景
+1. どの要素のtypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+1. Termモードにする
+1. 複数entityを選択する
+1. typeを編集する
+1. 空文字が表示されること
+1. Relationモードにする
+1. 複数relationを選択する
+1. typeを編集する
+1. 空文字が表示されること
+
+### entityとrelationを同時に選択した時はrelationのtypeを表示
+#### 背景
+1. selectionModelはidだけを保持しています
+1. idは外部（anntation.js）から指定されることがあります
+1. idだけでは何を選択しているかわかりません
+1. selectionModelはentityとrelationに分かれています
+1. 編集モードに応じて参照するselectionModelを切り替えます
+
+#### -- 手段 --
+1. Relationモードにする
+1. entityを選択する
+1. Ctrlを押しながらrelationを選択する
+1. typeを編集する
+1. relationの元の文字列が表示されること
+
+### 編集後も選択状態を保持
+1. Simpleモードにする
+1. typeを選択する
+1. typeを編集する
+1. type編集後もラベルが選択されていること
+
+### spanのentityを同じものに変更してもentityが消えない
+#### 背景
+1. 4.2.2でspanのentityを同じものに変えると消えました
+1. typeを同じものに変更した場合は、実行しません
+
+#### -- 手段 --
+1. entityを一つ選択する
+1. `w`キーを押す
+1. 変更せずに`OK`ボタンを押す
+1. entityが消えないこと
+
+### spanにentityが一つの時、entityのtypeを変えても消えない
+#### 背景
+1. 4.2.1で、spanにentityが一つの時、entityのtypeを変えると消えました
+1. entity変更時の処理順が古いentity削除、新しいentity追加でした
+1. entityを削除して、entityが0個になるとgridを削除します
+（block span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+1. 新しいentityを追加する時に、gridを追加します。
+1. gridの配置を設定しないためgridが表示領域外にあり、entityが消えたように見えます
+1. 処理順を新しいentity追加、古いentity削除に変えて、entity数が0にならないようにしました
+
+#### -- 手段 --
+1. relationがあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. `T1.a.b`のtypeを変更
+1. 表示されていること
+
+## Block span
+
+### 作る
+1. Relationモードにする
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること（一語は改行しない）
+
+### block spanに他のtypeをつけたら折り返しをやめる
+#### 背景
+block spanにSentence以外のtypeを作ると上手く表示できない。
+1. gridはdivなので折り返せない。位置がズレる
+1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
+1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+1. 行を越えるspanを作る
+1. 折り返さないこと
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. 折り返すこと
+1. 他のtypeを追加する
+1. 折り返しをやめること
+1. 追加したtypeの高さがBlock Spanの真上であること
+1. 追加したtypeの幅がBlock Spanと同じであること
+1. 追加したtypeの左端がBlock Spanと同じであること
+1. 色はピンクのままであること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできる
+1. 貼付けできる
+1. 削除できる
+1. typeを変えられる
+
+### 選択
+1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
+1. shiftを押してspanを範囲選択できる
+
+## 下キーでspanとentityの選択を切り替える
+1. 複数entityがあるtypeの一つのentityを選択する
+1. `下キー`を押す
+1. typeのlabelが選択されること
+1. 複数entityがあるtypeのlabelを選択する
+1. `下キー`を押す
+1. typeのspanが選択されること
+
+### Safari対応
+#### 背景
+- SafariにはElement.prototype.closestがない。エラーが起きていた
+- 5.0.0でpolyfillを入れて対応
+
+#### 手段
+1. spanを選択
+1. 上キーでentityを選択
+1. 下キーでspanを選択
+
+## コピー&ペースト
+1. 選択してコピーする
+    1. span
+    1. type
+    1. entity
+1. 貼付ける
+    1. 選択したspanの全てのentityが張り付く
+    1. 選択したtypeの全てのentityが張り付く
+    1. 選択したentityが全て張り付く
+    1. relation、modificationはコピーされない
+
 ## パレット
 ### パレットを開く
 1. Termモードにする
@@ -116,105 +325,6 @@
 1. spanを作る
 1. typeが`something`であること
 
-## 特殊なtype文字列
-### ドメインな文字列
-#### 背景
-1. typeにurlを指定した場合は短縮してラベルに表示します
-1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-1. ラベルが空だと正しくレンダリングできません
-1. 4.1.8で対応しました
-
-#### -- 手段 --
-1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
-1. typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-1. 既存のentityを選択する
-1. typeを`http://localhost:8000/abc`に変更する
-1. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-1. 既存のentityを選択する
-1. typeを`http://hoge`に変更する
-1. typeの表示が`http://hoge`になること
-
-## typeの編集
-### spanのentityを同じものに変更してもentityが消えない
-#### 背景
-1. 4.2.2でspanのentityを同じものに変えると消えました
-1. typeを同じものに変更した場合は、実行しません
-
-#### -- 手段 --
-1. entityを一つ選択する
-1. `w`キーを押す
-1. 変更せずに`OK`ボタンを押す
-1. entityが消えないこと
-
-### spanにentityが一つの時、entityのtypeを変えても消えない
-#### 背景
-1. 4.2.1で、spanにentityが一つの時、entityのtypeを変えると消えました
-1. entity変更時の処理順が古いentity削除、新しいentity追加でした
-1. entityを削除して、entityが0個になるとgridを削除します
-（block span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-1. 新しいentityを追加する時に、gridを追加します。
-1. gridの配置を設定しないためgridが表示領域外にあり、entityが消えたように見えます
-1. 処理順を新しいentity追加、古いentity削除に変えて、entity数が0にならないようにしました
-
-#### -- 手段 --
-1. relationがあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. `T1.a.b`のtypeを変更
-1. 表示されていること
-
-### 編集前の文字列を表示
-#### 背景
-1. 4.1.13で編集時に元の文字列を表示できるようになりました。
-
-#### -- 手段 --
-1. Termモードにする
-1. entityを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-1. Relationモードにする
-1. relationを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-
-### 編集後も選択状態を保持
-1. Simpleモードにする
-1. typeを選択する
-1. typeを編集する
-1. type編集後もラベルが選択されていること
-
-### 複数選択時は元の文字列は表示されない
-#### 背景
-1. どの要素のtypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-1. Termモードにする
-1. 複数entityを選択する
-1. typeを編集する
-1. 空文字が表示されること
-1. Relationモードにする
-1. 複数relationを選択する
-1. typeを編集する
-1. 空文字が表示されること
-
-### entityとrelationを同時に選択した時はrelationのtypeを表示
-#### 背景
-1. selectionModelはidだけを保持しています
-1. idは外部（anntation.js）から指定されることがあります
-1. idだけでは何を選択しているかわかりません
-1. selectionModelはentityとrelationに分かれています
-1. 編集モードに応じて参照するselectionModelを切り替えます
-
-#### -- 手段 --
-1. Relationモードにする
-1. entityを選択する
-1. Ctrlを押しながらrelationを選択する
-1. typeを編集する
-1. relationの元の文字列が表示されること
-
 ## namespace
 ### 背景
 1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
@@ -226,7 +336,7 @@
 1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
 1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
 1. 第二のspanのtypeがgoogleへのリンクになっていること
-1. 第三のspanのtypeがabc.comへのリンクになっていること
+1. 第三のspanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
 
 ### namespaceを更新しない
 1. prefix.jsonを開く
@@ -363,14 +473,6 @@
 1. `上キー`を押す
 1. typeの一番先頭のentityが選択されること
 
-## 下キーでspanとentityの選択を切り替える
-1. 複数entityがあるtypeの一つのentityを選択する
-1. `下キー`を押す
-1. typeのlabelが選択されること
-1. 複数entityがあるtypeのlabelを選択する
-1. `下キー`を押す
-1. typeのspanが選択されること
-
 ## annotationなし
 ### 背景
 1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
@@ -381,7 +483,7 @@
 1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
 1. controlバーのアイコンが有効になる
     1. load
-    1. keybord
+    1. keyboard
 1. annotationを読み込む
 1. controlバーのアイコンが有効になる
     1. view
@@ -395,11 +497,11 @@
     1. Adjust LineHeight
 
 ## ブラウザ対応
-### dev
+### development
 1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
 1. Firefox
 http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json で開く
 
-### dist
+### distribute
 1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
 1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く

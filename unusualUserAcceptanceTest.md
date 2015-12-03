@@ -1,5 +1,27 @@
 # たまにやるテスト
 
+## 特殊なtype文字列
+### ドメインな文字列
+#### 背景
+1. typeにurlを指定した場合は短縮してラベルに表示します
+1. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+1. ラベルが空だと正しくレンダリングできません
+1. 4.1.8で対応しました
+
+#### -- 手段 --
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
+1. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+1. 既存のentityを選択する
+1. typeを`http://localhost:8000/abc`に変更する
+1. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+1. 既存のentityを選択する
+1. typeを`http://hoge`に変更する
+1. typeの表示が`http://hoge`になること
+
 ## text-boxの下側の空白が狭い
 ### 背景
 1. line-heightで行の高さを設定すると上下に伸びる
@@ -565,7 +587,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ### 背景
 1. 新規entityのIDをanntotian.jsonのdennotationのidから連番で降っています
 1. TではじまるIDを生成したIDとして扱っていました
-1. anntotian.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+1. annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
 1. entityを何個作ってもTNaNが振られます
 1. 作成後IDでDOMを選択する際に、最初の一個が選択されます
 1. 4.1.14で対応しました
@@ -629,7 +651,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 
 ## DOMのidからidの`:`または`.`を削除
 ### 背景
-1. anntotian.jsonのidからentityのDOMのidを生成している
+1. annotation.jsonのidからentityのDOMのidを生成している
 1. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
 1. 4.1.14で対応しました。
 1. DOMのidからidの`:`または`.`を削除します。
@@ -776,50 +798,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. サーバを落とす
 1. サーバにannotationを保存する
 1. 右上に`could not save`と赤色のトースト表示がされること
-
-## Block span
-
-### 作る
-1. Relationモードにする
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-
-### 表示
-1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること（一語は改行しない）
-
-### block spanに他のtypeをつけたら折り返しをやめる
-#### 背景
-block spanにSentence以外のtypeを作ると上手く表示できない。
-1. gridはdivなので折り返せない。位置がズレる
-1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
-1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-1. 行を越えるspanを作る
-1. 折り返さないこと
-1. typeをSentenceに変える
-1. Block spanに変わる
-1. 折り返すこと
-1. 他のtypeを追加する
-1. 折り返しをやめること
-1. 追加したtypeの高さがBlock Spanの真上であること
-1. 追加したtypeの幅がBlock Spanと同じであること
-1. 追加したtypeの左端がBlock Spanと同じであること
-1. 色はピンクのままであること
-
-### 編集
-1. のびる
-1. ちぢむ
-1. コピーできる
-1. 貼付けできる
-1. 削除できる
-1. typeを変えられる
-
-### 選択
-1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
-1. shiftを押してspanを範囲選択できる
 
 ## idなしdenotationへのid自動採番
 ### idなしdenotationの読み込み
@@ -1367,14 +1345,3 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 他のrelationを選択
 1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
 1. 両方のrelaitonが選択されること
-
-## コピー&ペースト
-1. 選択してコピーする
-    1. span
-    1. type
-    1. entity
-1. 貼付ける
-    1. 選択したspanの全てのentityが張り付く
-    1. 選択したtypeの全てのentityが張り付く
-    1. 選択したentityが全て張り付く
-    1. relation、modificationはコピーされない
