@@ -3,6 +3,84 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+
+## Block span
+### Block spanを通常のspanに戻したら、entityが表示されること
+#### 背景
+1. 4.2.1がらみ
+1. typeを作る順序を変えたせいだと思われます
+
+#### 手段
+1. Termモードにする
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. typeをProteinに変える
+1. spanにtypeとentityが表示されること
+
+### 作る
+1. Termモードにする
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+
+### 表示
+1. Block spanがピンク色のspanで表示されること
+1. Block spanが改行されること（一語は改行しない）
+
+### block spanに他のtypeをつけたら折り返しをやめる
+#### 背景
+block spanにSentence以外のtypeを作ると上手く表示できない。
+1. gridはdivなので折り返せない。位置がズレる
+1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
+1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+1. 行を越えるspanを作る
+1. 折り返さないこと
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. 折り返すこと
+1. 他のtypeを追加する
+1. 折り返しをやめること
+1. 追加したtypeの高さがBlock Spanの真上であること
+1. 追加したtypeの幅がBlock Spanと同じであること
+1. 追加したtypeの左端がBlock Spanと同じであること
+1. 色はピンクのままであること
+
+### 編集
+1. のびる
+1. ちぢむ
+1. コピーできる
+1. 貼付けできる
+1. 削除できる
+1. typeを変えられる
+
+### 選択
+1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
+1. shiftを押してspanを範囲選択できる
+
+## shiftを押してspanを選択
+### 背景
+1. spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
+
+### -- 手段 --
+1. idが100を跨いぐspanを含む範囲を、後ろから選択する
+1. 範囲内のspanを全て選択できること
+
+## shiftでspanを選んで編集
+### コピー
+1. shiftで複数のspanをえらぶ
+1. コピーする
+1. 貼り付けする
+1. 選択してるspanの全てのentityがコピーされること
+
+### 削除
+1. shiftで複数のspanをえらぶ
+1. 削除する
+1. 貼り付けする
+1. 選択してるspanが全て削除されること
+
 ## typeの編集
 ### 編集ダイアログ
 #### Change Label[W]ボタン
@@ -138,50 +216,6 @@
 （devではeditor1、distでは1_annotations.jsonを読み込む）
 1. `T1.a.b`のtypeを変更
 1. 表示されていること
-
-## Block span
-
-### 作る
-1. Relationモードにする
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-
-### 表示
-1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること（一語は改行しない）
-
-### block spanに他のtypeをつけたら折り返しをやめる
-#### 背景
-block spanにSentence以外のtypeを作ると上手く表示できない。
-1. gridはdivなので折り返せない。位置がズレる
-1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
-1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-1. 行を越えるspanを作る
-1. 折り返さないこと
-1. typeをSentenceに変える
-1. Block spanに変わる
-1. 折り返すこと
-1. 他のtypeを追加する
-1. 折り返しをやめること
-1. 追加したtypeの高さがBlock Spanの真上であること
-1. 追加したtypeの幅がBlock Spanと同じであること
-1. 追加したtypeの左端がBlock Spanと同じであること
-1. 色はピンクのままであること
-
-### 編集
-1. のびる
-1. ちぢむ
-1. コピーできる
-1. 貼付けできる
-1. 削除できる
-1. typeを変えられる
-
-### 選択
-1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
-1. shiftを押してspanを範囲選択できる
 
 ## 下キーでspanとentityの選択を切り替える
 1. 複数entityがあるtypeの一つのentityを選択する
@@ -324,24 +358,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. configなしのannotationを開く(2_annotation.json)
 1. spanを作る
 1. typeが`something`であること
-
-## namespace
-### 背景
-1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
-1. uriで指定した値とtypeが結合して、uriになります。
-1. prefixが_http以外はprefixと一致した部分が置きかわります。
-
-### -- 手段 --
-1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
-1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
-1. 第二のspanのtypeがgoogleへのリンクになっていること
-1. 第三のspanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-1. prefix.jsonを開く
-1. ソースを表示する
-1. namespace に id を追加していないこと
 
 ## block spanを選んで上下キー
 ### block spanに変更して上を押しても選択が切り替わらない

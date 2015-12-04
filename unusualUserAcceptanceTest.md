@@ -1,5 +1,23 @@
 # たまにやるテスト
 
+## namespace
+### 背景
+1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+1. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
+1. uriで指定した値とtypeが結合して、uriになります。
+1. prefixが_http以外はprefixと一致した部分が置きかわります。
+
+### -- 手段 --
+1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
+1. 最初のspanのtypeがpubannotation.orgへのリンクになっていること
+1. 第二のspanのtypeがgoogleへのリンクになっていること
+1. 第三のspanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+1. prefix.jsonを開く
+1. ソースを表示する
+1. namespace に id を追加していないこと
+
 ## 特殊なtype文字列
 ### ドメインな文字列
 #### 背景
@@ -486,7 +504,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 #### 背景
 
 1. multi tracksでもjson上のannotation.textの位置は変わりません。
-1. json validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+1. JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
 1. 4.1.10でalertからトーストに表示方法を変更しました
 
 #### -- 手段 --
@@ -1318,17 +1336,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ### relation付きのspanを移動
 1. relation付きのspanを移動
 1. relationが選択されないこと
-
-## shiftでspanを選んで
-### 編集
-1. shiftで複数のspanをえらぶ
-1. コピーできること
-1. 貼付けできること
-1. 削除できること
-
-### shiftを押してspanを選択（ホワイトボックス）
-1. 100を跨いで後ろから選択して、正しく選択できること。
-1. spanの範囲を文字順でなく、数字順でソートしていることを確認。
 
 ## ホバー
 ### 連動
