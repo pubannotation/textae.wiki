@@ -1,5 +1,19 @@
 # たまにやるテスト
 
+## Term/Simple 自動切り替え
+### Termモードになるannotationの初期表示
+1. 編集モードで開く
+1. relationのあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Termボタンが押下状態であること
+1. Simpleボタンが押下状態であること
+
 ## namespace
 ### 背景
 1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
@@ -1323,19 +1337,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ## 重複してコピーしない
 1. spanとそのentityを選択してコピーする
 1. 貼付けたときに重複しないこと
-
-## Relationの編集
-### ctrl
-1. ctrlを押しながらrelationを作る
-1. 選んでいたentityと作ったrelationが選択される
-
-### shift
-1. shiftを押しながらrelationを作る
-1. あとに選んだentityと作ったrelationが選択される
-
-### relation付きのspanを移動
-1. relation付きのspanを移動
-1. relationが選択されないこと
 
 ## ホバー
 ### 連動

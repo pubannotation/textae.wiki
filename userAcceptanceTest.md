@@ -3,12 +3,16 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-
 ## Block span
 ### Block spanを通常のspanに戻したら、entityが表示されること
 #### 背景
-1. 4.2.1がらみ
-1. typeを作る順序を変えたせいだと思われます
+1. 4.2.1から発生
+1. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
+1. entityがなくなったpaneとgridを消す
+1. entityのtypeを変更時に、新しいentityを作って、古いentityを消す順に変更
+1. entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常spanでは上手く動いた
+1. Block spanは古いentityがないため、新しいentityを削除した
+1. 処理順を、古いentityを削除、新しいentityを作成、entityがなくなったpaneとgridを消すの3段階に変更して、対応
 
 #### 手段
 1. Termモードにする
@@ -59,6 +63,19 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ### 選択
 1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
 1. shiftを押してspanを範囲選択できる
+
+## Relationの編集
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
+### relation付きのspanを移動
+1. relation付きのspanを移動
+1. relationが選択されないこと
 
 ## shiftを押してspanを選択
 ### 背景
@@ -391,20 +408,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. block spanを選択する
 1. `下キー`を押す
 1. block spanが選択されたままであること
-
-## Term/Simple 自動切り替え
-### Termモードになるannotationの初期表示
-1. 編集モードで開く
-1. relationのあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Termボタンが押下状態であること
-1. Simpleボタンが押下状態であること
 
 ## `F`と`M`キーでの切り替え
 ### Fキー
