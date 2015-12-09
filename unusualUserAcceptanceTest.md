@@ -1,5 +1,32 @@
 # たまにやるテスト
 
+## `F`と`M`キーでの切り替え
+### Fキー
+1.
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+
+1. Fキーを押す
+1. Simpleモードのままであること
+1. Simpleボタンを押す
+1. Termモードになること
+1. Fキーを押す
+1. Relationモードになること
+1. Fキーを押す
+1. simpleモードになること
+
+### Mキー
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Mキーを押す
+1. Simpleモードのままであること
+1. Simpleボタンを押す
+1. Termモードになること
+1. Mキーを押す
+1. Relationモードになること
+1. Mキーを押す
+1. simpleモードになること
+
 ## Term/Simple 自動切り替え
 ### Termモードになるannotationの初期表示
 1. 編集モードで開く
@@ -1317,10 +1344,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ### revert
 1. Relationモードでentityのmodification編集を戻す
 1. Relationモードでrelationのmodification編集を戻す
-
-## ダイアログ
-1. keyboard help ダイアログがjQueryダイアログで表示されること
-1. information ダイアログがjQueryダイアログで表示されること
 
 ## 起動直後のmodification編集
 1. 複数のエディタ

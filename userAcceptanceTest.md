@@ -3,6 +3,13 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## ダイアログがjQuery UI ダイアログで統一されていること
+1. Load ダイアログ
+1. Save ダイアログ
+1. Change label ダイアログ
+1. Setting ダイアログ
+1. Keyboard help ダイアログ
+
 ## Block span
 ### Block spanを通常のspanに戻したら、entityが表示されること
 #### 背景
@@ -408,33 +415,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. block spanを選択する
 1. `下キー`を押す
 1. block spanが選択されたままであること
-
-## `F`と`M`キーでの切り替え
-### Fキー
-1.
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-
-1. Fキーを押す
-1. Simpleモードのままであること
-1. Simpleボタンを押す
-1. Termモードになること
-1. Fキーを押す
-1. Relationモードになること
-1. Fキーを押す
-1. simpleモードになること
-
-### Mキー
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Mキーを押す
-1. Simpleモードのままであること
-1. Simpleボタンを押す
-1. Termモードになること
-1. Mキーを押す
-1. Relationモードになること
-1. Mキーを押す
-1. simpleモードになること
 
 ## RelaitonモードからTerm/Simpleへの自動切り替え
 ### Termモードになる場合
