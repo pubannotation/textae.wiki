@@ -10,8 +10,8 @@
 1. Setting ダイアログ
 1. Keyboard help ダイアログ
 
-## Block span
-### Block spanを通常のspanに戻したら、entityが表示されること
+## Block Span
+### Block Spanを通常のspanに戻したら、entityが表示されること
 #### 背景
 1. 4.2.1から発生
 1. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
@@ -29,17 +29,7 @@
 1. typeをProteinに変える
 1. spanにtypeとentityが表示されること
 
-### 作る
-1. Termモードにする
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-
-### 表示
-1. Block spanがピンク色のspanで表示されること
-1. Block spanが改行されること（一語は改行しない）
-
-### block spanに他のtypeをつけたら折り返しをやめる
+### Block Spanに他のtypeをつけたら折り返しをやめる
 #### 背景
 block spanにSentence以外のtypeを作ると上手く表示できない。
 1. gridはdivなので折り返せない。位置がズレる
@@ -58,18 +48,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 追加したtypeの幅がBlock Spanと同じであること
 1. 追加したtypeの左端がBlock Spanと同じであること
 1. 色はピンクのままであること
-
-### 編集
-1. のびる
-1. ちぢむ
-1. コピーできる
-1. 貼付けできる
-1. 削除できる
-1. typeを変えられる
-
-### 選択
-1. ctrl（Macの場合はCmd）を押してspanを複数選択できる
-1. shiftを押してspanを範囲選択できる
 
 ## Relationの編集
 ### ctrl
