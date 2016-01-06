@@ -3,85 +3,49 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## ダイアログがjQuery UI ダイアログで統一されていること
-1. Load ダイアログ
-1. Save ダイアログ
-1. Change label ダイアログ
-1. Setting ダイアログ
-1. Keyboard help ダイアログ
-
-## Block Span
-### Block Spanを通常のspanに戻したら、entityが表示されること
-#### 背景
-1. 4.2.1から発生
-1. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
-1. entityがなくなったpaneとgridを消す
-1. entityのtypeを変更時に、新しいentityを作って、古いentityを消す順に変更
-1. entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常spanでは上手く動いた
-1. Block spanは古いentityがないため、新しいentityを削除した
-1. 処理順を、古いentityを削除、新しいentityを作成、entityがなくなったpaneとgridを消すの3段階に変更して、対応
-
-#### 手段
-1. Termモードにする
-1. 通常のspanを作る
-1. typeをSentenceに変える
-1. Block spanに変わる
-1. typeをProteinに変える
-1. spanにtypeとentityが表示されること
-
-### Block Spanに他のtypeをつけたら折り返しをやめる
-#### 背景
-block spanにSentence以外のtypeを作ると上手く表示できない。
-1. gridはdivなので折り返せない。位置がズレる
-1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
-1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-1. 行を越えるspanを作る
-1. 折り返さないこと
-1. typeをSentenceに変える
-1. Block spanに変わる
-1. 折り返すこと
-1. 他のtypeを追加する
-1. 折り返しをやめること
-1. 追加したtypeの高さがBlock Spanの真上であること
-1. 追加したtypeの幅がBlock Spanと同じであること
-1. 追加したtypeの左端がBlock Spanと同じであること
-1. 色はピンクのままであること
-
-## Relationの編集
-### ctrl
-1. ctrlを押しながらrelationを作る
-1. 選んでいたentityと作ったrelationが選択される
-
-### shift
-1. shiftを押しながらrelationを作る
-1. あとに選んだentityと作ったrelationが選択される
-
-### relation付きのspanを移動
-1. relation付きのspanを移動
-1. relationが選択されないこと
-
-## shiftを押してspanを選択
+## typeのconfigを編集
 ### 背景
-1. spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
+- 4.3.0でオートコンプリートを導入
+- オートコンプリートでtypeのlabelを変更できるようになりました。
+- undo/redoが可能です
 
-### -- 手段 --
-1. idが100を跨いぐspanを含む範囲を、後ろから選択する
-1. 範囲内のspanを全て選択できること
+### 追加
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. `http://dbpedia.org/ontology/parent`を選択する
+1. `OK`ボタンを押す
+1. entityのラベルが`parent`になること
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開く
+1. パレットに`http://dbpedia.org/ontology/parent`があること
+1. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+1. `Unod [Z]`ボタンをクリックする
+1. entityのラベルが変更前に戻ること
+1. パレットがボタンの近くに開く
+1. パレットに`http://dbpedia.org/ontology/parent`があること
+1. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
-## shiftでspanを選んで編集
-### コピー
-1. shiftで複数のspanをえらぶ
-1. コピーする
-1. 貼り付けする
-1. 選択してるspanの全てのentityがコピーされること
+### 変更
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. `http://www.yahoo.co.jp`を選択する
+1. `OK`ボタンを押す
+1. entityのラベルが`Ligth stuff`になること
+1. 他の`Regulation`entityのラベルが`Ligth stuff`になること
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開く
+1. パレットに`http://www.yahoo.co.jp`があること
+1. `http://www.yahoo.co.jp`のラベルが`Ligth stuff`であること
+1. `Unod [Z]`ボタンをクリックする
+1. entityのラベルが変更前に戻ること
+1. 他の`Ligth stuff`entityのラベルが`Regulation`に戻ること
+1. パレットがボタンの近くに開く
+1. パレットに`http://www.yahoo.co.jp`があること
+1. `http://www.yahoo.co.jp`のラベルが`Regulation`であること
 
-### 削除
-1. shiftで複数のspanをえらぶ
-1. 削除する
-1. 貼り付けする
-1. 選択してるspanが全て削除されること
+
 
 ## typeの編集
 ### 編集ダイアログ
@@ -218,6 +182,86 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 （devではeditor1、distでは1_annotations.jsonを読み込む）
 1. `T1.a.b`のtypeを変更
 1. 表示されていること
+
+## ダイアログがjQuery UI ダイアログで統一されていること
+1. Load ダイアログ
+1. Save ダイアログ
+1. Change label ダイアログ
+1. Setting ダイアログ
+1. Keyboard help ダイアログ
+
+## Block Span
+### Block Spanを通常のspanに戻したら、entityが表示されること
+#### 背景
+1. 4.2.1から発生
+1. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
+1. entityがなくなったpaneとgridを消す
+1. entityのtypeを変更時に、新しいentityを作って、古いentityを消す順に変更
+1. entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常spanでは上手く動いた
+1. Block spanは古いentityがないため、新しいentityを削除した
+1. 処理順を、古いentityを削除、新しいentityを作成、entityがなくなったpaneとgridを消すの3段階に変更して、対応
+
+#### 手段
+1. Termモードにする
+1. 通常のspanを作る
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. typeをProteinに変える
+1. spanにtypeとentityが表示されること
+
+### Block Spanに他のtypeをつけたら折り返しをやめる
+#### 背景
+block spanにSentence以外のtypeを作ると上手く表示できない。
+1. gridはdivなので折り返せない。位置がズレる
+1. block spanでなくなった時にgrid位置が再計算しないとズレたままになる
+1. block spanにSentence以外のtypeをつけたら、通常spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+1. 行を越えるspanを作る
+1. 折り返さないこと
+1. typeをSentenceに変える
+1. Block spanに変わる
+1. 折り返すこと
+1. 他のtypeを追加する
+1. 折り返しをやめること
+1. 追加したtypeの高さがBlock Spanの真上であること
+1. 追加したtypeの幅がBlock Spanと同じであること
+1. 追加したtypeの左端がBlock Spanと同じであること
+1. 色はピンクのままであること
+
+## Relationの編集
+### ctrl
+1. ctrlを押しながらrelationを作る
+1. 選んでいたentityと作ったrelationが選択される
+
+### shift
+1. shiftを押しながらrelationを作る
+1. あとに選んだentityと作ったrelationが選択される
+
+### relation付きのspanを移動
+1. relation付きのspanを移動
+1. relationが選択されないこと
+
+## shiftを押してspanを選択
+### 背景
+1. spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
+
+### -- 手段 --
+1. idが100を跨いぐspanを含む範囲を、後ろから選択する
+1. 範囲内のspanを全て選択できること
+
+## shiftでspanを選んで編集
+### コピー
+1. shiftで複数のspanをえらぶ
+1. コピーする
+1. 貼り付けする
+1. 選択してるspanの全てのentityがコピーされること
+
+### 削除
+1. shiftで複数のspanをえらぶ
+1. 削除する
+1. 貼り付けする
+1. 選択してるspanが全て削除されること
 
 ## 下キーでspanとentityの選択を切り替える
 1. 複数entityがあるtypeの一つのentityを選択する
