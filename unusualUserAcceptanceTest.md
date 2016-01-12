@@ -1,5 +1,23 @@
 # たまにやるテスト
 
+## コピー&ペースト
+1. 選択してコピーする
+    1. span
+    1. type
+    1. entity
+1. 貼付ける
+    1. 選択したspanの全てのentityが張り付く
+    1. 選択したtypeの全てのentityが張り付く
+    1. 選択したentityが全て張り付く
+    1. relation、modificationはコピーされない
+
+## ダイアログがjQuery UI ダイアログで統一されていること
+1. Load ダイアログ
+1. Save ダイアログ
+1. Change label ダイアログ
+1. Setting ダイアログ
+1. Keyboard help ダイアログ
+
 ## Block Span
 ### 作る
 1. Termモードにする

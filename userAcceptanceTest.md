@@ -5,7 +5,7 @@
 
 ## typeのconfigを編集
 ### 背景
-- 4.3.0でオートコンプリートを導入
+- 5.0.0でオートコンプリートを導入
 - オートコンプリートでtypeのlabelを変更できるようになりました。
 - undo/redoが可能です
 
@@ -44,8 +44,6 @@
 1. パレットがボタンの近くに開く
 1. パレットに`http://www.yahoo.co.jp`があること
 1. `http://www.yahoo.co.jp`のラベルが`Regulation`であること
-
-
 
 ## typeの編集
 ### 編集ダイアログ
@@ -183,13 +181,6 @@
 1. `T1.a.b`のtypeを変更
 1. 表示されていること
 
-## ダイアログがjQuery UI ダイアログで統一されていること
-1. Load ダイアログ
-1. Save ダイアログ
-1. Change label ダイアログ
-1. Setting ダイアログ
-1. Keyboard help ダイアログ
-
 ## Block Span
 ### Block Spanを通常のspanに戻したら、entityが表示されること
 #### 背景
@@ -281,17 +272,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. 上キーでentityを選択
 1. 下キーでspanを選択
 
-## コピー&ペースト
-1. 選択してコピーする
-    1. span
-    1. type
-    1. entity
-1. 貼付ける
-    1. 選択したspanの全てのentityが張り付く
-    1. 選択したtypeの全てのentityが張り付く
-    1. 選択したentityが全て張り付く
-    1. relation、modificationはコピーされない
-
 ## パレット
 ### パレットを開く
 1. Termモードにする
@@ -316,6 +296,10 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. Relationモードにする
 1. パレットを開く
 1. relationのtypeが表示されること
+
+#### Readonly-Termモード
+1. Readonly-Termモードにする
+1. パレットが開けないこと
 
 ### パレットの表示項目
 1. config入りannotationを指定してEditorをひらく(1_annotation.json)
