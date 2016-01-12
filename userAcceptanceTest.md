@@ -3,19 +3,41 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## todo
+### type編集をannotationファイルに保存
+### 複数editorを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+
+## type編集時のオートコンプリート
+### 背景
+- 4.3.0でオートコンプリートを導入
+- ラベルでconfigとsource serverを検索します
+
+## 手段
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pa`を入力
+1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
+1. labelが`parent`になること
+1. idが`http://dbpedia.org/ontology/parent`になること
+1. `OK`ボタンを押す
+1. entityのラベルが`parent`になること
+
 ## typeのconfigを編集
 ### 背景
-- 5.0.0でオートコンプリートを導入
-- オートコンプリートでtypeのlabelを変更できるようになりました。
+- オートコンプリートで選択したtypeをconfigに保存します
 - undo/redoが可能です
 
 ### 追加
 1. Termモードにする
 1. entityを選択する
 1. `Change Label[W]`ボタンを押す
-1. `http://dbpedia.org/ontology/parent`を選択する
+1. 既存のidを消す
+1. `pa`を入力
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
 1. `OK`ボタンを押す
-1. entityのラベルが`parent`になること
 1. `Select Label [Q]`ボタンをクリックする
 1. パレットがボタンの近くに開く
 1. パレットに`http://dbpedia.org/ontology/parent`があること
@@ -265,7 +287,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 ### Safari対応
 #### 背景
 - SafariにはElement.prototype.closestがない。エラーが起きていた
-- 5.0.0でpolyfillを入れて対応
+- 4.3.0でpolyfillを入れて対応
 
 #### 手段
 1. spanを選択
@@ -348,7 +370,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 
 ## configのlabel属性
 ### 背景
-1. 5.0.0からconfigにlabelを設定できるようになりました
+1. 4.3.0からconfigにlabelを設定できるようになりました
 
 ### -- 手段 --
 1. config入りannotationを指定してEditorをひらく(1_annotation.json)
