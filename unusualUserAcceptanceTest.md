@@ -1,5 +1,32 @@
 # たまにやるテスト
 
+## spanのentityを同じものに変更してもentityが消えない
+### 背景
+1. 4.2.2でspanのentityを同じものに変えると消えました
+1. typeを同じものに変更した場合は、実行しません
+
+### -- 手段 --
+1. entityを一つ選択する
+1. `w`キーを押す
+1. 変更せずに`OK`ボタンを押す
+1. entityが消えないこと
+
+## spanにentityが一つの時、entityのtypeを変えても消えない
+### 背景
+1. 4.2.1で、spanにentityが一つの時、entityのtypeを変えると消えました
+1. entity変更時の処理順が古いentity削除、新しいentity追加でした
+1. entityを削除して、entityが0個になるとgridを削除します
+（block span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+1. 新しいentityを追加する時に、gridを追加します。
+1. gridの配置を設定しないためgridが表示領域外にあり、entityが消えたように見えます
+1. 処理順を新しいentity追加、古いentity削除に変えて、entity数が0にならないようにしました
+
+#### -- 手段 --
+1. relationがあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. `T1.a.b`のtypeを変更
+1. 表示されていること
+
 ## コピー&ペースト
 1. 選択してコピーする
     1. span

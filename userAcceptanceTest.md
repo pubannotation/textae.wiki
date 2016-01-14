@@ -3,16 +3,260 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## todo
-### type編集をannotationファイルに保存
-### 複数editorを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+## config指定
+### urlよりannotationファイル内を優先
+1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
+1. spanを作る
+1. annotation内のconfigが使用され、Proteinがピンクであること
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. urlのconfigが使用され、Proteinが青であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
+
+### urlでconfigを指定しない
+1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく(1_annotation.json)
+1. spanを作る
+1. annotation内のconfigが使用され、Proteinがピンクであること
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. typeが`something`であること
+1. config入りinline annotationを指定してEditorをひらく(editor4)
+1. spanを作る
+1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
+
+### urlのパラメータなし
+1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
+1. alertが表示されないこと
+1. configなしのannotationを開く(2_annotation.json)
+1. spanを作る
+1. typeが`something`であること
+
+## block spanを選んで上下キー
+### block spanに変更して上を押しても選択が切り替わらない
+#### 背景
+1. type変更時に表示するtypeがなくなったときは、typeだけ消してgridを残していた
+1. block spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
+1. typeがないのにlabelを取得しようとしてエラーを起こした
+1. typeが0個のときはgridも消すことにした
+
+#### 手段
+1. spanのtypeを全て`Sentence`に変更する
+1. spanがblock spanになること
+1. typeが表示されていないこと
+1. spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+
+### 上キーを押しても選択が切り替わらない
+1. block spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+
+### 下キーを押しても選択が切り替わらない
+#### 背景
+1. 4.2.1の開発中
+1. selectionModel中ではblock spanのentityも選択する
+1. 選択entityをselectionModelから取得したら、選択できていることになった
+1. 選択entityをDOMから取得することにした
+
+#### 手段
+1. block spanを選択する
+1. `下キー`を押す
+1. block spanが選択されたままであること
+
+## RelaitonモードからTerm/Simpleへの自動切り替え
+### Termモードになる場合
+1. relationがあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Termモードになること
+
+### Simpleモードになる場合
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Simpleモードになること
+
+## 選択中に削除すると右の要素を選択する
+### span
+1. spanを選択する
+1. spanを削除する
+1. 右のspanが選択されること
+
+### entity label
+1. entity labelを選択する
+1. entity labelを削除する
+1. 右のentity labelが選択されること
+
+### entity
+1. entityを選択する
+1. entityを削除する
+1. 右のentityが選択されること
+
+### relationは選択解除
+1. relationを選択する
+1. relationを削除する
+1. 選択解除されること
+
+## spanを選んで上キーを押すと表示順で一番上のtypeを選択
+1. spanを作る
+1. spanに`Protein`を追加する
+1. spanに`Gene_expression`を追加する
+1. `Protein`を`Regulation`に変更する
+1. labelが`Gene_expression`, `Regulation`の順に並ぶこと
+1. spanを選択する
+1. `上キー`を押す
+1. `Gene_expression`が選択されること
+
+## 上キーでspanとentityの選択を切り替える
+1. spanを選択する
+1. `上キー`を押す
+1. spanの一番先頭のtypeのlabelが選択されること
+1. 複数entityがあるtypeのlabelを選択する
+1. `上キー`を押す
+1. typeの一番先頭のentityが選択されること
+
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### -- 手段 --
+1. annotationなしでviewモードでeditorを開く
+1. devでは `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=view"`
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keyboard
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+    1. view
+    1. term
+    1. relation
+    1. simple
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. Adjust LineHeight
+
+## ブラウザ対応
+### development
+1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
+1. Firefox
+http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json で開く
+
+### distribute
+1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
+1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
+
+## オートコンプリートで検索するときにラベルをクリアする
+### entity
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pa`を入力
+1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
+1. labelが`parent`になること
+1. idが`http://dbpedia.org/ontology/parent`になること
+1. `OK`ボタンを押す
+1. entityのラベルが`parent`になること
+1. `Change Label[W]`ボタンを押す
+1. 既存のidに1を追加する
+1. `OK`ボタンを押す
+1. entityのラベルが`parent1`になること
+
+### relation
+1. Termモードにする
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pa`を入力
+1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
+1. labelが`parent`になること
+1. idが`http://dbpedia.org/ontology/parent`になること
+1. `OK`ボタンを押す
+1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/parent`になること
+1. `Change Label[W]`ボタンを押す
+1. 既存のidの末尾を1文字消す
+1. `OK`ボタンを押す
+1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/paren`になること
+
+
+## type編集をannotationファイルに保存
+### entity
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+1. `Upload [U]`ボタンを押す
+1. `Click to see the json source in a new window.`をクリック
+1. `config.entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### relation
+1. Relationモードにする
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+1. `Upload [U]`ボタンを押す
+1. `Click to see the json source in a new window.`をクリック
+1. `config.relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+## 複数editorを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+### distribute
+#### entity
+1.  http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit を開く
+1. 一つ目のエディタを選択する
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+1. entityのラベルがproductionCompanyになること
+1. 二つ目のエディタを選択する
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `Ya`を入力
+1. `Yahoo!@http://www.yahoo.co.jp`を選択
+1. entityのラベルがYahoo!になること
+
+#### relation
+1.  http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit を開く
+1. 一つ目のエディタを選択する
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+1. relationのラベルがrelatian IDとURLになること
+1. 二つ目のエディタを選択する
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `Ya`を入力
+1. `Yahoo!@http://www.yahoo.co.jp`を選択
+1. relationのラベルがrelatian IDとURLになること
 
 ## type編集時のオートコンプリート
 ### 背景
 - 4.3.0でオートコンプリートを導入
 - ラベルでconfigとsource serverを検索します
 
-## 手段
+### 手段
+#### entity
 1. Termモードにする
 1. entityを選択する
 1. `Change Label[W]`ボタンを押す
@@ -25,12 +269,34 @@
 1. `OK`ボタンを押す
 1. entityのラベルが`parent`になること
 
-## typeのconfigを編集
+#### relation
+1. Termモードにする
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pa`を入力
+1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
+1. labelが`parent`になること
+1. idが`http://dbpedia.org/ontology/parent`になること
+1. `OK`ボタンを押す
+1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/parent`になること
+
+#### configを優先して表示＠distribute
+1.  http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit を開く
+1. 二つ目のエディタを選択する
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. 候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## typeのconfigのundo/redo
 ### 背景
 - オートコンプリートで選択したtypeをconfigに保存します
 - undo/redoが可能です
 
-### 追加
+### entity 追加
 1. Termモードにする
 1. entityを選択する
 1. `Change Label[W]`ボタンを押す
@@ -48,24 +314,23 @@
 1. パレットに`http://dbpedia.org/ontology/parent`があること
 1. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
-### 変更
+### relation 追加
 1. Termモードにする
-1. entityを選択する
+1. relationを選択する
 1. `Change Label[W]`ボタンを押す
-1. `http://www.yahoo.co.jp`を選択する
+1. 既存のidを消す
+1. `pa`を入力
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
 1. `OK`ボタンを押す
-1. entityのラベルが`Ligth stuff`になること
-1. 他の`Regulation`entityのラベルが`Ligth stuff`になること
 1. `Select Label [Q]`ボタンをクリックする
 1. パレットがボタンの近くに開く
-1. パレットに`http://www.yahoo.co.jp`があること
-1. `http://www.yahoo.co.jp`のラベルが`Ligth stuff`であること
+1. パレットに`http://dbpedia.org/ontology/parent`があること
+1. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
 1. `Unod [Z]`ボタンをクリックする
-1. entityのラベルが変更前に戻ること
-1. 他の`Ligth stuff`entityのラベルが`Regulation`に戻ること
+1. relationのラベルが変更前に戻ること
 1. パレットがボタンの近くに開く
-1. パレットに`http://www.yahoo.co.jp`があること
-1. `http://www.yahoo.co.jp`のラベルが`Regulation`であること
+1. パレットに`http://dbpedia.org/ontology/parent`があること
+1. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
 ## typeの編集
 ### 編集ダイアログ
@@ -75,6 +340,7 @@
 1. `Change Label[W]`ボタンを押す
 1. 編集ダイアログが開くこと
 1. ダイアログのタイトルが`Please enter new id`であること
+1. 選択したentityのtypeのidが表示されること
 
 #### Wキー
 1. Termモードにする
@@ -87,6 +353,7 @@
 1. relationを選択する
 1. `W`キーを押す
 1. 編集ダイアログが開くこと
+1. 選択したrelationのtypeのidが表示されること
 
 ### 編集確定
 #### OKボタン
@@ -126,21 +393,6 @@
 1. `Esc`キーを押す
 1. entityのidが変わらないこと
 
-
-### 編集前の文字列を表示
-#### 背景
-1. 4.1.13で編集時に元の文字列を表示できるようになりました。
-
-#### -- 手段 --
-1. Termモードにする
-1. entityを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-1. Relationモードにする
-1. relationを選択する
-1. typeを編集する
-1. 元の文字列が表示されること
-
 ### 複数選択時は元の文字列は表示されない
 #### 背景
 1. どの要素のtypeを表示すればいいのかわからないので
@@ -175,33 +427,6 @@
 1. typeを選択する
 1. typeを編集する
 1. type編集後もラベルが選択されていること
-
-### spanのentityを同じものに変更してもentityが消えない
-#### 背景
-1. 4.2.2でspanのentityを同じものに変えると消えました
-1. typeを同じものに変更した場合は、実行しません
-
-#### -- 手段 --
-1. entityを一つ選択する
-1. `w`キーを押す
-1. 変更せずに`OK`ボタンを押す
-1. entityが消えないこと
-
-### spanにentityが一つの時、entityのtypeを変えても消えない
-#### 背景
-1. 4.2.1で、spanにentityが一つの時、entityのtypeを変えると消えました
-1. entity変更時の処理順が古いentity削除、新しいentity追加でした
-1. entityを削除して、entityが0個になるとgridを削除します
-（block span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-1. 新しいentityを追加する時に、gridを追加します。
-1. gridの配置を設定しないためgridが表示領域外にあり、entityが消えたように見えます
-1. 処理順を新しいentity追加、古いentity削除に変えて、entity数が0にならないようにしました
-
-#### -- 手段 --
-1. relationがあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. `T1.a.b`のtypeを変更
-1. 表示されていること
 
 ## Block Span
 ### Block Spanを通常のspanに戻したら、entityが表示されること
@@ -380,155 +605,3 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. Vアイコンを押してReadonly-Termモードに切り替える
 1. typeのラベルがリンクになること
 1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## config指定
-### urlよりannotationファイル内を優先
-1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
-1. spanを作る
-1. annotation内のconfigが使用され、Proteinがピンクであること
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. urlのconfigが使用され、Proteinが青であること
-1. config入りinline annotationを指定してEditorをひらく(editor4)
-1. spanを作る
-1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
-
-### urlでconfigを指定しない
-1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく(1_annotation.json)
-1. spanを作る
-1. annotation内のconfigが使用され、Proteinがピンクであること
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. typeが`something`であること
-1. config入りinline annotationを指定してEditorをひらく(editor4)
-1. spanを作る
-1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
-
-### urlのパラメータなし
-1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
-1. alertが表示されないこと
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. typeが`something`であること
-
-## block spanを選んで上下キー
-### block spanに変更して上を押しても選択が切り替わらない
-#### 背景
-1. type変更時に表示するtypeがなくなったときは、typeだけ消してgridを残していた
-1. block spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
-1. typeがないのにlabelを取得しようとしてエラーを起こした
-1. typeが0個のときはgridも消すことにした
-
-#### 手段
-1. spanのtypeを全て`Sentence`に変更する
-1. spanがblock spanになること
-1. typeが表示されていないこと
-1. spanを選択する
-1. `上キー`を押す
-1. block spanが選択されたままであること
-
-### 上キーを押しても選択が切り替わらない
-1. block spanを選択する
-1. `上キー`を押す
-1. block spanが選択されたままであること
-
-### 下キーを押しても選択が切り替わらない
-#### 背景
-1. 4.2.1の開発中
-1. selectionModel中ではblock spanのentityも選択する
-1. 選択entityをselectionModelから取得したら、選択できていることになった
-1. 選択entityをDOMから取得することにした
-
-#### 手段
-1. block spanを選択する
-1. `下キー`を押す
-1. block spanが選択されたままであること
-
-## RelaitonモードからTerm/Simpleへの自動切り替え
-### Termモードになる場合
-1. relationがあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. Termモードになること
-
-### Simpleモードになる場合
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. Simpleモードになること
-
-## 選択中に削除すると右の要素を選択する
-### span
-1. spanを選択する
-1. spanを削除する
-1. 右のspanが選択されること
-
-### entity label
-1. entity labelを選択する
-1. entity labelを削除する
-1. 右のentity labelが選択されること
-
-### entity
-1. entityを選択する
-1. entityを削除する
-1. 右のentityが選択されること
-
-### relationは選択解除
-1. relationを選択する
-1. relationを削除する
-1. 選択解除されること
-
-## spanを選んで上キーを押すと表示順で一番上のtypeを選択
-1. spanを作る
-1. spanに`Protein`を追加する
-1. spanに`Gene_expression`を追加する
-1. `Protein`を`Regulation`に変更する
-1. labelが`Gene_expression`, `Regulation`の順に並ぶこと
-1. spanを選択する
-1. `上キー`を押す
-1. `Gene_expression`が選択されること
-
-## 上キーでspanとentityの選択を切り替える
-1. spanを選択する
-1. `上キー`を押す
-1. spanの一番先頭のtypeのlabelが選択されること
-1. 複数entityがあるtypeのlabelを選択する
-1. `上キー`を押す
-1. typeの一番先頭のentityが選択されること
-
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### -- 手段 --
-1. annotationなしでviewモードでeditorを開く
-1. devでは `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=view"`
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keyboard
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. view
-    1. term
-    1. relation
-    1. simple
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. replicate-auto
-    1. boundary-detection
-    1. Adjust LineHeight
-
-## ブラウザ対応
-### development
-1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
-1. Firefox
-http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json で開く
-
-### distribute
-1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
-1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
