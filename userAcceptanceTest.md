@@ -3,6 +3,82 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## パレット
+### パレットは画面サイズに合わせて縮小する
+1. ブラウザのウインドウサイズをパレットより小さい頃する
+1. Termモードにする
+1. entityを選択する
+1. `Q`キーを押す
+1. パレットが画面からはみ出ないこと
+1. パレットの上下に1pxずつ隙間ができること
+
+### パレットは画面の下からはみ出ない
+1. Termモードにする
+1. 一番下の行のentityを選択する
+1. `Q`キーを押す
+1. パレットが画面からはみ出ないこと
+
+### パレットを開く
+1. Termモードにする
+1. entityを選択する
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開くこと
+1. `Q`キーを押す
+1. パレットがマウスカーソルの近くに開くこと
+
+### モードに応じて表示するtypeを変更
+#### Termモード
+1. Termモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Simpleモード
+1. Simpleモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Relationモード
+1. Relationモードにする
+1. パレットを開く
+1. relationのtypeが表示されること
+
+#### Readonly-Termモード
+1. Readonly-Termモードにする
+1. パレットが開けないこと
+
+### パレットの表示項目
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
+1. idがURLのtypeの右端にアイコンが表示される
+1. Relationモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+
+### typeの変更
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`http://wwww.yahoo.co.jp`のtypeのを選択する
+1. entityのラベルが`Regulation`になること
+1. Vアイコンを押してReadonly-Termモードに切り替える
+1. typeのラベルがリンクになること
+1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+### default typeの変更
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンを選択する
+1. 新しくspanを作る
+1. spanのentityのtypeが`Gene_expression`であること
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
+
 ## オートコンプリートで検索するときにラベルをクリアする
 ### entity
 1. Termモードにする
@@ -153,12 +229,11 @@
 1. `parent@http://dbpedia.org/ontology/parent`を選択する
 1. `OK`ボタンを押す
 1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開く
 1. パレットに`http://dbpedia.org/ontology/parent`があること
 1. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
 1. `Unod [Z]`ボタンをクリックする
 1. entityのラベルが変更前に戻ること
-1. パレットがボタンの近くに開く
+1. `Select Label [Q]`ボタンをクリックする
 1. パレットに`http://dbpedia.org/ontology/parent`があること
 1. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
@@ -171,12 +246,11 @@
 1. `parent@http://dbpedia.org/ontology/parent`を選択する
 1. `OK`ボタンを押す
 1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開く
 1. パレットに`http://dbpedia.org/ontology/parent`があること
 1. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
 1. `Unod [Z]`ボタンをクリックする
 1. relationのラベルが変更前に戻ること
-1. パレットがボタンの近くに開く
+1. `Select Label [Q]`ボタンをクリックする
 1. パレットに`http://dbpedia.org/ontology/parent`があること
 1. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
@@ -366,68 +440,6 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. spanを選択
 1. 上キーでentityを選択
 1. 下キーでspanを選択
-
-## パレット
-### パレットを開く
-1. Termモードにする
-1. entityを選択する
-1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開くこと
-1. `Q`キーを押す
-1. パレットがマウスカーソルの近くに開くこと
-
-### モードに応じて表示するtypeを変更
-#### Termモード
-1. Termモードにする
-1. パレットを開く
-1. entityのtypeが表示されること
-
-#### Simpleモード
-1. Simpleモードにする
-1. パレットを開く
-1. entityのtypeが表示されること
-
-#### Relationモード
-1. Relationモードにする
-1. パレットを開く
-1. relationのtypeが表示されること
-
-#### Readonly-Termモード
-1. Readonly-Termモードにする
-1. パレットが開けないこと
-
-### パレットの表示項目
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
-1. Termモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
-1. idがURLのtypeの右端にアイコンが表示される
-1. Relationモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-
-### typeの変更
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
-1. Termモードにする
-1. entityを選択する
-1. パレットを開く
-1. idが`http://wwww.yahoo.co.jp`のtypeのを選択する
-1. entityのラベルが`Regulation`になること
-1. Vアイコンを押してReadonly-Termモードに切り替える
-1. typeのラベルがリンクになること
-1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-### default typeの変更
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
-1. Termモードにする
-1. entityを選択する
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンを選択する
-1. 新しくspanを作る
-1. spanのentityのtypeが`Gene_expression`であること
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
 
 ## spanを選択して削除
 ### 背景
