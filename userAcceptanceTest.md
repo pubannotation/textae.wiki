@@ -3,158 +3,6 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## config指定
-### urlよりannotationファイル内を優先
-1. urlでconfigとconfig入りannotationを指定してEditorをひらく(1_annotation.json)
-1. spanを作る
-1. annotation内のconfigが使用され、Proteinがピンクであること
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. urlのconfigが使用され、Proteinが青であること
-1. config入りinline annotationを指定してEditorをひらく(editor4)
-1. spanを作る
-1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
-
-### urlでconfigを指定しない
-1. urlのconfigを消してconfig入りannotationを指定してEditorをひらく(1_annotation.json)
-1. spanを作る
-1. annotation内のconfigが使用され、Proteinがピンクであること
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. typeが`something`であること
-1. config入りinline annotationを指定してEditorをひらく(editor4)
-1. spanを作る
-1. annotation内のconfigが使用されannotation内のconfigが使用され、Proteinが黄色であること
-
-### urlのパラメータなし
-1. urlにconfig=を指定して、パラメータを指定せずにEditorをひらく
-1. alertが表示されないこと
-1. configなしのannotationを開く(2_annotation.json)
-1. spanを作る
-1. typeが`something`であること
-
-## block spanを選んで上下キー
-### block spanに変更して上を押しても選択が切り替わらない
-#### 背景
-1. type変更時に表示するtypeがなくなったときは、typeだけ消してgridを残していた
-1. block spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
-1. typeがないのにlabelを取得しようとしてエラーを起こした
-1. typeが0個のときはgridも消すことにした
-
-#### 手段
-1. spanのtypeを全て`Sentence`に変更する
-1. spanがblock spanになること
-1. typeが表示されていないこと
-1. spanを選択する
-1. `上キー`を押す
-1. block spanが選択されたままであること
-
-### 上キーを押しても選択が切り替わらない
-1. block spanを選択する
-1. `上キー`を押す
-1. block spanが選択されたままであること
-
-### 下キーを押しても選択が切り替わらない
-#### 背景
-1. 4.2.1の開発中
-1. selectionModel中ではblock spanのentityも選択する
-1. 選択entityをselectionModelから取得したら、選択できていることになった
-1. 選択entityをDOMから取得することにした
-
-#### 手段
-1. block spanを選択する
-1. `下キー`を押す
-1. block spanが選択されたままであること
-
-## RelaitonモードからTerm/Simpleへの自動切り替え
-### Termモードになる場合
-1. relationがあるannotationを読み込む
-（devではeditor1、distでは1_annotations.jsonを読み込む）
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. Termモードになること
-
-### Simpleモードになる場合
-1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
-（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. Simpleモードになること
-
-## 選択中に削除すると右の要素を選択する
-### span
-1. spanを選択する
-1. spanを削除する
-1. 右のspanが選択されること
-
-### entity label
-1. entity labelを選択する
-1. entity labelを削除する
-1. 右のentity labelが選択されること
-
-### entity
-1. entityを選択する
-1. entityを削除する
-1. 右のentityが選択されること
-
-### relationは選択解除
-1. relationを選択する
-1. relationを削除する
-1. 選択解除されること
-
-## spanを選んで上キーを押すと表示順で一番上のtypeを選択
-1. spanを作る
-1. spanに`Protein`を追加する
-1. spanに`Gene_expression`を追加する
-1. `Protein`を`Regulation`に変更する
-1. labelが`Gene_expression`, `Regulation`の順に並ぶこと
-1. spanを選択する
-1. `上キー`を押す
-1. `Gene_expression`が選択されること
-
-## 上キーでspanとentityの選択を切り替える
-1. spanを選択する
-1. `上キー`を押す
-1. spanの一番先頭のtypeのlabelが選択されること
-1. 複数entityがあるtypeのlabelを選択する
-1. `上キー`を押す
-1. typeの一番先頭のentityが選択されること
-
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### -- 手段 --
-1. annotationなしでviewモードでeditorを開く
-1. devでは `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=view"`
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keyboard
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. view
-    1. term
-    1. relation
-    1. simple
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. replicate-auto
-    1. boundary-detection
-    1. Adjust LineHeight
-
-## ブラウザ対応
-### development
-1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
-1. Firefox
-http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json で開く
-
-### distribute
-1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
-1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
-
 ## オートコンプリートで検索するときにラベルをクリアする
 ### entity
 1. Termモードにする
@@ -605,3 +453,159 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. Vアイコンを押してReadonly-Termモードに切り替える
 1. typeのラベルがリンクになること
 1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+## config指定
+### configなし
+1. urlでconfigを指定して、空のEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
+1. Termモードにする
+1. spanを作る
+1. typeが`something`であること
+1. パレットを開く
+1. typeが`something`だけであること
+
+### urlでconfigを指定
+1. urlでconfigを指定して、空のEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
+1. configなしのannotationを開く(2_annotation.json)
+1. Termモードにする
+1. spanを作る
+1. urlのconfigが使用され、Proteinが青であること
+
+### urlより属性を優先
+1. urlでconfigを指定して、configありのEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json)
+1. Termモードにする
+1. spanを作る
+1. typeが`something`であること
+
+### urlよりannotationファイル内を優先
+1. urlでconfigを指定して、空のEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. spanを作る
+1. annotation内のconfigが使用され、Proteinがピンクであること
+
+### 属性よりannotationファイル内をを優先
+1. urlでconfigを指定して、configありのEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json)
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. spanを作る
+1. annotation内のconfigが使用され、Proteinがピンクであること
+
+## block spanを選んで上下キー
+### block spanに変更して、上キーを押しても選択が切り替わらない
+#### 背景
+1. type変更時に表示するtypeがなくなったときは、typeだけ消してgridを残していた
+1. block spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
+1. typeがないのにlabelを取得しようとしてエラーを起こした
+1. typeが0個のときはgridも消すことにした
+
+#### 手段
+1. spanのtypeを全て`Sentence`に変更する
+1. spanがblock spanになること
+1. typeが表示されていないこと
+1. spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+
+### block spanを選択して、上下キーを押しても選択が切り替わらない
+#### 背景
+1. 4.2.1の開発中
+1. selectionModel中ではblock spanのentityも選択する
+1. 選択entityをselectionModelから取得したら、選択できていることになった
+1. 選択entityをDOMから取得することにした
+
+#### 手段
+1. block spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+1. block spanを選択する
+1. `下キー`を押す
+1. block spanが選択されたままであること
+
+## RelaitonモードからTerm/Simpleへの自動切り替え
+### Termモードになる場合
+1. relationがあるannotationを読み込む
+（devではeditor1、distでは1_annotations.jsonを読み込む）
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Termモードになること
+
+### Simpleモードになる場合
+1. relationがなく同一typeのentityを複数もつspanがないannotationを読み込む
+（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Simpleモードになること
+
+## 選択中に削除すると右の要素を選択する
+### span
+1. spanを選択する
+1. spanを削除する
+1. 右のspanが選択されること
+
+### entity label
+1. entity labelを選択する
+1. entity labelを削除する
+1. 右のentity labelが選択されること
+
+### entity
+1. entityを選択する
+1. entityを削除する
+1. 右のentityが選択されること
+
+### relationは選択解除
+1. relationを選択する
+1. relationを削除する
+1. 選択解除されること
+
+## spanを選んで上キーを押すと表示順で一番上のtypeを選択
+1. spanを作る
+1. spanに`Protein`を追加する
+1. spanに`Gene_expression`を追加する
+1. `Protein`を`Regulation`に変更する
+1. labelが`Gene_expression`, `Regulation`の順に並ぶこと
+1. spanを選択する
+1. `上キー`を押す
+1. `Gene_expression`が選択されること
+
+## 上キーでspanとentityの選択を切り替える
+1. spanを選択する
+1. `上キー`を押す
+1. spanの一番先頭のtypeのlabelが選択されること
+1. 複数entityがあるtypeのlabelを選択する
+1. `上キー`を押す
+1. typeの一番先頭のentityが選択されること
+
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
+
+### -- 手段 --
+1. annotationなしでviewモードでeditorを開く
+1. devでは `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=view"`
+1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keyboard
+1. annotationを読み込む
+1. controlバーのアイコンが有効になる
+    1. view
+    1. term
+    1. relation
+    1. simple
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. Adjust LineHeight
+
+## ブラウザ対応
+### development
+1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
+1. Firefox
+http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json で開く
+
+### distribute
+1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
+1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
