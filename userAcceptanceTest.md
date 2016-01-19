@@ -3,141 +3,6 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## パレット
-### パレットは画面サイズに合わせて縮小する
-1. ブラウザのウインドウサイズをパレットより小さい頃する
-1. Termモードにする
-1. entityを選択する
-1. `Q`キーを押す
-1. パレットが画面からはみ出ないこと
-1. パレットの上下に1pxずつ隙間ができること
-
-### パレットは画面の下からはみ出ない
-1. Termモードにする
-1. 一番下の行のentityを選択する
-1. `Q`キーを押す
-1. パレットが画面からはみ出ないこと
-
-### パレットを開く
-1. Termモードにする
-1. entityを選択する
-1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開くこと
-1. `Q`キーを押す
-1. パレットがマウスカーソルの近くに開くこと
-
-### モードに応じて表示するtypeを変更
-#### Termモード
-1. Termモードにする
-1. パレットを開く
-1. entityのtypeが表示されること
-
-#### Simpleモード
-1. Simpleモードにする
-1. パレットを開く
-1. entityのtypeが表示されること
-
-#### Relationモード
-1. Relationモードにする
-1. パレットを開く
-1. relationのtypeが表示されること
-
-#### Readonly-Termモード
-1. Readonly-Termモードにする
-1. パレットが開けないこと
-
-### パレットの表示項目
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
-1. Termモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
-1. idがURLのtypeの右端にアイコンが表示される
-1. Relationモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-
-### typeの変更
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
-1. Termモードにする
-1. entityを選択する
-1. パレットを開く
-1. idが`http://wwww.yahoo.co.jp`のtypeのを選択する
-1. entityのラベルが`Regulation`になること
-1. Vアイコンを押してReadonly-Termモードに切り替える
-1. typeのラベルがリンクになること
-1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-### default typeの変更
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
-1. Termモードにする
-1. entityを選択する
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンを選択する
-1. 新しくspanを作る
-1. spanのentityのtypeが`Gene_expression`であること
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
-
-## オートコンプリートで検索するときにラベルをクリアする
-### entity
-1. Termモードにする
-1. entityを選択する
-1. `Change Label[W]`ボタンを押す
-1. 既存のidを消す
-1. `pa`を入力
-1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-1. `parent@http://dbpedia.org/ontology/parent`を選択する
-1. labelが`parent`になること
-1. idが`http://dbpedia.org/ontology/parent`になること
-1. `OK`ボタンを押す
-1. entityのラベルが`parent`になること
-1. `Change Label[W]`ボタンを押す
-1. 既存のidに1を追加する
-1. `OK`ボタンを押す
-1. entityのラベルが`parent1`になること
-
-### relation
-1. Termモードにする
-1. relationを選択する
-1. `Change Label[W]`ボタンを押す
-1. 既存のidを消す
-1. `pa`を入力
-1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-1. `parent@http://dbpedia.org/ontology/parent`を選択する
-1. labelが`parent`になること
-1. idが`http://dbpedia.org/ontology/parent`になること
-1. `OK`ボタンを押す
-1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/parent`になること
-1. `Change Label[W]`ボタンを押す
-1. 既存のidの末尾を1文字消す
-1. `OK`ボタンを押す
-1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/paren`になること
-
-
-## type編集をannotationファイルに保存
-### entity
-1. Termモードにする
-1. entityを選択する
-1. `Change Label[W]`ボタンを押す
-1. 既存のidを消す
-1. `pr`を入力
-1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-1. `Upload [U]`ボタンを押す
-1. `Click to see the json source in a new window.`をクリック
-1. `config.entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-### relation
-1. Relationモードにする
-1. relationを選択する
-1. `Change Label[W]`ボタンを押す
-1. 既存のidを消す
-1. `pr`を入力
-1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-1. `Upload [U]`ボタンを押す
-1. `Click to see the json source in a new window.`をクリック
-1. `config.relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
 ## 複数editorを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
 ### distribute
 #### entity
@@ -621,3 +486,138 @@ http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotat
 ### distribute
 1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
 1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
+
+## パレット
+### パレットは画面サイズに合わせて縮小する
+1. ブラウザのウインドウサイズをパレットより小さくする
+1. Termモードにする
+1. entityを選択する
+1. `Q`キーを押す
+1. パレットが画面からはみ出ないこと
+1. パレットの上下に1pxずつ隙間ができること
+
+### パレットは画面の下からはみ出ない
+1. Termモードにする
+1. 一番下の行のentityを選択する
+1. `Q`キーを押す
+1. パレットが画面からはみ出ないこと
+
+### パレットを開く
+1. Termモードにする
+1. entityを選択する
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開くこと
+1. `Q`キーを押す
+1. パレットがマウスカーソルの近くに開くこと
+
+### モードに応じて表示するtypeを変更
+#### Termモード
+1. Termモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Simpleモード
+1. Simpleモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Relationモード
+1. Relationモードにする
+1. パレットを開く
+1. relationのtypeが表示されること
+
+#### Readonly-Termモード
+1. Readonly-Termモードにする
+1. パレットが開けないこと
+
+### パレットの表示項目
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
+1. idがURLのtypeの右端にアイコンが表示される
+1. Relationモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+
+### typeの変更
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`http://wwww.yahoo.co.jp`のtypeのを選択する
+1. entityのラベルが`Regulation`になること
+1. Vアイコンを押してReadonly-Termモードに切り替える
+1. typeのラベルがリンクになること
+1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+### default typeの変更
+1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンを選択する
+1. 新しくspanを作る
+1. spanのentityのtypeが`Gene_expression`であること
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
+
+## オートコンプリートで検索するときにラベルをクリアする
+### entity
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pa`を入力
+1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
+1. labelが`parent`になること
+1. idが`http://dbpedia.org/ontology/parent`になること
+1. `OK`ボタンを押す
+1. entityのラベルが`parent`になること
+1. `Change Label[W]`ボタンを押す
+1. 既存のidに1を追加する
+1. `OK`ボタンを押す
+1. entityのラベルが`parent1`になること
+
+### relation
+1. Termモードにする
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pa`を入力
+1. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. `parent@http://dbpedia.org/ontology/parent`を選択する
+1. labelが`parent`になること
+1. idが`http://dbpedia.org/ontology/parent`になること
+1. `OK`ボタンを押す
+1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/parent`になること
+1. `Change Label[W]`ボタンを押す
+1. 既存のidの末尾を1文字消す
+1. `OK`ボタンを押す
+1. relationのラベルがrelation IDと`http://dbpedia.org/ontology/paren`になること
+
+
+## type編集をannotationファイルに保存
+### entity
+1. Termモードにする
+1. entityを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+1. `Upload [U]`ボタンを押す
+1. `Click to see the json source in a new window.`をクリック
+1. `config.entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### relation
+1. Relationモードにする
+1. relationを選択する
+1. `Change Label[W]`ボタンを押す
+1. 既存のidを消す
+1. `pr`を入力
+1. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+1. `Upload [U]`ボタンを押す
+1. `Click to see the json source in a new window.`をクリック
+1. `config.relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
