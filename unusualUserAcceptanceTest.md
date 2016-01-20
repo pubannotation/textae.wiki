@@ -1,5 +1,47 @@
 # たまにやるテスト
 
+## block spanを選択して、上下キーを押しても選択が切り替わらない
+### 背景
+1. 4.2.1の開発中
+1. selectionModel中ではblock spanのentityも選択する
+1. 選択entityをselectionModelから取得したら、選択できていることになった
+1. 選択entityをDOMから取得することにした
+
+### 手段
+1. block spanを選択する
+1. `上キー`を押す
+1. block spanが選択されたままであること
+1. block spanを選択する
+1. `下キー`を押す
+1. block spanが選択されたままであること
+
+## spanを選択して削除
+### 背景
+1. 4.2.1の開発中に、span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. spanを選択する
+1. `Dキー`を押す
+1. 選択したspanが削除されること
+1. spanを選択する
+1. `Deleteボタン`（ゴミ箱アイコン）を押す
+1. 選択したspanが削除されること
+
+## entityとrelationを同時に選択した時のtype編集はrelationのtypeを表示
+### 背景
+1. selectionModelはidだけを保持しています
+1. idは外部（anntation.js）から指定されることがあります
+1. idだけでは何を選択しているかわかりません
+1. selectionModelはentityとrelationに分かれています
+1. 編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+1. Relationモードにする
+1. entityを選択する
+1. Ctrlを押しながらrelationを選択する
+1. typeを編集する
+1. relationの元の文字列が表示されること
+
 ## spanのentityを同じものに変更してもentityが消えない
 ### 背景
 1. 4.2.2でspanのentityを同じものに変えると消えました
