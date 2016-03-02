@@ -9,28 +9,6 @@ http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotat
 ### distribute
 1. Safariで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
 1. Firefoxで http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit を開く
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開くことがないので、エラーが出ていても見落としが多いです。
-
-### -- 手段 --
-1. annotationなしでviewモードでeditorを開く
-1. devでは `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=view"`
-1. distではdemo-empty.html `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?mode=view"`
-1. controlバーのアイコンが有効になる
-    1. load
-    1. keyboard
-1. annotationを読み込む
-1. controlバーのアイコンが有効になる
-    1. view
-    1. term
-    1. relation
-    1. simple
-    1. setting
-1. editモードの場合は次のアイコンも有効になる
-    1. replicate-auto
-    1. boundary-detection
-    1. Adjust LineHeight
 
 ## type編集時のオートコンプリート
 ### 背景

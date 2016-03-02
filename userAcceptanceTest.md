@@ -3,6 +3,62 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
+1. `4.3.3`から、annotationがない時はデフォルト文字列を表示します。
+
+### -- 手段 --
+#### viewモード
+1. `open "http://localhost:8000/dev/development.html?config=1_config.json"`
+1. editor中に`Curretly, the document is empty. Use the "import" button or press the key "i" to open a document with annotaion.`が表示されること
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keyboard
+1. editorをクリックする
+1. controlバーのアイコンが有効になる
+    1. view
+    1. term
+    1. relation
+    1. simple
+    1. setting
+
+#### editモード
+
+1. `open "http://localhost:8000/dev/development.html?config=1_config.json&mode=edit"`
+1. editor中に`Curretly, the document is empty. Use the "import" button or press the key "i" to open a document with annotaion.`が表示されること
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keyboard
+1. editorをクリックする
+1. controlバーのアイコンが有効になる
+    1. view
+    1. term
+    1. relation
+    1. simple
+    1. setting
+    1. replicate-auto
+    1. boundary-detection
+    1. Adjust LineHeight
+
+#### dist
+1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+1. editor中に`Curretly, the document is empty. Use the "import" button or press the key "i" to open a document with annotaion.`が表示されること
+1. controlバーのアイコンが有効になる
+    1. load
+    1. keyboard
+1. editorをクリックする
+1. controlバーのアイコンが有効になる
+    1. view
+    1. term
+    1. relation
+    1. simple
+    1. setting
+1. editモードの場合は次のアイコンも有効になる
+    1. replicate-auto
+    1. boundary-detection
+    1. Adjust LineHeight
+
 ## モード切り替えボタン
 ### 背景
 1. モード切り替えが分かりずらい
