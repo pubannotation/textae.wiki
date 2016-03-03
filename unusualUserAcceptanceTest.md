@@ -1,5 +1,52 @@
 # たまにやるテスト
 
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+1. 4.1.16でモード切り替え用のボタンを追加しました
+
+### Viewボタン
+1. Viewモードで開く
+1. Viewボタンをが押下状態であること
+
+### モード切り替えシナリオ
+1. Termモードになるannotationを編集モードで開く（devではeditor1）
+1. Termボタンを押す
+1. Termモードに既になっていて、変わらないこと
+1. Viewボタンを押す
+1. Readonly-Termモードになること
+1. Termボタンを押す
+1. Termモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Simpleボタンが無効になること
+1. Viewボタンを押す
+1. Readonly-Termモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Termボタンを押す
+1. Termモードになること
+1. Simpleボタンを押す
+1. Simpleモードになること
+1. Viewボタンを押す
+1. Readonly-Simpleモードになること
+1. Termボタンを押す
+1. Simpleモードになること
+1. Relationボタンを押す
+1. Relationモードになること
+1. Viewボタンを押す
+1. Readonly-Termモードになること
+1. Simpleボタンを押す
+1. View-Simpleモードになること
+
+### Viewモードにすると`Upload`ボタンが無効になる
+1. 編集モードで開く
+1. `invalid.json`を開く
+1. 不正なデータを検出してダイアログを表示すること
+1. `Upload`ボタンが有効になること
+1. `View Mode`ボタンを押す
+1. `Upload`ボタンが無効になること
+
 ## ブラウザ対応
 ### development
 1. Safariで  http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json を開く
@@ -106,7 +153,7 @@ http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotat
 1. `上キー`を押す
 1. block spanが選択されたままであること
 
-## RelaitonモードからTerm/Simpleへの自動切り替え
+## RelationモードからTerm/Simpleへの自動切り替え
 ### Termモードになる場合
 1. relationがあるannotationを読み込む
 （devではeditor1、distでは1_annotations.jsonを読み込む）
@@ -152,7 +199,7 @@ http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotat
 1. 4.3.0からconfigにlabelを設定できるようになりました
 
 ### -- 手段 --
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
 1. entityを選択する
 1. `w`キーを押して、typeを`http://www.yahoo.co.jp`に変更します
 1. typeの表示が`Regulation`になること
@@ -162,7 +209,7 @@ http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotat
 
 ## config指定
 ### configなし
-1. 空のEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html)
+1. 空のエディタを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html)
 1. configなしのannotationを開く(2_annotation.json)
 1. Termモードにする
 1. spanを作る
@@ -171,28 +218,28 @@ http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotat
 1. typeが`something`だけであること
 
 ### urlでconfigを指定
-1. urlでconfigを指定して、空のEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
+1. urlでconfigを指定して、空のエディタを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
 1. configなしのannotationを開く(2_annotation.json)
 1. Termモードにする
 1. spanを作る
 1. urlのconfigが使用され、Proteinが青であること
 
 ### urlより属性を優先
-1. urlでconfigを指定して、configありのEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json)
+1. urlでconfigを指定して、configありのエディタを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json)
 1. Termモードにする
 1. spanを作る
 1. typeが`something`であること
 
 ### urlよりannotationファイル内を優先
-1. urlでconfigを指定して、空のEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. urlでconfigを指定して、空のエディタを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json)
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
 1. Termモードにする
 1. spanを作る
 1. annotation内のconfigが使用され、Proteinがピンクであること
 
 ### 属性よりannotationファイル内をを優先
-1. urlでconfigを指定して、configありのEditorを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json)
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. urlでconfigを指定して、configありのエディタを開く(http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json)
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
 1. Termモードにする
 1. spanを作る
 1. annotation内のconfigが使用され、Proteinがピンクであること
@@ -306,7 +353,7 @@ block spanにSentence以外のtypeを作ると上手く表示できない。
 1. `Click to see the json source in a new window.`をクリック
 1. `config.relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-## 複数editorを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
 ### distribute
 #### entity
 1.  http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit を開く
@@ -1171,7 +1218,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ### 保存時メッセージ
 #### 背景
 1. ステータスバーにメッセージを表示していました。
-1. editorが大きいと隠れていた
+1. エディタが大きいと隠れていた
 1. トーストを使って表示します
 
 #### -- 手段 --
@@ -1667,35 +1714,3 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ### revert
 1. Relationモードでentityのmodification編集を戻す
 1. Relationモードでrelationのmodification編集を戻す
-
-## 起動直後のmodification編集
-1. 複数のエディタ
-1. モードを切り替える前
-1. modificationを編集できること
-
-## コピーしたentityを削除してから貼付ける
-1. entityを選択する
-1. コピーする
-1. 削除する
-1. 別のspanを選択する
-1. 貼付ける
-
-## 重複してコピーしない
-1. spanとそのentityを選択してコピーする
-1. 貼付けたときに重複しないこと
-
-## ホバー
-### 連動
-1. entityをホバーするとrelationも強調する
-1. relationのラベルをホバーするとrelationも強調する
-
-### 見た目の変化
-1. ホバーするとmodificationにシャドウ
-    1. entity自身にもシャドウ
-    1. relationはラベルのテキストにもシャドウ
-
-## 新しく作ったrelationをラベルを使って複数選択
-1. 新規にrelationを作る
-1. 他のrelationを選択
-1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
-1. 両方のrelaitonが選択されること

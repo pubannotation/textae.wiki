@@ -3,6 +3,44 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 起動直後
+### 背景
+1. `4.3.3`からデフォルト文字列を表示します。
+1. annotationがない場合も、エディタはサイズがありクリックできます。
+1. 起動時に一番上のエディタを選択する機能を消します。
+
+### -- 手段 --
+1. エディタが選択されていないこと（背景色が白い）
+1. エディタをクリック
+1. エディタが選択されること（背景色がベージュ）
+
+## コピーしたentityを削除してから貼付ける
+1. entityを選択する
+1. コピーする
+1. 削除する
+1. 別のspanを選択する
+1. 貼付ける
+
+## 重複してコピーしない
+1. spanとそのentityを選択してコピーする
+1. 貼付けたときに重複しないこと
+
+## ホバー
+### 連動
+1. entityをホバーするとrelationも強調する
+1. relationのラベルをホバーするとrelationも強調する
+
+### 見た目の変化
+1. ホバーするとmodificationにシャドウ
+    1. entity自身にもシャドウ
+    1. relationはラベルのテキストにもシャドウ
+
+## 新しく作ったrelationをラベルを使って複数選択
+1. 新規にrelationを作る
+1. 他のrelationを選択
+1. Ctrlを押しながら新しく作ったrelationのラベルをクリック
+1. 両方のrelationが選択されること
+
 ## annotationなし
 ### 背景
 1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
@@ -11,11 +49,11 @@
 ### -- 手段 --
 #### Viewモード
 1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=view` を開く
-1. editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+1. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
 1. controlバーのアイコンが有効になる
     1. Import
     1. Help
-1. editorをクリックする
+1. エディタをクリックする
 1. controlバーのアイコンが有効になる
     1. View Mode
     1. Term Edit Mode
@@ -26,11 +64,11 @@
 #### Editモード
 
 1. `http://localhost:8000/dev/development.html?config=1_config.json` を開く
-1. editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+1. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
 1. controlバーのアイコンが有効になる
     1. Import
     1. Help
-1. editorをクリックする
+1. エディタをクリックする
 1. controlバーのアイコンが有効になる
     1. View Mode
     1. Term Edit Mode
@@ -43,11 +81,11 @@
 
 #### distribution版
 1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-1. editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+1. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
 1. controlバーのアイコンが有効になる
     1. Import
     1. Help
-1. editorをクリックする
+1. エディタをクリックする
 1. controlバーのアイコンが有効になる
     1. View Mode
     1. Term Edit Mode
@@ -59,60 +97,13 @@
     1. Boundary Detection
     1. Adjust LineHeight
 
-## モード切り替えボタン
-### 背景
-1. モード切り替えが分かりずらい
-1. 4.1.16でモード切り替え用のボタンを追加しました
-
-### Viewボタン
-1. Viewモードで開く
-1. Viewボタンをが押下状態であること
-
-### モード切り替えシナリオ
-1. Termモードになるannotationを編集モードで開く（devではeditor1）
-1. Termボタンを押す
-1. Termモードに既になっていて、変わらないこと
-1. Viewボタンを押す
-1. Readonly-Termモードになること
-1. Termボタンを押す
-1. Termモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Simpleボタンが無効になること
-1. Viewボタンを押す
-1. Readonly-Termモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Termボタンを押す
-1. Termモードになること
-1. Simpleボタンを押す
-1. Simpleモードになること
-1. Viewボタンを押す
-1. Readonly-Simpleモードになること
-1. Termボタンを押す
-1. Simpleモードになること
-1. Relationボタンを押す
-1. Relationモードになること
-1. Viewボタンを押す
-1. Readonly-Termモードになること
-1. Simpleボタンを押す
-1. View-Simpleモードになること
-
-### Viewモードにすると`Upload`ボタンが無効になる
-1. 編集モードで開く
-1. `invalid.json`を開く
-1. 不正なデータを検出してダイアログを表示すること
-1. `Upload`ボタンが有効になること
-1. `View Mode`ボタンを押す
-1. `Upload`ボタンが無効になること
-
 ## Simpleモード
 ### 動作確認
 1. 編集モードで開く
 1. Simpleボタンをおして、Simpleモードに切り替える
 1. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-1. editor上にintstanceが表示されないこと
-1. editor上にrelationが表示されないこと
+1. エディタ上にintstanceが表示されないこと
+1. エディタ上にrelationが表示されないこと
 
 ## Termモード
 ### 背景
@@ -277,7 +268,7 @@
 1. パレットが開けないこと
 
 ### パレットの表示項目
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
 1. Termモードにする
 1. パレットを開く
 1. 全行にtypeのidが表示されること
@@ -288,7 +279,7 @@
 1. 全行にtypeのidが表示されること
 
 ### typeの変更
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
 1. Termモードにする
 1. entityを選択する
 1. パレットを開く
@@ -299,7 +290,7 @@
 1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
 
 ### default typeの変更
-1. config入りannotationを指定してEditorをひらく(1_annotation.json)
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
 1. Termモードにする
 1. entityを選択する
 1. パレットを開く
