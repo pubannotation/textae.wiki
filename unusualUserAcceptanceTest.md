@@ -867,13 +867,13 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 ### Viewモード
 #### 背景
 1. 4.1.13からViewモードでは、トーストを表示しません。
-1. 4.1.13からViewモードでは、保存ボタンを有効にしません。
+1. 4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
 
 #### -- 手段 --
 1. Viewモードにする
 1. `multi_tracks.json`を開く
 1. 読み込んだ時にトーストが表示されないこと
-1. 保存ボタンが無効なこと
+1. `Upload`ボタンが無効なこと
 
 ### Editモード
 #### 背景
@@ -888,7 +888,7 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. 読み込んだ時にトーストが表示されること
 1. 文面は`track annotations have been merged to root annotations.`
 1. relationにtrack idが表示されること
-1. 保存ボタンが有効なこと
+1. `Upload`ボタンが有効なこと
 
 ## line-height変更
 ### 背景
@@ -934,37 +934,37 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 
 1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
 1. 4.1.8でannotation.jsonのデータチェック機能を追加しました
-1. 元のデータを修正しているので、保存ボタンを有効にします
+1. 元のデータを修正しているので、`Upload`ボタンを有効にします
 1. 4.1.12でクロスするspanの検出機能を追加しました
 1. 4.1.15でダイアログタイトルのミススペルを修正しました
 
 #### -- 手段 --
 1. invalid.jsonを読みこむ
-1. 不正なデータを検出して表示すること
+1. 不正なデータを検出してダイアログを表示すること
 1. ダイアログのタイトルが`The following erroneous annotations ignored`であること
 1. `Spans with boundary-cross.`に`T5`が表示されること
 
 ### Editモード
 #### 背景
-1. 4.1.13からEditモードでのみ保存ボタンを有効にします
+1. 4.1.13からEditモードでのみ`Upload`ボタンを有効にします
 
 #### ｰｰ 手段 --
 1. Editモードにする
 1. invalid.jsonを読みこむ
-1. 保存ボタンが有効になること
+1. `Upload`ボタンが有効になること
 1. 編集して戻す
-1. 保存ボタンが有効なままであること
+1. `Upload`ボタンが有効なままであること
 1. 保存する
-1. 保存ボタンが無効になること
+1. `Upload`ボタンが無効になること
 
 ### Viewモード
 #### 背景
-1. 4.1.13からViewモードでは保存ボタンを無効のままにします
+1. 4.1.13からViewモードでは`Upload`ボタンを無効のままにします
 
 #### ｰｰ 手段 --
 1. Viewモードにする
 1. invalid.jsonを読みこむ
-1. 保存ボタンが無効であること
+1. `Upload`ボタンが無効であること
 
 ### 表示内容の更新
 #### 背景

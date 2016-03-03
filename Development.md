@@ -6,6 +6,8 @@
 git clone git@github.com:pubannotation/textae.git
 cd textae/
 npm install
+npm i -g grunt-cli
+grunt less
 npm run watch
 ```
 
