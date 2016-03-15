@@ -870,46 +870,6 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
 1. Setting Dialogを開く
 1. Setting Dialogのタイトルが`Setting`であること
 
-## 選択
-### 連動
-1. 全てのentityを選択するとラベルも選択(赤いシャドウを表示)される
-1. ラベルを選択すると全てのentityが選択される
-
-### モード変更時は選択を解除
-#### 背景
-1. 4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-1. Termモードにする
-1. typeの全てのentityを選択する
-1. ラベルに赤いシャドウがつくこと
-1. Relationモードにする
-1. ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-1. 要素を選択する
-    1. span
-    1. entity
-    1. relation
-1. Bodyをクリックする
-1. 選択が解除される
-1. 各ビューで実施（安定している時は1モードに省略する）
-    1. simple-view
-    1. instance-relation
-    1. relation-edit
-
-### Ctrl/Cmdを押して複数選択して編集
-1. 複数選択した要素を編集できる
-    1. spanのentityをコピー
-    1. spanへの貼付け
-    1. entityのコピー
-    1. entityのtype変更
-    1. entityのmodification追加・削除
-    1. entityの削除
-    1. relationのtype変更
-    1. relationのmodification追加・削除
-    1. relationの削除
-
 ## multi tracks
 ### Viewモード
 #### 背景
@@ -1688,29 +1648,3 @@ http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.
     1. negation
     1. speculation
     1. delete
-
-## undo
-### タイプ変更
-1. タイプを変更する
-  1. entity
-  1. relation
-1. 戻す
-1. 選択されないこと
-
-## modification
-### 見た目
-1. entityにnegationだけならx
-1. entityにspeculationだけなら?
-1. entityにnegationてspeculationがついたらxの上に?
-
-### ボタン
-1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-1. entity/relationを選択し
-1. negation/speculationボタンを押下状態にするとx/?がつく
-1. negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### revert
-1. Relationモードでentityのmodification編集を戻す
-1. Relationモードでrelationのmodification編集を戻す

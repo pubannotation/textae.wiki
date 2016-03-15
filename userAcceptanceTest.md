@@ -3,6 +3,198 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## エディタを選択解除してもspanとentityとrelationは選択解除しない
+1. 4.3.3の開発中に、エディタのfocus out時に、要素の選択解除をしたら、entityクリック時にentityが選択できなくなりました
+1. イベントの発生順序がmouse up, focus out, focus inのため、entity選択後に、選択解除されます
+
+### -- 手段 --
+#### span
+1. エディタをクリックする
+1. エディタが選択されていること（背景色がベージュ）
+1. Termモードにする
+1. spanを選択する
+1. 一番上のinputをクリックする
+1. エディタが選択されること（背景色が白）
+1. entityが選択されたままであることこと
+
+#### entity
+1. エディタをクリックする
+1. エディタが選択されていること（背景色がベージュ）
+1. Termモードにする
+1. entityを選択する
+1. 一番上のinputをクリックする
+1. エディタが選択されること（背景色が白）
+1. entityが選択されたままであることこと
+
+#### Relation
+1. エディタをクリックする
+1. エディタが選択されていること（背景色がベージュ）
+1. Relationモードにする
+1. Relationを選択する
+1. 一番上のinputをクリックする
+1. エディタが選択されること（背景色が白）
+1. entityが選択されたままであることこと
+
+## editorを選択して、editor外inputをクリックすると、editorが選択解除される
+1. 4.3.3からエディタのfocus out時に、エディタを選択解除します
+
+### -- 手段 --
+1. エディタをクリックする
+1. エディタが選択されていること（背景色がベージュ）
+1. 一番上のinputをクリックする
+1. エディタが選択されること（背景色が白）
+
+### パレットを開いて、エディタを選択解除するとパレットが閉じる
+1. エディタをクリックする
+1. エディタが選択されていること（背景色がベージュ）
+1. Termモードにする
+1. entityを選択する
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開くこと
+1. 一番上のinputをクリックする
+1. エディタが選択されること（背景色が白）
+1. パレットが閉じること
+
+
+## パレット
+### パレットを開く
+1. Termモードにする
+1. entityを選択する
+1. `Select Label [Q]`ボタンをクリックする
+1. パレットがボタンの近くに開くこと
+1. `Q`キーを押す
+1. パレットがマウスカーソルの近くに開くこと
+
+### パレットは画面サイズに合わせて縮小する
+1. ブラウザのウインドウサイズをパレットより小さくする
+1. Termモードにする
+1. entityを選択する
+1. `Q`キーを押す
+1. パレットが画面からはみ出ないこと
+1. パレットの上下に1pxずつ隙間ができること
+
+### パレットは画面の下からはみ出ない
+1. Termモードにする
+1. 一番下の行のentityを選択する
+1. `Q`キーを押す
+1. パレットが画面からはみ出ないこと
+
+### モードに応じて表示するtypeを変更
+#### Termモード
+1. Termモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Simpleモード
+1. Simpleモードにする
+1. パレットを開く
+1. entityのtypeが表示されること
+
+#### Relationモード
+1. Relationモードにする
+1. パレットを開く
+1. relationのtypeが表示されること
+
+#### Readonly-Termモード
+1. Readonly-Termモードにする
+1. パレットが開けないこと
+
+### パレットの表示項目
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
+1. Termモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
+1. idがURLのtypeの右端にアイコンが表示される
+1. Relationモードにする
+1. パレットを開く
+1. 全行にtypeのidが表示されること
+
+### typeの変更
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`http://wwww.yahoo.co.jp`のtypeを選択する
+1. entityのラベルが`Regulation`になること
+1. Vアイコンを押してReadonly-Termモードに切り替える
+1. typeのラベルがリンクになること
+1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+### default typeの変更
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
+1. Termモードにする
+1. entityを選択する
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンを選択する
+1. 新しくspanを作る
+1. spanのentityのtypeが`Gene_expression`であること
+1. パレットを開く
+1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
+
+## editorを選択して、entityをクリックすると、entityが選択される
+### 背景
+1. 4.3.3の開発中に、エディタのfocus out時に、要素の選択解除をしたら、entityクリック時にentityが選択できなくなりました
+1. イベントの発生順序がmouse up, focus out, focus inのため、entity選択後に、選択解除されます
+
+### -- 手段 --
+1. Termボタンを押す
+1. エディタをクリックする
+1. entityをクリックする
+1. entityの真ん中が赤くなること
+
+## 選択
+### 連動
+1. 全てのentityを選択するとラベルも選択(赤い枠を表示)される
+1. ラベルを選択すると全てのentityが選択される
+
+### モード変更時は選択を解除
+#### 背景
+1. 4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
+
+#### -- 手段 --
+1. Termモードにする
+1. typeの全てのentityを選択する
+1. ラベルに赤いシャドウがつくこと
+1. Relationモードにする
+1. ラベルの赤いシャドウが消えること
+
+### Bodyクリックで選択解除
+1. 要素を選択する
+    1. span
+    1. entity
+    1. relation
+1. Bodyをクリックする
+1. 選択が解除される
+1. 各ビューで実施（安定している時は1モードに省略する）
+    1. simple-view
+    1. instance-relation
+    1. relation-edit
+
+### Ctrl/Cmdを押して複数選択して編集
+1. 複数選択した要素を編集できる
+    1. spanのentityをコピー
+    1. spanへの貼付け
+    1. entityのコピー
+    1. entityのtype変更
+    1. entityのmodification追加・削除
+    1. entityの削除
+    1. relationのtype変更
+    1. relationのmodification追加・削除
+    1. relationの削除
+
+## Relationを作った時にエディタが選択解除されない
+### 背景
+1. 4.3.3からエディタのfocus out時に、エディタを選択解除します
+1. relationを作った時は、エディタを選択解除されたくないので、focusし直します
+### -- 手段 --
+1. Relationボタンを押す
+1. entityを選択する
+1. 異なるentityを選択する
+1. Relationができること
+1. エディタが選択されていること（背景色がベージュ）
+
+
 ## 起動直後
 ### 背景
 1. `4.3.3`からデフォルト文字列を表示します。
@@ -13,6 +205,32 @@
 1. エディタが選択されていないこと（背景色が白い）
 1. エディタをクリック
 1. エディタが選択されること（背景色がベージュ）
+
+## undo
+### タイプ変更
+1. タイプを変更する
+  1. entity
+  1. relation
+1. 戻す
+1. 選択されないこと
+
+## modification
+### 見た目
+1. entityにnegationだけならx
+1. entityにspeculationだけなら?
+1. entityにnegationてspeculationがついたらxの上に?
+
+### ボタン
+1. 選択したentity/relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+1. entity/relationを選択し
+1. negation/speculationボタンを押下状態にするとx/?がつく
+1. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+1. Relationモードでentityのmodification編集を戻す
+1. Relationモードでrelationのmodification編集を戻す
 
 ## コピーしたentityを削除してから貼付ける
 1. entityを選択する
@@ -223,82 +441,6 @@
 1. 複数entityがあるtypeのlabelを選択する
 1. `下キー`を押す
 1. typeのspanが選択されること
-
-## パレット
-### パレットを開く
-1. Termモードにする
-1. entityを選択する
-1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開くこと
-1. `Q`キーを押す
-1. パレットがマウスカーソルの近くに開くこと
-
-### パレットは画面サイズに合わせて縮小する
-1. ブラウザのウインドウサイズをパレットより小さくする
-1. Termモードにする
-1. entityを選択する
-1. `Q`キーを押す
-1. パレットが画面からはみ出ないこと
-1. パレットの上下に1pxずつ隙間ができること
-
-### パレットは画面の下からはみ出ない
-1. Termモードにする
-1. 一番下の行のentityを選択する
-1. `Q`キーを押す
-1. パレットが画面からはみ出ないこと
-
-### モードに応じて表示するtypeを変更
-#### Termモード
-1. Termモードにする
-1. パレットを開く
-1. entityのtypeが表示されること
-
-#### Simpleモード
-1. Simpleモードにする
-1. パレットを開く
-1. entityのtypeが表示されること
-
-#### Relationモード
-1. Relationモードにする
-1. パレットを開く
-1. relationのtypeが表示されること
-
-#### Readonly-Termモード
-1. Readonly-Termモードにする
-1. パレットが開けないこと
-
-### パレットの表示項目
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-1. Termモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
-1. idがURLのtypeの右端にアイコンが表示される
-1. Relationモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-
-### typeの変更
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-1. Termモードにする
-1. entityを選択する
-1. パレットを開く
-1. idが`http://wwww.yahoo.co.jp`のtypeを選択する
-1. entityのラベルが`Regulation`になること
-1. Vアイコンを押してReadonly-Termモードに切り替える
-1. typeのラベルがリンクになること
-1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-### default typeの変更
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-1. Termモードにする
-1. entityを選択する
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンを選択する
-1. 新しくspanを作る
-1. spanのentityのtypeが`Gene_expression`であること
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
 
 ## typeの編集
 ### 編集ダイアログ
