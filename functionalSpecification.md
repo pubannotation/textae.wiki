@@ -45,7 +45,7 @@ UNDOして操作するとREDOできなくなります。
 選択したSpanと同じ単語をSpanにします。
 
 1. ReplicateしたいSpanを選択します。
-2. [Replicate span annotation]アイコンをクリックすると、選択したSpanと同じ単語がSpanになります。
+2. [Replicate Span annotation]アイコンをクリックすると、選択したSpanと同じ単語がSpanになります。
 
 #### 自動
 
