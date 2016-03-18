@@ -14,7 +14,7 @@
 1. modificationを追加する
 1. 作ったRelationを消す
 1. Entityを片方消す
-1. Spanを消す
+1. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
 1. 全て戻す
 
 ## 選択時の見た目の変化
