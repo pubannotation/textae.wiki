@@ -45,7 +45,7 @@
 1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
 
 #### -- 手段 --
-1. Relationモードにする
+1. Termモードにする
 1. Spanを作成する
 1. defaultのtypeのEntityができること
 1. Entityのidが`T`で始まること
