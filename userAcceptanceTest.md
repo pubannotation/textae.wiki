@@ -3,6 +3,50 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## ブラウザをリサイズして、カーソルがぐるぐる中にエディタをクリックした
+### 背景
+1. 4.3.4開発中のできごと
+1. ぐるぐる表示中は、操作禁止にするためエディタのbefore擬似要素をz−index最大で表示しています
+1. before擬似要素の表示位置はwindowサイズ100%です
+1. before擬似要素のfocusイベントも親要素のfocusイベントとして発火します
+1. z−indexが同じ要素html上後の要素の方が上に描画されます
+1. ぐるぐる表示中はどのエディタをクリックしても、一番したのエディタのfocusイベントが発火します
+1. focusイベント発火時のマウス位置がエディタ外の場合は、無視します
+
+### -- 手段 --
+1. Termモードにする
+1. ブラウザをリサイズする
+1. ぐるぐるが出ている間にエディタをクリックする
+1. 一番下のエディタが選択されずに、クリックしたエディタが選択されること
+
+## Relationモード
+### 背景色
+1. 背景が薄ピンク色になること
+
+### コピーボタンが有効にならない
+1. Entityを選択する
+1. コピーボタンが有効にならないこと
+
+## 重たい操作にカーソルがぐるぐるになる
+1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
+  1. 初回読み込み
+  1. annotaitonデータ読込み時
+  1. リサイズ時
+  1. Simpleモードとその他のモード切り替え時
+
+## Relationの選択状態
+### メイン
+1. Relationモードに変更
+1. Relationをホーバーしながら選択
+1. 選択を解除
+1. 大きい矢印が残らないこと
+
+### Relationを選択してTermモードに切り替える
+1. Relationを選択
+1. Termモードに切り替える
+1. Relationモードに切り替える
+1. 同じRelationを選択できること
+
 ## 削除してundoしてもキーボードショートカットが有効
 ### 背景
 1. 4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
@@ -175,274 +219,3 @@
 1. 異なるEntityを選択する
 1. Relationができること
 1. エディタが選択されていること（背景色がベージュ）
-
-## typeの編集
-### 編集ダイアログ
-#### Change Label[W]ボタン
-1. Termモードにする
-1. Entityを選択する
-1. `Change Label[W]`ボタンを押す
-1. 編集ダイアログが開くこと
-1. ダイアログのタイトルが`Please enter new id`であること
-1. 選択したEntityのtypeのidが表示されること
-
-#### Wキー
-1. Termモードにする
-1. Entityを選択する
-1. `W`キーを押す
-1. 編集ダイアログが開くこと
-
-### Relationモード
-1. Relationモードにする
-1. Relationを選択する
-1. `W`キーを押す
-1. 編集ダイアログが開くこと
-1. 選択したRelationのtypeのidが表示されること
-
-### 編集確定
-#### OKボタン
-1. Termモードにする
-1. Entityを選択する
-1. `W`キーを押す
-1. 編集ダイアログが開くこと
-1. 文字を変更する
-1. `OK`ボタンを押す
-1. Entityのidが変わること
-
-#### Enterキー
-1. Termモードにする
-1. Entityを選択する
-1. `W`キーを押す
-1. 編集ダイアログが開くこと
-1. 文字を変更する
-1. `Enter`キーを押す
-1. Entityのidが変わること
-
-### 編集キャンセル
-#### 閉じるボタン
-1. Termモードにする
-1. Entityを選択する
-1. `W`キーを押す
-1. 編集ダイアログが開くこと
-1. 文字を変更する
-1. `X`ボタンを押す
-1. Entityのidが変わらないこと
-
-#### Escキー
-1. Termモードにする
-1. Entityを選択する
-1. `W`キーを押す
-1. 編集ダイアログが開くこと
-1. 文字を変更する
-1. `Esc`キーを押す
-1. Entityのidが変わらないこと
-
-### 複数Entity選択時は元の文字列は表示されない
-#### 背景
-1. どの要素のtypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-1. Termモードにする
-1. 複数Entityを選択する
-1. typeを編集する
-1. 空文字が表示されること
-1. Relationモードにする
-1. 複数Relationを選択する
-1. typeを編集する
-1. 空文字が表示されること
-
-### 編集後も選択状態を保持
-1. Simpleモードにする
-1. typeを選択する
-1. typeを編集する
-1. type編集後もラベルが選択されていること
-
-## editorを選択して、editor外inputをクリックすると、editorが選択解除される
-1. 4.3.3からエディタのfocus out時に、エディタを選択解除します
-
-### -- 手段 --
-1. エディタをクリックする
-1. エディタが選択されていること（背景色がベージュ）
-1. 一番上のinputをクリックする
-1. エディタが選択されること（背景色が白）
-
-### パレットを開いて、エディタを選択解除するとパレットが閉じる
-1. エディタをクリックする
-1. エディタが選択されていること（背景色がベージュ）
-1. Termモードにする
-1. Entityを選択する
-1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開くこと
-1. 一番上のinputをクリックする
-1. エディタが選択されること（背景色が白）
-1. パレットが閉じること
-
-## パレット
-### パレットを開く
-1. Termモードにする
-1. Entityを選択する
-1. `Select Label [Q]`ボタンをクリックする
-1. パレットがボタンの近くに開くこと
-1. `Q`キーを押す
-1. パレットがマウスカーソルの近くに開くこと
-
-### パレットは画面サイズに合わせて縮小する
-1. ブラウザのウインドウサイズをパレットより小さくする
-1. Termモードにする
-1. Entityを選択する
-1. `Q`キーを押す
-1. パレットが画面からはみ出ないこと
-1. パレットの上下に1pxずつ隙間ができること
-
-### パレットは画面の下からはみ出ない
-1. Termモードにする
-1. 一番下の行のEntityを選択する
-1. `Q`キーを押す
-1. パレットが画面からはみ出ないこと
-
-### モードに応じて表示するtypeを変更
-#### Termモード
-1. Termモードにする
-1. パレットを開く
-1. Entityのtypeが表示されること
-
-#### Simpleモード
-1. Simpleモードにする
-1. パレットを開く
-1. Entityのtypeが表示されること
-
-#### Relationモード
-1. Relationモードにする
-1. パレットを開く
-1. Relationのtypeが表示されること
-
-#### Readonly-Termモード
-1. Readonly-Termモードにする
-1. パレットが開けないこと
-
-### パレットの表示項目
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-1. Termモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-1. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
-1. idがURLのtypeの右端にアイコンが表示される
-1. Relationモードにする
-1. パレットを開く
-1. 全行にtypeのidが表示されること
-
-### typeの変更
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-1. Termモードにする
-1. Entityを選択する
-1. パレットを開く
-1. idが`http://wwww.yahoo.co.jp`のtypeを選択する
-1. Entityのラベルが`Regulation`になること
-1. Vアイコンを押してReadonly-Termモードに切り替える
-1. typeのラベルがリンクになること
-1. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-### default typeの変更
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-1. Termモードにする
-1. Entityを選択する
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンを選択する
-1. 新しくSpanを作る
-1. SpanのEntityのtypeが`Gene_expression`であること
-1. パレットを開く
-1. idが`Gene_expression`のtypeのラジオボタンが選択されていること
-
-## Spanを選んで上キーを押すと表示順で一番上のtypeを選択
-1. Spanを作る
-1. Spanに`Protein`を追加する
-1. Spanに`Gene_expression`を追加する
-1. `Protein`を`Regulation`に変更する
-1. labelが`Gene_expression`, `Regulation`の順に並ぶこと
-1. Spanを選択する
-1. `上キー`を押す
-1. `Gene_expression`が選択されること
-
-## Relationの編集
-### 作る、変える、消す
-1. Spanを２つ作る
-1. Relationモードにする
-1. Relationを作る
-1. 作ったRelationが選択される
-1. Relationのpredicateを変更する
-1. Relationの線が細くならないこと
-1. modificationを追加する
-1. 作ったRelationを消す
-1. Entityを片方消す
-1. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
-1. 全て戻す
-
-## 選択時の見た目の変化
-1. Entityを選択すると
-  1. modificationが太字になる
-  1. Entity自信は真ん中が黄色になる
-1. TermモードでEntityを選択するとcontrolバーのアイコンが有効になる
-  1. label変更
-  1. label入力
-  1. negation
-  1. speculation
-  1. delete
-  1. copy
-1. RelationモードでRelationを選択すると
-  1. modificationが太字になる
-  1. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-  1. Relationを選択したときに、speculationが隠れないこと
-  1. controlバーのアイコンが有効になる
-    1. label変更
-    1. label入力
-    1. negation
-    1. speculation
-    1. delete
-
-## Spanは必ずEntityを持つ
-### Entityを自動作成
-#### 背景
-1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
-
-#### -- 手段 --
-1. Termモードにする
-1. Spanを作成する
-1. defaultのtypeのEntityができること
-1. Entityのidが`T`で始まること
-
-## 選択中に削除すると右の要素を選択する
-### Span
-1. Spanを選択する
-1. Spanを削除する
-1. 右のSpanが選択されること
-
-### Entity label
-1. Entity labelを選択する
-1. Entity labelを削除する
-1. 右のEntity labelが選択されること
-
-### Entity
-1. Entityを選択する
-1. Entityを削除する
-1. 右のEntityが選択されること
-
-### Relationは選択解除
-1. Relationを選択する
-1. Relationを削除する
-1. 選択解除されること
-
-## 上キーでSpanとEntityの選択を切り替える
-1. Spanを選択する
-1. `上キー`を押す
-1. Spanの一番先頭のtypeのlabelが選択されること
-1. 複数Entityがあるtypeのlabelを選択する
-1. `上キー`を押す
-1. typeの一番先頭のEntityが選択されること
-
-## shiftを押してSpanを選択
-### 背景
-1. Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-1. idが100を跨いぐSpanを含む範囲を、後ろから選択する
-1. 範囲内のSpanを全て選択できること
