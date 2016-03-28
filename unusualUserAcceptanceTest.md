@@ -1,4 +1,24 @@
 # たまにやるテスト
+## モードに応じてパレットに表示するtypeを変更
+### Termモード
+1. Termモードにする
+2. パレットを開く
+3. Entityのtypeが表示されること
+
+### Simpleモード
+1. Simpleモードにする
+2. パレットを開く
+3. Entityのtypeが表示されること
+
+### Relationモード
+1. Relationモードにする
+2. パレットを開く
+3. Relationのtypeが表示されること
+
+### Readonly-Termモード
+1. Readonly-Termモードにする
+2. パレットが開けないこと
+
 ## typeの編集
 ### 編集ダイアログ
 #### Change Label[W]ボタン
@@ -1872,19 +1892,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. Spanになっている単語をマウスオーバーで選択する
 2. 文字列として選択できないこと
 3. Spanができないこと
-
-## 保存
-### 動作確認
-1. URL
-2. devで相対パスを指定すると、指定した名前に`.dev_data`を追加したファイル名で保存します
-3. Local
-4. Safariではダウンロードされずに遷移する
-5. Clipboard
-
-### saveボタン制御
-1. 保存ダイアログを開く
-2. URLを空にする
-3. Saveボタンが無効になること
 
 ## source
 ### 背景
