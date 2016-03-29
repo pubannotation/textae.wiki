@@ -1,4 +1,31 @@
 # たまにやるテスト
+## 保存
+### URL
+1. 変更する
+2. 保存ダイアログを開く
+3. URLに保存する
+4. 指定したファイル名`.dev_data.json`のファイルができていること
+5. 指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+
+### Local
+1. 変更する
+2. 保存ダイアログを開く
+3. Localに保存する
+4. 指定したファイル名のファイルがダウンロードできること (Safariではダウンロードさずに遷移する)
+5. ダウンロードしたファイルに変更内容が反映されていること
+
+### Clipboard
+1. 変更する
+2. 保存ダイアログを開く
+3. `Click to see the json source in a new window`をクリックする
+4. 新しいタブが開いてannotation.jsonが表示されること
+5. 表示したjsonに変更内容が反映されていること
+
+### saveボタン制御
+1. 保存ダイアログを開く
+2. URLを空にする
+3. Saveボタンが無効になること
+
 ## Relationの選択状態
 ### メイン
 1. Relationモードに変更
@@ -86,16 +113,16 @@
 2. Relationを作る
 3. z, z, y, yを10回なるべく高速に繰り返す
 
-### 高速にRelationを作ってmodificationを作る
+### 高速にRelationを作ってModificationを作る
 #### 背景
 1. Modificationの描画はRelation描画後に行います
 2. Relation描画は非同期です
 3. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-4. Undo/Redo時は一連の処理が終わるまでRelationのmodificationのレンダリングをスキップしています
+4. Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
 
 #### -- 手段 --
 1. Relationを作る
-2. modificationを足す
+2. Modificationを足す
 3. z, z, y, yを10回なるべく高速に繰り返す
 
 ### RelationのあるSpanを連続してサイズ変更
@@ -159,7 +186,7 @@
 - Bodyをクリックする
 - 選択が解除される
 - 各ビューで実施（安定している時は1モードに省略する）
-  1. simple-view
+  1. simple-View
   2. instance-Relation
   3. Relation-edit
 
@@ -169,10 +196,10 @@
   2. Spanへの貼付け
   3. Entityのコピー
   4. Entityのtype変更
-  5. Entityのmodification追加・削除
+  5. EntityのModification追加・削除
   6. Entityの削除
   7. Relationのtype変更
-  8. Relationのmodification追加・削除
+  8. RelationのModification追加・削除
   9. Relationの削除
 
 ## モードに応じてパレットに表示するtypeを変更
@@ -294,7 +321,7 @@
 4. 作ったRelationが選択される
 5. Relationのpredicateを変更する
 6. Relationの線が細くならないこと
-7. modificationを追加する
+7. Modificationを追加する
 8. 作ったRelationを消す
 9. Entityを片方消す
 10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
@@ -302,7 +329,7 @@
 
 ## 選択時の見た目の変化
 1. Entityを選択すると
-  1. modificationが太字になる
+  1. Modificationが太字になる
   2. Entity自信は真ん中が黄色になる
 
 2. TermモードでEntityを選択するとcontrolバーのアイコンが有効になる
@@ -314,7 +341,7 @@
   6. copy
 
 3. RelationモードでRelationを選択すると
-  1. modificationが太字になる
+  1. Modificationが太字になる
   2. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
   3. Relationを選択したときに、speculationが隠れないこと
   4. controlバーのアイコンが有効になる
@@ -461,7 +488,7 @@
 2. 戻す
 3. 選択されないこと
 
-## modification
+## Modification
 ### 見た目
 1. Entityにnegationだけならx
 2. Entityにspeculationだけなら?
@@ -476,8 +503,8 @@
 3. negation/speculationボタンを押下状態を解除するとx/?が外れる
 
 ### revert
-1. RelationモードでEntityのmodification編集を戻す
-2. RelationモードでRelationのmodification編集を戻す
+1. RelationモードでEntityのModification編集を戻す
+2. RelationモードでRelationのModification編集を戻す
 
 ## コピーしたEntityを削除してから貼付ける
 1. Entityを選択する
@@ -496,7 +523,7 @@
 2. RelationのラベルをホバーするとRelationも強調する
 
 ### 見た目の変化
-1. ホバーするとmodificationにシャドウ
+1. ホバーするとModificationにシャドウ
   1. Entity自身にもシャドウ
   2. Relationはラベルのテキストにもシャドウ
 
@@ -513,7 +540,7 @@
 
 ### -- 手段 --
 #### Viewモード
-1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=view` を開く
+1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=View` を開く
 2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
 3. controlバーのアイコンが有効になる
   1. Import
@@ -588,7 +615,7 @@
 
 ### 設定方法
 1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
-2. htmlで`mode="edit"`が指定されているが、urlで`mode="view"`が指定されている
+2. htmlで`mode="edit"`が指定されているが、urlで`mode="View"`が指定されている
 
 ### 振る舞い
 1. Viewモードで開く
@@ -1082,7 +1109,7 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
   1. 選択したSpanの全てのEntityが張り付く
   2. 選択したtypeの全てのEntityが張り付く
   3. 選択したEntityが全て張り付く
-  4. Relation、modificationはコピーされない
+  4. Relation、Modificationはコピーされない
 
 ## ダイアログがjQuery UI ダイアログで統一されていること
 1. Load ダイアログ
@@ -1164,7 +1191,7 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 4. prefixが_http以外はprefixと一致した部分が置きかわります。
 
 ### -- 手段 --
-1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=view`
+1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=View`
 2. 最初のSpanのtypeがpubannotation.orgへのリンクになっていること
 3. 第二のSpanのtypeがgoogleへのリンクになっていること
 4. 第三のSpanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
@@ -1541,7 +1568,7 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 ### Switch edit mode
 #### 背景
-1. `Switch view mode` を `Switch edit mode` に変えた
+1. `Switch View mode` を `Switch edit mode` に変えた
 2. 4.1.16でアイコンを変更した
 
 #### -- 手段 --
@@ -1686,16 +1713,16 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 2. SpanとEntityは同時に選択できる
 3. EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
 
-## modificationのあるオブジェクトを削除
+## Modificationのあるオブジェクトを削除
 ### 背景
-1. modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+1. Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
 2. renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
 3. 4.1.8の開発中に発生して修正しました
 
 ### -- 手段 --
 1. 1_annotation.jsonを開く
-2. modificationを持つEntityを削除します
-3. modificationを持つRelationを削除します
+2. Modificationを持つEntityを削除します
+3. Modificationを持つRelationを削除します
 
 ## リサイズするとGridを移動する
 ### 背景
@@ -1761,7 +1788,7 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 2. `no id`エンティティをホバーしたらTxxなidが表示されること
 3. idがないRelationにidが表示されること（1_annotation.jsonの場合はR13）
 4. annotationをソース表示する
-5. idがないmodificationにidが設定されていること（1_annotation.jsonの場合はM12）
+5. idがないModificationにidが設定されていること（1_annotation.jsonの場合はM12）
 
 ### idなしdenotation入りのmultitrack読み込み
 #### 背景
@@ -1776,7 +1803,7 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 3. `no id t1`エンティティをホバーしたら`T1`が表示されること
 4. idがないRelationにid`R1`が表示されること
 5. annotationをソース表示する
-6. idがないmodificationにid`M1`が設定されていること
+6. idがないModificationにid`M1`が設定されていること
 
 ## ダイアログ表示時のベールが欠けない
 ### 背景
@@ -2087,25 +2114,3 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. FirefoxでRelationを作る
 2. Firefoxでinline anntationを開く(editor4)
 3. controlバーのアイコンに無効のものがあること
-
-## Entityのmodificationの削除
-### 背景
-1. modificationの表示だけ消してモデルから消さないと。同じIDのEntityを作った時に最初からmodificationがついてしまいます。
-
-### 手順
-1. Entityを作る
-2. modificationを作る
-3. Entityを消す
-4. Entityを作る
-5. modificationがつかないこと
-
-## Relationのmodificationの削除
-### 背景
-1. modificationの表示だけ消してモデルから消さないと。同じIDのRelationを作った時に最初からmodificationがついてしまいます。
-
-### -- 手段 --
-1. Relationを作る
-2. modificationを作る
-3. Relationを消す
-4. Relationを作る
-5. modificationがつかないこと
