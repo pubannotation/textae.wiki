@@ -522,20 +522,6 @@
 7. `上キー`を押す
 8. `Gene_expression`が選択されること
 
-## Relationの編集
-### 作る、変える、消す
-1. Spanを２つ作る
-2. Relationモードにする
-3. Relationを作る
-4. 作ったRelationが選択される
-5. Relationのpredicateを変更する
-6. Relationの線が細くならないこと
-7. Modificationを追加する
-8. 作ったRelationを消す
-9. Entityを片方消す
-10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
-11. 全て戻す
-
 ## 選択時の見た目の変化
 1. Entityを選択すると
   1. Modificationが太字になる

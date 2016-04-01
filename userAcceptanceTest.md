@@ -2,6 +2,20 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Relationの編集
+### 作る、変える、消す
+1. Spanを２つ作る
+2. Relationモードにする
+3. Relationを作る
+4. 作ったRelationが選択される
+5. Relationのpredicateを変更する
+6. Relationの線が細くならないこと
+7. Modificationを追加する
+8. 作ったRelationを消す
+9. Entityを片方消す
+10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
+11. 全て戻す
+
 ## ステータスバーの表示非表示
 ### 動作確認
 #### 背景
