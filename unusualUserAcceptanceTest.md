@@ -2129,29 +2129,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 5. Relationモードにする
 6. TypeGapが3になること
 
-## レプリケーション機能
-### 手動replicate
-#### Boundary Detection有効時の動作
-1. Spanを選択する
-2. `Replicate`ボタンを押下する
-3. 単語単位でreplcationが作られること
-
-#### Boundary Detection無効時の動作
-1. Spanを選択する
-2. `Replicate`ボタンを押下する
-3. 文字単位でreplcationが作られること
-
-### 自動replicate
-#### Boundary Detection有効時の動作
-1. `Auto replicate`ボタンを押下状態にする
-2. 単語の一部を選択する
-3. 単語単位でreplcationが作られること
-
-#### Boundary Detection無効時の動作
-1. `Auto replicate`ボタンを押下状態にする
-2. 単語の一部を選択する
-3. 文字単位でreplcationが作られること
-
 ----
 
 ## grunt dev
