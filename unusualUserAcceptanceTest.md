@@ -1,4 +1,32 @@
 # たまにやるテスト
+## モデルからModificationを削除
+### 背景
+1. Modificationの表示だけ消してモデルから消さないバグがありました
+2. 同じIDのEntityを作った時に最初からModificationがついて表示されていました
+3. 同じIDのRelationを作った時に最初からModificationがついて表示されていました
+4. 4.4.1でEntity => Relation => Modificationの連鎖削除時に、モデルから消さないバグを修正しました
+
+### Entity
+1. Entityを作る
+2. 作ったEntityにModificationをつける
+3. 作ったEntityを消す
+4. Entityを作る
+5. 作ったEntityにModificationがつかないこと
+
+### Relation
+1. Relationを作る
+2. 作ったRelationにModificationをつける
+3. 作ったRelationを消す
+4. Relationを作る
+5. 作ったRelationにModificationがつかないこと
+
+### RelationをEntityから消す
+1. Relationを作る
+2. 作ったRelationにModificationをつける
+3. 作ったRelationを親entityを選択して消す
+4. Relationを作る
+5. 作ったRelationにModificationがつかないこと
+
 ## 親子Span編集
 ### typeを２つ持つSpanに親を作る
 #### 背景
@@ -2097,6 +2125,8 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 5. annotationをソース表示する
 6. idがないModificationにid`M1`が設定されていること
 
+----
+
 ## ダイアログ表示時のベールが欠けない
 ### 背景
 1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
@@ -2105,31 +2135,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
 2. Settingダイアログを開く
 3. ベールが欠けないこと
-
-## TypeGap
-### TypeGapのデフォルト値
-1. Settingダイアログを開く
-2. Relationモードが2
-
-### TypeGapを変更したらLineHeightを自動計算する
-1. TypeGapを変更したらLineHeightを自動計算する
-2. Setting DialogのLineHeightの値が更新されること
-3. Gridが正しい位置に表示されること
-
-### TypeGapの値が保存されている
-#### 背景
-1. typeGapの値を保存しなくなっていた。
-2. 4.1.8で修正
-
-#### -- 手段 --
-1. Relationモードにする
-2. TypeGapを3にする
-3. Simpleモードにする
-4. TypeGapが0になること
-5. Relationモードにする
-6. TypeGapが3になること
-
-----
 
 ## grunt dev
 ### 背景
