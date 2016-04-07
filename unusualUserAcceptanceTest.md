@@ -1,5 +1,84 @@
 # たまにやるテスト
 
+## TypeGap
+### TypeGapのデフォルト値
+1. Settingダイアログを開く
+2. Relationモードが2
+
+### TypeGapを変更したらLineHeightを自動計算する
+1. TypeGapを変更したらLineHeightを自動計算する
+2. Setting DialogのLineHeightの値が更新されること
+3. Gridが正しい位置に表示されること
+
+### TypeGapの値が保存されている
+#### 背景
+1. typeGapの値を保存しなくなっていた。
+2. 4.1.8で修正
+
+#### -- 手段 --
+1. Relationモードにする
+2. TypeGapを3にする
+3. Simpleモードにする
+4. TypeGapが0になること
+5. Relationモードにする
+6. TypeGapが3になること
+
+## 手動Replicate時に元spanのtypeをコピーすること
+### 背景
+1. 4.4.1でspanをレプリケーションする際につけるtypeをdefaultから、元spanについているtypeに変更しました
+
+### 手段
+1. Termモードにする
+2. 文字列`gene`のspanにtypeを二種類以上作る
+3. spanを一つだけ選択する
+4. `Replicate`ボタンを押下する
+5. レプリカが作られること
+6. レプリカに、選択していたspanのtypeのentityが一つずつ作られること
+
+## レプリケーション機能
+### 手動Replicate
+#### Boundary Detection有効時の動作
+1. Spanを選択する
+2. `Replicate`ボタンを押下する
+3. 単語単位でレプリカが作られること
+
+#### Boundary Detection無効時の動作
+1. Spanを選択する
+2. `Replicate`ボタンを押下する
+3. 文字単位でレプリカが作られること
+
+### 自動Replicate
+#### Boundary Detection有効時の動作
+1. `Auto Replicate`ボタンを押下状態にする
+2. 単語の一部を選択する
+3. 単語単位でレプリカが作られること
+
+#### Boundary Detection無効時の動作
+1. `Auto Replicate`ボタンを押下状態にする
+2. 単語の一部を選択する
+3. 文字単位でレプリカが作られること
+
+## 削除ボタンが有効になる
+### 背景
+1. 4.4.1開発中のバグ
+2. 選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
+
+### Termモード
+1. Termモードにする
+2. Entityを選択する
+3. 削除ボタンが有効になること
+4. Spanを選択する
+5. 削除ボタンが有効になること
+6. 選択解除する
+7. 削除ボタンが無効になること
+
+### Relation-editモード
+1. Relation-editモードにする
+2. Relationを選択する
+3. 削除ボタンが有効になること
+4. 選択解除する
+5. 削除ボタンが無効になること
+
 ## 選択中に削除すると右の要素を選択する
 ### Span
 1. Spanを選択する
@@ -1234,23 +1313,6 @@
 5. `上キー`を押す
 6. block Spanが選択されたままであること
 
-## RelationモードからTerm/Simpleへの自動切り替え
-### Termモードになる場合
-1. Relationがあるannotationを読み込む
-2. （devではeditor1、distでは1_annotations.jsonを読み込む）
-3. Relationボタンを押す
-4. Relationモードになること
-5. Termボタンを押す
-6. Termモードになること
-
-### Simpleモードになる場合
-1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-2. （devではeditor2、distでは2_annotations.jsonを読み込む）
-3. Relationボタンを押す
-4. Relationモードになること
-5. Termボタンを押す
-6. Simpleモードになること
-
 ## コントロールバー
 ### TextAE
 1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
@@ -1578,20 +1640,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 8. Relationモードになること
 9. Mキーを押す
 10. simpleモードになること
-
-## Term/Simple 自動切り替え
-### Termモードになるannotationの初期表示
-1. 編集モードで開く
-2. Relationのあるannotationを読み込む
-3. （devではeditor1、distでは1_annotations.jsonを読み込む）
-4. Termボタンが押下状態であること
-5. Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-2. （devではeditor2、distでは2_annotations.jsonを読み込む）
-3. Termボタンが押下状態であること
-4. Simpleボタンが押下状態であること
 
 ## namespace
 ### 背景
@@ -2020,96 +2068,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 2. `2_annotation.json`を開く
 3. `textae-editor__body__text-box`の`line-height`が41pxであること
-
-## DOMのidからidの`:`または`.`を削除
-### 背景
-1. annotation.jsonのidからEntityのDOMのidを生成している
-2. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
-3. 4.1.14で対応しました。
-4. DOMのidからidの`:`または`.`を削除します。
-
-### -- 手段 --
-1. Editモードで実施
-2. 1_annotation.jsonを読みこむ
-3. `null`のEntityをクリックできること
-4. `null`のEntityのidが`editor1__EE1ab`であること
-5. `null`のEntityのtitleが`E1:a:b`であること
-6. `parent`のEntityをクリックできること
-7. `parent`のEntityのidが`editor1__ET1ab`であること
-8. `parent`のEntityのtitleが`T1.a.b`であること
-
-## Ctrl/Cmdを押して複数選択
-1. 要素を複数選択する
-  1. Span
-  2. Entity
-  3. Relation
-
-2. SpanとEntityは同時に選択できる
-3. EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
-
-## Modificationのあるオブジェクトを削除
-### 背景
-1. Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
-2. renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
-3. 4.1.8の開発中に発生して修正しました
-
-### -- 手段 --
-1. 1_annotation.jsonを開く
-2. Modificationを持つEntityを削除します
-3. Modificationを持つRelationを削除します
-
-## リサイズするとGridを移動する
-### 背景
-1. 4.1.10の修正中に、リサイズしても、二段目より上のtypeが横に移動するだけで縦に移動しなくなりました。
-
-### -- 手段 --
-1. ウインドウをリサイズする
-2. gridがSpanに追従して移動すること
-
-### 親Spanを消したあともGridが移動する
-#### 背景
-1. gridの位置変更はSpanの親子をたどって計算しています
-2. 親Spanを消した時に子から親の参照を消しを忘れるバグがありました
-3. 親を持つSpanは位置変更が掛からなくなっていました
-
-#### -- 手段 --
-1. Spanを覆うSpanを作る
-2. 作ったSpanを削除する
-3. リサイズするとgridが移動すること
-
-### Relationを選択してリサイズする
-1. Relationモードにする
-2. Relationを選択
-3. リサイズして選択したRelationを移動する
-4. 矢印が小さくならないこと
-5. ホバーしても、線が細くならないこと
-
-## メッセージをtoastrで表示
-### SimpleモードでのEntity追加
-#### 背景
-1. SimpleモードではEntityを追加しても反応がありません
-2. 4.1.8で追加時にトースト表示することにしました
-
-#### -- 手段 --
-1. Simpleモードにする
-2. 既存のSpanを選択する
-3. `E`キーを連打する
-4. トーストメッセージが表示されること
-5. 戻してやり直す
-6. トーストメッセージが表示されないこと
-
-### 保存時メッセージ
-#### 背景
-1. ステータスバーにメッセージを表示していました。
-2. エディタが大きいと隠れていた
-3. トーストを使って表示します
-
-#### -- 手段 --
-1. annotationを保存する
-2. 右上に`annotation saved`と緑色のトースト表示がされること
-3. サーバを落とす
-4. サーバにannotationを保存する
-5. 右上に`could not save`と赤色のトースト表示がされること
 
 ----
 
