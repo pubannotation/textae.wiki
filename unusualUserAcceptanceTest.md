@@ -1,5 +1,174 @@
 # たまにやるテスト
 
+## Term/Simple 自動切り替え
+### Termモードになるannotationの初期表示
+1. 編集モードで開く
+2. Relationのあるannotationを読み込む
+3. （devではeditor1、distでは1_annotations.jsonを読み込む）
+4. Termボタンが押下状態であること
+5. Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2. （devではeditor2、distでは2_annotations.jsonを読み込む）
+3. Termボタンが押下状態であること
+4. Simpleボタンが押下状態であること
+
+## RelationモードからTerm/Simpleへの自動切り替え
+### Termモードになる場合
+1. Relationがあるannotationを読み込む
+2. （devではeditor1、distでは1_annotations.jsonを読み込む）
+3. Relationボタンを押す
+4. Relationモードになること
+5. Termボタンを押す
+6. Termモードになること
+
+### Simpleモードになる場合
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2. （devではeditor2、distでは2_annotations.jsonを読み込む）
+3. Relationボタンを押す
+4. Relationモードになること
+5. Termボタンを押す
+6. Simpleモードになること
+
+
+## DOMのidからidの`:`または`.`を削除
+### 背景
+1. annotation.jsonのidからEntityのDOMのidを生成している
+2. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+3. 4.1.14で対応しました。
+4. DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+1. Editモードで実施
+2. 1_annotation.jsonを読みこむ
+3. `null`のEntityをクリックできること
+4. `null`のEntityのidが`editor1__EE1ab`であること
+5. `null`のEntityのtitleが`E1:a:b`であること
+6. `parent`のEntityをクリックできること
+7. `parent`のEntityのidが`editor1__ET1ab`であること
+8. `parent`のEntityのtitleが`T1.a.b`であること
+
+## Ctrl/Cmdを押して複数選択
+1. 要素を複数選択する
+  1. Span
+  2. Entity
+  3. Relation
+
+2. SpanとEntityは同時に選択できる
+3. EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
+## Modificationのあるオブジェクトを削除
+### 背景
+1. Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+2. renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
+3. 4.1.8の開発中に発生して修正しました
+
+### -- 手段 --
+1. 1_annotation.jsonを開く
+2. Modificationを持つEntityを削除します
+3. Modificationを持つRelationを削除します
+
+## リサイズするとGridを移動する
+### 背景
+1. 4.1.10の修正中に、リサイズしても、二段目より上のtypeが横に移動するだけで縦に移動しなくなりました。
+
+### -- 手段 --
+1. ウインドウをリサイズする
+2. gridがSpanに追従して移動すること
+
+### 親Spanを消したあともGridが移動する
+#### 背景
+1. gridの位置変更はSpanの親子をたどって計算しています
+2. 親Spanを消した時に子から親の参照を消しを忘れるバグがありました
+3. 親を持つSpanは位置変更が掛からなくなっていました
+
+#### -- 手段 --
+1. Spanを覆うSpanを作る
+2. 作ったSpanを削除する
+3. リサイズするとgridが移動すること
+
+### Relationを選択してリサイズする
+1. Relationモードにする
+2. Relationを選択
+3. リサイズして選択したRelationを移動する
+4. 矢印が小さくならないこと
+5. ホバーしても、線が細くならないこと
+
+## メッセージをtoastrで表示
+### SimpleモードでのEntity追加
+#### 背景
+1. SimpleモードではEntityを追加しても反応がありません
+2. 4.1.8で追加時にトースト表示することにしました
+
+#### -- 手段 --
+1. Simpleモードにする
+2. 既存のSpanを選択する
+3. `E`キーを連打する
+4. トーストメッセージが表示されること
+5. 戻してやり直す
+6. トーストメッセージが表示されないこと
+
+### 保存時メッセージ
+#### 背景
+1. ステータスバーにメッセージを表示していました。
+2. エディタが大きいと隠れていた
+3. トーストを使って表示します
+
+#### -- 手段 --
+1. annotationを保存する
+2. 右上に`annotation saved`と緑色のトースト表示がされること
+3. サーバを落とす
+4. サーバにannotationを保存する
+5. 右上に`could not save`と赤色のトースト表示がされること
+
+## annotations validator
+### 不正データの表示
+#### 背景
+1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2. 4.1.8でannotation.jsonのデータチェック機能を追加しました
+3. 元のデータを修正しているので、`Upload`ボタンを有効にします
+4. 4.1.12でクロスするSpanの検出機能を追加しました
+5. 4.1.15でダイアログタイトルのミススペルを修正しました
+
+#### -- 手段 --
+1. invalid.jsonを読みこむ
+2. 不正なデータを検出してダイアログを表示すること
+3. ダイアログのタイトルが`The following erroneous annotations ignored`であること
+4. `Spans with boundary-cross.`に`T5`が表示されること
+
+### Editモード
+#### 背景
+1. 4.1.13からEditモードでのみ`Upload`ボタンを有効にします
+
+#### ｰｰ 手段 --
+1. Editモードにする
+2. invalid.jsonを読みこむ
+3. `Upload`ボタンが有効になること
+4. 編集して戻す
+5. `Upload`ボタンが有効なままであること
+6. 保存する
+7. `Upload`ボタンが無効になること
+
+### Viewモード
+#### 背景
+1. 4.1.13からViewモードでは`Upload`ボタンを無効のままにします
+
+#### ｰｰ 手段 --
+1. Viewモードにする
+2. invalid.jsonを読みこむ
+3. `Upload`ボタンが無効であること
+
+### 表示内容の更新
+#### 背景
+1. 4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
+2. 4.1.10で修正しました。
+
+#### -- 手段 --
+1. invalid.jsonを読む
+2. invalid_multi.jsonを読む
+3. invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
+
 ## ダイアログの二重表示禁止
 ### 背景
 1. ショートカットキーでダイアログが開けます
@@ -1794,306 +1963,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 8. Relationモードになること
 9. Mキーを押す
 10. simpleモードになること
-
-## namespace
-### 背景
-1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
-3. uriで指定した値とtypeが結合して、uriになります。
-4. prefixが_http以外はprefixと一致した部分が置きかわります。
-
-### -- 手段 --
-1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json&target=prefix.json&mode=View`
-2. 最初のSpanのtypeがpubannotation.orgへのリンクになっていること
-3. 第二のSpanのtypeがgoogleへのリンクになっていること
-4. 第三のSpanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-1. prefix.jsonを開く
-2. ソースを表示する
-3. namespace に id を追加していないこと
-
-## 特殊なtype文字列
-### ドメインな文字列
-#### 背景
-1. typeにurlを指定した場合は短縮してラベルに表示します
-2. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-3. ラベルが空だと正しくレンダリングできません
-4. 4.1.8で対応しました
-
-#### -- 手段 --
-1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotation.json)
-2. typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-1. 既存のEntityを選択する
-2. typeを`http://localhost:8000/abc`に変更する
-3. typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-1. 既存のEntityを選択する
-2. typeを`http://hoge`に変更する
-3. typeの表示が`http://hoge`になること
-
-## Rockなannotationを開く
-### 一般的な
-1. Basic認証（Jin-Dong Kim:passpass）
-2. [http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json](http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json)
-3. idにコロンを含む
-4. [http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json](http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json)
-5. 行がたくさん(不正データあり)
-6. [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json)
-7. cross Spanがたくさん [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json)
-8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
-9. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
-10. Relationがたくさん
-11. [http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/Spans/536-710/annotations.json](http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/Spans/536-710/annotations.json)
-12. Spanがたくさん
-13. [http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json](http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json)
-
-## 左右キーで端っこより先に選択を変更できない
-### Termモード
-1. 先頭のSpanを選択する
-2. `左キー`を押す
-3. 選択するSpanが変わらないこと
-4. 先頭のEntityを選択する
-5. `左キー`を押す
-6. 選択するEntityが変わらないこと
-7. 最後のSpanを選択する
-8. `右キー`を押す
-9. 選択するSpanが変わらないこと
-10. 最後のEntityを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Simpleモード
-1. 先頭のSpanを選択する
-2. `左キー`を押す
-3. 選択するSpanが変わらないこと
-4. 先頭のEntity labelを選択する
-5. `左キー`を押す
-6. 選択するEntity labelが変わらないこと
-7. 最後のSpanを選択する
-8. `右キー`を押す
-9. 選択するSpanが変わらないこと
-10. 最後のEntity labelを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Relationモード
-1. 先頭のEntityを選択する
-2. `左キー`を押す
-3. 選択するEntityが変わらないこと
-4. 最後のEntityを選択する
-5. `右キー`を押す
-6. 選択するEntityが変わらないこと
-
-## 左右キーに連動してスクロールすること
-### Span
-1. Spanを選択する
-2. `左キー`を何回も押して、表示領域外のSpanを選択する
-3. 選択したSpanが表示される位置に表示されること
-4. `右キー`を何回も押して、表示領域外のSpanを選択する
-5. 選択したSpanが表示される位置に表示されること
-
-### TermモードのEntity
-1. Termモードにする
-2. Entityを選択する
-3. `左キー`を何回も押して、表示領域外のEntityを選択する
-4. 選択したEntityが表示される位置に表示されること
-5. `右キー`を何回も押して、表示領域外のEntityを選択する
-6. 選択したEntityが表示される位置に表示されること
-
-### SimpleモードのEntity
-#### 背景
-1. SimpleモードではEntityが非表示のためfocusが当たらない
-2. Entityを選んだ時はlabelをfocusを当てて対応した
-
-#### 手段
-1. Simpleモードにする
-2. Entityを選択する
-3. `左キー`を何回も押して、表示領域外のEntityを選択する
-4. 選択したEntityが表示される位置に表示されること
-5. `右キー`を何回も押して、表示領域外のEntityを選択する
-6. 選択したEntityが表示される位置に表示されること
-
-## Entityが無いSpanは削除する
-### 背景
-1. Entityを一つずつ消して行く場合は正常に動いていました
-2. Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました。
-3. 4.1.8で対応しました
-4. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. Spanに複数のEntityを作る
-2. Spanを選択解除する
-3. すべてのEntityを選択し、削除
-4. Spanが削除されること
-
-## 読み込み
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-2. Localのファイルが選択されていない時はOKボタンは無効
-
-## Spanを作成して戻す
-### 背景
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-2. 削除処理を変更するとrevert処理にまで影響が出ていました
-3. revert処理は個々のcommandの情報だけで作れる
-4. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-5. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. Spanを作る
-2. 戻す
-
-## 左右キーで選択Entityを変更
-### 通常
-1. Entityを選択する
-2. `左キー`を押す
-3. 左隣のEntityが選択されること
-4. `右キー`を押す
-5. 右隣のEntityが選択されること
-
-### 左右キーで選択Entityを変更するときblock Spanを飛ばす
-1. block Spanの右隣のSpanのEntityを選択する
-2. `左キー`を押す
-3. 左隣のEntityが選択されること
-4. block Spanの左隣のSpanのEntityを選択する
-5. `右キー`を押す
-6. 右隣のEntityが選択されること
-
-## 左右キーで選択Spanを変更
-1. Spanを選択する
-2. `左キー`を押す
-3. 左隣のSpanが選択されること
-4. `右キー`を押す
-5. 右隣のSpanが選択されること
-
-## Setting Dialog
-### 設定項目
-#### 背景
-1. 4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Type Gapがあること
-3. Line Heightがあること
-
-### Line Heightをpxで指定
-#### 背景
-1. 4.1.12でLine Heightの単位をpxに変えました
-2. 4.1.11までは指定値x16pxを行の高さに設定していました
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Line Heightを増やす
-3. 行の高さがpx単位で変更できること
-4. 最大500pxまで選べること
-
-## 行の高さ調整アイコン
-### 背景
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-1. もっとも高いgridを削除する
-2. リフレッシュアイコンをクリックする
-3. 高さが調整されること
-4. もっとも高いgridより高いgridを作る
-5. リフレッシュアイコンをクリックする
-6. 高さが調整されること
-
-## コントロールバーのアイコンのtooltip
-### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2. 4.1.12で高さ調整アイコンを追加しました
-3. 4.1.17で`Simple Mode`を`Simple View`に修正しました
-4. 4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-
-### -- 手段 --
-1. Relation Edit Modeをホバーする
-2. tooltipが`Relation Edit Mode`であること
-3. Simple Viewをホバーする
-4. tooltipが`Simple View`であること
-5. リフレッシュアイコンをホバーする
-6. tooltipが`Adjust LineHeight`であること
-
-## 非multi trackファイル読み込み
-### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-### -- 手段 --
-1. Editモードにする
-2. 通常のjsonを読み込む(1_annotations.json)
-3. トーストが表示されないこと
-4. Relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## ファイル読み込み時のGridを再配置
-### 背景
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-1. 前：typeGapを-1以外に設定した時
-2. 今：anntationDataが`all.change`イベントを出した時
-
-### -- 手段 --
-1. 読込みダイアログを表示
-2. URLからannotationを読み込む
-3. Gridが正しい位置に表示されること
-4. ローカルファイルからannotationを読み込む
-5. Gridが正しい位置に表示されること
-
-## ファイル読み込み時の認証情報入力
-### 背景
-1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
-
-### -- 手段 --
-1. [http://127.0.0.1:8000/dev/private.json](http://127.0.0.1:8000/dev/private.json) を読み込む
-2. 認証ダイアログが開くこと
-3. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
-4. annotations.jsonを読み込めること
-5. 一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
-
-## Firefox用
-### 背景
-1. Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-2. 代わりにgetBoundingClientRect()を使います
-
-### -- 手段 --
-1. Multi tracks
-2. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
-3. Gridの位置がずれないこと
-
-## Spanを削除して左右キー選択を変更
-### 背景
-1. 4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
-2. 左右Spanが削除後のSpanを参照していた。
-
-### -- 手段 --
-1. Spanを選択する
-2. `Dキー`を押す
-3. 選択したSpanが削除されること
-4. 削除したSpanの左隣のSpanを選択する
-5. `右キー`を押す
-6. 右隣のSpanが選択されること
-
-## 別のannotatianを開いて高さが再計算されること
-### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-### -- 手段 --
-1. 1_annotation.jsonを開く
-2. multi_tracks.jsonを開く
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
-
-## Setting Dialog
-### タイトル
-#### 背景
-1. タイトルを変更しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Setting Dialogのタイトルが`Setting`であること
 
 ----
 
