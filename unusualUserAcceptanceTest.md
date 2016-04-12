@@ -1,5 +1,64 @@
 # たまにやるテスト
 
+## ファイル読み込み時の認証情報入力
+### 背景
+1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
+
+### -- 手段 --
+1. [http://127.0.0.1:8000/dev/private.json](http://127.0.0.1:8000/dev/private.json) を読み込む
+2. 認証ダイアログが開くこと
+3. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
+4. annotations.jsonを読み込めること
+5. 一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
+
+## Spanを削除して左右キー選択を変更
+### 背景
+1. 4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
+2. 左右Spanが削除後のSpanを参照していた。
+
+### -- 手段 --
+1. Spanを選択する
+2. `Dキー`を押す
+3. 選択したSpanが削除されること
+4. 削除したSpanの左隣のSpanを選択する
+5. `右キー`を押す
+6. 右隣のSpanが選択されること
+
+## Setting Dialog
+### タイトル
+#### 背景
+1. タイトルを変更しました。
+
+#### -- 手段 --
+1. Setting Dialogを開く
+2. Setting Dialogのタイトルが`Setting`であること
+
+## multi tracks
+### Viewモード
+#### 背景
+1. 4.1.13からViewモードでは、トーストを表示しません。
+2. 4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
+
+#### -- 手段 --
+1. Viewモードにする
+2. `multi_tracks.json`を開く
+3. 読み込んだ時にトーストが表示されないこと
+4. `Upload`ボタンが無効なこと
+
+### Editモード
+#### 背景
+1. multi tracksでもjson上のannotation.textの位置は変わりません。
+2. JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+3. 4.1.10でalertからトーストに表示方法を変更しました
+
+#### -- 手段 --
+1. Editモードにする
+2. multi_tracks.jsonが読み込めること
+3. 読み込んだ時にトーストが表示されること
+4. 文面は`track annotations have been merged to root annotations.`
+5. Relationにtrack idが表示されること
+6. `Upload`ボタンが有効なこと
+
 ## ショートカットキー
 ### 動作確認
 #### 背景
@@ -2007,73 +2066,6 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 3. Ctrlを押しながらRelationを選択する
 4. typeを編集する
 5. Relationの元の文字列が表示されること
-
-## SpanのEntityを同じものに変更してもEntityが消えない
-### 背景
-1. 4.2.2でSpanのEntityを同じものに変えると消えました
-2. typeを同じものに変更した場合は、実行しません
-
-### -- 手段 --
-1. Entityを一つ選択する
-2. `w`キーを押す
-3. 変更せずに`OK`ボタンを押す
-4. Entityが消えないこと
-
-## SpanにEntityが一つの時、Entityのtypeを変えても消えない
-### 背景
-1. 4.2.1で、SpanにEntityが一つの時、Entityのtypeを変えると消えました
-2. Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
-3. Entityを削除して、Entityが0個になるとgridを削除します
-4. （block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-5. 新しいEntityを追加する時に、gridを追加します。
-6. gridの配置を設定しないためgridが表示領域外にあり、Entityが消えたように見えます
-7. 処理順を新しいEntity追加、古いEntity削除に変えて、Entity数が0にならないようにしました
-
-#### -- 手段 --
-1. Relationがあるannotationを読み込む
-2. （devではeditor1、distでは1_annotations.jsonを読み込む）
-3. `T1.a.b`のtypeを変更
-4. 表示されていること
-
-## コピー&ペースト
-1. 選択してコピーする
-  1. Span
-  2. type
-  3. Entity
-
-2. 貼付ける
-  1. 選択したSpanの全てのEntityが張り付く
-  2. 選択したtypeの全てのEntityが張り付く
-  3. 選択したEntityが全て張り付く
-  4. Relation、Modificationはコピーされない
-
-## `F`と`M`キーでの切り替え
-### Fキー
-1.
-- Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-
-  （devではeditor2、distでは2_annotations.jsonを読み込む）
-
-- Fキーを押す
-1. Simpleモードのままであること
-2. Simpleボタンを押す
-3. Termモードになること
-4. Fキーを押す
-5. Relationモードになること
-6. Fキーを押す
-7. simpleモードになること
-
-### Mキー
-1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-2. （devではeditor2、distでは2_annotations.jsonを読み込む）
-3. Mキーを押す
-4. Simpleモードのままであること
-5. Simpleボタンを押す
-6. Termモードになること
-7. Mキーを押す
-8. Relationモードになること
-9. Mキーを押す
-10. simpleモードになること
 
 ----
 
