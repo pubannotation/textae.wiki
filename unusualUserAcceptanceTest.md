@@ -1,5 +1,116 @@
 # たまにやるテスト
 
+## ショートカットキー
+### 動作確認
+#### 背景
+1. ショートカットキーを見直したので動作確認
+
+#### -- 手段 --
+1. 図が正しくでること
+2. 図の通りに動作すること
+
+### New Entity
+#### 背景
+1. EntityをEntryと間違えて書いた
+
+#### -- 手段 --
+1. ショートカットキー図を表示する
+2. `E`の説明が`New Entity`であること
+
+### Switch edit mode
+#### 背景
+1. `Switch View mode` を `Switch edit mode` に変えた
+2. 4.1.16でアイコンを変更した
+
+#### -- 手段 --
+1. ショートカットキー図を表示する
+2. `F`と`M`の説明が`Switch edit mode`であること
+3. `F`と`M`のアイコンが`T/R`アイコンであること
+
+## Entityを作成すると自動選択
+### 背景
+1. 新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
+2. TではじまるIDを生成したIDとして扱っていました
+3. annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+4. Entityを何個作ってもTNaNが振られます
+5. 作成後IDでDOMを選択する際に、最初の一個が選択されます
+6. 4.1.14で対応しました
+7. 生成したIDをT数字のみに制限しました
+
+### -- 手段 --
+1. Editモードで実施
+2. Spanを作る
+3. Entityを追加する
+4. 二つの作ったEntityが選択されること
+5. Spanを作る
+6. 後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
+
+## 読み込み失敗メッセージ
+### 背景
+1. 読み込み失敗時のメッセージが素っ気なかった
+2. 4.1.12から優しくなりました
+
+### -- 手段 --
+1. 存在しないファイルを読み込む
+2. 赤いトーストが表示されること
+3. `Could not load the target.`が表示されること
+
+## spanの耳をひっぱてちぢめる
+### 背景
+1. パラグラフの端にあるspanをパラグラフの外から縮められません
+2. 4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮めます
+
+### 一番先頭のspanを左からちぢめる
+1. Termモードにする
+2. 一番先頭の単語を含む複数語をspanにする
+3. 作ったspanを左からちぢめる
+
+### 一番最後のspanを右からちぢめる
+1. Termモードにする
+2. 一番最後のピリオドを含む複数語をspanにする
+3. 作ったspanを右からちぢめる
+
+### span選択時は選択しているspanを縮める
+1. Termモードにする
+2. 親子spanを作る
+3. 親spanを選択する
+4. 子spanの端をマウスダウン、子spanの途中でマウスアップ
+5. 親spanが縮まること
+
+### 端の単語をダブルクリックするとspanが縮まる
+1. Termモードにする
+2. 複数語をspanにする
+3. 左端の単語をダブルクリックする
+4. ダブルクリックした単語分、spanが短くなること
+
+## idなしdenotationへのid自動採番
+### idなしdenotationの読み込み
+#### 背景
+1. annotation.jsonに記載するdenotationはidが必須でした
+2. idがない場合に、自動でidを振る機能を4.1.8で追加しました
+
+#### -- 手段 --
+1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotation.json)
+2. `no id`エンティティをホバーしたらTxxなidが表示されること
+3. idがないRelationにidが表示されること（1_annotation.jsonの場合はR13）
+4. annotationをソース表示する
+5. idがないModificationにidが設定されていること（1_annotation.jsonの場合はM12）
+
+### idなしdenotation入りのmultitrack読み込み
+#### 背景
+1. multitrackのannotation.jsonでもidを自動採番します
+2. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+3. Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+4. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+
+#### -- 手段 --
+1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
+2. `no id t2`エンティティをホバーしたら`T2`が表示されること
+3. `no id t1`エンティティをホバーしたら`T1`が表示されること
+4. idがないRelationにid`R1`が表示されること
+5. annotationをソース表示する
+6. idがないModificationにid`M1`が設定されていること
+
 ## Term/Simple 自動切り替え
 ### Termモードになるannotationの初期表示
 1. 編集モードで開く

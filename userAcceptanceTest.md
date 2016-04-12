@@ -2,6 +2,44 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 行の高さのスタイル指定
+### 他のdivに影響を与えない
+#### 背景
+1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
+2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
+3. Spanが選択できません
+4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+1. editor2に新しいEntityを追加する
+2. Termモードに切り替える
+3. Spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+#### 背景
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+
+#### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
+4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
+5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
+
+## Rockなannotationを開く
+### 一般的な
+1. Basic認証（Jin-Dong Kim:passpass）
+2. [http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json](http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json)
+3. idにコロンを含む
+4. [http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json](http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json)
+5. 行がたくさん(不正データあり)
+6. [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json)
+7. cross Spanがたくさん [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json)
+8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
+9. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
+10. Spanがたくさん
+11. [http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json](http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json)
+
 ## namespace
 ### 背景
 1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
@@ -41,22 +79,6 @@
 1. 既存のEntityを選択する
 2. typeを`http://hoge`に変更する
 3. typeの表示が`http://hoge`になること
-
-## Rockなannotationを開く
-### 一般的な
-1. Basic認証（Jin-Dong Kim:passpass）
-2. [http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json](http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json)
-3. idにコロンを含む
-4. [http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json](http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json)
-5. 行がたくさん(不正データあり)
-6. [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json)
-7. cross Spanがたくさん [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json)
-8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
-9. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
-10. Relationがたくさん
-11. [http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/Spans/536-710/annotations.json](http://pubannotation.org/projects/pubmed-enju-pas/docs/sourcedb/PubMed/sourceid/10022882/Spans/536-710/annotations.json)
-12. Spanがたくさん
-13. [http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json](http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json)
 
 ## 左右キーで端っこより先に選択を変更できない
 ### Termモード
@@ -338,138 +360,3 @@
 2. line-heightを変更する
 3. 高さが再計算されること
 4. 下側の隙間が狭いこと
-
-## ショートカットキー
-### 動作確認
-#### 背景
-1. ショートカットキーを見直したので動作確認
-
-#### -- 手段 --
-1. 図が正しくでること
-2. 図の通りに動作すること
-
-### New Entity
-#### 背景
-1. EntityをEntryと間違えて書いた
-
-#### -- 手段 --
-1. ショートカットキー図を表示する
-2. `E`の説明が`New Entity`であること
-
-### Switch edit mode
-#### 背景
-1. `Switch View mode` を `Switch edit mode` に変えた
-2. 4.1.16でアイコンを変更した
-
-#### -- 手段 --
-1. ショートカットキー図を表示する
-2. `F`と`M`の説明が`Switch edit mode`であること
-3. `F`と`M`のアイコンが`T/R`アイコンであること
-
-## Entityを作成すると自動選択
-### 背景
-1. 新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
-2. TではじまるIDを生成したIDとして扱っていました
-3. annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
-4. Entityを何個作ってもTNaNが振られます
-5. 作成後IDでDOMを選択する際に、最初の一個が選択されます
-6. 4.1.14で対応しました
-7. 生成したIDをT数字のみに制限しました
-
-### -- 手段 --
-1. Editモードで実施
-2. Spanを作る
-3. Entityを追加する
-4. 二つの作ったEntityが選択されること
-5. Spanを作る
-6. 後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
-
-## 読み込み失敗メッセージ
-### 背景
-1. 読み込み失敗時のメッセージが素っ気なかった
-2. 4.1.12から優しくなりました
-
-### -- 手段 --
-1. 存在しないファイルを読み込む
-2. 赤いトーストが表示されること
-3. `Could not load the target.`が表示されること
-
-## 行の高さのスタイル指定
-### 他のdivに影響を与えない
-#### 背景
-1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
-2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
-3. Spanが選択できません
-4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
-
-#### -- 手段 --
-1. editor2に新しいEntityを追加する
-2. Termモードに切り替える
-3. Spanを選択できること
-
-### line-heightを指定しない時の最低値は41px
-#### 背景
-1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-
-#### -- 手段 --
-1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
-2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
-3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
-4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
-5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
-
-## spanの耳をひっぱてちぢめる
-### 背景
-1. パラグラフの端にあるspanをパラグラフの外から縮められません
-2. 4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮めます
-
-### 一番先頭のspanを左からちぢめる
-1. Termモードにする
-2. 一番先頭の単語を含む複数語をspanにする
-3. 作ったspanを左からちぢめる
-
-### 一番最後のspanを右からちぢめる
-1. Termモードにする
-2. 一番最後のピリオドを含む複数語をspanにする
-3. 作ったspanを右からちぢめる
-
-### span選択時は選択しているspanを縮める
-1. Termモードにする
-2. 親子spanを作る
-3. 親spanを選択する
-4. 子spanの端をマウスダウン、子spanの途中でマウスアップ
-5. 親spanが縮まること
-
-### 端の単語をダブルクリックするとspanが縮まる
-1. Termモードにする
-2. 複数語をspanにする
-3. 左端の単語をダブルクリックする
-4. ダブルクリックした単語分、spanが短くなること
-
-## idなしdenotationへのid自動採番
-### idなしdenotationの読み込み
-#### 背景
-1. annotation.jsonに記載するdenotationはidが必須でした
-2. idがない場合に、自動でidを振る機能を4.1.8で追加しました
-
-#### -- 手段 --
-1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotation.json)
-2. `no id`エンティティをホバーしたらTxxなidが表示されること
-3. idがないRelationにidが表示されること（1_annotation.jsonの場合はR13）
-4. annotationをソース表示する
-5. idがないModificationにidが設定されていること（1_annotation.jsonの場合はM12）
-
-### idなしdenotation入りのmultitrack読み込み
-#### 背景
-1. multitrackのannotation.jsonでもidを自動採番します
-2. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-3. Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-4. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
-
-#### -- 手段 --
-1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
-2. `no id t2`エンティティをホバーしたら`T2`が表示されること
-3. `no id t1`エンティティをホバーしたら`T1`が表示されること
-4. idがないRelationにid`R1`が表示されること
-5. annotationをソース表示する
-6. idがないModificationにid`M1`が設定されていること
