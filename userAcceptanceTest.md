@@ -2,6 +2,107 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## type編集をannotationファイルに保存
+### Entity
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pr`を入力
+6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7. `Upload [U]`ボタンを押す
+8. `Click to see the json source in a new window.`をクリック
+9. `config.Entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### Relation
+1. Relationモードにする
+2. Relationを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pr`を入力
+6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7. `Upload [U]`ボタンを押す
+8. `Click to see the json source in a new window.`をクリック
+9. `config.Relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+### distribute
+#### Entity
+1. [http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit](http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit) を開く
+2. 一つ目のエディタを選択する
+3. Entityを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8. EntityのラベルがproductionCompanyになること
+9. 二つ目のエディタを選択する
+10. Entityを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Ya`を入力
+14. `Yahoo!@http://www.yahoo.co.jp`を選択
+15. EntityのラベルがYahoo!になること
+
+#### Relation
+1. [http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit](http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit) を開く
+2. 一つ目のエディタを選択する
+3. Relationを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8. Relationのラベルがrelatian IDとURLになること
+9. 二つ目のエディタを選択する
+10. Relationを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Yahoo!`を入力
+14. `OK`をクリック
+15. Relationのラベルがrelatian IDと`Yahoo!`になること
+
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
+### 背景
+1. 4.2.1の開発中
+2. selectionModel中ではBlock SpanのEntityも選択する
+3. 選択EntityをselectionModelから取得したら、選択できていることになった
+4. 選択EntityをDOMから取得することにした
+
+### 手段
+1. Block Spanを選択する
+2. `上キー`を押す
+3. Block Spanが選択されたままであること
+4. Block Spanを選択する
+5. `下キー`を押す
+6. Block Spanが選択されたままであること
+
+## Spanを選択して削除
+### 背景
+1. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. Spanを選択する
+2. `Dキー`を押す
+3. 選択したSpanが削除されること
+4. Spanを選択する
+5. `Deleteボタン`（ゴミ箱アイコン）を押す
+6. 選択したSpanが削除されること
+
+## EntityとRelationを同時に選択した時のtype編集はRelationのtypeを表示
+### 背景
+1. selectionModelはidだけを保持しています
+2. idは外部（anntation.js）から指定されることがあります
+3. idだけでは何を選択しているかわかりません
+4. selectionModelはEntityとRelationに分かれています
+5. 編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+1. Relationモードにする
+2. Entityを選択する
+3. Ctrlを押しながらRelationを選択する
+4. typeを編集する
+5. Relationの元の文字列が表示されること
+
 ## Block Spanの左に作ったEntityに左右キーで移動できる
 ### 背景
 1. 4.2.1から発生
@@ -284,106 +385,3 @@
 3. 左隣のSpanが選択されること
 4. `右キー`を押す
 5. 右隣のSpanが選択されること
-
-## Setting Dialog
-### 設定項目
-#### 背景
-1. 4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Type Gapがあること
-3. Line Heightがあること
-
-### Line Heightをpxで指定
-#### 背景
-1. 4.1.12でLine Heightの単位をpxに変えました
-2. 4.1.11までは指定値x16pxを行の高さに設定していました
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Line Heightを増やす
-3. 行の高さがpx単位で変更できること
-4. 最大500pxまで選べること
-
-## 行の高さ調整アイコン
-### 背景
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-1. もっとも高いgridを削除する
-2. リフレッシュアイコンをクリックする
-3. 高さが調整されること
-4. もっとも高いgridより高いgridを作る
-5. リフレッシュアイコンをクリックする
-6. 高さが調整されること
-
-## コントロールバーのアイコンのtooltip
-### 背景
-1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2. 4.1.12で高さ調整アイコンを追加しました
-3. 4.1.17で`Simple Mode`を`Simple View`に修正しました
-4. 4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-
-### -- 手段 --
-1. Relation Edit Modeをホバーする
-2. tooltipが`Relation Edit Mode`であること
-3. Simple Viewをホバーする
-4. tooltipが`Simple View`であること
-5. リフレッシュアイコンをホバーする
-6. tooltipが`Adjust LineHeight`であること
-
-## 非multi trackファイル読み込み
-### 背景
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-### -- 手段 --
-1. Editモードにする
-2. 通常のjsonを読み込む(1_annotations.json)
-3. トーストが表示されないこと
-4. Relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## ファイル読み込み時のGridを再配置
-### 背景
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-1. 前：typeGapを-1以外に設定した時
-2. 今：anntationDataが`all.change`イベントを出した時
-
-### -- 手段 --
-1. 読込みダイアログを表示
-2. URLからannotationを読み込む
-3. Gridが正しい位置に表示されること
-4. ローカルファイルからannotationを読み込む
-5. Gridが正しい位置に表示されること
-
-## Firefox用
-### 背景
-1. Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-2. 代わりにgetBoundingClientRect()を使います
-
-### -- 手段 --
-1. Multi tracks
-2. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
-3. Gridの位置がずれないこと
-
-## 別のannotatianを開いて高さが再計算されること
-### 背景
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-### -- 手段 --
-1. 1_annotation.jsonを開く
-2. multi_tracks.jsonを開く
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
-
-## line-height変更
-### 背景
-1. 4.1.8でtext−boxの下の隙間を小さくした
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-1. Setingダイアログを開く
-2. line-heightを変更する
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
