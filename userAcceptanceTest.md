@@ -2,6 +2,40 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Block Spanの左に作ったEntityに左右キーで移動できる
+### 背景
+1. 4.2.1から発生
+2. 左右キーで移動するEntityの順序をDOMの順序から取得します
+3. Gridを作るときは右のspanのGridの前に挿入します
+4. Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5. 4.4.2で修正
+6. すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+### 手段
+1. Block Spanを作る
+2. Block Spanのすぐ左に新しいSpanを作る
+3. 新しく作ったSpanのEntityを選択する
+4. `右キー`を押す
+5. 右隣のEntityが選択されること
+6. `左キー`を押す
+7. 左隣のEntityが選択されること
+
+## 左右キーで選択Entityを変更
+### 通常
+1. Entityを選択する
+2. `左キー`を押す
+3. 左隣のEntityが選択されること
+4. `右キー`を押す
+5. 右隣のEntityが選択されること
+
+### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
+1. Block Spanの右隣のSpanのEntityを選択する
+2. `左キー`を押す
+3. 左隣のEntityが選択されること
+4. Block Spanの左隣のSpanのEntityを選択する
+5. `右キー`を押す
+6. 右隣のEntityが選択されること
+
 ## SpanのEntityを同じものに変更してもEntityが消えない
 ### 背景
 1. 4.2.2でSpanのEntityを同じものに変えると消えました
@@ -18,7 +52,7 @@
 1. 4.2.1で、SpanにEntityが一つの時、Entityのtypeを変えると消えました
 2. Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
 3. Entityを削除して、Entityが0個になるとgridを削除します
-4. （block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+4. （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
 5. 新しいEntityを追加する時に、gridを追加します。
 6. gridの配置を設定しないためgridが表示領域外にあり、Entityが消えたように見えます
 7. 処理順を新しいEntity追加、古いEntity削除に変えて、Entity数が0にならないようにしました
@@ -30,12 +64,12 @@
 4. 表示されていること
 
 ## コピー&ペースト
-1. 選択してコピーする
+- 選択してコピーする
   1. Span
   2. type
   3. Entity
 
-2. 貼付ける
+- 貼付ける
   1. 選択したSpanの全てのEntityが張り付く
   2. 選択したtypeの全てのEntityが張り付く
   3. 選択したEntityが全て張り付く
@@ -49,13 +83,13 @@
   （devではeditor2、distでは2_annotations.jsonを読み込む）
 
 - Fキーを押す
-1. Simpleモードのままであること
-2. Simpleボタンを押す
-3. Termモードになること
-4. Fキーを押す
-5. Relationモードになること
-6. Fキーを押す
-7. simpleモードになること
+- Simpleモードのままであること
+- Simpleボタンを押す
+- Termモードになること
+- Fキーを押す
+- Relationモードになること
+- Fキーを押す
+- simpleモードになること
 
 ### Mキー
 1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
@@ -85,7 +119,7 @@
 ### line-heightを指定しない時の最低値は41px
 #### 背景
 1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-1. 4.4.2でFirefoxでも、最低値が守られるようになりました。
+2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
 
 #### -- 手段 --
 1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
@@ -243,22 +277,6 @@
 ### -- 手段 --
 1. Spanを作る
 2. 戻す
-
-## 左右キーで選択Entityを変更
-### 通常
-1. Entityを選択する
-2. `左キー`を押す
-3. 左隣のEntityが選択されること
-4. `右キー`を押す
-5. 右隣のEntityが選択されること
-
-### 左右キーで選択Entityを変更するときblock Spanを飛ばす
-1. block Spanの右隣のSpanのEntityを選択する
-2. `左キー`を押す
-3. 左隣のEntityが選択されること
-4. block Spanの左隣のSpanのEntityを選択する
-5. `右キー`を押す
-6. 右隣のEntityが選択されること
 
 ## 左右キーで選択Spanを変更
 1. Spanを選択する

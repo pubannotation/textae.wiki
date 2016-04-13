@@ -1790,21 +1790,21 @@
 14. パレットに`http://dbpedia.org/ontology/parent`があること
 15. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
-## block Spanを選んで上下キー
-### block Spanに変更して、上キーを押しても選択が切り替わらない
+## Block Spanを選んで上下キー
+### Block Spanに変更して、上キーを押しても選択が切り替わらない
 #### 背景
 1. type変更時に表示するtypeがなくなったときは、typeだけ消してgridを残していた
-2. block Spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
+2. Block Spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
 3. typeがないのにlabelを取得しようとしてエラーを起こした
 4. typeが0個のときはgridも消すことにした
 
 #### 手段
 1. Spanのtypeを全て`Sentence`に変更する
-2. Spanがblock Spanになること
+2. SpanがBlock Spanになること
 3. typeが表示されていないこと
 4. Spanを選択する
 5. `上キー`を押す
-6. block Spanが選択されたままであること
+6. Block Spanが選択されたままであること
 
 ## コントロールバー
 ### TextAE
@@ -1913,10 +1913,10 @@
 
 ### Block Spanに他のtypeをつけたら折り返しをやめる
 #### 背景
-block SpanにSentence以外のtypeを作ると上手く表示できない。
+Block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. gridはdivなので折り返せない。位置がズレる
-2. block Spanでなくなった時にgrid位置が再計算しないとズレたままになる
-3. block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
+2. Block Spanでなくなった時にgrid位置が再計算しないとズレたままになる
+3. Block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
 
 #### -- 手段 --
 1. 行を越えるSpanを作る
@@ -2025,20 +2025,20 @@ block SpanにSentence以外のtypeを作ると上手く表示できない。
 14. `OK`をクリック
 15. Relationのラベルがrelatian IDと`Yahoo!`になること
 
-## block Spanを選択して、上下キーを押しても選択が切り替わらない
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
 ### 背景
 1. 4.2.1の開発中
-2. selectionModel中ではblock SpanのEntityも選択する
+2. selectionModel中ではBlock SpanのEntityも選択する
 3. 選択EntityをselectionModelから取得したら、選択できていることになった
 4. 選択EntityをDOMから取得することにした
 
 ### 手段
-1. block Spanを選択する
+1. Block Spanを選択する
 2. `上キー`を押す
-3. block Spanが選択されたままであること
-4. block Spanを選択する
+3. Block Spanが選択されたままであること
+4. Block Spanを選択する
 5. `下キー`を押す
-6. block Spanが選択されたままであること
+6. Block Spanが選択されたままであること
 
 ## Spanを選択して削除
 ### 背景
