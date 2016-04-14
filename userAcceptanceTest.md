@@ -2,28 +2,181 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## type編集をannotationファイルに保存
+## 行の高さのスタイル指定
+### ステータスバーにline-heightが反映されない
+#### 背景
+1. 4.4.2でtextae-editorに`line-height`指定したときに、ステータスバーに継承されデザインが崩れました。
+
+#### -- 手段 --
+1. editor1のステータスバーの文字が隠れていないこと
+
+### パレットにline-heightが反映されない
+#### 背景
+1. 4.4.2でtextae-editorに`line-height`指定したときにパレットに継承されデザインが崩れました。
+
+#### -- 手段 --
+1. パレットを開く
+1. 行の`height`が11pxであること
+
+### 他のdivに影響を与えない
+#### 背景
+1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
+2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
+3. Spanが選択できません
+4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+1. editor2に新しいEntityを追加する
+2. Termモードに切り替える
+3. Spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+#### 背景
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
+
+#### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
+4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
+5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
+
+## config指定
+### configなし
+1. 空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html))
+2. configなしのannotationを開く(2_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. typeが`something`であること
+6. パレットを開く
+7. typeが`something`だけであること
+
+### urlでconfigを指定
+1. urlでconfigを指定して、空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json))
+2. configなしのannotationを開く(2_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. urlのconfigが使用され、Proteinが青であること
+
+### urlより属性を優先
+1. urlでconfigを指定して、configありのエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json))
+2. Termモードにする
+3. Spanを作る
+4. typeが`something`であること
+
+### urlよりannotationファイル内を優先
+1. urlでconfigを指定して、空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json))
+2. config入りannotationを指定してエディタをひらく(1_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. annotation内のconfigが使用され、Proteinがピンクであること
+
+### 属性よりannotationファイル内をを優先
+1. urlでconfigを指定して、configありのエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json))
+2. config入りannotationを指定してエディタをひらく(1_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. annotation内のconfigが使用され、Proteinがピンクであること
+
+## 下キーでSpanとEntityの選択を切り替える
+### Safari対応
+#### 背景
+- SafariにはElement.prototype.closestがない。エラーが起きていた
+- 4.3.0でpolyfillを入れて対応
+
+#### 手段
+1. Spanを選択
+2. 上キーでEntityを選択
+3. 下キーでSpanを選択
+
+## Block Span
+### Block Spanを通常のSpanに戻したら、Entityが表示されること
+#### 背景
+1. 4.2.1から発生
+2. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
+3. Entityがなくなったpaneとgridを消す
+4. Entityのtypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
+5. Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
+6. Block Spanは古いEntityがないため、新しいEntityを削除した
+7. 処理順を、古いEntityを削除、新しいEntityを作成、Entityがなくなったpaneとgridを消すの3段階に変更して、対応
+
+#### 手段
+1. Termモードにする
+2. 通常のSpanを作る
+3. typeをSentenceに変える
+4. Block Spanに変わる
+5. typeをProteinに変える
+6. SpanにtypeとEntityが表示されること
+
+### Block Spanに他のtypeをつけたら折り返しをやめる
+#### 背景
+Block SpanにSentence以外のtypeを作ると上手く表示できない。
+1. gridはdivなので折り返せない。位置がズレる
+2. Block Spanでなくなった時にgrid位置が再計算しないとズレたままになる
+3. Block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+1. 行を越えるSpanを作る
+2. 折り返さないこと
+3. typeをSentenceに変える
+4. Block Spanに変わる
+5. 折り返すこと
+6. 他のtypeを追加する
+7. 折り返しをやめること
+8. 追加したtypeの高さがBlock Spanの真上であること
+9. 追加したtypeの幅がBlock Spanと同じであること
+10. 追加したtypeの左端がBlock Spanと同じであること
+11. 色はピンクのままであること
+
+## オートコンプリートで検索するときにラベルをクリアする
 ### Entity
 1. Termモードにする
 2. Entityを選択する
 3. `Change Label[W]`ボタンを押す
 4. 既存のidを消す
-5. `pr`を入力
-6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7. `Upload [U]`ボタンを押す
-8. `Click to see the json source in a new window.`をクリック
-9. `config.Entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+5. `pa`を入力
+6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+7. `parent@http://dbpedia.org/ontology/parent`を選択する
+8. labelが`parent`になること
+9. idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. Entityのラベルが`parent`になること
+12. `Change Label[W]`ボタンを押す
+13. 既存のidに1を追加する
+14. `OK`ボタンを押す
+15. Entityのラベルが`parent1`になること
 
 ### Relation
-1. Relationモードにする
+1. Termモードにする
 2. Relationを選択する
 3. `Change Label[W]`ボタンを押す
 4. 既存のidを消す
-5. `pr`を入力
-6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7. `Upload [U]`ボタンを押す
-8. `Click to see the json source in a new window.`をクリック
-9. `config.Relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+5. `pa`を入力
+6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+7. `parent@http://dbpedia.org/ontology/parent`を選択する
+8. labelが`parent`になること
+9. idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+12. `Change Label[W]`ボタンを押す
+13. 既存のidの末尾を1文字消す
+14. `OK`ボタンを押す
+15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
+
+## Rockなannotationを開く
+### 一般的な
+1. Basic認証（Jin-Dong Kim:passpass）
+2. [http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json](http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json)
+3. idにコロンを含む
+4. [http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json](http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json)
+5. 行がたくさん(不正データあり)
+6. [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json)
+7. cross Spanがたくさん [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json)
+8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
+9. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
+10. Spanがたくさん
+11. [http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json](http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json)
 
 ## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
 ### distribute
@@ -60,6 +213,29 @@
 13. `Yahoo!`を入力
 14. `OK`をクリック
 15. Relationのラベルがrelatian IDと`Yahoo!`になること
+
+## type編集をannotationファイルに保存
+### Entity
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pr`を入力
+6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7. `Upload [U]`ボタンを押す
+8. `Click to see the json source in a new window.`をクリック
+9. `config.Entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### Relation
+1. Relationモードにする
+2. Relationを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pr`を入力
+6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7. `Upload [U]`ボタンを押す
+8. `Click to see the json source in a new window.`をクリック
+9. `config.Relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
 ## Block Spanを選択して、上下キーを押しても選択が切り替わらない
 ### 背景
@@ -204,45 +380,6 @@
 9. Mキーを押す
 10. simpleモードになること
 
-## 行の高さのスタイル指定
-### 他のdivに影響を与えない
-#### 背景
-1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
-2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
-3. Spanが選択できません
-4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
-
-#### -- 手段 --
-1. editor2に新しいEntityを追加する
-2. Termモードに切り替える
-3. Spanを選択できること
-
-### line-heightを指定しない時の最低値は41px
-#### 背景
-1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
-
-#### -- 手段 --
-1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
-2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
-3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
-4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
-5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
-
-## Rockなannotationを開く
-### 一般的な
-1. Basic認証（Jin-Dong Kim:passpass）
-2. [http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json](http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json)
-3. idにコロンを含む
-4. [http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json](http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json)
-5. 行がたくさん(不正データあり)
-6. [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json)
-7. cross Spanがたくさん [http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json](http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json)
-8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
-9. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
-10. Spanがたくさん
-11. [http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json](http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json)
-
 ## namespace
 ### 背景
 1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
@@ -282,106 +419,3 @@
 1. 既存のEntityを選択する
 2. typeを`http://hoge`に変更する
 3. typeの表示が`http://hoge`になること
-
-## 左右キーで端っこより先に選択を変更できない
-### Termモード
-1. 先頭のSpanを選択する
-2. `左キー`を押す
-3. 選択するSpanが変わらないこと
-4. 先頭のEntityを選択する
-5. `左キー`を押す
-6. 選択するEntityが変わらないこと
-7. 最後のSpanを選択する
-8. `右キー`を押す
-9. 選択するSpanが変わらないこと
-10. 最後のEntityを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Simpleモード
-1. 先頭のSpanを選択する
-2. `左キー`を押す
-3. 選択するSpanが変わらないこと
-4. 先頭のEntity labelを選択する
-5. `左キー`を押す
-6. 選択するEntity labelが変わらないこと
-7. 最後のSpanを選択する
-8. `右キー`を押す
-9. 選択するSpanが変わらないこと
-10. 最後のEntity labelを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Relationモード
-1. 先頭のEntityを選択する
-2. `左キー`を押す
-3. 選択するEntityが変わらないこと
-4. 最後のEntityを選択する
-5. `右キー`を押す
-6. 選択するEntityが変わらないこと
-
-## 左右キーに連動してスクロールすること
-### Span
-1. Spanを選択する
-2. `左キー`を何回も押して、表示領域外のSpanを選択する
-3. 選択したSpanが表示される位置に表示されること
-4. `右キー`を何回も押して、表示領域外のSpanを選択する
-5. 選択したSpanが表示される位置に表示されること
-
-### TermモードのEntity
-1. Termモードにする
-2. Entityを選択する
-3. `左キー`を何回も押して、表示領域外のEntityを選択する
-4. 選択したEntityが表示される位置に表示されること
-5. `右キー`を何回も押して、表示領域外のEntityを選択する
-6. 選択したEntityが表示される位置に表示されること
-
-### SimpleモードのEntity
-#### 背景
-1. SimpleモードではEntityが非表示のためfocusが当たらない
-2. Entityを選んだ時はlabelをfocusを当てて対応した
-
-#### 手段
-1. Simpleモードにする
-2. Entityを選択する
-3. `左キー`を何回も押して、表示領域外のEntityを選択する
-4. 選択したEntityが表示される位置に表示されること
-5. `右キー`を何回も押して、表示領域外のEntityを選択する
-6. 選択したEntityが表示される位置に表示されること
-
-## Entityが無いSpanは削除する
-### 背景
-1. Entityを一つずつ消して行く場合は正常に動いていました
-2. Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました。
-3. 4.1.8で対応しました
-4. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. Spanに複数のEntityを作る
-2. Spanを選択解除する
-3. すべてのEntityを選択し、削除
-4. Spanが削除されること
-
-## 読み込み
-### openボタン制御
-1. URLが空の時はOKボタンは無効
-2. Localのファイルが選択されていない時はOKボタンは無効
-
-## Spanを作成して戻す
-### 背景
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-2. 削除処理を変更するとrevert処理にまで影響が出ていました
-3. revert処理は個々のcommandの情報だけで作れる
-4. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-5. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-1. Spanを作る
-2. 戻す
-
-## 左右キーで選択Spanを変更
-1. Spanを選択する
-2. `左キー`を押す
-3. 左隣のSpanが選択されること
-4. `右キー`を押す
-5. 右隣のSpanが選択されること

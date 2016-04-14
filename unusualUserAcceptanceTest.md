@@ -1,5 +1,108 @@
 # たまにやるテスト
 
+## 左右キーで端っこより先に選択を変更できない
+### Termモード
+1. 先頭のSpanを選択する
+2. `左キー`を押す
+3. 選択するSpanが変わらないこと
+4. 先頭のEntityを選択する
+5. `左キー`を押す
+6. 選択するEntityが変わらないこと
+7. 最後のSpanを選択する
+8. `右キー`を押す
+9. 選択するSpanが変わらないこと
+10. 最後のEntityを選択する
+11. `右キー`を押す
+12. 選択するEntityが変わらないこと
+
+### Simpleモード
+1. 先頭のSpanを選択する
+2. `左キー`を押す
+3. 選択するSpanが変わらないこと
+4. 先頭のEntity labelを選択する
+5. `左キー`を押す
+6. 選択するEntity labelが変わらないこと
+7. 最後のSpanを選択する
+8. `右キー`を押す
+9. 選択するSpanが変わらないこと
+10. 最後のEntity labelを選択する
+11. `右キー`を押す
+12. 選択するEntityが変わらないこと
+
+### Relationモード
+1. 先頭のEntityを選択する
+2. `左キー`を押す
+3. 選択するEntityが変わらないこと
+4. 最後のEntityを選択する
+5. `右キー`を押す
+6. 選択するEntityが変わらないこと
+
+## 左右キーに連動してスクロールすること
+### Span
+1. Spanを選択する
+2. `左キー`を何回も押して、表示領域外のSpanを選択する
+3. 選択したSpanが表示される位置に表示されること
+4. `右キー`を何回も押して、表示領域外のSpanを選択する
+5. 選択したSpanが表示される位置に表示されること
+
+### TermモードのEntity
+1. Termモードにする
+2. Entityを選択する
+3. `左キー`を何回も押して、表示領域外のEntityを選択する
+4. 選択したEntityが表示される位置に表示されること
+5. `右キー`を何回も押して、表示領域外のEntityを選択する
+6. 選択したEntityが表示される位置に表示されること
+
+### SimpleモードのEntity
+#### 背景
+1. SimpleモードではEntityが非表示のためfocusが当たらない
+2. Entityを選んだ時はlabelをfocusを当てて対応した
+
+#### 手段
+1. Simpleモードにする
+2. Entityを選択する
+3. `左キー`を何回も押して、表示領域外のEntityを選択する
+4. 選択したEntityが表示される位置に表示されること
+5. `右キー`を何回も押して、表示領域外のEntityを選択する
+6. 選択したEntityが表示される位置に表示されること
+
+## Entityが無いSpanは削除する
+### 背景
+1. Entityを一つずつ消して行く場合は正常に動いていました
+2. Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました。
+3. 4.1.8で対応しました
+4. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. Spanに複数のEntityを作る
+2. Spanを選択解除する
+3. すべてのEntityを選択し、削除
+4. Spanが削除されること
+
+## 読み込み
+### openボタン制御
+1. URLが空の時はOKボタンは無効
+2. Localのファイルが選択されていない時はOKボタンは無効
+
+## Spanを作成して戻す
+### 背景
+1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
+2. 削除処理を変更するとrevert処理にまで影響が出ていました
+3. revert処理は個々のcommandの情報だけで作れる
+4. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
+5. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+1. Spanを作る
+2. 戻す
+
+## 左右キーで選択Spanを変更
+1. Spanを選択する
+2. `左キー`を押す
+3. 左隣のSpanが選択されること
+4. `右キー`を押す
+5. 右隣のSpanが選択されること
+
 ## Setting Dialog
 ### 設定項目
 #### 背景
@@ -1946,128 +2049,6 @@
 5. Vアイコンを押してReadonly-Termモードに切り替える
 6. typeのラベルがリンクになること
 7. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## config指定
-### configなし
-1. 空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html))
-2. configなしのannotationを開く(2_annotation.json)
-3. Termモードにする
-4. Spanを作る
-5. typeが`something`であること
-6. パレットを開く
-7. typeが`something`だけであること
-
-### urlでconfigを指定
-1. urlでconfigを指定して、空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json))
-2. configなしのannotationを開く(2_annotation.json)
-3. Termモードにする
-4. Spanを作る
-5. urlのconfigが使用され、Proteinが青であること
-
-### urlより属性を優先
-1. urlでconfigを指定して、configありのエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json))
-2. Termモードにする
-3. Spanを作る
-4. typeが`something`であること
-
-### urlよりannotationファイル内を優先
-1. urlでconfigを指定して、空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html?config=/dev/1_config.json))
-2. config入りannotationを指定してエディタをひらく(1_annotation.json)
-3. Termモードにする
-4. Spanを作る
-5. annotation内のconfigが使用され、Proteinがピンクであること
-
-### 属性よりannotationファイル内をを優先
-1. urlでconfigを指定して、configありのエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json](http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?autocompletion_ws=%2Fdev%2Fautocomplete&?config=/dev/1_config.json))
-2. config入りannotationを指定してエディタをひらく(1_annotation.json)
-3. Termモードにする
-4. Spanを作る
-5. annotation内のconfigが使用され、Proteinがピンクであること
-
-## 下キーでSpanとEntityの選択を切り替える
-### Safari対応
-#### 背景
-- SafariにはElement.prototype.closestがない。エラーが起きていた
-- 4.3.0でpolyfillを入れて対応
-
-#### 手段
-1. Spanを選択
-2. 上キーでEntityを選択
-3. 下キーでSpanを選択
-
-## Block Span
-### Block Spanを通常のSpanに戻したら、Entityが表示されること
-#### 背景
-1. 4.2.1から発生
-2. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
-3. Entityがなくなったpaneとgridを消す
-4. Entityのtypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
-5. Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
-6. Block Spanは古いEntityがないため、新しいEntityを削除した
-7. 処理順を、古いEntityを削除、新しいEntityを作成、Entityがなくなったpaneとgridを消すの3段階に変更して、対応
-
-#### 手段
-1. Termモードにする
-2. 通常のSpanを作る
-3. typeをSentenceに変える
-4. Block Spanに変わる
-5. typeをProteinに変える
-6. SpanにtypeとEntityが表示されること
-
-### Block Spanに他のtypeをつけたら折り返しをやめる
-#### 背景
-Block SpanにSentence以外のtypeを作ると上手く表示できない。
-1. gridはdivなので折り返せない。位置がズレる
-2. Block Spanでなくなった時にgrid位置が再計算しないとズレたままになる
-3. Block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-1. 行を越えるSpanを作る
-2. 折り返さないこと
-3. typeをSentenceに変える
-4. Block Spanに変わる
-5. 折り返すこと
-6. 他のtypeを追加する
-7. 折り返しをやめること
-8. 追加したtypeの高さがBlock Spanの真上であること
-9. 追加したtypeの幅がBlock Spanと同じであること
-10. 追加したtypeの左端がBlock Spanと同じであること
-11. 色はピンクのままであること
-
-## オートコンプリートで検索するときにラベルをクリアする
-### Entity
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7. `parent@http://dbpedia.org/ontology/parent`を選択する
-8. labelが`parent`になること
-9. idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-### Relation
-1. Termモードにする
-2. Relationを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7. `parent@http://dbpedia.org/ontology/parent`を選択する
-8. labelが`parent`になること
-9. idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
 
 ----
 
