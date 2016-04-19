@@ -2,6 +2,46 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 行の高さのスタイル指定
+### ステータスバーにline-heightが反映されない
+#### 背景
+1. 4.4.2でtextae-editorに`line-height`指定したときに、ステータスバーに継承されデザインが崩れました。
+
+#### -- 手段 --
+1. editor1のステータスバーの文字が隠れていないこと
+
+### パレットにline-heightが反映されない
+#### 背景
+1. 4.4.2でtextae-editorに`line-height`指定したときにパレットに継承されデザインが崩れました。
+
+#### -- 手段 --
+1. パレットを開く
+1. 行の`height`がデフォルト値(Chromeでは11px、Firefoxの日本語版では14px、Firefoxの英語版では12.6px、Safariで12px)であること
+
+### 他のdivに影響を与えない
+#### 背景
+1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
+2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
+3. Spanが選択できません
+4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+1. editor2に新しいEntityを追加する
+2. Termモードに切り替える
+3. Spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+#### 背景
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
+
+#### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
+4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
+5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
+
 ## モード切り替えボタン
 ### 背景
 1. モード切り替えが分かりずらい
@@ -299,46 +339,6 @@
 1. エディタ1の下のinputをクリックする
 2. inputにフォーカスがうつること
 3. inputに文字が入力できること
-
-## 行の高さのスタイル指定
-### ステータスバーにline-heightが反映されない
-#### 背景
-1. 4.4.2でtextae-editorに`line-height`指定したときに、ステータスバーに継承されデザインが崩れました。
-
-#### -- 手段 --
-1. editor1のステータスバーの文字が隠れていないこと
-
-### パレットにline-heightが反映されない
-#### 背景
-1. 4.4.2でtextae-editorに`line-height`指定したときにパレットに継承されデザインが崩れました。
-
-#### -- 手段 --
-1. パレットを開く
-1. 行の`height`が11pxであること
-
-### 他のdivに影響を与えない
-#### 背景
-1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
-2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
-3. Spanが選択できません
-4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
-
-#### -- 手段 --
-1. editor2に新しいEntityを追加する
-2. Termモードに切り替える
-3. Spanを選択できること
-
-### line-heightを指定しない時の最低値は41px
-#### 背景
-1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
-
-#### -- 手段 --
-1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
-2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
-3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
-4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
-5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
 
 ## config指定
 ### configなし
