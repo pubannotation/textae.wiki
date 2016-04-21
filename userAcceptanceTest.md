@@ -2,14 +2,53 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+
+## typeのconfigのundo/redo
+### 背景
+- オートコンプリートで選択したtypeをconfigに保存します
+- undo/redoが可能です
+
+### Entity 追加
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. `parent@http://dbpedia.org/ontology/parent`を選択する
+7. `OK`ボタンを押す
+8. `Select Label [Q]`ボタンをクリックする
+9. パレットに`http://dbpedia.org/ontology/parent`があること
+10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+11. `Unod [Z]`ボタンをクリックする
+12. Entityのラベルが変更前に戻ること
+13. `Select Label [Q]`ボタンをクリックする
+14. パレットに`http://dbpedia.org/ontology/parent`があること
+15. `http://dbpedia.org/ontology/parent`のラベルが空であること
+
+### Relation 追加
+1. Termモードにする
+2. Relationを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. `parent@http://dbpedia.org/ontology/parent`を選択する
+7. `OK`ボタンを押す
+8. `Select Label [Q]`ボタンをクリックする
+9. パレットに`http://dbpedia.org/ontology/parent`があること
+10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+11. `Unod [Z]`ボタンをクリックする
+12. Relationのラベルが変更前に戻ること
+13. `Select Label [Q]`ボタンをクリックする
+14. パレットに`http://dbpedia.org/ontology/parent`がないこと
+
 ## undo
 ### タイプ変更
-1. タイプを変更する
+- タイプを変更する
   1. Entity
   2. Relation
 
-2. 戻す
-3. 選択されないこと
+- 戻す
+1. 選択されないこと
 
 ## Modification
 ### 見た目
@@ -65,12 +104,12 @@
 #### Viewモード
 1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=View` を開く
 2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3. controlバーのアイコンが有効になる
+- controlバーのアイコンが有効になる
   1. Import
   2. Help
 
-4. エディタをクリックする
-5. controlバーのアイコンが有効になる
+- エディタをクリックする
+3. controlバーのアイコンが有効になる
   1. View Mode
   2. Term Edit Mode
   3. Relation Edit Mode
@@ -80,12 +119,12 @@
 #### Editモード
 1. `http://localhost:8000/dev/development.html?config=1_config.json` を開く
 2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3. controlバーのアイコンが有効になる
+- controlバーのアイコンが有効になる
   1. Import
   2. Help
 
-4. エディタをクリックする
-5. controlバーのアイコンが有効になる
+- エディタをクリックする
+3. controlバーのアイコンが有効になる
   1. View Mode
   2. Term Edit Mode
   3. Relation Edit Mode
@@ -98,19 +137,19 @@
 #### distribution版
 1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
 2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3. controlバーのアイコンが有効になる
+- controlバーのアイコンが有効になる
   1. Import
   2. Help
 
-4. エディタをクリックする
-5. controlバーのアイコンが有効になる
+- エディタをクリックする
+- controlバーのアイコンが有効になる
   1. View Mode
   2. Term Edit Mode
   3. Relation Edit Mode
   4. Simple View
   5. Setting
 
-6. editモードの場合は次のアイコンも有効になる
+- editモードの場合は次のアイコンも有効になる
   1. Auto replicate
   2. Boundary Detection
   3. Adjust LineHeight
@@ -135,19 +174,19 @@
 ### 振る舞い
 1. Viewモードで開く
 2. Viewボタンが押下状態であること
-3. 要素を選択できない
+- 要素を選択できない
   1. Span
   2. type
   3. Entity
   4. Relation
 
-4. Typeラベルがリンクになる
-5. saveできる（`u`キーを押したときのみ）
-6. loadできる
-7. モードを変更できる
-8. TypeGapを変更できる
-9. LineHeightを変更できる
-10. EntityをホバーするとRelationも強調される
+- Typeラベルがリンクになる
+3. saveできる（`u`キーを押したときのみ）
+4. loadできる
+5. モードを変更できる
+6. TypeGapを変更できる
+7. LineHeightを変更できる
+8. EntityをホバーするとRelationも強調される
 
 ### annotationファイルの自動修正時に`Upload`ボタンが有効にならない
 1. Viewモードで開く
@@ -155,44 +194,6 @@
 3. `Upload`ボタンが有効にならないこと
 4. Termモードに変更する
 5. `Upload`ボタンが有効になること
-
-## typeのconfigのundo/redo
-### 背景
-- オートコンプリートで選択したtypeをconfigに保存します
-- undo/redoが可能です
-
-### Entity 追加
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. `parent@http://dbpedia.org/ontology/parent`を選択する
-7. `OK`ボタンを押す
-8. `Select Label [Q]`ボタンをクリックする
-9. パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Entityのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`がないこと
-
-### Relation 追加
-1. Termモードにする
-2. Relationを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. `parent@http://dbpedia.org/ontology/parent`を選択する
-7. `OK`ボタンを押す
-8. `Select Label [Q]`ボタンをクリックする
-9. パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Relationのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`があること
-15. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
 ## 行の高さのスタイル指定
 ### ステータスバーにline-heightが反映されない
@@ -208,7 +209,7 @@
 
 #### -- 手段 --
 1. パレットを開く
-1. 行の`height`がデフォルト値(Chromeでは11px、Firefoxの日本語版では14px、Firefoxの英語版では12.6px、Safariで12px)であること
+2. 行の`height`がデフォルト値(Chromeでは11px、Firefoxの日本語版では14px、Firefoxの英語版では12.6px、Safariで12px)であること
 
 ### 他のdivに影響を与えない
 #### 背景
