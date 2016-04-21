@@ -1,5 +1,143 @@
 # たまにやるテスト
 
+## Termモード
+### 背景
+1. 4.1.18でtextをRelationより前に表示するようにしました。
+
+### -- 手段 --
+1. 編集モードで開く
+2. Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
+3. textがRelationとRelationのラベルの手前に表示されること
+
+## Viewモード
+### 背景
+1. 4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました。
+
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
+2. htmlで`mode="edit"`が指定されているが、urlで`mode="View"`が指定されている
+
+### 振る舞い
+1. Viewモードで開く
+2. Viewボタンが押下状態であること
+- 要素を選択できない
+  1. Span
+  2. type
+  3. Entity
+  4. Relation
+
+- Typeラベルがリンクになる
+3. saveできる（`u`キーを押したときのみ）
+4. loadできる
+5. モードを変更できる
+6. TypeGapを変更できる
+7. LineHeightを変更できる
+8. EntityをホバーするとRelationも強調される
+
+### annotationファイルの自動修正時に`Upload`ボタンが有効にならない
+1. Viewモードで開く
+2. invalid.jsonを読み込む
+3. `Upload`ボタンが有効にならないこと
+4. Termモードに変更する
+5. `Upload`ボタンが有効になること
+
+## 行の高さのスタイル指定
+### ステータスバーにline-heightが反映されない
+#### 背景
+1. 4.4.2でtextae-editorに`line-height`指定したときに、ステータスバーに継承されデザインが崩れました。
+
+#### -- 手段 --
+1. editor1のステータスバーの文字が隠れていないこと
+
+### パレットにline-heightが反映されない
+#### 背景
+1. 4.4.2でtextae-editorに`line-height`指定したときにパレットに継承されデザインが崩れました。
+
+#### -- 手段 --
+1. パレットを開く
+2. 行の`height`がデフォルト値(Chromeでは11px、Firefoxの日本語版では14px、Firefoxの英語版では12.6px、Safariで12px)であること
+
+### 他のdivに影響を与えない
+#### 背景
+1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
+2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
+3. Spanが選択できません
+4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+1. editor2に新しいEntityを追加する
+2. Termモードに切り替える
+3. Spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+#### 背景
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
+
+#### -- 手段 --
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
+4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
+5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
+
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+2. 4.1.16でモード切り替え用のボタンを追加しました
+
+### Viewボタン
+1. Viewモードで開く
+2. Viewボタンをが押下状態であること
+
+### モード切り替えシナリオ
+1. Termモードになるannotationを編集モードで開く（devではeditor1）
+2. Termボタンを押す
+3. Termモードに既になっていて、変わらないこと
+4. Viewボタンを押す
+5. Readonly-Termモードになること
+6. Termボタンを押す
+7. Termモードになること
+8. Relationボタンを押す
+9. Relationモードになること
+10. Simpleボタンが無効になること
+11. Viewボタンを押す
+12. Readonly-Termモードになること
+13. Relationボタンを押す
+14. Relationモードになること
+15. Termボタンを押す
+16. Termモードになること
+17. Simpleボタンを押す
+18. Simpleモードになること
+19. Viewボタンを押す
+20. Readonly-Simpleモードになること
+21. Termボタンを押す
+22. Simpleモードになること
+23. Relationボタンを押す
+24. Relationモードになること
+25. Viewボタンを押す
+26. Readonly-Termモードになること
+27. Simpleボタンを押す
+28. View-Simpleモードになること
+
+### Viewモードにすると`Upload`ボタンが無効になる
+1. 編集モードで開く
+2. `invalid.json`を開く
+3. 不正なデータを検出してダイアログを表示すること
+4. `Upload`ボタンが有効になること
+5. `View Mode`ボタンを押す
+6. `Upload`ボタンが無効になること
+
+## ブラウザ対応
+1. Safariで  [http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json](http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json) を開く
+2. Firefox
+3. [http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json](http://localhost:8000/dev/development.html?config=1_config.json&target=1_annotations.json) で開く
+
+## type編集時のオートコンプリート
+### 背景
+- 4.3.0でオートコンプリートを導入
+- ラベルでconfigとsource serverを検索します
+
 ### 手段
 #### Entity
 1. Termモードにする
@@ -2051,141 +2189,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 3. typeを編集する
 4. type編集後もラベルが選択されていること
 
-## Spanを選んで上キーを押すと表示順で一番上のtypeを選択
-1. Spanを作る
-2. Spanに`Protein`を追加する
-3. Spanに`Gene_expression`を追加する
-4. `Protein`を`Regulation`に変更する
-5. labelが`Gene_expression`, `Regulation`の順に並ぶこと
-6. Spanを選択する
-7. `上キー`を押す
-8. `Gene_expression`が選択されること
-
-## 選択時の見た目の変化
-1. Entityを選択すると
-  1. Modificationが太字になる
-  2. Entity自信は真ん中が黄色になる
-
-2. TermモードでEntityを選択するとcontrolバーのアイコンが有効になる
-  1. label変更
-  2. label入力
-  3. negation
-  4. speculation
-  5. delete
-  6. copy
-
-3. RelationモードでRelationを選択すると
-  1. Modificationが太字になる
-  2. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-  3. Relationを選択したときに、speculationが隠れないこと
-  4. controlバーのアイコンが有効になる
-    1. label変更
-    2. label入力
-    3. negation
-    4. speculation
-    5. delete
-
-## Spanは必ずEntityを持つ
-### Entityを自動作成
-#### 背景
-1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
-
-#### -- 手段 --
-1. Termモードにする
-2. Spanを作成する
-3. defaultのtypeのEntityができること
-4. Entityのidが`T`で始まること
-
-## 上キーでSpanとEntityの選択を切り替える
-1. Spanを選択する
-2. `上キー`を押す
-3. Spanの一番先頭のtypeのlabelが選択されること
-4. 複数Entityがあるtypeのlabelを選択する
-5. `上キー`を押す
-6. typeの一番先頭のEntityが選択されること
-
-## shiftを押してSpanを選択
-### 背景
-1. Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-1. idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2. 範囲内のSpanを全て選択できること
-
-## shiftでSpanを選んで編集
-### コピー
-1. shiftで複数のSpanをえらぶ
-2. コピーする
-3. 貼り付けする
-4. 選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-1. shiftで複数のSpanをえらぶ
-2. 削除する
-3. 貼り付けする
-4. 選択してるSpanが全て削除されること
-
-## 下キーでSpanとEntityの選択を切り替える
-1. 複数Entityがあるtypeの一つのEntityを選択する
-2. `下キー`を押す
-3. typeのlabelが選択されること
-4. 複数Entityがあるtypeのlabelを選択する
-5. `下キー`を押す
-6. typeのSpanが選択されること
-
-## Relationの作成
-### ctrl
-1. Relationモードにする
-2. ctrlを押しながらRelationを作る
-3. 選んでいたEntityと作ったRelationが選択される
-
-### shift
-1. Relationモードにする
-2. shiftを押しながらRelationを作る
-3. あとに選んだEntityと作ったRelationが選択される
-
-## エディタを選択解除してもSpanとEntityとRelationは選択解除しない
-1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
-2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
-
-### -- 手段 --
-#### Span
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Termモードにする
-4. Spanを選択する
-5. 一番上のinputをクリックする
-6. エディタが選択されること（背景色が白）
-7. Entityが選択されたままであることこと
-
-#### Entity
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Termモードにする
-4. Entityを選択する
-5. 一番上のinputをクリックする
-6. エディタが選択されること（背景色が白）
-7. Entityが選択されたままであることこと
-
-#### Relation
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Relationモードにする
-4. Relationを選択する
-5. 一番上のinputをクリックする
-6. エディタが選択されること（背景色が白）
-7. Entityが選択されたままであることこと
-
-## 起動直後
-### 背景
-1. `4.4.0`からデフォルト文字列を表示します。
-2. annotationがない場合も、エディタはサイズがありクリックできます。
-3. 起動時に一番上のエディタを選択する機能を消します。
-
-### -- 手段 --
-1. エディタが選択されていないこと（背景色が白い）
-2. エディタをクリック
-3. エディタが選択されること（背景色がベージュ）
 
 ----
 
