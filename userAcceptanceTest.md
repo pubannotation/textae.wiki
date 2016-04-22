@@ -2,6 +2,107 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## モードに応じてパレットに表示するtypeを変更
+### Termモード
+1. Termモードにする
+2. パレットを開く
+3. Entityのtypeが表示されること
+
+### Simpleモード
+1. Simpleモードにする
+2. パレットを開く
+3. Entityのtypeが表示されること
+
+### Relationモード
+1. Relationモードにする
+2. パレットを開く
+3. Relationのtypeが表示されること
+
+### Readonly-Termモード
+1. Readonly-Termモードにする
+2. パレットが開けないこと
+
+## typeの編集
+### 編集ダイアログ
+#### Change Label[W]ボタン
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 編集ダイアログが開くこと
+5. ダイアログのタイトルが`Please enter new id`であること
+6. 選択したEntityのtypeのidが表示されること
+
+#### Wキー
+1. Termモードにする
+2. Entityを選択する
+3. `W`キーを押す
+4. 編集ダイアログが開くこと
+
+### Relationモード
+1. Relationモードにする
+2. Relationを選択する
+3. `W`キーを押す
+4. 編集ダイアログが開くこと
+5. 選択したRelationのtypeのidが表示されること
+
+### 編集確定
+#### OKボタン
+1. Termモードにする
+2. Entityを選択する
+3. `W`キーを押す
+4. 編集ダイアログが開くこと
+5. 文字を変更する
+6. `OK`ボタンを押す
+7. Entityのidが変わること
+
+#### Enterキー
+1. Termモードにする
+2. Entityを選択する
+3. `W`キーを押す
+4. 編集ダイアログが開くこと
+5. 文字を変更する
+6. `Enter`キーを押す
+7. Entityのidが変わること
+
+### 編集キャンセル
+#### 閉じるボタン
+1. Termモードにする
+2. Entityを選択する
+3. `W`キーを押す
+4. 編集ダイアログが開くこと
+5. 文字を変更する
+6. `X`ボタンを押す
+7. Entityのidが変わらないこと
+
+#### Escキー
+1. Termモードにする
+2. Entityを選択する
+3. `W`キーを押す
+4. 編集ダイアログが開くこと
+5. 文字を変更する
+6. `Esc`キーを押す
+7. Entityのidが変わらないこと
+
+### 複数Entity選択時は元の文字列は表示されない
+#### 背景
+1. どの要素のtypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+1. Termモードにする
+2. 複数Entityを選択する
+3. typeを編集する
+4. 空文字が表示されること
+5. Relationモードにする
+6. 複数Relationを選択する
+7. typeを編集する
+8. 空文字が表示されること
+
+### 編集後も選択状態を保持
+1. Simpleモードにする
+2. typeを選択する
+3. typeを編集する
+4. type編集後もラベルが選択されていること
+
 ## annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
 ### 背景
 1. コンソールにエラーを表示して、ぐるぐるが出たままでした。
@@ -99,184 +200,3 @@
 4. 複数Entityがあるtypeのlabelを選択する
 5. `下キー`を押す
 6. typeのSpanが選択されること
-
-## Relationの作成
-### ctrl
-1. Relationモードにする
-2. ctrlを押しながらRelationを作る
-3. 選んでいたEntityと作ったRelationが選択される
-
-### shift
-1. Relationモードにする
-2. shiftを押しながらRelationを作る
-3. あとに選んだEntityと作ったRelationが選択される
-
-### -- 手段 --
-#### Span
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Termモードにする
-4. Spanを選択する
-5. 一番上のinputをクリックする
-6. エディタが選択されること（背景色が白）
-7. Entityが選択されたままであることこと
-
-#### Entity
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Termモードにする
-4. Entityを選択する
-5. 一番上のinputをクリックする
-6. エディタが選択されること（背景色が白）
-7. Entityが選択されたままであることこと
-
-#### Relation
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Relationモードにする
-4. Relationを選択する
-5. 一番上のinputをクリックする
-6. エディタが選択されること（背景色が白）
-7. Entityが選択されたままであることこと
-
-## 起動直後
-### 背景
-1. `4.4.0`からデフォルト文字列を表示します。
-2. annotationがない場合も、エディタはサイズがありクリックできます。
-3. 起動時に一番上のエディタを選択する機能を消します。
-
-### -- 手段 --
-1. エディタが選択されていないこと（背景色が白い）
-2. エディタをクリック
-3. エディタが選択されること（背景色がベージュ）
-
-## typeのconfigのundo/redo
-### 背景
-- オートコンプリートで選択したtypeをconfigに保存します
-- undo/redoが可能です
-
-### Entity 追加
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. `parent@http://dbpedia.org/ontology/parent`を選択する
-7. `OK`ボタンを押す
-8. `Select Label [Q]`ボタンをクリックする
-9. パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Entityのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`があること
-15. `http://dbpedia.org/ontology/parent`のラベルが空であること
-
-### Relation 追加
-1. Termモードにする
-2. Relationを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. `parent@http://dbpedia.org/ontology/parent`を選択する
-7. `OK`ボタンを押す
-8. `Select Label [Q]`ボタンをクリックする
-9. パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Relationのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`がないこと
-
-## undo
-### タイプ変更
-- タイプを変更する
-  1. Entity
-  2. Relation
-
-- 戻す
-- 選択されないこと
-
-## Modification
-### 見た目
-1. Entityにnegationだけならx
-2. Entityにspeculationだけなら?
-3. Entityにnegationてspeculationがついたらxの上に?
-
-### ボタン
-1. 選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-1. Entity/Relationを選択し
-2. negation/speculationボタンを押下状態にするとx/?がつく
-3. negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### revert
-1. RelationモードでEntityのModification編集を戻す
-2. RelationモードでRelationのModification編集を戻す
-
-## コピーしたEntityを削除してから貼付ける
-1. Entityを選択する
-2. コピーする
-3. 削除する
-4. 別のSpanを選択する
-5. 貼付ける
-
-## 重複してコピーしない
-1. SpanとそのEntityを選択してコピーする
-2. 貼付けたときに重複しないこと
-
-## ホバー
-### 連動
-1. EntityをホバーするとRelationも強調する
-2. RelationのラベルをホバーするとRelationも強調する
-
-### 見た目の変化
-1. ホバーするとModificationにシャドウ
-  1. Entity自身にもシャドウ
-  2. Relationはラベルのテキストにもシャドウ
-
-## 新しく作ったRelationをラベルを使って複数選択
-1. 新規にRelationを作る
-2. 他のRelationを選択
-3. Ctrlを押しながら新しく作ったRelationのラベルをクリック
-4. 両方のRelationが選択されること
-
-## annotationなし
-### 背景
-1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
-2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-
-### -- 手段 --
-#### Viewモード
-1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=View` を開く
-2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-- controlバーのアイコンが有効になる
-  1. Import
-  2. Help
-
-- エディタをクリックする
-3. controlバーのアイコンが有効になる
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Setting
-
-#### Editモード
-1. `http://localhost:8000/dev/development.html?config=1_config.json` を開く
-2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-- controlバーのアイコンが有効になる
-  1. Import
-  2. Help
-
-- エディタをクリックする
-3. controlバーのアイコンが有効になる
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Adjust LineHeight
-  6. Auto replicate
-  7. Boundary Detection
-  8. Setting
