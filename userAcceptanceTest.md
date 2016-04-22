@@ -2,6 +2,33 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択時の見た目の変化
+### Entity自身
+1. Entityを選択する
+2. Entityの真ん中が黄色になること
+
+### コントロールバー
+1. Termモードにする
+2. Entityを選択する
+3. コントロールバーの`label変更`アイコンが有効になること
+4. コントロールバーの`label入力`アイコンが有効になること
+5. コントロールバーの`negation`アイコンが有効になること
+6. コントロールバーの`speculation`アイコンが有効になること
+7. コントロールバーの`delete`アイコンが有効になること
+8. コントロールバーの`copy`アイコンが有効になること
+
+### Relation
+1. Relationモードにする
+2. Relationを選択する
+3. Modificationが太字になること
+4. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
+5. Relationを選択したときに、speculationが隠れないこと
+6. コントロールバーの`label変更`アイコンが有効になること
+7. コントロールバーの`label入力`アイコンが有効になること
+8. コントロールバーの`negation`アイコンが有効になること
+9. コントロールバーの`speculation`アイコンが有効になること
+10. コントロールバーの`delete`アイコンが有効になること
+
 ## Spanを選んで上キーを押すと表示順で一番上のtypeを選択
 1. Spanを作る
 2. Spanに`Protein`を追加する
@@ -11,30 +38,6 @@
 6. Spanを選択する
 7. `上キー`を押す
 8. `Gene_expression`が選択されること
-
-## 選択時の見た目の変化
-1. Entityを選択すると
-  1. Modificationが太字になる
-  2. Entity自信は真ん中が黄色になる
-
-2. TermモードでEntityを選択するとcontrolバーのアイコンが有効になる
-  1. label変更
-  2. label入力
-  3. negation
-  4. speculation
-  5. delete
-  6. copy
-
-3. RelationモードでRelationを選択すると
-  1. Modificationが太字になる
-  2. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になる
-  3. Relationを選択したときに、speculationが隠れないこと
-  4. controlバーのアイコンが有効になる
-    1. label変更
-    2. label入力
-    3. negation
-    4. speculation
-    5. delete
 
 ## Spanは必ずEntityを持つ
 ### Entityを自動作成
@@ -94,10 +97,6 @@
 1. Relationモードにする
 2. shiftを押しながらRelationを作る
 3. あとに選んだEntityと作ったRelationが選択される
-
-## エディタを選択解除してもSpanとEntityとRelationは選択解除しない
-1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
-2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
 
 ### -- 手段 --
 #### Span
@@ -183,7 +182,7 @@
   2. Relation
 
 - 戻す
-1. 選択されないこと
+- 選択されないこと
 
 ## Modification
 ### 見た目
@@ -268,23 +267,3 @@
   6. Auto replicate
   7. Boundary Detection
   8. Setting
-
-#### distribution版
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-- controlバーのアイコンが有効になる
-  1. Import
-  2. Help
-
-- エディタをクリックする
-- controlバーのアイコンが有効になる
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Setting
-
-- editモードの場合は次のアイコンも有効になる
-  1. Auto replicate
-  2. Boundary Detection
-  3. Adjust LineHeight

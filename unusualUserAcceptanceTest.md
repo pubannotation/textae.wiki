@@ -1,5 +1,9 @@
 # たまにやるテスト
 
+## エディタを選択解除してもSpanとEntityとRelationは選択解除しない
+1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
 ## Termモード
 ### 背景
 1. 4.1.18でtextをRelationより前に表示するようにしました。
