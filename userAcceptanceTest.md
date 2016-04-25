@@ -2,6 +2,268 @@
 共通確認項目
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Termになるannotationを初期表示するときに行の高さが自動調整されない
+
+### 背景
+1. 4.4.2で、annotationsを読み込み時にEditモードにするかViewにするかを、現在のモードで判断していたのをmodeパラメータから判断することにした
+1. 初期化時にもmodeパラメータに応じてtermかterm-viewかにモード遷移することで、1を実現していた
+1. Termになるannotationsを読み込んだときに、モードが遷移せず行が再計算されなかった
+1. 4.4.3で、初期化時はInitモードのままにし、読み込み時にmodeパラメータを元に判断するように修正
+
+### -- 手段 --
+1. http://localhost:8000/dev/development.html?config=1_config.json%3Faaa&target=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json を開く
+1. typeが上の行にかぶらないこと
+
+## Relation描画は非同期
+### 高速にRelationのあるSpanを削除して戻す
+#### 背景
+1. Relationの移動時にRelationのカーブを修正しています
+2. RelationのカーブはEntityの位置から決めます
+3. Relationの移動が非同期です
+4. Relationを作ってから移動するまでの間にEntityが削除されることがある
+5. RelationはModelからは削除されない（？）
+6. removedフラグをチエックする必要があります
+
+#### -- 手段 --
+1. RelationのあるSpanを削除する
+2. `z`と`y`をできる限り高速に連打する
+3. 30回、undo/redoを繰り返しても、エラーがでないこと
+
+### 高速にRelationを作ってRelationを作る
+#### 背景
+1. Relation描画は非同期です
+2. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3. Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+1. Relationを作る
+2. Relationを作る
+3. z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にRelationを作ってModificationを作る
+#### 背景
+1. Modificationの描画はRelation描画後に行います
+2. Relation描画は非同期です
+3. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4. Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+
+#### -- 手段 --
+1. Relationを作る
+2. Modificationを足す
+3. z, z, y, yを10回なるべく高速に繰り返す
+
+### RelationのあるSpanを連続してサイズ変更
+#### 背景
+1. Relation描画は非同期です
+2. Relation描画開始前にEntityを削除するとエラーが起きます
+3. Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+1. Relationモードにする
+2. RelationのあるSpanを4回サイズ変更する
+3. z4回,y４回を繰り返す
+
+## Relationの選択状態
+### メイン
+1. Relationモードに変更
+2. Relationをホーバーしながら選択
+3. 選択を解除
+4. 大きい矢印が残らないこと
+
+### Relationを選択してTermモードに切り替える
+1. Relationを選択
+2. Termモードに切り替える
+3. Relationモードに切り替える
+4. 同じRelationを選択できること
+
+## 既存の要素を消す
+### メイン
+1. Relationを消す
+2. Entityを消す
+3. Spanを消す
+4. RelationのあるSpanを消す
+5. RelationのあるEntityを消す
+6. 全て戻す
+7. 選択されないこと
+8. やり直す
+9. 全て戻してからやり直すのを4回繰り返す
+
+## Relationのラベル
+1. Relationモードにする
+2. RelationのラベルをクリックするとRelationが選択される
+3. RelationのラベルをホバーするとRelationがホバーされる
+
+## Relation付きのSpanを伸ばす/縮める
+1. Termモードにする
+2. Relation付きのSpanを伸ばす/縮める
+3. Relationが選択されないこと
+
+## Relationの編集
+### 作る、変える、消す
+1. Spanを２つ作る
+2. Relationモードにする
+3. Relationを作る
+4. 作ったRelationが選択される
+5. Relationのpredicateを変更する
+6. Relationの線が細くならないこと
+7. Modificationを追加する
+8. 作ったRelationを消す
+9. Entityを片方消す
+10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
+11. 全て戻す
+
+## リサイズするとGridを移動する
+### 背景
+1. 4.1.10の修正中に、リサイズしても、二段目より上のtypeが横に移動するだけで縦に移動しなくなりました。
+
+### -- 手段 --
+1. ウインドウをリサイズする
+2. gridがSpanに追従して移動すること
+
+### 親Spanを消したあともGridが移動する
+#### 背景
+1. gridの位置変更はSpanの親子をたどって計算しています
+2. 親Spanを消した時に子から親の参照を消しを忘れるバグがありました
+3. 親を持つSpanは位置変更が掛からなくなっていました
+
+#### -- 手段 --
+1. Spanを覆うSpanを作る
+2. 作ったSpanを削除する
+3. リサイズするとgridが移動すること
+
+### Relationを選択してリサイズする
+1. Relationモードにする
+2. Relationを選択
+3. リサイズして選択したRelationを移動する
+4. 矢印が小さくならないこと
+5. ホバーしても、線が細くならないこと
+
+## Viewモード
+### 背景
+1. 4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました。
+
+### 設定方法
+1. htmlでもurlでも`mode="edit"`が指定されてない（editor4）
+2. htmlで`mode="edit"`が指定されているが、urlで`mode="View"`が指定されている
+
+### 振る舞い
+1. Viewモードで開く
+2. Viewボタンが押下状態であること
+- 要素を選択できない
+  1. Span
+  2. type
+  3. Entity
+  4. Relation
+
+- Typeラベルがリンクになる
+3. saveできる（`u`キーを押したときのみ）
+4. loadできる
+5. モードを変更できる
+6. TypeGapを変更できる
+7. LineHeightを変更できる
+8. EntityをホバーするとRelationも強調される
+
+### annotationファイルの自動修正時に`Upload`ボタンが有効にならない
+1. Viewモードで開く
+2. invalid.jsonを読み込む
+3. `Upload`ボタンが有効にならないこと
+4. Termモードに変更する
+5. `Upload`ボタンが有効になること
+
+## annotationなし
+### 背景
+1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
+2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+
+### -- 手段 --
+#### Viewモード
+1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=View` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+- controlバーのアイコンが有効になる
+  1. Import
+  2. Help
+
+- エディタをクリックする
+3. controlバーのアイコンが有効になる
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Setting
+
+#### Editモード
+1. `http://localhost:8000/dev/development.html?config=1_config.json` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+- controlバーのアイコンが有効になる
+  1. Import
+  2. Help
+
+- エディタをクリックする
+3. controlバーのアイコンが有効になる
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Adjust LineHeight
+  6. Auto replicate
+  7. Boundary Detection
+  8. Setting
+
+## ホバー
+### 連動
+1. EntityをホバーするとRelationも強調する
+2. RelationのラベルをホバーするとRelationも強調する
+
+### 見た目の変化
+1. ホバーするとModificationにシャドウ
+  1. Entity自身にもシャドウ
+  2. Relationはラベルのテキストにもシャドウ
+
+## 新しく作ったRelationをラベルを使って複数選択
+1. 新規にRelationを作る
+2. 他のRelationを選択
+3. Ctrlを押しながら新しく作ったRelationのラベルをクリック
+4. 両方のRelationが選択されること
+
+## Relationの作成
+### ctrl
+1. Relationモードにする
+2. ctrlを押しながらRelationを作る
+3. 選んでいたEntityと作ったRelationが選択される
+
+### shift
+1. Relationモードにする
+2. shiftを押しながらRelationを作る
+3. あとに選んだEntityと作ったRelationが選択される
+
+### -- 手段 --
+#### Span
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Termモードにする
+4. Spanを選択する
+5. 一番上のinputをクリックする
+6. エディタが選択されること（背景色が白）
+7. Entityが選択されたままであることこと
+
+#### Entity
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Termモードにする
+4. Entityを選択する
+5. 一番上のinputをクリックする
+6. エディタが選択されること（背景色が白）
+7. Entityが選択されたままであることこと
+
+#### Relation
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Relationモードにする
+4. Relationを選択する
+5. 一番上のinputをクリックする
+6. エディタが選択されること（背景色が白）
+7. Entityが選択されたままであることこと
+
 ## モードに応じてパレットに表示するtypeを変更
 ### Termモード
 1. Termモードにする
@@ -21,182 +283,3 @@
 ### Readonly-Termモード
 1. Readonly-Termモードにする
 2. パレットが開けないこと
-
-## typeの編集
-### 編集ダイアログ
-#### Change Label[W]ボタン
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 編集ダイアログが開くこと
-5. ダイアログのタイトルが`Please enter new id`であること
-6. 選択したEntityのtypeのidが表示されること
-
-#### Wキー
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-
-### Relationモード
-1. Relationモードにする
-2. Relationを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 選択したRelationのtypeのidが表示されること
-
-### 編集確定
-#### OKボタン
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `OK`ボタンを押す
-7. Entityのidが変わること
-
-#### Enterキー
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `Enter`キーを押す
-7. Entityのidが変わること
-
-### 編集キャンセル
-#### 閉じるボタン
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `X`ボタンを押す
-7. Entityのidが変わらないこと
-
-#### Escキー
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `Esc`キーを押す
-7. Entityのidが変わらないこと
-
-### 複数Entity選択時は元の文字列は表示されない
-#### 背景
-1. どの要素のtypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-1. Termモードにする
-2. 複数Entityを選択する
-3. typeを編集する
-4. 空文字が表示されること
-5. Relationモードにする
-6. 複数Relationを選択する
-7. typeを編集する
-8. 空文字が表示されること
-
-### 編集後も選択状態を保持
-1. Simpleモードにする
-2. typeを選択する
-3. typeを編集する
-4. type編集後もラベルが選択されていること
-
-## annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
-### 背景
-1. コンソールにエラーを表示して、ぐるぐるが出たままでした。
-2. 継続して使うことができませんでした。
-3. 4.4.3で導入
-
-### -- 手段 --
-1. 読込みダイアログを表示
-1. URLに`development.html`を入力
-1. `Open`ボタンをクリック
-2. 赤いトーストが表示されること
-3. `This is not a json file of anntations.`が表示されること
-
-## 選択時の見た目の変化
-### Entity自身
-1. Entityを選択する
-2. Entityの真ん中が黄色になること
-
-### コントロールバー
-1. Termモードにする
-2. Entityを選択する
-3. コントロールバーの`label変更`アイコンが有効になること
-4. コントロールバーの`label入力`アイコンが有効になること
-5. コントロールバーの`negation`アイコンが有効になること
-6. コントロールバーの`speculation`アイコンが有効になること
-7. コントロールバーの`delete`アイコンが有効になること
-8. コントロールバーの`copy`アイコンが有効になること
-
-### Relation
-1. Relationモードにする
-2. Relationを選択する
-3. Modificationが太字になること
-4. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
-5. Relationを選択したときに、speculationが隠れないこと
-6. コントロールバーの`label変更`アイコンが有効になること
-7. コントロールバーの`label入力`アイコンが有効になること
-8. コントロールバーの`negation`アイコンが有効になること
-9. コントロールバーの`speculation`アイコンが有効になること
-10. コントロールバーの`delete`アイコンが有効になること
-
-## Spanを選んで上キーを押すと表示順で一番上のtypeを選択
-1. Spanを作る
-2. Spanに`Protein`を追加する
-3. Spanに`Gene_expression`を追加する
-4. `Protein`を`Regulation`に変更する
-5. labelが`Gene_expression`, `Regulation`の順に並ぶこと
-6. Spanを選択する
-7. `上キー`を押す
-8. `Gene_expression`が選択されること
-
-## Spanは必ずEntityを持つ
-### Entityを自動作成
-#### 背景
-1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
-
-#### -- 手段 --
-1. Termモードにする
-2. Spanを作成する
-3. defaultのtypeのEntityができること
-4. Entityのidが`T`で始まること
-
-## 上キーでSpanとEntityの選択を切り替える
-1. Spanを選択する
-2. `上キー`を押す
-3. Spanの一番先頭のtypeのlabelが選択されること
-4. 複数Entityがあるtypeのlabelを選択する
-5. `上キー`を押す
-6. typeの一番先頭のEntityが選択されること
-
-## shiftを押してSpanを選択
-### 背景
-1. Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-1. idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2. 範囲内のSpanを全て選択できること
-
-## shiftでSpanを選んで編集
-### コピー
-1. shiftで複数のSpanをえらぶ
-2. コピーする
-3. 貼り付けする
-4. 選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-1. shiftで複数のSpanをえらぶ
-2. 削除する
-3. 貼り付けする
-4. 選択してるSpanが全て削除されること
-
-## 下キーでSpanとEntityの選択を切り替える
-1. 複数Entityがあるtypeの一つのEntityを選択する
-2. `下キー`を押す
-3. typeのlabelが選択されること
-4. 複数Entityがあるtypeのlabelを選択する
-5. `下キー`を押す
-6. typeのSpanが選択されること
