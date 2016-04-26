@@ -1005,27 +1005,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 4. `右キー`を押す
 5. 右隣のSpanが選択されること
 
-## Setting Dialog
-### 設定項目
-#### 背景
-1. 4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Type Gapがあること
-3. Line Heightがあること
-
-### Line Heightをpxで指定
-#### 背景
-1. 4.1.12でLine Heightの単位をpxに変えました
-2. 4.1.11までは指定値x16pxを行の高さに設定していました
-
-#### -- 手段 --
-1. Setting Dialogを開く
-2. Line Heightを増やす
-3. 行の高さがpx単位で変更できること
-4. 最大500pxまで選べること
-
 ## 行の高さ調整アイコン
 ### 背景
 1. 4.1.12で行の高さ調整アイコンを追加しました。
