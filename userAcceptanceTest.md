@@ -4,6 +4,64 @@
 
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## editorを選択して、Entityをクリックすると、Entityが選択される
+### 背景
+1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+1. Termボタンを押す
+2. エディタをクリックする
+3. Entityをクリックする
+4. Entityの真ん中が赤くなること
+
+## ファイル読み込み時のGridを再配置
+
+### 背景
+
+ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
+
+1. 前：typeGapを-1以外に設定した時
+2. 今：anntationDataが`all.change`イベントを出した時
+
+### -- 手段 --
+
+1. 読込みダイアログを表示
+2. URLからannotationを読み込む
+3. Gridが正しい位置に表示されること
+4. ローカルファイルからannotationを読み込む
+5. Gridが正しい位置に表示されること
+
+## 行の高さを変更してannotationを読み直すと行が再計算されること
+
+### 背景
+
+1. ファイルを読み直したときに行の高さを再計算していませんでした
+2. 4.4.3で再計算することにしました
+
+### -- 手段 --
+
+1. Settingダイアログで行の高さを変更する
+2. 行の高さが変わること
+3. Gridの位置が変わること
+4. 読込みダイアログを表示
+5. URLからannotationを読み込む
+6. 行の高さが再計算されること
+
+## Termになるannotationを初期表示するときに行の高さが自動調整されること
+
+### 背景
+
+1. 4.4.2で、annotationsを読み込み時にEditモードにするかViewにするかを、現在のモードで判断していたのをmodeパラメータから判断することにした
+2. 初期化時にもmodeパラメータに応じてtermかterm-viewかにモード遷移することで、1を実現していた
+3. Termになるannotationsを読み込んだときに、モードが遷移せず行が再計算されなかった
+4. 4.4.3で、初期化時はInitモードのままにし、読み込み時にmodeパラメータを元に判断するように修正
+
+### -- 手段 --
+
+1. [http://localhost:8000/dev/development.html?config=1_config.json%3Faaa⌖=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json](http://localhost:8000/dev/development.html?config=1_config.json%3Faaa&target=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json) を開く
+2. typeが上の行にかぶらないこと
+
 ## Setting Dialog
 
 ### 設定項目
@@ -67,20 +125,6 @@
 3. リサイズして選択したRelationを移動する
 4. 矢印が小さくならないこと
 5. ホバーしても、線が細くならないこと
-
-## Termになるannotationを初期表示するときに行の高さが自動調整されない
-
-### 背景
-
-1. 4.4.2で、annotationsを読み込み時にEditモードにするかViewにするかを、現在のモードで判断していたのをmodeパラメータから判断することにした
-2. 初期化時にもmodeパラメータに応じてtermかterm-viewかにモード遷移することで、1を実現していた
-3. Termになるannotationsを読み込んだときに、モードが遷移せず行が再計算されなかった
-4. 4.4.3で、初期化時はInitモードのままにし、読み込み時にmodeパラメータを元に判断するように修正
-
-### -- 手段 --
-
-1. [http://localhost:8000/dev/development.html?config=1_config.json%3Faaa⌖=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json](http://localhost:8000/dev/development.html?config=1_config.json%3Faaa&target=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json) を開く
-2. typeが上の行にかぶらないこと
 
 ## Relation描画は非同期
 
@@ -229,6 +273,7 @@
 5. saveできる（`u`キーを押したときのみ）
 
 6. loadできる
+
 7. モードを変更できる
 8. TypeGapを変更できる
 9. LineHeightを変更できる

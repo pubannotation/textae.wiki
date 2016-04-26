@@ -1043,19 +1043,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 3. トーストが表示されないこと
 4. Relationに`undefined`が表示されないこと(idとtypeを表示)
 
-## ファイル読み込み時のGridを再配置
-### 背景
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-1. 前：typeGapを-1以外に設定した時
-2. 今：anntationDataが`all.change`イベントを出した時
-
-### -- 手段 --
-1. 読込みダイアログを表示
-2. URLからannotationを読み込む
-3. Gridが正しい位置に表示されること
-4. ローカルファイルからannotationを読み込む
-5. Gridが正しい位置に表示されること
-
 ## Firefox用
 ### 背景
 1. Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
@@ -2133,17 +2120,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 4. 最後のEntityが選択されること
 5. 削除ボタンを押す
 6. 削除ボタンが無効になること
-
-## editorを選択して、Entityをクリックすると、Entityが選択される
-### 背景
-1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
-2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
-
-### -- 手段 --
-1. Termボタンを押す
-2. エディタをクリックする
-3. Entityをクリックする
-4. Entityの真ん中が赤くなること
 
 ## 選択
 ### 連動
