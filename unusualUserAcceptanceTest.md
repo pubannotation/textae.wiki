@@ -1,5 +1,11 @@
 # たまにやるテスト
 
+## 新しく作ったRelationをラベルを使って複数選択
+1. 新規にRelationを作る
+2. 他のRelationを選択
+3. Ctrlを押しながら新しく作ったRelationのラベルをクリック
+4. 両方のRelationが選択されること
+
 ## typeの編集
 ### 編集ダイアログ
 #### Change Label[W]ボタン
@@ -415,10 +421,10 @@
 ## Block Spanを選んで上下キー
 ### Block Spanに変更して、上キーを押しても選択が切り替わらない
 #### 背景
-1. type変更時に表示するtypeがなくなったときは、typeだけ消してgridを残していた
-2. Block Spanかどうかの判定をgridがあるかどうかで判定(4.2.1で追加)
+1. type変更時に表示するtypeがなくなったときは、typeだけ消してGridを残していた
+2. Block Spanかどうかの判定をGridがあるかどうかで判定(4.2.1で追加)
 3. typeがないのにlabelを取得しようとしてエラーを起こした
-4. typeが0個のときはgridも消すことにした
+4. typeが0個のときはGridも消すことにした
 
 #### 手段
 1. Spanのtypeを全て`Sentence`に変更する
@@ -625,11 +631,11 @@
 #### 背景
 1. 4.2.1から発生
 2. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
-3. Entityがなくなったpaneとgridを消す
+3. EntityがなくなったpaneとGridを消す
 4. Entityのtypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
 5. Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
 6. Block Spanは古いEntityがないため、新しいEntityを削除した
-7. 処理順を、古いEntityを削除、新しいEntityを作成、Entityがなくなったpaneとgridを消すの3段階に変更して、対応
+7. 処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
 
 #### 手段
 1. Termモードにする
@@ -642,8 +648,8 @@
 ### Block Spanに他のtypeをつけたら折り返しをやめる
 #### 背景
 Block SpanにSentence以外のtypeを作ると上手く表示できない。
-1. gridはdivなので折り返せない。位置がズレる
-2. Block Spanでなくなった時にgrid位置が再計算しないとズレたままになる
+1. Gridはdivなので折り返せない。位置がズレる
+2. Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
 3. Block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
 
 #### -- 手段 --
@@ -822,10 +828,10 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 ### 背景
 1. 4.2.1で、SpanにEntityが一つの時、Entityのtypeを変えると消えました
 2. Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
-3. Entityを削除して、Entityが0個になるとgridを削除します
+3. Entityを削除して、Entityが0個になるとGridを削除します
 4. （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-5. 新しいEntityを追加する時に、gridを追加します。
-6. gridの配置を設定しないためgridが表示領域外にあり、Entityが消えたように見えます
+5. 新しいEntityを追加する時に、Gridを追加します。
+6. Gridの配置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
 7. 処理順を新しいEntity追加、古いEntity削除に変えて、Entity数が0にならないようにしました
 
 #### -- 手段 --
@@ -1026,10 +1032,10 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
 
 ### -- 手段 --
-1. もっとも高いgridを削除する
+1. もっとも高いGridを削除する
 2. リフレッシュアイコンをクリックする
 3. 高さが調整されること
-4. もっとも高いgridより高いgridを作る
+4. もっとも高いGridより高いGridを作る
 5. リフレッシュアイコンをクリックする
 6. 高さが調整されること
 
@@ -1808,7 +1814,7 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 ## 親子Span編集
 ### typeを２つ持つSpanに親を作る
 #### 背景
-1. gridの高さを子のSpanのtypeにかぶらないように上にずらしています
+1. Gridの高さを子のSpanのtypeにかぶらないように上にずらしています
 
 #### 手順
 1. typeを二つ持つSpanに親を作る
