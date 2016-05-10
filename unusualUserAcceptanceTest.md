@@ -1,5 +1,303 @@
 # たまにやるテスト
 
+## リサイズするとGridを移動する
+
+### 背景
+
+1. 4.1.10の修正中に、リサイズしても、二段目より上のtypeが横に移動するだけで縦に移動しなくなりました。
+2. 4.4.3の修正中に、Gridだけ移動して、Relationが移動しなくなりました
+
+### -- 手段 --
+
+1. ウインドウをリサイズする
+2. GridがSpanに追従して移動すること
+3. RelationがGridに追従して移動すること
+
+### 親Spanを消したあともGridが移動する
+
+#### 背景
+
+1. Gridの位置変更はSpanの親子をたどって計算しています
+2. 親Spanを消した時に子から親の参照を消しを忘れるバグがありました
+3. 親を持つSpanは位置変更が掛からなくなっていました
+
+#### -- 手段 --
+
+1. Spanを覆うSpanを作る
+2. 作ったSpanを削除する
+3. リサイズするとGridが移動すること
+
+### Relationを選択してリサイズする
+
+1. Relationモードにする
+2. Relationを選択
+3. リサイズして選択したRelationを移動する
+4. 矢印が小さくならないこと
+5. ホバーしても、線が細くならないこと
+
+## Relation描画は非同期
+
+### 高速にRelationのあるSpanを削除して戻す
+
+#### 背景
+
+1. Relationの移動時にRelationのカーブを修正しています
+2. RelationのカーブはEntityの位置から決めます
+3. Relationの移動が非同期です
+4. Relationを作ってから移動するまでの間にEntityが削除されることがある
+5. RelationはModelからは削除されない（？）
+6. removedフラグをチエックする必要があります
+
+#### -- 手段 --
+
+1. RelationのあるSpanを削除する
+2. `z`と`y`をできる限り高速に連打する
+3. 30回、undo/redoを繰り返しても、エラーがでないこと
+
+### 高速にRelationを作ってRelationを作る
+
+#### 背景
+
+1. Relation描画は非同期です
+2. Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3. Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1. Relationを作る
+2. Relationを作る
+3. z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にRelationを作ってModificationを作る
+
+#### 背景
+
+1. Modificationの描画はRelation描画後に行います
+2. Relation描画は非同期です
+3. RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4. Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1. Relationを作る
+2. Modificationを足す
+3. z, z, y, yを10回なるべく高速に繰り返す
+
+### RelationのあるSpanを連続してサイズ変更
+
+#### 背景
+
+1. Relation描画は非同期です
+2. Relation描画開始前にEntityを削除するとエラーが起きます
+3. Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1. Relationモードにする
+2. RelationのあるSpanを4回サイズ変更する
+3. z4回,y４回を繰り返す
+
+## Relationの選択状態
+
+### Relationを選択解除したときに矢印だけだ大きくなったままにならない
+
+1. Relationモードに変更
+2. Relationをホーバーしながら選択
+3. 選択を解除
+4. 大きい矢印が残らないこと
+
+### Relationを選択してTermモードに切り替える
+
+1. Relationを選択
+2. Termモードに切り替える
+3. Relationモードに切り替える
+4. 同じRelationを選択できること
+
+## 既存の要素を消す
+
+### メイン
+
+1. Relationを消す
+2. Entityを消す
+3. Spanを消す
+4. RelationのあるSpanを消す
+5. RelationのあるEntityを消す
+6. 全て戻す
+7. 選択されないこと
+8. やり直す
+9. 全て戻してからやり直すのを4回繰り返す
+
+## Relationのラベル
+
+1. Relationモードにする
+2. Relationのラベルをクリックする
+3. Relationが選択されること
+4. Relationのラベルをホバーする
+5. Relationがホバーされること
+
+## Relation付きのSpanを伸ばす/縮める
+
+1. Termモードにする
+2. Relation付きのSpanを伸ばす/縮める
+3. Relationが選択されないこと
+
+## Relationの編集
+
+### 作る、変える、消す
+
+1. Spanを２つ作る
+2. Relationモードにする
+3. Relationを作る
+4. 作ったRelationが選択される
+5. Relationのpredicateを変更する
+6. Relationの線が細くならないこと
+7. Modificationを追加する
+8. 作ったRelationを消す
+9. Entityを片方消す
+10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
+11. 全て戻す
+
+## annotationなし
+
+### 背景
+
+1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
+2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+
+### -- 手段 --
+
+#### Viewモード
+
+1. `http://localhost:8000/dev/development.html?config=1_config.json&mode=View` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3. controlバーのアイコンが有効になる
+
+  1. Import
+  2. Help
+
+4. エディタをクリックする
+
+5. controlバーのアイコンが有効になる
+
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Setting
+
+#### Editモード
+
+1. `http://localhost:8000/dev/development.html?config=1_config.json` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3. controlバーのアイコンが有効になる
+
+  1. Import
+  2. Help
+
+4. エディタをクリックする
+
+5. controlバーのアイコンが有効になる
+
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Adjust LineHeight
+  6. Auto replicate
+  7. Boundary Detection
+  8. Setting
+
+## ホバー
+
+### 連動
+
+1. EntityをホバーするとRelationも強調する
+2. RelationのラベルをホバーするとRelationも強調する
+
+### 見た目の変化
+
+1. ホバーするとModificationにシャドウ
+
+  1. Entity自身にもシャドウ
+  2. Relationはラベルのテキストにもシャドウ
+
+## Relationの作成
+
+### ctrl
+
+1. Relationモードにする
+2. ctrlを押しながらRelationを作る
+3. 選んでいたEntityと作ったRelationが選択される
+
+### shift
+
+1. Relationモードにする
+2. shiftを押しながらRelationを作る
+3. あとに選んだEntityと作ったRelationが選択される
+
+### -- 手段 --
+
+#### Span
+
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Termモードにする
+4. Spanを選択する
+5. 一番上のinputをクリックする
+6. エディタが選択されること（背景色が白）
+7. Entityが選択されたままであることこと
+
+#### Entity
+
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Termモードにする
+4. Entityを選択する
+5. 一番上のinputをクリックする
+6. エディタが選択されること（背景色が白）
+7. Entityが選択されたままであることこと
+
+#### Relation
+
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Relationモードにする
+4. Relationを選択する
+5. 一番上のinputをクリックする
+6. エディタが選択されること（背景色が白）
+7. Entityが選択されたままであることこと
+
+## パレットの表示項目
+### Termモード
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
+2. Termモードにする
+3. パレットを開く
+4. 全行にtypeのidが表示されること
+5. idが`http://wwww.yahoo.co.jp`のtypeのlabelに`Regulation`が表示されること
+6. idがURLのtypeの右端にアイコンが表示される
+
+### Relationモード
+1. config入りannotationを指定してエディタをひらく(1_annotation.json)
+2. Relationモードにする
+3. パレットを開く
+4. 全行にtypeのidが表示されること
+
+## ブラウザをリサイズして、カーソルがぐるぐる中にエディタをクリックした
+### 背景
+1. 4.3.4開発中のできごと
+2. ぐるぐる表示中は、操作禁止にするためエディタのbefore擬似要素をz−index最大で表示しています
+3. before擬似要素の表示位置はwindowサイズ100%です
+4. before擬似要素のfocusイベントも親要素のfocusイベントとして発火します
+5. z−indexが同じ要素html上後の要素の方が上に描画されます
+6. ぐるぐる表示中はどのエディタをクリックしても、一番したのエディタのfocusイベントが発火します
+7. ぐるぐる表示をbefore擬似要素から、divに変更します。また、divはtoolが管理して一つだけ持ちます。
+
+### -- 手段 --
+1. Termモードにする
+2. ブラウザをリサイズする
+3. ぐるぐるが出ている間にエディタをクリックする
+4. 一番下のエディタが選択されずに、クリックしたエディタが選択されること
+
 ## Viewモード
 
 ### 背景
@@ -1762,249 +2060,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 9. spanを選択して左から縮めてspanを消す
 10. 右のspanが選択されること
 
-## 保存と読み込み
-### ざっくりとした流れ
-#### 背景
-1. 保存していない変更があるか状態を持っています
-2. 変更があるときにloadしようとすると確認ダイアログを表示します
-3. 一度保存すると変更状態をリセットします
-4. 確認ダイアログを表示しなくなります
-
-#### 手順
-1. 変更する
-2. 読込みする
-3. 確認ダイアログが出る
-4. キャンセルする
-5. 保存する
-6. 読込みする
-7. 保存する
-8. 前回の保存内容と差があること
-
-## ステータスバーの表示非表示
-### 動作確認
-#### 背景
-1. 4.1.6でステータスバーのデフォルト非表示になりました
-2. status_barオプションで切り替えます
-3. 値はonとoffの２つです
-
-#### -- 手段 --
-1. 属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
-2. 属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
-3. 属性のstatus_barを指定しなくてもURLでonを指定するとステータスバーが表示されること（editor2）
-4. 属性のstatus_barにoffを指定するとURLでonを指定してもステータスバーが表示されないこと（editor4）
-
-## Block Span
-### 作る
-1. Termモードにする
-2. 通常のSpanを作る
-3. typeをSentenceに変える
-4. Block Spanに変わる
-
-### 表示
-1. Block Spanがピンク色のSpanで表示されること
-2. Block Spanが改行されること（一語は改行しない）
-
-### 編集
-1. のびる
-2. ちぢむ
-3. コピーできる
-4. 貼付けできる
-5. 削除できる
-6. typeを変えられる
-
-### 選択
-1. ctrl（Macの場合はCmd）を押してSpanを複数選択できる
-2. shiftを押してSpanを範囲選択できる
-
-## モデルからModificationを削除
-### 背景
-1. Modificationの表示だけ消してモデルから消さないバグがありました
-2. 同じIDのEntityを作った時に最初からModificationがついて表示されていました
-3. 同じIDのRelationを作った時に最初からModificationがついて表示されていました
-4. 4.4.1でEntity => Relation => Modificationの連鎖削除時に、モデルから消さないバグを修正しました
-
-### Entity
-1. Entityを作る
-2. 作ったEntityにModificationをつける
-3. 作ったEntityを消す
-4. Entityを作る
-5. 作ったEntityにModificationがつかないこと
-
-### Relation
-1. Relationを作る
-2. 作ったRelationにModificationをつける
-3. 作ったRelationを消す
-4. Relationを作る
-5. 作ったRelationにModificationがつかないこと
-
-### RelationをEntityから消す
-1. Relationを作る
-2. 作ったRelationにModificationをつける
-3. 作ったRelationを親entityを選択して消す
-4. Relationを作る
-5. 作ったRelationにModificationがつかないこと
-
-## 親子Span編集
-### typeを２つ持つSpanに親を作る
-#### 背景
-1. Gridの高さを子のSpanのtypeにかぶらないように上にずらしています
-
-#### 手順
-1. typeを二つ持つSpanに親を作る
-2. 親のtypeが二つのtypeの上に表示されること
-
-### 入れ子Spanを編集
-1. 子のSpanを親の範囲内でのばす
-2. 親のSpanを子にかぶらないようにちぢめる
-3. 戻す
-
-### 同じサイズに
-1. 親を子と同じサイズに縮める
-2. 消える
-
-### 選択したSpanをのばす、ちぢめる
-1. 親のSpanを選択
-2. 子の上からのばす
-3. 子のSpanを選択
-4. 親の範囲外からちぢめる
-5. 戻す
-
-### 親子Spanを入れ替える
-1. 親Spanと子Spanの片側をあわせる
-2. 親Spanの合っていない側を子Spanの内側に寄せる
-3. 親と子のtypeの位置が入れ替わること
-
-## バウンダリー
-### 動作確認
-#### 背景
-1. テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
-2. 4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
-3. ショートカットキーは`b`です
-
-### -- 手段 --
-1. `Boundary Detection`ボタンを押下状態にする
-2. 単語の一部を選択する
-3. 単語全体がSpanになること
-4. `Boundary Detection`ボタンを押上状態にする
-5. 単語の一部を選択する
-6. 単語の選択部分がSpanになること
-
-### Spanを延ばす縮める
-#### Boundary Detection有効時の動作
-1. Spanをのばす
-2. 右に
-3. 左に
-4. Spanをちぢめる
-5. 戻す
-6. 単語単位で変更されること
-
-#### Boundary Detection無効時の動作
-1. Spanをのばす
-2. 右に
-3. 左に
-4. Spanをちぢめる
-5. 戻す
-6. 文字単位で変更されること
-
-### 隣の単語と単語の一部がSpanになっているときに残りをSpanにする
-#### Boundary Detection有効時の動作
-1. 隣の単語と単語の一部までがSpanになっている単語（causative）の、残りの部分を選択する
-2. Spanができないこと
-3. テキストの選択が解除されること
-
-#### Boundary Detection無効時の動作
-1. 隣の単語と単語の一部までがSpanになっている単語（causative）の、残りの部分を選択する
-2. Spanができること
-
-### Boundary Detectionの境界検出
-#### 背景
-1. 前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
-2. 4.1.8で対応しました。
-
-#### パラグラフの端っこでのBoundary Detection
-1. `Boundary Detection`ボタンを押下状態にする
-2. 最初の単語をSpanにする
-3. パラグラフの最後の単語をSpanにする
-4. 最後の単語（ピリオドなどがあれば含む）をSpanにする
-5. 全て戻す
-
-#### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないSpanを縮める
-1. 一番先頭の単語を区切り文字（空白やハイフン）を含めずにSpanにする
-2. 後ろから前に縮める
-3. 無限ループになって固まらないこと
-4. Spanが削除されること
-
-## パラグラフ
-### パラグラフをまたいでSpanを作成できない
-1. パラグラフをまたいでテキストを選択する
-2. Alertが表示されること
-
-## ステータスバーの表示
-### annotationsファイルをURLで読み込んだとき
-1. 相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
-2. 絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor2）
-3. 相対URLパスで読み込んだとき、リンクが開けること（editor1）
-4. 絶対URLパスで読み込んだとき、リンクが開けること（editor2）
-
-### annotationsファイルをローカルファイルから読み込んだとき
-1. annotationsファイルのファイル名と`(local)`が表示されること
-
-### annotationsをinlineで指定したとき
-1. inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
-
-## Relationのラベルからテキストを選択してエラーが起きないこと
-### 背景
-1. 4.4.0の開発中
-2. 同一パラグラフ内にしかspanを作成できません
-3. span作成、編集時に同一パラグラフ内の操作かチェックします
-4. Relationのラベルから選択した場合、Relationのラベルは`textae-editor__body__annotation-box`の子孫です
-5. `textae-editor__body__text-box__パラグラフ`の子孫ではないため、パラグラフが取得できません
-6. パラグラフの比較を`id`で行っていたので、パラグラフが取得できなかった時に、`id`が取得できずエラーが起きていました
-7. 取得した要素は直接比較可能なので、`id`での比較をやめました
-
-### -- 手段 --
-1. Relationのラベル上でマウスダウン
-2. text上でマウスアップ
-3. `It is ambiguous for which span you want to adjust the boundary. Select the span, and try again.`がアラート表示されること
-4. エラーが起きないこと
-
-## 起動パラメータsource
-### 背景
-1. annotation.jsonを指定するパラメータをtargetからsourceに変えました
-2. 後方互換性を考慮してtargetも使えます
-3. 両方指定された場合はsourceを優先します
-4. 厳密な優先順位は
-5. htmlの属性のsource
-6. htmlの属性のtarget
-7. URLパラメーターのsource
-8. URLパラメーターのtarget
-
-### -- 手段 --
-1. `target`を使ってannotationが読み込めること(editor1)
-2. htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
-
-## shiftを押してSpanを選択
-1. Spanを1つ選ぶ
-2. 2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
-3. shiftを押しながら２つ以上離れたSpanを選ぶ
-4. 両端を含む、間のSpanが選択される
-5. Spanの他にEntityを選択していても選ばれる
-6. パラグラフが違っても選ばれる
-
-## Viewモードでエディタをクリックしてもモード切り替えボタンが無効にならない
-### 背景
-1. 4.4.0開発中
-2. すべてのエディタを選択解除したらコントロールバーのモード切り替えボタンを無効にしたい
-3. エディタをべつのエディタに切り替えて選択解除した時に、コントロールバーのモード切り替えボタンが無効にしていました
-
-### -- 手段 --
-1. Viewモードにする
-2. エディタをクリックする
-3. コントロールバーの`View Mode`アイコンが有効であること
-4. コントロールバーの`Term Edit Mode`アイコンが有効であること
-5. コントロールバーの`Relation Edit Mode`アイコンが有効であること
-6. コントロールバーの`Simple View`アイコンが有効であること
-7. コントロールバーの`Setting`アイコンが有効であること
 
 ----
 
@@ -2043,5 +2098,18 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 ### -- 手段 --
 1. FirefoxでRelationを作る
-2. Firefoxでinline anntationを開く(editor4)
+2. Firefoxでinline annotationを開く(editor4)
 3. controlバーのアイコンに無効のものがあること
+
+## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
+### 背景
+- 4.4.3で発見
+- リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+- リサイズ時のGridの移動を二回行うことで解消
+- 本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+
+### 手段
+- development.htmlを編集してeditorを一つにする
+- http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json を開く
+- 最大化ボタンを何度か押す
+- GridとSpanの位置がずれないこと
