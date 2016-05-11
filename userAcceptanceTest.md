@@ -4,6 +4,293 @@
 
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## コントロールバー
+### エディタ毎に表示
+#### 背景
+1. 4.4.3まで複数エディタがあってもコントロールを一つ表示していました
+1. 4.5.0からコントロールはエディタ毎に表示します
+
+#### 手段
+1. 各エディタの最上部にコントロールバーが表示されること
+
+### TextAE
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+### アイコンの並び順
+#### 背景
+1. 以前は`i`がありました。削除しました
+2. 4.1.12で高さ調整アイコンを追加しました
+3. 4.1.13で`setting`アイコンをギアに変更しました
+4. 4.1.17でアイコンの並び順を変更しました
+
+#### -- 手段 --
+1. 一番右に`i`アイコンが表示されないこと
+2. 左から次の順でアイコンが並ぶこと
+  1. Import
+  2. Upload
+  3. View Mode
+  4. Term Edit Mode
+  5. Relation Edit Mode
+  6. Simple View
+  7. Adjust LineHeight
+
+3. 一番右にキーボードヘルプアイコンが表示されること
+4. 右から2番目にギアのアイコンが表示されること
+
+## モード切り替えボタン
+### 背景
+1. モード切り替えが分かりずらい
+2. 4.1.16でモード切り替え用のボタンを追加しました
+
+### Viewボタン
+1. Viewモードで開く
+2. Viewボタンをが押下状態であること
+
+### モード切り替えシナリオ
+1. Termモードになるannotationを編集モードで開く（devではeditor1）
+2. Termボタンを押す
+3. Termモードに既になっていて、変わらないこと
+4. Viewボタンを押す
+5. Readonly-Termモードになること
+6. Termボタンを押す
+7. Termモードになること
+8. Relationボタンを押す
+9. Relationモードになること
+10. Simpleボタンが無効になること
+11. Viewボタンを押す
+12. Readonly-Termモードになること
+13. Relationボタンを押す
+14. Relationモードになること
+15. Termボタンを押す
+16. Termモードになること
+17. Simpleボタンを押す
+18. Simpleモードになること
+19. Viewボタンを押す
+20. Readonly-Simpleモードになること
+21. Termボタンを押す
+22. Simpleモードになること
+23. Relationボタンを押す
+24. Relationモードになること
+25. Viewボタンを押す
+26. Readonly-Termモードになること
+27. Simpleボタンを押す
+28. View-Simpleモードになること
+
+### Viewモードにすると`Upload`ボタンが無効になる
+1. 編集モードで開く
+2. `invalid.json`を開く
+3. 不正なデータを検出してダイアログを表示すること
+4. `Upload`ボタンが有効になること
+5. `View Mode`ボタンを押す
+6. `Upload`ボタンが無効になること
+
+## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+### Entity
+1. [http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit](http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit) を開く
+2. 一つ目のエディタを選択する
+3. Entityを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8. EntityのラベルがproductionCompanyになること
+9. 二つ目のエディタを選択する
+10. Entityを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Ya`を入力
+14. `Yahoo!@http://www.yahoo.co.jp`を選択
+15. EntityのラベルがYahoo!になること
+
+### Relation
+1. [http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit](http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit) を開く
+2. 一つ目のエディタを選択する
+3. Relationを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8. Relationのラベルがrelatian IDとURLになること
+9. 二つ目のエディタを選択する
+10. Relationを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Yahoo!`を入力
+14. `OK`をクリック
+15. Relationのラベルがrelatian IDと`Yahoo!`になること
+
+## `F`と`M`キーでの切り替え
+### Fキー
+1.
+- Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+
+  （devではeditor2、distでは2_annotations.jsonを読み込む）
+
+- Fキーを押す
+- Simpleモードのままであること
+- Simpleボタンを押す
+- Termモードになること
+- Fキーを押す
+- Relationモードになること
+- Fキーを押す
+- simpleモードになること
+
+### Mキー
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2. （devではeditor2、distでは2_annotations.jsonを読み込む）
+3. Mキーを押す
+4. Simpleモードのままであること
+5. Simpleボタンを押す
+6. Termモードになること
+7. Mキーを押す
+8. Relationモードになること
+9. Mキーを押す
+10. simpleモードになること
+
+## コントロールバーのアイコンのtooltip
+### 背景
+1. 4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+2. 4.1.12で高さ調整アイコンを追加しました
+3. 4.1.17で`Simple Mode`を`Simple View`に修正しました
+4. 4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+
+### -- 手段 --
+1. Relation Edit Modeをホバーする
+2. tooltipが`Relation Edit Mode`であること
+3. Simple Viewをホバーする
+4. tooltipが`Simple View`であること
+5. リフレッシュアイコンをホバーする
+6. tooltipが`Adjust LineHeight`であること
+
+## Setting Dialog
+### タイトル
+#### 背景
+1. タイトルを変更しました。
+
+#### -- 手段 --
+1. Setting Dialogを開く
+2. Setting Dialogのタイトルが`Setting`であること
+
+## ショートカットキー
+### 動作確認
+#### 背景
+1. ショートカットキーを見直したので動作確認
+
+#### -- 手段 --
+1. 図が正しくでること
+2. 図の通りに動作すること
+
+### New Entity
+#### 背景
+1. EntityをEntryと間違えて書いた
+
+#### -- 手段 --
+1. ショートカットキー図を表示する
+2. `E`の説明が`New Entity`であること
+
+### Switch edit mode
+#### 背景
+1. `Switch View mode` を `Switch edit mode` に変えた
+2. 4.1.16でアイコンを変更した
+
+#### -- 手段 --
+1. ショートカットキー図を表示する
+2. `F`と`M`の説明が`Switch edit mode`であること
+3. `F`と`M`のアイコンが`T/R`アイコンであること
+
+## annotations validator
+### 不正データの表示
+#### 背景
+1. annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2. 4.1.8でannotation.jsonのデータチェック機能を追加しました
+3. 元のデータを修正しているので、`Upload`ボタンを有効にします
+4. 4.1.12でクロスするSpanの検出機能を追加しました
+5. 4.1.15でダイアログタイトルのミススペルを修正しました
+
+#### -- 手段 --
+1. invalid.jsonを読みこむ
+2. 不正なデータを検出してダイアログを表示すること
+3. ダイアログのタイトルが`The following erroneous annotations ignored`であること
+4. `Spans with boundary-cross.`に`T5`が表示されること
+
+### Editモード
+#### 背景
+1. 4.1.13からEditモードでのみ`Upload`ボタンを有効にします
+
+#### ｰｰ 手段 --
+1. Editモードにする
+2. invalid.jsonを読みこむ
+3. `Upload`ボタンが有効になること
+4. 編集して戻す
+5. `Upload`ボタンが有効なままであること
+6. 保存する
+7. `Upload`ボタンが無効になること
+
+### Viewモード
+#### 背景
+1. 4.1.13からViewモードでは`Upload`ボタンを無効のままにします
+
+#### ｰｰ 手段 --
+1. Viewモードにする
+2. invalid.jsonを読みこむ
+3. `Upload`ボタンが無効であること
+
+### 表示内容の更新
+#### 背景
+1. 4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
+2. 4.1.10で修正しました。
+
+#### -- 手段 --
+1. invalid.jsonを読む
+2. invalid_multi.jsonを読む
+3. invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
+
+## ダイアログの二重表示禁止
+### 背景
+1. ショートカットキーでダイアログが開けます
+2. ダイアログ表示中にショートカットキーの動作を止めないとダイアログが多重に開きます
+
+### -- 手段 --
+#### 保存ダイアログ
+1. 保存ダイアログを開く
+2. `i`,`u`,`h`を入力する
+3. `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 読込みダイアログ
+1. 読込みダイアログを開く
+2. `i`,`u`,`h`を入力する
+3. `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 設定ダイアログ
+1. 設定ダイアログを開く
+2. `i`,`u`,`h`を入力する
+3. `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### ヘルプダイアログ
+1. ヘルプダイアログを開く
+2. `i`,`u`,`h`を入力する
+3. `×`ボタンを一回だけ押してダイアログが閉じれること
+
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+### 背景
+1. 4.4.2で対応
+1. ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+1. ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+1. 以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+
+### -- 手段 --
+1. Termモードにする
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+1. 編集ダイアログのinput要素の無いところをクリックする
+1. 候補が消えること
+5. `pa`を入力
+6. 候補がダイアログの手前に表示されること
+
 ## 保存と読み込み
 ### ざっくりとした流れ
 #### 背景
@@ -247,287 +534,3 @@
 5. コントロールバーの`Relation Edit Mode`アイコンが有効であること
 6. コントロールバーの`Simple View`アイコンが有効であること
 7. コントロールバーの`Setting`アイコンが有効であること
-
-## パレットの操作
-### typeの変更
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-2. Termモードにする
-3. Entityを選択する
-4. パレットを開く
-5. idが`http://wwww.yahoo.co.jp`のtypeを選択する
-6. Entityのラベルが`Regulation`になること
-7. Vアイコンを押してReadonly-Termモードに切り替える
-8. typeのラベルがリンクになること
-9. リンクをクリックすると`http://www.yahoo.co.jp`が新しいタブで開くこと
-
-### default typeの変更
-1. config入りannotationを指定してエディタをひらく(1_annotation.json)
-2. Termモードにする
-3. Entityを選択する
-4. パレットを開く
-5. idが`Gene_expression`のtypeのラジオボタンを選択する
-6. 新しくSpanを作る
-7. SpanのEntityのtypeが`Gene_expression`であること
-8. パレットを開く
-9. idが`Gene_expression`のtypeのラジオボタンが選択されていること
-
-## Relationを作った時にエディタが選択解除されない
-### 背景
-1. 4.4.0からエディタのfocus out時に、エディタを選択解除します
-2. Relationを作った時は、エディタを選択解除されたくないので、focusし直します
-3. -- 手段 --
-4. Relationボタンを押す
-5. Entityを選択する
-6. 異なるEntityを選択する
-7. Relationができること
-8. エディタが選択されていること（背景色がピンク）
-
-## Relationモード
-### 背景色
-1. 背景が薄ピンク色になること
-
-### コピーボタンが有効にならない
-1. Entityを選択する
-2. コピーボタンが有効にならないこと
-
-## 重たい操作にカーソルがぐるぐるになる
-1. 次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
-  1. 初回読み込み
-  2. annotationデータ読込み時
-  3. リサイズ時
-  4. Simpleモードとその他のモード切り替え時
-
-## パレットの表示位置
-### パレットを開く
-1. Termモードにする
-2. Entityを選択する
-3. `Select Label [Q]`ボタンをクリックする
-4. パレットがボタンの近くに開くこと
-5. `Q`キーを押す
-6. パレットがマウスカーソルの近くに開くこと
-
-### パレットは画面サイズに合わせて縮小する
-#### 上下
-1. ブラウザの上下のサイズをパレットより小さくする
-2. Termモードにする
-3. Entityを選択する
-4. `Q`キーを押す
-5. パレットが画面からはみ出ないこと
-6. パレットの上下に1pxずつ隙間ができること
-7. スクロールして、画面外のtypeを選択できること
-
-#### 左右
-1. ブラウザの左右のサイズをパレットより小さくする
-2. Termモードにする
-3. Entityを選択する
-4. `Q`キーを押す
-5. パレットが画面からはみ出ないこと
-6. パレットの左右に1pxずつ隙間ができること
-
-### パレットは画面からはみ出ない
-#### 下
-1. Termモードにする
-2. 一番下の行のEntityを選択する
-3. `Q`キーを押す
-4. パレットが画面からはみ出ないこと
-
-#### 右
-1. Termモードにする
-2. 右端ギリギリのEntityを選択する
-3. `Q`キーを押す
-4. パレットが画面からはみ出ないこと
-
-## 削除してundoしてもキーボードショートカットが有効
-### 背景
-1. 4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
-2. editorかその子要素（spanかentity type）がフォーカスを持っていないとキーイベントが拾えない
-3. 通常の作成時は新要素を自動選択する
-4. 削除のundo時は、作成を実行するが、自動選択しない
-5. undoの時は自動でeditorを選択するようにした
-
-### -- 手段 --
-#### Termモード
-1. Termモードにする
-2. Spanを削除する
-3. 右のSpanが選択されること
-4. undoする
-5. Spanが作成されること
-6. `Hキー`を押してキーボードヘルプが表示されること
-
-#### Relationモード
-1. Relationモードにする
-2. Relationを削除する
-3. undoする
-4. Relationが作成されること
-5. `Hキー`を押してキーボードヘルプが表示されること
-
-## 作ってundoしてもキーボードショートカットが有効
-### 背景
-1. 4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
-2. editorかその子要素（spanかentity type）がフォーカスを持っていないとキーイベントが拾えない
-3. 通常の削除時は右要素を自動選択する
-4. 作成のundo時は、削除を実行するが、自動選択しない
-5. Focus対象がなくなった時に自動でeditorを選択するようにした
-
-### -- 手段 --
-#### Termモード
-1. Termモードにする
-2. Spanを作成する
-3. Spanが選択されること
-4. undoする
-5. Spanが削除されること
-6. `Hキー`を押してキーボードヘルプが表示されること
-
-#### Relationモード
-1. Relationモードにする
-2. Relationを作成する
-3. undoする
-4. Relationが削除されること
-5. `Hキー`を押してキーボードヘルプが表示されること
-
-## 最後から2番目のentityと最後のentityを消したときに削除ボタンが有効にならない
-### 背景
-- entity削除時の自動選択で選択モデル内にゴミデータが入っていました
-- 最後のentityを消しても、選択モデルないのゴミがあるため、ボタンの有効無効がentity選択時と同じになっていました
-- 4.4.0でゴミデータが入らないよう修正しました
-
-### -- 手段 --
-1. Termモードにする
-2. 最後から2番目のEntityを選択する
-3. 削除ボタンを押す
-4. 最後のEntityが選択されること
-5. 削除ボタンを押す
-6. 削除ボタンが無効になること
-
-## 選択
-### 連動
-1. 全てのEntityを選択するとラベルも選択(赤い枠を表示)される
-2. ラベルを選択すると全てのEntityが選択される
-
-### モード変更時は選択を解除
-#### 背景
-1. 4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-1. Termモードにする
-2. typeの全てのEntityを選択する
-3. ラベルに赤いシャドウがつくこと
-4. Relationモードにする
-5. ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-- 要素を選択する
-  1. Span
-  2. Entity
-  3. Relation
-
-- Bodyをクリックする
-- 選択が解除される
-- 各ビューで実施（安定している時は1モードに省略する）
-  1. simple-View
-  2. instance-Relation
-  3. Relation-edit
-
-### Ctrl/Cmdを押して複数選択して編集
-1. 複数選択した要素を編集できる
-  1. SpanのEntityをコピー
-  2. Spanへの貼付け
-  3. Entityのコピー
-  4. Entityのtype変更
-  5. EntityのModification追加・削除
-  6. Entityの削除
-  7. Relationのtype変更
-  8. RelationのModification追加・削除
-  9. Relationの削除
-
-## editorを選択して、Entityをクリックすると、Entityが選択される
-
-### 背景
-
-1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
-2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
-
-### -- 手段 --
-
-1. Termモードにする
-2. エディタをクリックする
-3. Entityをクリックする
-4. Entityの真ん中が赤くなること
-
-## ファイル読み込み時のGridを再配置
-
-### 背景
-
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-
-1. 前：typeGapを-1以外に設定した時
-2. 今：annotationDataが`all.change`イベントを出した時
-
-### -- 手段 --
-
-1. 読込みダイアログを表示
-2. URLからannotationを読み込む
-3. Gridが正しい位置に表示されること
-4. ローカルファイルからannotationを読み込む
-5. Gridが正しい位置に表示されること
-
-## 行の高さを変更してannotationを読み直すと行が再計算されること
-
-### 背景
-
-1. ファイルを読み直したときに行の高さを再計算していませんでした
-2. 4.4.3で再計算することにしました
-
-### -- 手段 --
-
-1. Settingダイアログで行の高さを変更する
-2. 行の高さが変わること
-3. Gridの位置が変わること
-4. 読込みダイアログを表示
-5. URLからannotationを読み込む
-6. 行の高さが再計算されること
-
-## Termになるannotationを初期表示するときに行の高さが自動調整されること
-
-### 背景
-
-1. 4.4.2で、annotationsを読み込み時にEditモードにするかViewにするかを、現在のモードで判断していたのをmodeパラメータから判断することにした
-2. 初期化時にもmodeパラメータに応じてtermかterm-viewかにモード遷移することで、1を実現していた
-3. Termになるannotationsを読み込んだときに、モードが遷移せず行が再計算されなかった
-4. 4.4.3で、初期化時はInitモードのままにし、読み込み時にmodeパラメータを元に判断するように修正
-
-### -- 手段 --
-
-1. [http://localhost:8000/dev/development.html?config=1_config.json%3Faaa⌖=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json](http://localhost:8000/dev/development.html?config=1_config.json%3Faaa&target=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json) を開く
-2. typeが上の行にかぶらないこと
-
-## Setting Dialog
-
-### 設定項目
-
-#### 背景
-
-1. 4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
-
-#### -- 手段 --
-
-1. Setting Dialogを開く
-2. Type Gapがあること
-3. Line Heightがあること
-
-### Line Heightをpxで指定
-
-#### 背景
-
-1. 4.1.12でLine Heightの単位をpxに変えました
-2. 4.1.11までは指定値x16pxを行の高さに設定していました
-3. 4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
-
-#### -- 手段 --
-
-1. Setting Dialogを開く
-2. Line Heightを増やす
-3. 行の高さがpx単位で変更できること
-4. 最大500pxまで選べること
-5. 設定した値に応じて行の高さが変わること
-6. 行の高さに合わせてGridが移動すること
