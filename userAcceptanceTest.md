@@ -39,6 +39,51 @@
 14. `OK`をクリック
 15. Relationのラベルがrelatian IDと`Yahoo!`になること
 
+## config指定
+### configなし
+1. 空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html))
+2. configなしのannotationを開く(2_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. typeが`something`であること
+6. パレットを開く
+7. typeが`something`だけであること
+
+### 属性よりannotationファイル内をを優先
+1. configありのエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html](http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html))
+2. config入りannotationを指定してエディタをひらく(1_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. annotation内のconfigが使用され、Proteinがピンクであること
+
+## annotationなし
+
+### 背景
+
+1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
+2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+
+### -- 手段 --
+
+#### Viewモード
+
+1. `http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3. controlバーのアイコンが有効になる
+
+  1. Import
+  2. Help
+
+4. エディタをクリックする
+
+5. controlバーのアイコンが有効になる
+
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Setting
+
 ## Rockなannotationを開く
 ### 一般的な
 1. Basic認証（Jin-Dong Kim:passpass）
@@ -52,23 +97,6 @@
 9. [http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json](http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json)
 10. Spanがたくさん
 11. [http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json](http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json)
-
-## config指定
-### configなし
-1. 空のエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html](http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html))
-2. configなしのannotationを開く(2_annotation.json)
-3. Termモードにする
-4. Spanを作る
-5. typeが`something`であること
-6. パレットを開く
-7. typeが`something`だけであること
-
-### 属性よりannotationファイル内をを優先
-1. urlでconfigを指定して、configありのエディタを開く([http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html](http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html))
-2. config入りannotationを指定してエディタをひらく(1_annotation.json)
-3. Termモードにする
-4. Spanを作る
-5. annotation内のconfigが使用され、Proteinがピンクであること
 
 ## type編集時のオートコンプリート
 ### 背景
@@ -114,56 +142,6 @@
 ## ブラウザ対応
 1. Safariで [http://localhost:8000/dev/development.html](http://localhost:8000/dev/development.html) を開く
 2. Firefoxで [http://localhost:8000/dev/development.html](http://localhost:8000/dev/development.html) を開く
-
-## annotationなし
-
-### 背景
-
-1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
-2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-
-### -- 手段 --
-
-#### Viewモード
-
-1. `http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html` を開く
-2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3. controlバーのアイコンが有効になる
-
-  1. Import
-  2. Help
-
-4. エディタをクリックする
-
-5. controlバーのアイコンが有効になる
-
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Setting
-
-#### Editモード
-
-1. `http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html` を開く
-2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3. controlバーのアイコンが有効になる
-
-  1. Import
-  2. Help
-
-4. エディタをクリックする
-
-5. controlバーのアイコンが有効になる
-
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Adjust LineHeight
-  6. Auto replicate
-  7. Boundary Detection
-  8. Setting
 
 ## 起動パラメータsource
 ### 背景
