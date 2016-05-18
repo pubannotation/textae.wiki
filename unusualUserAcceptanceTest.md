@@ -1,5 +1,372 @@
 # たまにやるテスト
 
+## idなしdenotationへのid自動採番
+
+### idなしdenotationの読み込み
+
+#### 背景
+
+1. annotation.jsonに記載するdenotationはidが必須でした
+2. idがない場合に、自動でidを振る機能を4.1.8で追加しました
+
+#### -- 手段 --
+
+1. idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
+2. `no id`エンティティをホバーしたらTxxなidが表示されること
+3. idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
+4. annotationをソース表示する
+5. idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
+
+### idなしdenotation入りのmultitrack読み込み
+
+#### 背景
+
+1. multitrackのannotation.jsonでもidを自動採番します
+2. multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+3. Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+4. idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+
+#### -- 手段 --
+
+1. idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
+2. `no id t2`エンティティをホバーしたら`T2`が表示されること
+3. `no id t1`エンティティをホバーしたら`T1`が表示されること
+4. idがないRelationにid`R1`が表示されること
+5. annotationをソース表示する
+6. idがないModificationにid`M1`が設定されていること
+
+## Term/Simple 自動切り替え
+
+### Termモードになるannotationの初期表示
+
+1. 編集モードで開く
+2. Relationのあるannotationを読み込む
+3. （devではeditor1、distでは1_annotations.jsonを読み込む）
+4. Termボタンが押下状態であること
+5. Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2. （devではeditor2、distでは2_annotations.jsonを読み込む）
+3. Termボタンが押下状態であること
+4. Simpleボタンが押下状態であること
+
+## RelationモードからTerm/Simpleへの自動切り替え
+
+### Termモードになる場合
+
+1. Relationがあるannotationを読み込む
+2. （devではeditor1、distでは1_annotations.jsonを読み込む）
+3. Relationボタンを押す
+4. Relationモードになること
+5. Termボタンを押す
+6. Termモードになること
+
+### Simpleモードになる場合
+
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2. （devではeditor2、distでは2_annotations.jsonを読み込む）
+3. Relationボタンを押す
+4. Relationモードになること
+5. Termボタンを押す
+6. Simpleモードになること
+
+## Ctrl/Cmdを押して複数選択
+
+1. 要素を複数選択する
+
+  1. Span
+  2. Entity
+  3. Relation
+
+2. SpanとEntityは同時に選択できる
+
+3. EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
+## Modificationのあるオブジェクトを削除
+
+### 背景
+
+1. Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+2. renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
+3. 4.1.8の開発中に発生して修正しました
+
+### -- 手段 --
+
+1. 1_annotations.jsonを開く
+2. Modificationを持つEntityを削除します
+3. Modificationを持つRelationを削除します
+
+## ダイアログを閉じたときにエディタが選択されている
+
+### 背景
+
+1. jQueryダイアログの閉じるボタンをクリックしたときに、エディタ外をクリックしたと判定してエディタの選択を解除していました
+2. 4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
+
+### -- 手段 --
+
+1. Editor1を選択する
+2. `Hキー`を押す
+3. キーボードヘルプが表示されること
+4. 右上のXボタンをクリックする
+5. Editor1を選択されたままであること（背景色がベージュ）
+
+## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+
+### Entity
+
+1. <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2. Editor1を選択する
+3. Entityを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8. EntityのラベルがproductionCompanyになること
+9. 二つ目のエディタを選択する
+10. Entityを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Ya`を入力
+14. `Yahoo!@http://www.yahoo.co.jp`を選択
+15. EntityのラベルがYahoo!になること
+
+### Relation
+
+1. <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2. Editor1を選択する
+3. Relationを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8. Relationのラベルがrelatian IDとURLになること
+9. 二つ目のエディタを選択する
+10. Relationを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Yahoo!`を入力
+14. `OK`をクリック
+15. Relationのラベルがrelatian IDと`Yahoo!`になること
+
+## config指定
+
+### configなし
+
+1. 空のエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2. configなしのannotationを開く(2_annotation.json)
+3. Termモードにする
+4. Spanを作る
+5. typeが`something`であること
+6. パレットを開く
+7. typeが`something`だけであること
+
+### 属性よりannotationファイル内をを優先
+
+1. configありのエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
+2. config入りannotationを指定してエディタをひらく(1_annotations.json)
+3. Termモードにする
+4. Spanを作る
+5. annotation内のconfigが使用され、Proteinがピンクであること
+
+## Rockなannotationを開く
+
+### 一般的な
+
+1. Basic認証（Jin-Dong Kim:passpass）
+2. <http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json>
+3. idにコロンを含む
+4. <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
+5. 行がたくさん(不正データあり)
+6. <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+7. cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
+9. <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+10. Spanがたくさん
+11. <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+
+## type編集時のオートコンプリート
+
+### 背景
+
+- 4.3.0でオートコンプリートを導入
+- ラベルでconfigとsource serverを検索します
+
+### 手段
+
+#### Entity
+
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+7. `parent@http://dbpedia.org/ontology/parent`を選択する
+8. labelが`parent`になること
+9. idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. Entityのラベルが`parent`になること
+
+#### Relation
+
+1. Relationモードにする
+2. Relationを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+7. `parent@http://dbpedia.org/ontology/parent`を選択する
+8. labelが`parent`になること
+9. idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+#### configを優先して表示＠distribute
+
+1. <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2. 二つ目のエディタを選択する
+3. Entityを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `pr`を入力
+7. 候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## ブラウザ対応
+
+1. Safariで <http://localhost:8000/dev/development.html> を開く
+2. Firefoxで <http://localhost:8000/dev/development.html> を開く
+
+## 起動パラメータsource
+
+### 背景
+
+1. annotation.jsonを指定するパラメータをtargetからsourceに変えました
+2. 後方互換性を考慮してtargetも使えます
+3. 両方指定された場合はsourceを優先します
+4. 厳密な優先順位は
+5. htmlの属性のsource
+6. htmlの属性のtarget
+
+### -- 手段 --
+
+1. `target`を使ってannotationが読み込めること(editor1)
+2. htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
+
+## コントロールバー
+
+### エディタ毎に表示
+
+#### 背景
+
+1. 4.4.3まで複数エディタがあってもコントロールバーを一つ表示していました
+2. 4.5.0からコントロールバーはエディタ毎に表示します
+
+#### 手段
+
+1. 各エディタの最上部にコントロールバーが表示されないこと
+2. 編集可能なエディタを選択する（devではeditor1）
+3. エディタの上部にコントロールバーが表示されること
+4. エディタをスクロールしたときにコントロールバーがエディタの最上部にいつづけること
+5. エディタがスクロールして画面外に出た時は、コントロールバーも一緒に画面外に出ること
+6. Viewモードにする
+7. コントロールバーが表示されたままであること
+8. control属性が`visible`のエディタは選択しなくてもコントロールバーが表示されていること（devではeditor2）
+9. control属性が`hidden`のエディタを選択する
+10. コントロールバーが表示されないこと（devではeditor3）
+11. 編集不可能なエディタを選択する（devではeditor4）
+12. コントロールバーが表示されないこと
+
+### TextAE
+
+1. TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+## メッセージをtoastrで表示
+
+### SimpleモードでのEntity追加
+
+#### 背景
+
+1. SimpleモードではEntityを追加しても反応がありません
+2. 4.1.8で追加時にトースト表示することにしました
+
+#### -- 手段 --
+
+1. Simpleモードにする
+2. 既存のSpanを選択する
+3. `E`キーを連打する
+4. トーストメッセージが表示されること
+5. 戻してやり直す
+6. トーストメッセージが表示されないこと
+
+### 保存時メッセージ
+
+#### 背景
+
+1. ステータスバーにメッセージを表示していました。
+2. エディタが大きいと隠れていた
+3. トーストを使って表示します
+
+#### -- 手段 --
+
+1. annotationを保存する
+2. 右上に`annotation saved`と緑色のトースト表示がされること
+3. サーバを落とす
+4. サーバにannotationを保存する
+5. 右上に`could not save`と赤色のトースト表示がされること
+
+## 保存
+
+### URL
+
+1. 変更する
+2. 保存ダイアログを開く
+3. URLに保存する
+4. 指定したファイル名`.dev_data.json`のファイルができていること
+5. 指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+
+### Local
+
+1. 変更する
+2. 保存ダイアログを開く
+3. Localに保存する
+4. 指定したファイル名のファイルがダウンロードできること (Safariではダウンロードさずに遷移する)
+5. ダウンロードしたファイルに変更内容が反映されていること
+
+### Clipboard
+
+1. 変更する
+2. 保存ダイアログを開く
+3. `Click to see the json source in a new window`をクリックする
+4. 新しいタブが開いてannotation.jsonが表示されること
+5. 表示したjsonに変更内容が反映されていること
+
+### saveボタン制御
+
+1. 保存ダイアログを開く
+2. URLを空にする
+3. Saveボタンが無効になること
+
+## Simpleモード
+
+### 動作確認
+
+1. 編集モードで開く
+2. Simpleボタンをおして、Simpleモードに切り替える
+3. SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+4. エディタ上にintstanceが表示されないこと
+5. エディタ上にRelationが表示されないこと
+
+## ダイアログがjQuery UI ダイアログで統一されていること
+
+1. Load ダイアログ
+2. Save ダイアログ
+3. Change label ダイアログ
+4. Setting ダイアログ
+5. Keyboard help ダイアログ
+
 ## text-boxの下側の空白が狭い
 
 ### 背景
@@ -2289,228 +2656,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. 既存のEntityを選択する
 2. typeを`http://hoge`に変更する
 3. typeの表示が`http://hoge`になること
-
-## 左右キーで端っこより先に選択を変更できない
-
-### Termモード
-
-1. 先頭のSpanを選択する
-2. `左キー`を押す
-3. 選択するSpanが変わらないこと
-4. 先頭のEntityを選択する
-5. `左キー`を押す
-6. 選択するEntityが変わらないこと
-7. 最後のSpanを選択する
-8. `右キー`を押す
-9. 選択するSpanが変わらないこと
-10. 最後のEntityを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Simpleモード
-
-1. 先頭のSpanを選択する
-2. `左キー`を押す
-3. 選択するSpanが変わらないこと
-4. 先頭のEntity labelを選択する
-5. `左キー`を押す
-6. 選択するEntity labelが変わらないこと
-7. 最後のSpanを選択する
-8. `右キー`を押す
-9. 選択するSpanが変わらないこと
-10. 最後のEntity labelを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Relationモード
-
-1. 先頭のEntityを選択する
-2. `左キー`を押す
-3. 選択するEntityが変わらないこと
-4. 最後のEntityを選択する
-5. `右キー`を押す
-6. 選択するEntityが変わらないこと
-
-## 左右キーに連動してスクロールすること
-
-### Span
-
-1. Spanを選択する
-2. `左キー`を何回も押して、表示領域外のSpanを選択する
-3. 選択したSpanが表示される位置に表示されること
-4. `右キー`を何回も押して、表示領域外のSpanを選択する
-5. 選択したSpanが表示される位置に表示されること
-
-### TermモードのEntity
-
-1. Termモードにする
-2. Entityを選択する
-3. `左キー`を何回も押して、表示領域外のEntityを選択する
-4. 選択したEntityが表示される位置に表示されること
-5. `右キー`を何回も押して、表示領域外のEntityを選択する
-6. 選択したEntityが表示される位置に表示されること
-
-### SimpleモードのEntity
-
-#### 背景
-
-1. SimpleモードではEntityが非表示のためfocusが当たらない
-2. Entityを選んだ時はlabelをfocusを当てて対応した
-
-#### 手段
-
-1. Simpleモードにする
-2. Entityを選択する
-3. `左キー`を何回も押して、表示領域外のEntityを選択する
-4. 選択したEntityが表示される位置に表示されること
-5. `右キー`を何回も押して、表示領域外のEntityを選択する
-6. 選択したEntityが表示される位置に表示されること
-
-## Entityが無いSpanは削除する
-
-### 背景
-
-1. Entityを一つずつ消して行く場合は正常に動いていました
-2. Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました。
-3. 4.1.8で対応しました
-4. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-
-1. Spanに複数のEntityを作る
-2. Spanを選択解除する
-3. すべてのEntityを選択し、削除
-4. Spanが削除されること
-
-## 読み込み
-
-### openボタン制御
-
-1. URLが空の時はOKボタンは無効
-2. Localのファイルが選択されていない時はOKボタンは無効
-
-## Spanを作成して戻す
-
-### 背景
-
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-2. 削除処理を変更するとrevert処理にまで影響が出ていました
-3. revert処理は個々のcommandの情報だけで作れる
-4. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-5. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-
-1. Spanを作る
-2. 戻す
-
-## 左右キーで選択Spanを変更
-
-1. Spanを選択する
-2. `左キー`を押す
-3. 左隣のSpanが選択されること
-4. `右キー`を押す
-5. 右隣のSpanが選択されること
-
-## 行の高さ調整アイコン
-
-### 背景
-
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1. もっとも高いGridを削除する
-2. リフレッシュアイコンをクリックする
-3. 高さが調整されること
-4. もっとも高いGridより高いGridを作る
-5. リフレッシュアイコンをクリックする
-6. 高さが調整されること
-
-## 非multi trackファイル読み込み
-
-### 背景
-
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-### -- 手段 --
-
-1. Editモードにする
-2. 通常のjsonを読み込む(1_annotations.json)
-3. トーストが表示されないこと
-4. Relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## Firefox用
-
-### 背景
-
-1. Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-2. 代わりにgetBoundingClientRect()を使います
-
-### -- 手段 --
-
-1. Multi tracks
-2. <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-3. Gridの位置がずれないこと
-
-## 別のannotatianを開いて高さが再計算されること
-
-### 背景
-
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-### -- 手段 --
-
-1. 1_annotations.jsonを開く
-2. multi_tracks.jsonを開く
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
-
-## line-height変更
-
-### 背景
-
-1. 4.1.8でtext−boxの下の隙間を小さくした
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1. Setingダイアログを開く
-2. line-heightを変更する
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
-
-## ファイル読み込み時の認証情報入力
-
-### 背景
-
-1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
-
-### -- 手段 --
-
-1. <http://127.0.0.1:8000/dev/private.json> を読み込む
-2. 認証ダイアログが開くこと
-3. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
-4. annotations.jsonを読み込めること
-5. 一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
-
-## Spanを削除して左右キー選択を変更
-
-### 背景
-
-1. 4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
-2. 左右Spanが削除後のSpanを参照していた。
-
-### -- 手段 --
-
-1. Spanを選択する
-2. `Dキー`を押す
-3. 選択したSpanが削除されること
-4. 削除したSpanの左隣のSpanを選択する
-5. `右キー`を押す
-6. 右隣のSpanが選択されること
-
 
 --------------------------------------------------------------------------------
 
