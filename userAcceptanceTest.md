@@ -4,6 +4,32 @@
 
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## annotationなし
+
+### 背景
+
+1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
+2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+
+### -- 手段 --
+
+#### Viewモード
+
+1. `http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3. コントロールバーのアイコンが有効になる
+
+  1. Import
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Setting
+  2. Help
+
+4. `View Mode`ボタンが押下状態であること
+4. `Simple View`ボタンが押下状態であること
+
 ## 左右キーで端っこより先に選択を変更できない
 
 ### Termモード
@@ -223,37 +249,11 @@
 3. 選択したSpanが削除されること
 4. 削除したSpanの左隣のSpanを選択する
 5. `右キー`を押す
-6. 右隣のSpanが選択されること## annotationなし
-
-### 背景
-
-1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
-2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-
-### -- 手段 --
-
-#### Viewモード
-
-1. `http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html` を開く
-2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3. controlバーのアイコンが有効になる
-
-  1. Import
-  2. Help
-
-4. エディタをクリックする
-
-5. controlバーのアイコンが有効になる
-
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Setting
+6. 右隣のSpanが選択されること
 
 ## inline annotationのコントロールバーが初期化されること
 1. Editor5を選択する
-5. controlバーのアイコンが有効になる
+5. コントロールバーのアイコンが有効になる
 
   1. View Mode
   2. Term Edit Mode

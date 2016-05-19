@@ -2721,7 +2721,7 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 1. FirefoxでRelationを作る
 2. Firefoxでinline annotationを開く(editor4)
-3. controlバーのアイコンに無効のものがあること
+3. コントロールバーのアイコンに無効のものがあること
 
 ## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
 
