@@ -4,6 +4,25 @@
 
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## DOMのidから`:`または`.`を削除
+
+### 背景
+
+1. annotation.jsonのidからEntityのDOMのidを生成している
+2. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+3. 4.1.14で対応しました。
+4. DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+
+1. Editor1で1_annotations.jsonを読みこむ
+2. `null`のEntityをクリックできること
+3. `null`のEntityのidが`editor0__EE1ab`であること
+4. `null`のEntityのtitleが`E1:a:b`であること
+5. `parent`のEntityをクリックできること
+6. `parent`のEntityのidが`editor0__ET1ab`であること
+7. `parent`のEntityのtitleが`T1.a.b`であること
+
 ## annotationなし
 
 ### 背景
@@ -279,25 +298,6 @@
 2. 1_annotationsが表示されること
 3. Editor1を選択する
 4. Editモードであること
-
-## DOMのidから`:`または`.`を削除
-
-### 背景
-
-1. annotation.jsonのidからEntityのDOMのidを生成している
-2. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
-3. 4.1.14で対応しました。
-4. DOMのidからidの`:`または`.`を削除します。
-
-### -- 手段 --
-
-1. Editor1で1_annotations.jsonを読みこむ
-2. `null`のEntityをクリックできること
-3. `null`のEntityのidが`editor1__EE1ab`であること
-4. `null`のEntityのtitleが`E1:a:b`であること
-5. `parent`のEntityをクリックできること
-6. `parent`のEntityのidが`editor1__ET1ab`であること
-7. `parent`のEntityのtitleが`T1.a.b`であること
 
 ## multi tracks
 
