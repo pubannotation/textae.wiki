@@ -4,6 +4,199 @@
 
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## type編集をannotationファイルに保存
+
+### Entity
+
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pr`を入力
+6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7. `Upload [U]`ボタンを押す
+8. `Click to see the json source in a new window.`をクリック
+9. `config.Entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### Relation
+
+1. Relationモードにする
+2. Relationを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pr`を入力
+6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7. `Upload [U]`ボタンを押す
+8. `Click to see the json source in a new window.`をクリック
+9. `config.Relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
+
+### 背景
+
+1. 4.2.1の開発中
+2. selectionModel中ではBlock SpanのEntityも選択する
+3. 選択EntityをselectionModelから取得したら、選択できていることになった
+4. 選択EntityをDOMから取得することにした
+
+### 手段
+
+1. Block Spanを選択する
+2. `上キー`を押す
+3. Block Spanが選択されたままであること
+4. Block Spanを選択する
+5. `下キー`を押す
+6. Block Spanが選択されたままであること
+
+## Spanを選択して削除
+
+### 背景
+
+1. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+
+1. Spanを選択する
+2. `Dキー`を押す
+3. 選択したSpanが削除されること
+4. Spanを選択する
+5. `Deleteボタン`（ゴミ箱アイコン）を押す
+6. 選択したSpanが削除されること
+
+## EntityとRelationを同時に選択した時のtype編集はRelationのtypeを表示
+
+### 背景
+
+1. selectionModelはidだけを保持しています
+2. idは外部（anntation.js）から指定されることがあります
+3. idだけでは何を選択しているかわかりません
+4. selectionModelはEntityとRelationに分かれています
+5. 編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+
+1. Relationモードにする
+2. Entityを選択する
+3. Ctrlを押しながらRelationを選択する
+4. typeを編集する
+5. Relationの元の文字列が表示されること
+
+## Block Spanの左に作ったEntityに左右キーで移動できる
+
+### 背景
+
+1. 4.2.1から発生
+2. 左右キーで移動するEntityの順序をDOMの順序から取得します
+3. Gridを作るときは右のspanのGridの前に挿入します
+4. Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5. 4.4.2で修正
+6. すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+### 手段
+
+1. Block Spanを作る
+2. Block Spanのすぐ左に新しいSpanを作る
+3. 新しく作ったSpanのEntityを選択する
+4. `右キー`を押す
+5. 右隣のEntityが選択されること
+6. `左キー`を押す
+7. 左隣のEntityが選択されること
+
+## 左右キーで選択Entityを変更
+
+### 通常
+
+1. Entityを選択する
+2. `左キー`を押す
+3. 左隣のEntityが選択されること
+4. `右キー`を押す
+5. 右隣のEntityが選択されること
+
+### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
+
+1. Block Spanの右隣のSpanのEntityを選択する
+2. `左キー`を押す
+3. 左隣のEntityが選択されること
+4. Block Spanの左隣のSpanのEntityを選択する
+5. `右キー`を押す
+6. 右隣のEntityが選択されること
+
+## SpanのEntityを同じものに変更してもEntityが消えない
+
+### 背景
+
+1. 4.2.2でSpanのEntityを同じものに変えると消えました
+2. typeを同じものに変更した場合は、実行しません
+
+### -- 手段 --
+
+1. Entityを一つ選択する
+2. `w`キーを押す
+3. 変更せずに`OK`ボタンを押す
+4. Entityが消えないこと
+
+## SpanにEntityが一つの時、Entityのtypeを変えても消えない
+
+### 背景
+
+1. 4.2.1で、SpanにEntityが一つの時、Entityのtypeを変えると消えました
+2. Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
+3. Entityを削除して、Entityが0個になるとGridを削除します
+4. （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+5. 新しいEntityを追加する時に、Gridを追加します。
+6. Gridの配置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
+7. 処理順を新しいEntity追加、古いEntity削除に変えて、Entity数が0にならないようにしました
+
+#### -- 手段 --
+
+1. Relationがあるannotationを読み込む
+2. （devではeditor1、distでは1_annotations.jsonを読み込む）
+3. `T1.a.b`のtypeを変更
+4. 表示されていること
+
+## コピー&ペースト
+
+- 選択してコピーする
+
+  1. Span
+  2. type
+  3. Entity
+
+- 貼付ける
+
+  1. 選択したSpanの全てのEntityが張り付く
+  2. 選択したtypeの全てのEntityが張り付く
+  3. 選択したEntityが全て張り付く
+  4. Relation、Modificationはコピーされない
+
+## 特殊なtype文字列
+
+### ドメインな文字列
+
+#### 背景
+
+1. typeにurlを指定した場合は短縮してラベルに表示します
+2. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+3. ラベルが空だと正しくレンダリングできません
+4. 4.1.8で対応しました
+
+#### -- 手段 --
+
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotations.json)
+2. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+
+1. 既存のEntityを選択する
+2. typeを`http://localhost:8000/abc`に変更する
+3. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+
+1. 既存のEntityを選択する
+2. typeを`http://hoge`に変更する
+3. typeの表示が`http://hoge`になること
+
 ## DOMのidから`:`または`.`を削除
 
 ### 背景
@@ -147,253 +340,3 @@
 
 1. URLが空の時はOKボタンは無効
 2. Localのファイルが選択されていない時はOKボタンは無効
-
-## Spanを作成して戻す
-
-### 背景
-
-1. UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-2. 削除処理を変更するとrevert処理にまで影響が出ていました
-3. revert処理は個々のcommandの情報だけで作れる
-4. 4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-5. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-
-1. Spanを作る
-2. 戻す
-
-## 左右キーで選択Spanを変更
-
-1. Spanを選択する
-2. `左キー`を押す
-3. 左隣のSpanが選択されること
-4. `右キー`を押す
-5. 右隣のSpanが選択されること
-
-## 行の高さ調整アイコン
-
-### 背景
-
-1. 4.1.12で行の高さ調整アイコンを追加しました。
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1. もっとも高いGridを削除する
-2. リフレッシュアイコンをクリックする
-3. 高さが調整されること
-4. もっとも高いGridより高いGridを作る
-5. リフレッシュアイコンをクリックする
-6. 高さが調整されること
-
-## 非multi trackファイル読み込み
-
-### 背景
-
-1. 非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-### -- 手段 --
-
-1. Editモードにする
-2. 通常のjsonを読み込む(1_annotations.json)
-3. トーストが表示されないこと
-4. Relationに`undefined`が表示されないこと(idとtypeを表示)
-
-## Firefox用
-
-### 背景
-
-1. Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-2. 代わりにgetBoundingClientRect()を使います
-
-### -- 手段 --
-
-1. Multi tracks
-2. <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-3. Gridの位置がずれないこと
-
-## 別のannotatianを開いて高さが再計算されること
-
-### 背景
-
-1. annotationによって行数が変わるので高さを再計算しなくてはいけません。
-
-### -- 手段 --
-
-1. 1_annotations.jsonを開く
-2. multi_tracks.jsonを開く
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
-
-## line-height変更
-
-### 背景
-
-1. 4.1.8でtext−boxの下の隙間を小さくした
-2. 4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1. Setingダイアログを開く
-2. line-heightを変更する
-3. 高さが再計算されること
-4. 下側の隙間が狭いこと
-
-## ファイル読み込み時の認証情報入力
-
-### 背景
-
-1. 4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
-
-### -- 手段 --
-
-1. <http://127.0.0.1:8000/dev/private.json> を読み込む
-2. 認証ダイアログが開くこと
-3. ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
-4. annotations.jsonを読み込めること
-5. 一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
-
-## Spanを削除して左右キー選択を変更
-
-### 背景
-
-1. 4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
-2. 左右Spanが削除後のSpanを参照していた。
-
-### -- 手段 --
-
-1. Spanを選択する
-2. `Dキー`を押す
-3. 選択したSpanが削除されること
-4. 削除したSpanの左隣のSpanを選択する
-5. `右キー`を押す
-6. 右隣のSpanが選択されること
-
-## inline annotationのコントロールバーが初期化されること
-1. Editor5を選択する
-5. コントロールバーのアイコンが有効になる
-
-  1. View Mode
-  2. Term Edit Mode
-  3. Relation Edit Mode
-  4. Simple View
-  5. Setting
-
-## 外部JavaScriptでエディタを初期フォーカスできること
-
-1. <http://localhost:8000/dist/textae.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
-2. Editor1が選択されていること（背景色がベージュ）
-
-## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
-
-### 背景
-
-1. 4.5.0でURLパラメータを読むのをやめました
-2. 外部のJavaScriptでtextae-editorに設定した属性は読みます
-
-### -- 手段 --
-
-1. <http://localhost:8000/dist/textae.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
-2. 1_annotationsが表示されること
-3. Editor1を選択する
-4. Editモードであること
-
-## multi tracks
-
-### Viewモード
-
-#### 背景
-
-1. 4.1.13からViewモードでは、トーストを表示しません。
-2. 4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
-
-#### -- 手段 --
-
-1. Editor4で`multi_tracks.json`を開く
-2. 読み込んだ時にトーストが表示されないこと
-3. `Upload`ボタンが無効なこと
-
-### Editモード
-
-#### 背景
-
-1. multi tracksでもjson上のannotation.textの位置は変わりません。
-2. JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3. 4.1.10でalertからトーストに表示方法を変更しました
-
-#### -- 手段 --
-
-1. multi_tracks.jsonが読み込めること
-2. 読み込んだ時にトーストが表示されること
-3. 文面は`track annotations have been merged to root annotations.`
-4. Relationにtrack idが表示されること
-5. `Upload`ボタンが有効なこと
-
-## Entityを作成すると自動選択
-
-### 背景
-
-1. 新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
-2. TではじまるIDを生成したIDとして扱っていました
-3. annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
-4. Entityを何個作ってもTNaNが振られます
-5. 作成後IDでDOMを選択する際に、最初の一個が選択されます
-6. 4.1.14で対応しました
-7. 生成したIDをT数字のみに制限しました
-
-### -- 手段 --
-
-1. Editモードで実施
-2. Spanを作る
-3. Entityを追加する
-4. 二つの作ったEntityが選択されること
-5. Spanを作る
-6. 後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
-
-## 読み込み失敗メッセージ
-
-### 背景
-
-1. 読み込み失敗時のメッセージが素っ気なかった
-2. 4.1.12から優しくなりました
-
-### -- 手段 --
-
-1. 存在しないファイルを読み込む
-2. 赤いトーストが表示されること
-3. `Could not load the target.`が表示されること
-
-## spanの耳をひっぱてちぢめる
-
-### 背景
-
-1. パラグラフの端にあるspanをパラグラフの外から縮められません
-2. 4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮めます
-
-### 一番先頭のspanを左からちぢめる
-
-1. Termモードにする
-2. 一番先頭の単語を含む複数語をspanにする
-3. 作ったspanを左からちぢめる
-
-### 一番最後のspanを右からちぢめる
-
-1. Termモードにする
-2. 一番最後のピリオドを含む複数語をspanにする
-3. 作ったspanを右からちぢめる
-
-### span選択時は選択しているspanを縮める
-
-1. Termモードにする
-2. 親子spanを作る
-3. 親spanを選択する
-4. 子spanの端をマウスダウン、子spanの途中でマウスアップ
-5. 親spanが縮まること
-
-### 端の単語をダブルクリックするとspanが縮まる
-
-1. Termモードにする
-2. 複数語をspanにする
-3. 左端の単語をダブルクリックする
-4. ダブルクリックした単語分、spanが短くなること
