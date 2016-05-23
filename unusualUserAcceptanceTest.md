@@ -1,5 +1,192 @@
 # たまにやるテスト
 
+## コピー&ペースト
+
+- 選択してコピーする
+
+  1. Span
+  2. type
+  3. Entity
+
+- 貼付ける
+
+  1. 選択したSpanの全てのEntityが張り付く
+  2. 選択したtypeの全てのEntityが張り付く
+  3. 選択したEntityが全て張り付く
+  4. Relation、Modificationはコピーされない
+
+## 特殊なtype文字列
+
+### ドメインな文字列
+
+#### 背景
+
+1. typeにurlを指定した場合は短縮してラベルに表示します
+2. typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+3. ラベルが空だと正しくレンダリングできません
+4. 4.1.8で対応しました
+
+#### -- 手段 --
+
+1. typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotations.json)
+2. typeの表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+
+1. 既存のEntityを選択する
+2. typeを`http://localhost:8000/abc`に変更する
+3. typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+
+1. 既存のEntityを選択する
+2. typeを`http://hoge`に変更する
+3. typeの表示が`http://hoge`になること
+
+## DOMのidから`:`または`.`を削除
+
+### 背景
+
+1. annotation.jsonのidからEntityのDOMのidを生成している
+2. idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+3. 4.1.14で対応しました。
+4. DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+
+1. Editor1で1_annotations.jsonを読みこむ
+2. `null`のEntityをクリックできること
+3. `null`のEntityのidが`editor0__EE1ab`であること
+4. `null`のEntityのtitleが`E1:a:b`であること
+5. `parent`のEntityをクリックできること
+6. `parent`のEntityのidが`editor0__ET1ab`であること
+7. `parent`のEntityのtitleが`T1.a.b`であること
+
+## annotationなし
+
+### 背景
+
+1. 開発中はannotationなしで開きません。エラーの見落としが多いです。
+2. `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+
+### -- 手段 --
+
+#### Viewモード
+
+1. `http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html` を開く
+2. エディタ中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3. コントロールバーのアイコンが有効になる
+
+  1. Import
+  1. View Mode
+  2. Term Edit Mode
+  3. Relation Edit Mode
+  4. Simple View
+  5. Setting
+  2. Help
+
+4. `View Mode`ボタンが押下状態であること
+4. `Simple View`ボタンが押下状態であること
+
+## 左右キーで端っこより先に選択を変更できない
+
+### Termモード
+
+1. 先頭のSpanを選択する
+2. `左キー`を押す
+3. 選択するSpanが変わらないこと
+4. 先頭のEntityを選択する
+5. `左キー`を押す
+6. 選択するEntityが変わらないこと
+7. 最後のSpanを選択する
+8. `右キー`を押す
+9. 選択するSpanが変わらないこと
+10. 最後のEntityを選択する
+11. `右キー`を押す
+12. 選択するEntityが変わらないこと
+
+### Simpleモード
+
+1. 先頭のSpanを選択する
+2. `左キー`を押す
+3. 選択するSpanが変わらないこと
+4. 先頭のEntity labelを選択する
+5. `左キー`を押す
+6. 選択するEntity labelが変わらないこと
+7. 最後のSpanを選択する
+8. `右キー`を押す
+9. 選択するSpanが変わらないこと
+10. 最後のEntity labelを選択する
+11. `右キー`を押す
+12. 選択するEntityが変わらないこと
+
+### Relationモード
+
+1. 先頭のEntityを選択する
+2. `左キー`を押す
+3. 選択するEntityが変わらないこと
+4. 最後のEntityを選択する
+5. `右キー`を押す
+6. 選択するEntityが変わらないこと
+
+## 左右キーに連動してスクロールすること
+
+### Span
+
+1. Spanを選択する
+2. `左キー`を何回も押して、表示領域外のSpanを選択する
+3. 選択したSpanが表示される位置に表示されること
+4. `右キー`を何回も押して、表示領域外のSpanを選択する
+5. 選択したSpanが表示される位置に表示されること
+
+### TermモードのEntity
+
+1. Termモードにする
+2. Entityを選択する
+3. `左キー`を何回も押して、表示領域外のEntityを選択する
+4. 選択したEntityが表示される位置に表示されること
+5. `右キー`を何回も押して、表示領域外のEntityを選択する
+6. 選択したEntityが表示される位置に表示されること
+
+### SimpleモードのEntity
+
+#### 背景
+
+1. SimpleモードではEntityが非表示のためfocusが当たらない
+2. Entityを選んだ時はlabelをfocusを当てて対応した
+
+#### 手段
+
+1. Simpleモードにする
+2. Entityを選択する
+3. `左キー`を何回も押して、表示領域外のEntityを選択する
+4. 選択したEntityが表示される位置に表示されること
+5. `右キー`を何回も押して、表示領域外のEntityを選択する
+6. 選択したEntityが表示される位置に表示されること
+
+## Entityが無いSpanは削除する
+
+### 背景
+
+1. Entityを一つずつ消して行く場合は正常に動いていました
+2. Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました。
+3. 4.1.8で対応しました
+4. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+
+1. Spanに複数のEntityを作る
+2. Spanを選択解除する
+3. すべてのEntityを選択し、削除
+4. Spanが削除されること
+
+## 読み込み
+
+### openボタン制御
+
+1. URLが空の時はOKボタンは無効
+2. Localのファイルが選択されていない時はOKボタンは無効
+
 ## Spanを作成して戻す
 
 ### 背景
@@ -2514,205 +2701,6 @@
 4. Spanを選択する
 5. `上キー`を押す
 6. Block Spanが選択されたままであること
-
-## configのlabel属性
-
-### 背景
-
-1. 4.3.0からconfigにlabelを設定できるようになりました
-
-### -- 手段 --
-
-1. config入りannotationを指定してエディタをひらく(1_annotations.json)
-2. Entityを選択する
-3. `w`キーを押して、typeを`http://www.yahoo.co.jp`に変更します
-4. typeの表示が`Regulation`になること
-5. Vアイコンを押してReadonly-Termモードに切り替える
-6. typeのラベルがリンクになること
-7. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## namespace
-
-### 背景
-
-1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
-3. uriで指定した値とtypeが結合して、uriになります。
-4. prefixが_http以外はprefixと一致した部分が置きかわります。
-
-### -- 手段 --
-
-1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
-2. 最初のSpanのtypeがpubannotation.orgへのリンクになっていること
-3. 第二のSpanのtypeが「googleでproteinを検索した結果画面」へのリンクになっていること
-4. 第三のSpanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-
-1. prefix.jsonを開く
-2. ソースを表示する
-3. namespace に id を追加していないこと
-
-## editorを選択して、editor外をクリックすると、editorが選択解除される
-
-1. フォーカスされない要素をclickしても、エディタを選択解除していませんでした
-2. 4.4.2からエディタ外をclick時に、エディタを選択解除します
-
-### -- 手段 --
-
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. 一番上のinputの横の`Wellcome!`をクリックする
-4. エディタが選択解除されること（背景色が白）
-5. コントロールバーの`View Mode`アイコンが無効であること
-6. コントロールバーの`Term Edit Mode`アイコンが無効であること
-7. コントロールバーの`Relation Edit Mode`アイコンが無効であること
-8. コントロールバーの`Simple View`アイコンが無効であること
-9. コントロールバーの`Setting`アイコンが無効であること
-
-## editorを選択して、editor外inputをクリックすると、editorが選択解除される
-
-1. 4.4.0からエディタのfocus out時に、エディタを選択解除します
-
-### -- 手段 --
-
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. 一番上のinputをクリックする
-4. エディタが選択解除されること（背景色が白）
-5. コントロールバーの`View Mode`アイコンが無効であること
-6. コントロールバーの`Term Edit Mode`アイコンが無効であること
-7. コントロールバーの`Relation Edit Mode`アイコンが無効であること
-8. コントロールバーの`Simple View`アイコンが無効であること
-9. コントロールバーの`Setting`アイコンが無効であること
-
-### パレットを開いて、エディタを選択解除するとパレットが閉じる
-
-1. エディタをクリックする
-2. エディタが選択されていること（背景色がベージュ）
-3. Termモードにする
-4. Entityを選択する
-5. `Select Label [Q]`ボタンをクリックする
-6. パレットがボタンの近くに開くこと
-7. 一番上のinputをクリックする
-8. エディタが選択解除されること（背景色が白）
-9. パレットが閉じること
-
-## エディタの下の要素をクリックできる
-
-### 背景
-
-1. テキストの余白が上に大きく、下は少ないようにみせています
-2. 実際のテキストはパラグラフの中央にあります
-3. エディタの下に透明のパラグラフがはみ出しています
-4. はみ出たパラグラフの下の要素がクリックできません
-5. 4.4.0でエディタの`over-flow`スタイルに`hidden`属性を設定。はみ出たパラグラフを非表示にしました
-
-### -- 手段 --
-
-1. エディタ1の下のinputをクリックする
-2. inputにフォーカスがうつること
-3. inputに文字が入力できること
-
-## 下キーでSpanとEntityの選択を切り替える
-
-### Safari対応
-
-#### 背景
-
-- SafariにはElement.prototype.closestがない。エラーが起きていた
-- 4.3.0でpolyfillを入れて対応
-
-#### 手段
-
-1. Spanを選択
-2. 上キーでEntityを選択
-3. 下キーでSpanを選択
-
-## Block Span
-
-### Block Spanを通常のSpanに戻したら、Entityが表示されること
-
-#### 背景
-
-1. 4.2.1から発生
-2. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
-3. EntityがなくなったpaneとGridを消す
-4. Entityのtypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
-5. Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
-6. Block Spanは古いEntityがないため、新しいEntityを削除した
-7. 処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
-
-#### 手段
-
-1. Termモードにする
-2. 通常のSpanを作る
-3. typeをSentenceに変える
-4. Block Spanに変わる
-5. typeをProteinに変える
-6. SpanにtypeとEntityが表示されること
-
-### Block Spanに他のtypeをつけたら折り返しをやめる
-
-#### 背景
-
-Block SpanにSentence以外のtypeを作ると上手く表示できない。
-
-1. Gridはdivなので折り返せない。位置がズレる
-2. Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
-3. Block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-
-1. 行を越えるSpanを作る
-2. 折り返さないこと
-3. typeをSentenceに変える
-4. Block Spanに変わる
-5. 折り返すこと
-6. 他のtypeを追加する
-7. 折り返しをやめること
-8. 追加したtypeの高さがBlock Spanの真上であること
-9. 追加したtypeの幅がBlock Spanと同じであること
-10. 追加したtypeの左端がBlock Spanと同じであること
-11. 色はピンクのままであること
-
-## オートコンプリートで検索するときにラベルをクリアする
-
-### Entity
-
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7. `parent@http://dbpedia.org/ontology/parent`を選択する
-8. labelが`parent`になること
-9. idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-### Relation
-
-1. Termモードにする
-2. Relationを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7. `parent@http://dbpedia.org/ontology/parent`を選択する
-8. labelが`parent`になること
-9. idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
 
 
 --------------------------------------------------------------------------------
