@@ -4,6 +4,212 @@
 
 - ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Spanを選んで上キーを押すと表示順で一番上のtypeを選択
+
+1. Spanを作る
+2. Spanに`Protein`を追加する
+3. Spanに`Gene_expression`を追加する
+4. `Protein`を`Regulation`に変更する
+5. labelが`Gene_expression`, `Regulation`の順に並ぶこと
+6. Spanを選択する
+7. `上キー`を押す
+8. `Gene_expression`が選択されること
+
+## 起動直後
+
+### 背景
+
+1. `4.4.0`からデフォルト文字列を表示します。
+2. annotationがない場合も、エディタはサイズがありクリックできます。
+3. 起動時に一番上のエディタを選択する機能を消します。
+
+### -- 手段 --
+
+1. エディタが選択されていないこと（背景色が白い）
+2. エディタをクリック
+3. エディタが選択されること（背景色がベージュ）
+
+## typeのconfigのundo/redo
+
+### 背景
+
+- オートコンプリートで選択したtypeをconfigに保存します
+- undo/redoが可能です
+
+### Entity 追加
+
+1. Termモードにする
+2. Entityを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. `parent@http://dbpedia.org/ontology/parent`を選択する
+7. `OK`ボタンを押す
+8. `Select Label [Q]`ボタンをクリックする
+9. パレットに`http://dbpedia.org/ontology/parent`があること
+10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+11. `Unod [Z]`ボタンをクリックする
+12. Entityのラベルが変更前に戻ること
+13. `Select Label [Q]`ボタンをクリックする
+14. パレットに`http://dbpedia.org/ontology/parent`があること
+15. `http://dbpedia.org/ontology/parent`のラベルが空であること
+
+### Relation 追加
+
+1. Termモードにする
+2. Relationを選択する
+3. `Change Label[W]`ボタンを押す
+4. 既存のidを消す
+5. `pa`を入力
+6. `parent@http://dbpedia.org/ontology/parent`を選択する
+7. `OK`ボタンを押す
+8. `Select Label [Q]`ボタンをクリックする
+9. パレットに`http://dbpedia.org/ontology/parent`があること
+10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+11. `Unod [Z]`ボタンをクリックする
+12. Relationのラベルが変更前に戻ること
+13. `Select Label [Q]`ボタンをクリックする
+14. パレットに`http://dbpedia.org/ontology/parent`がないこと
+
+## undo
+
+### タイプ変更
+
+- タイプを変更する
+
+  1. Entity
+  2. Relation
+
+- 戻す
+
+- 選択されないこと
+
+## Modification
+
+### 見た目
+
+1. Entityにnegationだけならx
+2. Entityにspeculationだけなら?
+3. Entityにnegationてspeculationがついたらxの上に?
+
+### ボタン
+
+1. 選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+
+1. Entity/Relationを選択し
+2. negation/speculationボタンを押下状態にするとx/?がつく
+3. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+
+1. RelationモードでEntityのModification編集を戻す
+2. RelationモードでRelationのModification編集を戻す
+
+## コピーしたEntityを削除してから貼付ける
+
+1. Entityを選択する
+2. コピーする
+3. 削除する
+4. 別のSpanを選択する
+5. 貼付ける
+
+## 重複してコピーしない
+
+1. SpanとそのEntityを選択してコピーする
+2. 貼付けたときに重複しないこと
+
+## エディタを選択解除してもSpanとEntityとRelationは選択解除しない
+
+1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+## Termモード
+
+### 背景
+
+1. 4.1.18でtextをRelationより前に表示するようにしました。
+
+### -- 手段 --
+
+1. 編集モードで開く
+2. Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
+3. textがRelationとRelationのラベルの手前に表示されること
+
+## 行の高さのスタイル指定
+
+### ステータスバーにline-heightが反映されない
+
+#### 背景
+
+1. 4.4.2でtextae-editorに`line-height`指定したときに、ステータスバーに継承されデザインが崩れました。
+
+#### -- 手段 --
+
+1. editor1のステータスバーの文字が隠れていないこと
+
+### パレットにline-heightが反映されない
+
+#### 背景
+
+1. 4.4.2でtextae-editorに`line-height`指定したときにパレットに継承されデザインが崩れました。
+
+#### -- 手段 --
+
+1. パレットを開く
+2. 行の`height`がデフォルト値(Chromeでは11px、Firefoxの日本語版では14px、Firefoxの英語版では12.6px、Safariで12px)であること
+
+### 他のdivに影響を与えない
+
+#### 背景
+
+1. `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
+2. `text-editor`の`line-height`を48px以上にするとSpanを覆います
+3. Spanが選択できません
+4. 4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
+
+#### -- 手段 --
+
+1. editor2に新しいEntityを追加する
+2. Termモードに切り替える
+3. Spanを選択できること
+
+### line-heightを指定しない時の最低値は41px
+
+#### 背景
+
+1. 4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
+2. 4.4.2でFirefoxでも、最低値が守られるようになりました。
+
+#### -- 手段 --
+
+1. editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
+2. editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
+3. editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
+4. editor2でSpanを作って、行の高さを手動調整すると71pxになること
+5. editor3でSpanを作って、行の高さを手動調整すると71pxになること
+
+## Block Spanを選んで上下キー
+
+### Block Spanに変更して、上キーを押しても選択が切り替わらない
+
+#### 背景
+
+1. type変更時に表示するtypeがなくなったときは、typeだけ消してGridを残していた
+2. Block Spanかどうかの判定をGridがあるかどうかで判定(4.2.1で追加)
+3. typeがないのにlabelを取得しようとしてエラーを起こした
+4. typeが0個のときはGridも消すことにした
+
+#### 手段
+
+1. Spanのtypeを全て`Sentence`に変更する
+2. SpanがBlock Spanになること
+3. typeが表示されていないこと
+4. Spanを選択する
+5. `上キー`を押す
+6. Block Spanが選択されたままであること
+
 ## configのlabel属性
 
 ### 背景
@@ -164,191 +370,3 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 9. 追加したtypeの幅がBlock Spanと同じであること
 10. 追加したtypeの左端がBlock Spanと同じであること
 11. 色はピンクのままであること
-
-## オートコンプリートで検索するときにラベルをクリアする
-
-### Entity
-
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7. `parent@http://dbpedia.org/ontology/parent`を選択する
-8. labelが`parent`になること
-9. idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-### Relation
-
-1. Termモードにする
-2. Relationを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pa`を入力
-6. 候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7. `parent@http://dbpedia.org/ontology/parent`を選択する
-8. labelが`parent`になること
-9. idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
-
-## type編集をannotationファイルに保存
-
-### Entity
-
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pr`を入力
-6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7. `Upload [U]`ボタンを押す
-8. `Click to see the json source in a new window.`をクリック
-9. `config.Entity types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-### Relation
-
-1. Relationモードにする
-2. Relationを選択する
-3. `Change Label[W]`ボタンを押す
-4. 既存のidを消す
-5. `pr`を入力
-6. `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7. `Upload [U]`ボタンを押す
-8. `Click to see the json source in a new window.`をクリック
-9. `config.Relation types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-## Block Spanを選択して、上下キーを押しても選択が切り替わらない
-
-### 背景
-
-1. 4.2.1の開発中
-2. selectionModel中ではBlock SpanのEntityも選択する
-3. 選択EntityをselectionModelから取得したら、選択できていることになった
-4. 選択EntityをDOMから取得することにした
-
-### 手段
-
-1. Block Spanを選択する
-2. `上キー`を押す
-3. Block Spanが選択されたままであること
-4. Block Spanを選択する
-5. `下キー`を押す
-6. Block Spanが選択されたままであること
-
-## Spanを選択して削除
-
-### 背景
-
-1. 4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
-
-### -- 手段 --
-
-1. Spanを選択する
-2. `Dキー`を押す
-3. 選択したSpanが削除されること
-4. Spanを選択する
-5. `Deleteボタン`（ゴミ箱アイコン）を押す
-6. 選択したSpanが削除されること
-
-## EntityとRelationを同時に選択した時のtype編集はRelationのtypeを表示
-
-### 背景
-
-1. selectionModelはidだけを保持しています
-2. idは外部（anntation.js）から指定されることがあります
-3. idだけでは何を選択しているかわかりません
-4. selectionModelはEntityとRelationに分かれています
-5. 編集モードに応じて参照するselectionModelを切り替えます
-
-### -- 手段 --
-
-1. Relationモードにする
-2. Entityを選択する
-3. Ctrlを押しながらRelationを選択する
-4. typeを編集する
-5. Relationの元の文字列が表示されること
-
-## Block Spanの左に作ったEntityに左右キーで移動できる
-
-### 背景
-
-1. 4.2.1から発生
-2. 左右キーで移動するEntityの順序をDOMの順序から取得します
-3. Gridを作るときは右のspanのGridの前に挿入します
-4. Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
-5. 4.4.2で修正
-6. すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
-
-### 手段
-
-1. Block Spanを作る
-2. Block Spanのすぐ左に新しいSpanを作る
-3. 新しく作ったSpanのEntityを選択する
-4. `右キー`を押す
-5. 右隣のEntityが選択されること
-6. `左キー`を押す
-7. 左隣のEntityが選択されること
-
-## 左右キーで選択Entityを変更
-
-### 通常
-
-1. Entityを選択する
-2. `左キー`を押す
-3. 左隣のEntityが選択されること
-4. `右キー`を押す
-5. 右隣のEntityが選択されること
-
-### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
-
-1. Block Spanの右隣のSpanのEntityを選択する
-2. `左キー`を押す
-3. 左隣のEntityが選択されること
-4. Block Spanの左隣のSpanのEntityを選択する
-5. `右キー`を押す
-6. 右隣のEntityが選択されること
-
-## SpanのEntityを同じものに変更してもEntityが消えない
-
-### 背景
-
-1. 4.2.2でSpanのEntityを同じものに変えると消えました
-2. typeを同じものに変更した場合は、実行しません
-
-### -- 手段 --
-
-1. Entityを一つ選択する
-2. `w`キーを押す
-3. 変更せずに`OK`ボタンを押す
-4. Entityが消えないこと
-
-## SpanにEntityが一つの時、Entityのtypeを変えても消えない
-
-### 背景
-
-1. 4.2.1で、SpanにEntityが一つの時、Entityのtypeを変えると消えました
-2. Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
-3. Entityを削除して、Entityが0個になるとGridを削除します
-4. （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-5. 新しいEntityを追加する時に、Gridを追加します。
-6. Gridの配置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
-7. 処理順を新しいEntity追加、古いEntity削除に変えて、Entity数が0にならないようにしました
-
-#### -- 手段 --
-
-1. Relationがあるannotationを読み込む
-2. （devではeditor1、distでは1_annotations.jsonを読み込む）
-3. `T1.a.b`のtypeを変更
-4. 表示されていること
