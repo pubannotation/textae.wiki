@@ -1,5 +1,239 @@
 # たまにやるテスト
 
+## Modification
+
+### 見た目
+
+1. Entityにnegationだけならx
+2. Entityにspeculationだけなら?
+3. Entityにnegationてspeculationがついたらxの上に?
+
+### ボタン
+
+1. 選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+
+1. Entity/Relationを選択し
+2. negation/speculationボタンを押下状態にするとx/?がつく
+3. negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+
+1. RelationモードでEntityのModification編集を戻す
+2. RelationモードでRelationのModification編集を戻す
+
+## コピーしたEntityを削除してから貼付ける
+
+1. Entityを選択する
+2. コピーする
+3. 削除する
+4. 別のSpanを選択する
+5. 貼付ける
+
+## 重複してコピーしない
+
+1. SpanとそのEntityを選択してコピーする
+2. 貼付けたときに重複しないこと
+
+## エディタを選択解除してもSpanとEntityとRelationは選択解除しない
+
+1. 4.4.0の開発中に、エディタのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2. イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+## Termモード
+
+### 背景
+
+1. 4.1.18でtextをRelationより前に表示するようにしました。
+
+### -- 手段 --
+
+1. 編集モードで開く
+2. Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
+3. textがRelationとRelationのラベルの手前に表示されること
+
+## Block Spanを選んで上下キー
+
+### Block Spanに変更して、上キーを押しても選択が切り替わらない
+
+#### 背景
+
+1. type変更時に表示するtypeがなくなったときは、typeだけ消してGridを残していた
+2. Block Spanかどうかの判定をGridがあるかどうかで判定(4.2.1で追加)
+3. typeがないのにlabelを取得しようとしてエラーを起こした
+4. typeが0個のときはGridも消すことにした
+
+#### 手段
+
+1. Spanのtypeを全て`Sentence`に変更する
+2. SpanがBlock Spanになること
+3. typeが表示されていないこと
+4. Spanを選択する
+5. `上キー`を押す
+6. Block Spanが選択されたままであること
+
+## configのlabel属性
+
+### 背景
+
+1. 4.3.0からconfigにlabelを設定できるようになりました
+
+### -- 手段 --
+
+1. config入りannotationを指定してエディタをひらく(1_annotations.json)
+2. Entityを選択する
+3. `w`キーを押して、typeを`http://www.yahoo.co.jp`に変更します
+4. typeの表示が`Regulation`になること
+5. Vアイコンを押してReadonly-Termモードに切り替える
+6. typeのラベルがリンクになること
+7. リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+## namespace
+
+### 背景
+
+1. 4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+2. prefixが_baseだとhttpで始まらない全てのtypeに反映されます。
+3. uriで指定した値とtypeが結合して、uriになります。
+4. prefixが_http以外はprefixと一致した部分が置きかわります。
+
+### -- 手段 --
+
+1. Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
+2. 最初のSpanのtypeがpubannotation.orgへのリンクになっていること
+3. 第二のSpanのtypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+4. 第三のSpanのtypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1. prefix.jsonを開く
+2. ソースを表示する
+3. namespace に id を追加していないこと
+
+## editorを選択して、editor外をクリックすると、editorが選択解除される
+
+1. フォーカスされない要素をclickしても、エディタを選択解除していませんでした
+2. 4.4.2からエディタ外をclick時に、エディタを選択解除します
+
+### -- 手段 --
+
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. 一番上のinputの横の`Wellcome!`をクリックする
+4. エディタが選択解除されること（背景色が白）
+5. コントロールバーの`View Mode`アイコンが無効であること
+6. コントロールバーの`Term Edit Mode`アイコンが無効であること
+7. コントロールバーの`Relation Edit Mode`アイコンが無効であること
+8. コントロールバーの`Simple View`アイコンが無効であること
+9. コントロールバーの`Setting`アイコンが無効であること
+
+## editorを選択して、editor外inputをクリックすると、editorが選択解除される
+
+1. 4.4.0からエディタのfocus out時に、エディタを選択解除します
+
+### -- 手段 --
+
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. 一番上のinputをクリックする
+4. エディタが選択解除されること（背景色が白）
+5. コントロールバーの`View Mode`アイコンが無効であること
+6. コントロールバーの`Term Edit Mode`アイコンが無効であること
+7. コントロールバーの`Relation Edit Mode`アイコンが無効であること
+8. コントロールバーの`Simple View`アイコンが無効であること
+9. コントロールバーの`Setting`アイコンが無効であること
+
+### パレットを開いて、エディタを選択解除するとパレットが閉じる
+
+1. エディタをクリックする
+2. エディタが選択されていること（背景色がベージュ）
+3. Termモードにする
+4. Entityを選択する
+5. `Select Label [Q]`ボタンをクリックする
+6. パレットがボタンの近くに開くこと
+7. 一番上のinputをクリックする
+8. エディタが選択解除されること（背景色が白）
+9. パレットが閉じること
+
+## エディタの下の要素をクリックできる
+
+### 背景
+
+1. テキストの余白が上に大きく、下は少ないようにみせています
+2. 実際のテキストはパラグラフの中央にあります
+3. エディタの下に透明のパラグラフがはみ出しています
+4. はみ出たパラグラフの下の要素がクリックできません
+5. 4.4.0でエディタの`over-flow`スタイルに`hidden`属性を設定。はみ出たパラグラフを非表示にしました
+
+### -- 手段 --
+
+1. エディタ1の下のinputをクリックする
+2. inputにフォーカスがうつること
+3. inputに文字が入力できること
+
+## 下キーでSpanとEntityの選択を切り替える
+
+### Safari対応
+
+#### 背景
+
+- SafariにはElement.prototype.closestがない。エラーが起きていた
+- 4.3.0でpolyfillを入れて対応
+
+#### 手段
+
+1. Spanを選択
+2. 上キーでEntityを選択
+3. 下キーでSpanを選択
+
+## Block Span
+
+### Block Spanを通常のSpanに戻したら、Entityが表示されること
+
+#### 背景
+
+1. 4.2.1から発生
+2. 上キーの移動可能チェックにGridのDOMの有無を使うことにした
+3. EntityがなくなったpaneとGridを消す
+4. Entityのtypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
+5. Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
+6. Block Spanは古いEntityがないため、新しいEntityを削除した
+7. 処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
+
+#### 手段
+
+1. Termモードにする
+2. 通常のSpanを作る
+3. typeをSentenceに変える
+4. Block Spanに変わる
+5. typeをProteinに変える
+6. SpanにtypeとEntityが表示されること
+
+### Block Spanに他のtypeをつけたら折り返しをやめる
+
+#### 背景
+
+Block SpanにSentence以外のtypeを作ると上手く表示できない。
+
+1. Gridはdivなので折り返せない。位置がズレる
+2. Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
+3. Block SpanにSentence以外のtypeをつけたら、通常Spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+
+1. 行を越えるSpanを作る
+2. 折り返さないこと
+3. typeをSentenceに変える
+4. Block Spanに変わる
+5. 折り返すこと
+6. 他のtypeを追加する
+7. 折り返しをやめること
+8. 追加したtypeの高さがBlock Spanの真上であること
+9. 追加したtypeの幅がBlock Spanと同じであること
+10. 追加したtypeの左端がBlock Spanと同じであること
+11. 色はピンクのままであること
+
 ## オートコンプリートで検索するときにラベルをクリアする
 
 ### Entity
@@ -2481,208 +2715,6 @@
 3. Ctrlを押しながら新しく作ったRelationのラベルをクリック
 4. 両方のRelationが選択されること
 
-## typeの編集
-
-### 編集ダイアログ
-
-#### Change Label[W]ボタン
-
-1. Termモードにする
-2. Entityを選択する
-3. `Change Label[W]`ボタンを押す
-4. 編集ダイアログが開くこと
-5. ダイアログのタイトルが`Please enter new id`であること
-6. 選択したEntityのtypeのidが表示されること
-
-#### Wキー
-
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-
-### Relationモード
-
-1. Relationモードにする
-2. Relationを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 選択したRelationのtypeのidが表示されること
-
-### 編集確定
-
-#### OKボタン
-
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `OK`ボタンを押す
-7. Entityのidが変わること
-
-#### Enterキー
-
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `Enter`キーを押す
-7. Entityのidが変わること
-
-### 編集キャンセル
-
-#### 閉じるボタン
-
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `X`ボタンを押す
-7. Entityのidが変わらないこと
-
-#### Escキー
-
-1. Termモードにする
-2. Entityを選択する
-3. `W`キーを押す
-4. 編集ダイアログが開くこと
-5. 文字を変更する
-6. `Esc`キーを押す
-7. Entityのidが変わらないこと
-
-### 複数Entity選択時は元の文字列は表示されない
-
-#### 背景
-
-1. どの要素のtypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-
-1. Termモードにする
-2. 複数Entityを選択する
-3. typeを編集する
-4. 空文字が表示されること
-5. Relationモードにする
-6. 複数Relationを選択する
-7. typeを編集する
-8. 空文字が表示されること
-
-### 編集後も選択状態を保持
-
-1. Simpleモードにする
-2. typeを選択する
-3. typeを編集する
-4. type編集後もラベルが選択されていること
-
-## annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
-
-### 背景
-
-1. コンソールにエラーを表示して、ぐるぐるが出たままでした。
-2. 継続して使うことができませんでした。
-3. 4.4.3で導入
-
-### -- 手段 --
-
-1. 読込みダイアログを表示
-2. URLに`development.html`を入力
-3. `Open`ボタンをクリック
-4. 赤いトーストが表示されること
-5. `This is not a json file of annotations.`が表示されること
-
-## 選択時の見た目の変化
-
-### Entity自身
-
-1. Entityを選択する
-2. Entityの真ん中が黄色になること
-
-### コントロールバー
-
-1. Termモードにする
-2. Entityを選択する
-3. コントロールバーの`label変更`アイコンが有効になること
-4. コントロールバーの`label入力`アイコンが有効になること
-5. コントロールバーの`negation`アイコンが有効になること
-6. コントロールバーの`speculation`アイコンが有効になること
-7. コントロールバーの`delete`アイコンが有効になること
-8. コントロールバーの`copy`アイコンが有効になること
-
-### Relation
-
-1. Relationモードにする
-2. Relationを選択する
-3. Modificationが太字になること
-4. Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
-5. Relationを選択したときに、speculationが隠れないこと
-6. コントロールバーの`label変更`アイコンが有効になること
-7. コントロールバーの`label入力`アイコンが有効になること
-8. コントロールバーの`negation`アイコンが有効になること
-9. コントロールバーの`speculation`アイコンが有効になること
-10. コントロールバーの`delete`アイコンが有効になること
-
-## Spanは必ずEntityを持つ
-
-### Entityを自動作成
-
-#### 背景
-
-1. 4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
-
-#### -- 手段 --
-
-1. Termモードにする
-2. Spanを作成する
-3. defaultのtypeのEntityができること
-4. Entityのidが`T`で始まること
-
-## 上キーでSpanとEntityの選択を切り替える
-
-1. Spanを選択する
-2. `上キー`を押す
-3. Spanの一番先頭のtypeのlabelが選択されること
-4. 複数Entityがあるtypeのlabelを選択する
-5. `上キー`を押す
-6. typeの一番先頭のEntityが選択されること
-
-## shiftを押してSpanを選択
-
-### 背景
-
-1. Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-
-1. idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2. 範囲内のSpanを全て選択できること
-
-## shiftでSpanを選んで編集
-
-### コピー
-
-1. shiftで複数のSpanをえらぶ
-2. コピーする
-3. 貼り付けする
-4. 選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-
-1. shiftで複数のSpanをえらぶ
-2. 削除する
-3. 貼り付けする
-4. 選択してるSpanが全て削除されること
-
-## 下キーでSpanとEntityの選択を切り替える
-
-1. 複数Entityがあるtypeの一つのEntityを選択する
-2. `下キー`を押す
-3. typeのlabelが選択されること
-4. 複数Entityがあるtypeのlabelを選択する
-5. `下キー`を押す
-6. typeのSpanが選択されること
 
 
 
