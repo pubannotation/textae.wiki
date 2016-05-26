@@ -186,13 +186,4 @@ htmlの属性で指定可能です。
 <div class="textae-editor" config="demo-config.json" annotations="demo-annotations.json"></div>
 ```
 
-#### URLパラメータ
 
-URLパラメータで指定することも可能です。
-
-```
-http://localhost:8000/src/?config=1_config.json&target=1_annotations.json
-```
-
-属性が指定してあればそちらが優先されます。
-複数インスタンスが設置されていて、属性が指定されていなければどちらのインスタンスにもURLでの指定が適用されます。
