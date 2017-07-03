@@ -4,6 +4,130 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Span作成、Relation作成をredoしてもキーボードショートカットが有効
+### 背景
+1. Span作成時、Spanを選択してSpanをfocusする
+1. Relation作成時は、Spanを選択解除して、Spanをblurする
+1. 手動でRelationを作る時はeditorをfocusしていた
+1. RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
+1. キーボードイベントが取得できなくなった
+1. 4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
+
+### 手段
+1. Spanを２つ作る
+1. Relationモードにする
+1. Relationを作る
+1. `z`キーを3回押して、1-3の操作をUNDOする
+1. `y`キーを3回押して、1−3の操作をREDOする
+1. `Hキー`を押してキーボードヘルプが表示されること
+
+## 削除してundoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
+2.  editorかその子要素（spanかentity type）がフォーカスを持っていないとキーイベントが拾えない
+3.  通常の作成時は新要素を自動選択する
+4.  削除のundo時は、作成を実行するが、自動選択しない
+5.  undoの時は自動でeditorを選択するようにした
+
+### -- 手段 --
+
+#### Termモード
+
+1.  Termモードにする
+2.  Spanを削除する
+3.  右のSpanが選択されること
+4.  undoする
+5.  Spanが作成されること
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
+#### Relationモード
+
+1.  Relationモードにする
+2.  Relationを削除する
+3.  undoする
+4.  Relationが作成されること
+5.  `Hキー`を押してキーボードヘルプが表示されること
+
+
+## Relation描画は非同期
+
+### 高速にRelationのあるSpanを削除して戻す
+
+#### 背景
+
+1.  Relationの移動時にRelationのカーブを修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relationの移動が非同期です
+4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
+5.  RelationはModelからは削除されない（？）
+6.  removedフラグをチエックする必要があります
+
+#### -- 手段 --
+
+1.  RelationのあるSpanを削除する
+2.  `z`と`y`をできる限り高速に連打する
+3.  30回、undo/redoを繰り返しても、エラーがでないこと
+
+### 高速にRelationを作ってRelationを作る
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Relationを作る
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にRelationを作ってModificationを作る
+
+#### 背景
+
+1.  Modificationの描画はRelation描画後に行います
+2.  Relation描画は非同期です
+3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Modificationを足す
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### RelationのあるSpanを連続してサイズ変更
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relation描画開始前にEntityを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
+
+## Relationを作った時にエディタが選択解除されない
+
+### 背景
+
+1.  4.4.0からエディタのfocus out時に、エディタを選択解除します
+2.  Relationを作った時は、エディタを選択解除されたくないので、focusし直します
+
+### -- 手段 --
+
+4.  Relationボタンを押す
+5.  Entityを選択する
+6.  異なるEntityを選択する
+7.  Relationができること
+8.  エディタが選択されていること（背景色がピンク）
+
 ## 行の高さ調整アイコン
 
 ### 背景
@@ -465,4 +589,3 @@
 
 1.  Safariで <http://localhost:8000/dev/development.html> を開く
 2.  Firefoxで <http://localhost:8000/dev/development.html> を開く
-
