@@ -1,262 +1,5 @@
 # たまにやるテスト
 
-## 起動パラメータsource
-
-### 背景
-
-1.  annotation.jsonを指定するパラメータをtargetからsourceに変えました
-2.  後方互換性を考慮してtargetも使えます
-3.  両方指定された場合はsourceを優先します
-4.  厳密な優先順位は
-5.  htmlの属性のsource
-6.  htmlの属性のtarget
-
-### -- 手段 --
-
-1.  `target`を使ってannotationが読み込めること(editor1)
-2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
-
-## メッセージをtoastrで表示
-
-### SimpleモードでのEntity追加
-
-#### 背景
-
-1.  SimpleモードではEntityを追加しても反応がありません
-2.  4.1.8で追加時にトースト表示することにしました
-
-#### -- 手段 --
-
-1.  Simpleモードにする
-2.  既存のSpanを選択する
-3.  `E`キーを連打する
-4.  トーストメッセージが表示されること
-5.  戻してやり直す
-6.  トーストメッセージが表示されないこと
-
-### 保存時メッセージ
-
-#### 背景
-
-1.  ステータスバーにメッセージを表示していました。
-2.  エディタが大きいと隠れていた
-3.  トーストを使って表示します
-
-#### -- 手段 --
-
-1.  annotationを保存する
-2.  右上に`annotation saved`と緑色のトースト表示がされること
-3.  サーバを落とす
-4.  サーバにannotationを保存する
-5.  右上に`could not save`と赤色のトースト表示がされること
-
-## 保存
-
-### URL
-
-1.  変更する
-2.  保存ダイアログを開く
-3.  URLに保存する
-4.  指定したファイル名`.dev_data.json`のファイルができていること
-5.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  変更する
-2.  保存ダイアログを開く
-3.  Localに保存する
-4.  指定したファイル名のファイルがダウンロードできること (Safariではダウンロードさずに遷移する)
-5.  ダウンロードしたファイルに変更内容が反映されていること
-
-### Clipboard
-
-1.  変更する
-2.  保存ダイアログを開く
-3.  `Click to see the json source in a new window`をクリックする
-4.  新しいタブが開いてannotation.jsonが表示されること
-5.  表示したjsonに変更内容が反映されていること
-
-### saveボタン制御
-
-1.  保存ダイアログを開く
-2.  URLを空にする
-3.  Saveボタンが無効になること
-
-## Simpleモード
-
-### 動作確認
-
-1.  編集モードで開く
-2.  Simpleボタンをおして、Simpleモードに切り替える
-3.  SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
-4.  エディタ上にintstanceが表示されないこと
-5.  エディタ上にRelationが表示されないこと
-
-## ダイアログがjQuery UI ダイアログで統一されていること
-
-1.  Load ダイアログ
-2.  Save ダイアログ
-3.  Change label ダイアログ
-4.  Setting ダイアログ
-5.  Keyboard help ダイアログ
-
-## text-boxの下側の空白が狭い
-
-### 背景
-
-1.  line-heightで行の高さを設定すると上下に伸びる
-2.  上だけに伸びているように見せたい
-3.  上はpadding-topで隙間を開けることができる
-4.  下の隙間を減らしたい
-5.  4.1.8でpadding-topを無視して高さを設定しなおす事で実現
-
-### -- 手段 --
-
-#### 初期表示
-
-1.  annotationを開く
-2.  下側の隙間が狭いこと
-
-#### typeGap変更
-
-1.  Setingダイアログを開く
-2.  typeGapを変更する
-3.  高さが再計算されること
-4.  下側の隙間が狭いこと
-
-### リサイズ時に高さが再計算されること
-
-#### 背景
-
-1.  リサイズすると行数が変わるので、高さを再計算します。
-2.  4.1.11で対応しました。
-
-#### -- 手段 --
-
-1.  1_annotations.jsonを開く
-2.  リサイズする
-3.  下側の隙間が狭いこと
-
-## Spanの編集制限
-
-### 子を親の外までのばす
-
-1.  子を親の外までのばす
-2.  テキストの選択が解除されること
-
-### 子を選択して親の外までのばす
-
-1.  子を選択する
-2.  子を親の外までのばす
-3.  alertが表示されること
-4.  テキストの選択が解除されること
-
-### 親を子をかぶってちぢめる
-
-1.  子が複数単語の親子spanを作る
-2.  選択を解除する
-3.  親を子の単語の途中まで縮める
-
-### 親を選択して、子をかぶってちぢめる
-
-1.  子が複数単語の親子spanを作る
-2.  親を選択する
-3.  親を子の単語の途中まで縮める
-4.  alertが表示されること
-
-### 重複したSpanは作れない
-
-1.  Spanになっている単語をマウスオーバーで選択する
-2.  文字列として選択できないこと
-3.  Spanができないこと
-
-## 最後のspanを耳をひっぱて縮めて消す
-
-### 背景
-
-1.  4.4.1 の開発中
-2.  spanを耳をひっぱて縮めたときに、右のspanを選択する機能を追加
-3.  最後のspanは右にspanがいない。しかし選択しようとしてエラーを起こした
-
-### 手段
-
-1.  一番最後のspanを耳をひっぱって縮めて消す
-2.  エラーが起きないこと
-
-## TypeGap
-
-### TypeGapのデフォルト値
-
-1.  Settingダイアログを開く
-2.  Relationモードが2
-
-### TypeGapを変更したらLineHeightを自動計算する
-
-1.  TypeGapを変更したらLineHeightを自動計算する
-2.  Setting DialogのLineHeightの値が更新されること
-3.  Gridが正しい位置に表示されること
-
-### TypeGapの値が保存されている
-
-#### 背景
-
-1.  typeGapの値を保存しなくなっていた。
-2.  4.1.8で修正
-
-#### -- 手段 --
-
-1.  Relationモードにする
-2.  TypeGapを3にする
-3.  Simpleモードにする
-4.  TypeGapが0になること
-5.  Relationモードにする
-6.  TypeGapが3になること
-
-## 手動Replicate時に元spanのtypeをコピーすること
-
-### 背景
-
-1.  4.4.1でspanをレプリケーションする際につけるtypeをdefaultから、元spanについているtypeに変更しました
-
-### 手段
-
-1.  Termモードにする
-2.  文字列`gene`のspanにtypeを二種類以上作る
-3.  spanを一つだけ選択する
-4.  `Replicate`ボタンを押下する
-5.  レプリカが作られること
-6.  レプリカに、選択していたspanのtypeのentityが一つずつ作られること
-
-## レプリケーション機能
-
-### 手動Replicate
-
-#### Boundary Detection有効時の動作
-
-1.  Spanを選択する
-2.  `Replicate`ボタンを押下する
-3.  単語単位でレプリカが作られること
-
-#### Boundary Detection無効時の動作
-
-1.  Spanを選択する
-2.  `Replicate`ボタンを押下する
-3.  文字単位でレプリカが作られること
-
-### 自動Replicate
-
-#### Boundary Detection有効時の動作
-
-1.  `Auto Replicate`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  単語単位でレプリカが作られること
-
-#### Boundary Detection無効時の動作
-
-1.  `Auto Replicate`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  文字単位でレプリカが作られること
-
 ## 削除ボタンが有効になる
 
 ### 背景
@@ -642,29 +385,6 @@
 1.  ヘルプダイアログを開く
 2.  `i`,`u`,`h`を入力する
 3.  `×`ボタンを一回だけ押してダイアログが閉じれること
-
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
-
-### 背景
-
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pa`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. `pa`を入力
-11. 候補がダイアログの手前に表示されること
 
 ## 保存と読み込み
 
@@ -2101,44 +1821,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 10. 追加したtypeの左端がBlock Spanと同じであること
 11. 色はピンクのままであること
 
-## オートコンプリートで検索するときにラベルをクリアする
-
-### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-### Relation
-
-1.  Termモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のidの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
-
 ## type編集をannotationファイルに保存
 
 ### Entity
@@ -2174,7 +1856,7 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 3.  選択EntityをselectionModelから取得したら、選択できていることになった
 4.  選択EntityをDOMから取得することにした
 
-### 手段
+### -- 手段 --
 
 1.  Block Spanを選択する
 2.  `上キー`を押す
@@ -2227,7 +1909,7 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 5.  4.4.2で修正
 6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
 
-### 手段
+### -- 手段 --
 
 1.  Block Spanを作る
 2.  Block Spanのすぐ左に新しいSpanを作る
@@ -2444,7 +2126,7 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 1.  SimpleモードではEntityが非表示のためfocusが当たらない
 2.  Entityを選んだ時はlabelをfocusを当てて対応した
 
-#### 手段
+#### -- 手段 --
 
 1.  Simpleモードにする
 2.  Entityを選択する
@@ -2498,3 +2180,244 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 3.  左隣のSpanが選択されること
 4.  `右キー`を押す
 5.  右隣のSpanが選択されること
+
+## Span作成、Relation作成をredoしてもキーボードショートカットが有効
+### 背景
+1. Span作成時、Spanを選択してSpanをfocusする
+1. Relation作成時は、Spanを選択解除して、Spanをblurする
+1. 手動でRelationを作る時はeditorをfocusしていた
+1. RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
+1. キーボードイベントが取得できなくなった
+1. 4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
+
+### -- 手段 --
+1. Spanを２つ作る
+1. Relationモードにする
+1. Relationを作る
+1. `z`キーを3回押して、1-3の操作をUNDOする
+1. `y`キーを3回押して、1−3の操作をREDOする
+1. `Hキー`を押してキーボードヘルプが表示されること
+
+## 削除してundoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
+2.  editorかその子要素（spanかentity type）がフォーカスを持っていないとキーイベントが拾えない
+3.  通常の作成時は新要素を自動選択する
+4.  削除のundo時は、作成を実行するが、自動選択しない
+5.  undoの時は自動でeditorを選択するようにした
+
+### -- 手段 --
+
+#### Termモード
+
+1.  Termモードにする
+2.  Spanを削除する
+3.  右のSpanが選択されること
+4.  undoする
+5.  Spanが作成されること
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
+#### Relationモード
+
+1.  Relationモードにする
+2.  Relationを削除する
+3.  undoする
+4.  Relationが作成されること
+5.  `Hキー`を押してキーボードヘルプが表示されること
+
+
+## Relation描画は非同期
+
+### 高速にRelationのあるSpanを削除して戻す
+
+#### 背景
+
+1.  Relationの移動時にRelationのカーブを修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relationの移動が非同期です
+4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
+5.  RelationはModelからは削除されない（？）
+6.  removedフラグをチエックする必要があります
+
+#### -- 手段 --
+
+1.  RelationのあるSpanを削除する
+2.  `z`と`y`をできる限り高速に連打する
+3.  30回、undo/redoを繰り返しても、エラーがでないこと
+
+### 高速にRelationを作ってRelationを作る
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Relationを作る
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にRelationを作ってModificationを作る
+
+#### 背景
+
+1.  Modificationの描画はRelation描画後に行います
+2.  Relation描画は非同期です
+3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Modificationを足す
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### RelationのあるSpanを連続してサイズ変更
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relation描画開始前にEntityを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
+
+## Relationを作った時にエディタが選択解除されない
+
+### 背景
+
+1.  4.4.0からエディタのfocus out時に、エディタを選択解除します
+2.  Relationを作った時は、エディタを選択解除されたくないので、focusし直します
+
+### -- 手段 --
+
+4.  Relationボタンを押す
+5.  Entityを選択する
+6.  異なるEntityを選択する
+7.  Relationができること
+8.  エディタが選択されていること（背景色がピンク）
+
+## 非multi trackファイル読み込み
+
+### 背景
+
+1.  非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+### -- 手段 --
+
+1.  Editモードにする
+2.  通常のjsonを読み込む(1_annotations.json)
+3.  トーストが表示されないこと
+4.  Relationに`undefined`が表示されないこと(idとtypeを表示)
+
+## Firefox用
+
+### 背景
+
+1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+2.  代わりにgetBoundingClientRect()を使います
+
+### -- 手段 --
+
+1.  Multi tracks
+2.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+3.  Gridの位置がずれないこと
+
+## 別のannotatianを開いて高さが再計算されること
+
+### 背景
+
+1.  annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  multi_tracks.jsonを開く
+3.  高さが再計算されること
+4.  下側の隙間が狭いこと
+
+## line-height変更
+
+### 背景
+
+1.  4.1.8でtext−boxの下の隙間を小さくした
+2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+
+1.  Setingダイアログを開く
+2.  line-heightを変更する
+3.  高さが再計算されること
+4.  下側の隙間が狭いこと
+
+## ファイル読み込み時の認証情報入力
+
+### 背景
+
+1.  4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
+
+### -- 手段 --
+
+1.  <http://127.0.0.1:8000/dev/private.json> を読み込む
+2.  認証ダイアログが開くこと
+3.  ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
+4.  annotations.jsonを読み込めること
+5.  一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
+
+## Spanを削除して左右キー選択を変更
+
+### 背景
+
+1.  4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
+2.  左右Spanが削除後のSpanを参照していた。
+
+### -- 手段 --
+
+1.  Spanを選択する
+2.  `Dキー`を押す
+3.  選択したSpanが削除されること
+4.  削除したSpanの左隣のSpanを選択する
+5.  `右キー`を押す
+6.  右隣のSpanが選択されること
+
+## Entityを作成すると自動選択
+
+### 背景
+
+1.  新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
+2.  TではじまるIDを生成したIDとして扱っていました
+3.  annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+4.  Entityを何個作ってもTNaNが振られます
+5.  作成後IDでDOMを選択する際に、最初の一個が選択されます
+6.  4.1.14で対応しました
+7.  生成したIDをT数字のみに制限しました
+
+### -- 手段 --
+
+1.  Editモードで実施
+2.  Spanを作る
+3.  Entityを追加する
+4.  二つの作ったEntityが選択されること
+5.  Spanを作る
+6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
+
+## 読み込み失敗メッセージ
+
+### 背景
+
+1.  読み込み失敗時のメッセージが素っ気なかった
+2.  4.1.12から優しくなりました
+
+### -- 手段 --
+
+1.  存在しないファイルを読み込む
+2.  赤いトーストが表示されること
+3.  `Could not load the target.`が表示されること

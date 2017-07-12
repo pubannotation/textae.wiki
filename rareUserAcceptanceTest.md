@@ -73,7 +73,7 @@
 - リサイズ時のGridの移動を二回行うことで解消
 - 本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
 
-### 手段
+### -- 手段 --
 
 - development.htmlを編集してeditorを一つにする
 - <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
