@@ -15,8 +15,8 @@
 2.  Entityを選択する
 3.  `Change Label[W]`ボタンを押す
 4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 7.  `parent@http://dbpedia.org/ontology/parent`を選択する
 8.  labelが`parent`になること
 
@@ -28,8 +28,8 @@
 2.  Entityを選択する
 3.  `Change Label[W]`ボタンを押す
 4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 7.  `parent@http://dbpedia.org/ontology/parent`を選択する
 8.  labelが`parent`になること
 9.  idが`http://dbpedia.org/ontology/parent`になること
@@ -42,12 +42,12 @@
 
 ### Relation
 
-1.  Termモードにする
+1.  Relationモードにする
 2.  Relationを選択する
 3.  `Change Label[W]`ボタンを押す
 4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 7.  `parent@http://dbpedia.org/ontology/parent`を選択する
 8.  labelが`parent`になること
 9.  idが`http://dbpedia.org/ontology/parent`になること
@@ -69,16 +69,15 @@
 
 ### -- 手段 --
 
-1.  Termモードにする
 2.  Termモードにする
 3.  Entityを選択する
 4.  `Change Label[W]`ボタンを押す
 5.  既存のidを消す
-6.  `pa`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 8.  編集ダイアログのinput要素の無いところをクリックする
 9.  候補が消えること
-10. `pa`を入力
+10. 一度消してから、再度`par`を入力
 11. 候補がダイアログの手前に表示されること
 
 ## spanの耳をひっぱてちぢめる
