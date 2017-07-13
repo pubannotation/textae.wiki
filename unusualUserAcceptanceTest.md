@@ -2421,3 +2421,213 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 1.  存在しないファイルを読み込む
 2.  赤いトーストが表示されること
 3.  `Could not load the target.`が表示されること
+
+## spanの耳をひっぱてちぢめる
+
+### 背景
+
+1.  パラグラフの端にあるspanをパラグラフの外から縮められません
+2.  4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮めます
+
+### 一番先頭のspanを左からちぢめる
+
+1.  Termモードにする
+2.  一番先頭の単語を含む複数語をspanにする
+3.  作ったspanを左からちぢめる
+
+### 一番最後のspanを右からちぢめる
+
+1.  Termモードにする
+2.  一番最後のピリオドを含む複数語をspanにする
+3.  作ったspanを右からちぢめる
+
+### span選択時は選択しているspanを縮める
+
+1.  Termモードにする
+2.  親子spanを作る
+3.  親spanを選択する
+4.  子spanの端をマウスダウン、子spanの途中でマウスアップ
+5.  親spanが縮まること
+
+### 左端の単語をダブルクリックするとspanが縮まる
+
+1.  Termモードにする
+2.  複数語をspanにする
+3.  左端の単語をダブルクリックする
+4.  ダブルクリックした単語分、spanが短くなること
+
+## multi tracks
+
+### Viewモード
+
+#### 背景
+
+1.  4.1.13からViewモードでは、トーストを表示しません。
+2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
+
+#### -- 手段 --
+
+1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
+2.  読み込んだ時にトーストが表示されないこと
+3.  `Upload`ボタンが無効なこと
+
+### Editモード
+
+#### 背景
+
+1.  multi tracksでもjson上のannotation.textの位置は変わりません。
+2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+3.  4.1.10でalertからトーストに表示方法を変更しました
+
+#### -- 手段 --
+
+1.  multi_tracks.jsonが読み込めること
+2.  読み込んだ時にトーストが表示されること
+3.  文面は`track annotations have been merged to root annotations.`
+4.  Relationにtrack idが表示されること
+5.  `Upload`ボタンが有効なこと
+
+## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
+
+### 背景
+
+1.  4.5.0でURLパラメータを読むのをやめました
+2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
+3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
+
+### -- 手段 --
+
+1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
+2.  1_annotationsが表示されること
+3.  Editor1を選択する
+4.  Editモードであること
+
+## 行の高さ調整アイコン
+
+### 背景
+
+1.  4.1.12で行の高さ調整アイコンを追加しました。
+2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+
+1.  もっとも高いGridを削除する
+2.  `Adjust LineHeight`アイコンをクリックする
+3.  高さが調整されること
+4.  もっとも高いGridより高いGridを作る
+5.  `Adjust LineHeight`アイコンをクリックする
+6.  高さが調整されること
+
+## inline annotationのコントロールバーが初期化されること
+
+1. Editor5を選択する
+2. コントロールバーのアイコンが有効になる
+  3. View Mode
+  4. Term Edit Mode
+  5. Relation Edit Mode
+  6. Simple View
+  7. Setting
+  8. Adjust LineHeight
+
+## Term/Simple 自動切り替え
+
+### Termモードになるannotationの初期表示
+
+1.  編集モードで開く
+2.  Relationのあるannotationを読み込む
+3.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+4.  Termボタンが押下状態であること
+5.  Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+
+1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Termボタンが押下状態であること
+4.  Simpleボタンが押下状態であること
+
+## RelationモードからTerm/Simpleへの自動切り替え
+
+### Termモードになる場合
+
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Termモードになること
+
+### Simpleモードになる場合
+
+1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
+2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Simpleモードになること
+
+## Ctrl/Cmdを押して複数選択
+
+1.  要素を複数選択する
+
+2.  Span
+3.  Entity
+4.  Relation
+
+5.  SpanとEntityは同時に選択できる
+
+6.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
+## Modificationのあるオブジェクトを削除
+
+### 背景
+
+1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
+3.  4.1.8の開発中に発生して修正しました
+
+### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  Modificationを持つEntityを削除します
+3.  Modificationを持つRelationを削除します
+
+## ダイアログを閉じたときにエディタが選択されている
+
+### 背景
+
+1.  jQueryダイアログの閉じるボタンをクリックしたときに、エディタ外をクリックしたと判定してエディタの選択を解除していました
+2.  4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
+
+### -- 手段 --
+
+1.  Editor1を選択する
+2.  `Hキー`を押す
+3.  キーボードヘルプが表示されること
+4.  右上のXボタンをクリックする
+5.  Editor1を選択されたままであること（背景色がベージュ）
+
+## config指定
+
+### configなし
+
+1.  空のエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2.  configなしのannotationを開く(2_annotation.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  typeが`something`であること
+6.  パレットを開く
+7.  typeが`something`だけであること
+
+### 属性よりannotationファイル内をを優先
+
+1.  configありのエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
+2.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  annotation内のconfigが使用され、Proteinがピンクであること
+
+## ブラウザ対応
+
+1.  Safariで <http://localhost:8000/dev/development.html> を開く
+2.  Firefoxで <http://localhost:8000/dev/development.html> を開く

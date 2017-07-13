@@ -4,6 +4,137 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## ショートカットキーFでのモード切り替え
+### 背景
+- モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+- SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+- Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+- blurは不要な処理なので削除した
+- 4.5.6で対応
+
+### -- 手段 --
+1. Termモードにする
+1. Entityを選択する
+1. `F`キーを押す
+1. Relationモードになること
+1. `F`キーを押す
+1. Termモードになること
+
+## type編集時のオートコンプリート
+
+### 背景
+
+-   4.3.0でオートコンプリートを導入
+-   ラベルでconfigとsource serverを検索します
+
+### -- 手段 --
+
+#### Entity
+
+1. Editor1を選択
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  labelが`parent`になること
+9.  idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. Entityのラベルが`parent`になること
+
+#### Relation
+
+1. Editor1を選択
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  labelが`parent`になること
+9.  idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+#### configを優先して表示＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2.  二つ目のエディタを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## Rockなannotationを開く
+
+### 一般的な
+
+3. idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
+5. 行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+7. cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+10. Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+
+## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+
+### Entity
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  Editor1を選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  EntityのラベルがproductionCompanyになること
+9.  二つ目のエディタを選択する
+1.  1_annotations.jsonを読み込む
+10. Entityを選択する
+11. `Change Label[W]`ボタンを押す
+12. 既存のidを消す
+13. `Reg`を入力
+14. `Regulation@http://www.yahoo.co.jp`を選択
+15. EntityのラベルがRegulationになること
+
+## idなしdenotationへのid自動採番
+
+### idなしdenotationの読み込み
+
+#### 背景
+
+1.  annotation.jsonに記載するdenotationはidが必須でした
+2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
+
+#### -- 手段 --
+
+1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
+2.  `no id`エンティティをホバーしたらTxxなidが表示されること
+3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
+4.  annotationをソース表示する
+5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
+
+### idなしdenotation入りのmultitrack読み込み
+
+#### 背景
+
+1.  multitrackのannotation.jsonでもidを自動採番します
+2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+
+#### -- 手段 --
+
+1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
+2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
+3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
+4.  idがないRelationにid`R1`が表示されること
+5.  annotationをソース表示する
+6.  idがないModificationにid`M1`が設定されていること
+
 ## オートコンプリートの候補を選択できる
 ### 背景
 - 4.5.5でjQuery UIをtextae.jsに同梱した時に発生
@@ -79,352 +210,6 @@
 9.  候補が消えること
 10. 一度消してから、再度`par`を入力
 11. 候補がダイアログの手前に表示されること
-
-## spanの耳をひっぱてちぢめる
-
-### 背景
-
-1.  パラグラフの端にあるspanをパラグラフの外から縮められません
-2.  4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮めます
-
-### 一番先頭のspanを左からちぢめる
-
-1.  Termモードにする
-2.  一番先頭の単語を含む複数語をspanにする
-3.  作ったspanを左からちぢめる
-
-### 一番最後のspanを右からちぢめる
-
-1.  Termモードにする
-2.  一番最後のピリオドを含む複数語をspanにする
-3.  作ったspanを右からちぢめる
-
-### span選択時は選択しているspanを縮める
-
-1.  Termモードにする
-2.  親子spanを作る
-3.  親spanを選択する
-4.  子spanの端をマウスダウン、子spanの途中でマウスアップ
-5.  親spanが縮まること
-
-### 左端の単語をダブルクリックするとspanが縮まる
-
-1.  Termモードにする
-2.  複数語をspanにする
-3.  左端の単語をダブルクリックする
-4.  ダブルクリックした単語分、spanが短くなること
-
-## multi tracks
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは、トーストを表示しません。
-2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
-
-#### -- 手段 --
-
-1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
-2.  読み込んだ時にトーストが表示されないこと
-3.  `Upload`ボタンが無効なこと
-
-### Editモード
-
-#### 背景
-
-1.  multi tracksでもjson上のannotation.textの位置は変わりません。
-2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3.  4.1.10でalertからトーストに表示方法を変更しました
-
-#### -- 手段 --
-
-1.  multi_tracks.jsonが読み込めること
-2.  読み込んだ時にトーストが表示されること
-3.  文面は`track annotations have been merged to root annotations.`
-4.  Relationにtrack idが表示されること
-5.  `Upload`ボタンが有効なこと
-
-## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
-
-### 背景
-
-1.  4.5.0でURLパラメータを読むのをやめました
-2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
-3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
-
-### -- 手段 --
-
-1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
-2.  1_annotationsが表示されること
-3.  Editor1を選択する
-4.  Editモードであること
-
-## 行の高さ調整アイコン
-
-### 背景
-
-1.  4.1.12で行の高さ調整アイコンを追加しました。
-2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1.  もっとも高いGridを削除する
-2.  `Adjust LineHeight`アイコンをクリックする
-3.  高さが調整されること
-4.  もっとも高いGridより高いGridを作る
-5.  `Adjust LineHeight`アイコンをクリックする
-6.  高さが調整されること
-
-## inline annotationのコントロールバーが初期化されること
-
-1. Editor5を選択する
-2. コントロールバーのアイコンが有効になる
-  3. View Mode
-  4. Term Edit Mode
-  5. Relation Edit Mode
-  6. Simple View
-  7. Setting
-  8. Adjust LineHeight
-
-## idなしdenotationへのid自動採番
-
-### idなしdenotationの読み込み
-
-#### 背景
-
-1.  annotation.jsonに記載するdenotationはidが必須でした
-2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
-
-#### -- 手段 --
-
-1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
-2.  `no id`エンティティをホバーしたらTxxなidが表示されること
-3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
-4.  annotationをソース表示する
-5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
-
-### idなしdenotation入りのmultitrack読み込み
-
-#### 背景
-
-1.  multitrackのannotation.jsonでもidを自動採番します
-2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
-
-#### -- 手段 --
-
-1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
-2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
-3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
-4.  idがないRelationにid`R1`が表示されること
-5.  annotationをソース表示する
-6.  idがないModificationにid`M1`が設定されていること
-
-## Term/Simple 自動切り替え
-
-### Termモードになるannotationの初期表示
-
-1.  編集モードで開く
-2.  Relationのあるannotationを読み込む
-3.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-4.  Termボタンが押下状態であること
-5.  Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-
-1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Termボタンが押下状態であること
-4.  Simpleボタンが押下状態であること
-
-## RelationモードからTerm/Simpleへの自動切り替え
-
-### Termモードになる場合
-
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Termモードになること
-
-### Simpleモードになる場合
-
-1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Simpleモードになること
-
-## Ctrl/Cmdを押して複数選択
-
-1.  要素を複数選択する
-
-2.  Span
-3.  Entity
-4.  Relation
-
-5.  SpanとEntityは同時に選択できる
-
-6.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
-
-## Modificationのあるオブジェクトを削除
-
-### 背景
-
-1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
-2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
-3.  4.1.8の開発中に発生して修正しました
-
-### -- 手段 --
-
-1.  1_annotations.jsonを開く
-2.  Modificationを持つEntityを削除します
-3.  Modificationを持つRelationを削除します
-
-## ダイアログを閉じたときにエディタが選択されている
-
-### 背景
-
-1.  jQueryダイアログの閉じるボタンをクリックしたときに、エディタ外をクリックしたと判定してエディタの選択を解除していました
-2.  4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
-
-### -- 手段 --
-
-1.  Editor1を選択する
-2.  `Hキー`を押す
-3.  キーボードヘルプが表示されること
-4.  右上のXボタンをクリックする
-5.  Editor1を選択されたままであること（背景色がベージュ）
-
-## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
-
-### Entity
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  EntityのラベルがproductionCompanyになること
-9.  二つ目のエディタを選択する
-10. Entityを選択する
-11. `Change Label[W]`ボタンを押す
-12. 既存のidを消す
-13. `Ya`を入力
-14. `Yahoo!@http://www.yahoo.co.jp`を選択
-15. EntityのラベルがYahoo!になること
-
-### Relation
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pr`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  Relationのラベルがrelatian IDとURLになること
-9.  二つ目のエディタを選択する
-10. Relationを選択する
-11. `Change Label[W]`ボタンを押す
-12. 既存のidを消す
-13. `Yahoo!`を入力
-14. `OK`をクリック
-15. Relationのラベルがrelatian IDと`Yahoo!`になること
-
-## config指定
-
-### configなし
-
-1.  空のエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
-2.  configなしのannotationを開く(2_annotation.json)
-3.  Termモードにする
-4.  Spanを作る
-5.  typeが`something`であること
-6.  パレットを開く
-7.  typeが`something`だけであること
-
-### 属性よりannotationファイル内をを優先
-
-1.  configありのエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
-2.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-3.  Termモードにする
-4.  Spanを作る
-5.  annotation内のconfigが使用され、Proteinがピンクであること
-
-## Rockなannotationを開く
-
-### 一般的な
-
-1.  Basic認証（Jin-Dong Kim:passpass）
-2.  <http://pubannotation.org/projects/private-test/docs/sourcedb/PubMed/sourceid/1394444/annotations.json>
-3.  idにコロンを含む
-4.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
-5.  行がたくさん(不正データあり)
-6.  <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
-7.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
-8.  Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる）
-9.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-10. Spanがたくさん
-11. <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## type編集時のオートコンプリート
-
-### 背景
-
--   4.3.0でオートコンプリートを導入
--   ラベルでconfigとsource serverを検索します
-
-### -- 手段 --
-
-#### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-
-#### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`と`productionCompany@http://dbpedia.org/ontology/productionCompany`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-
-#### configを優先して表示＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のエディタを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pr`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-## ブラウザ対応
-
-1.  Safariで <http://localhost:8000/dev/development.html> を開く
-2.  Firefoxで <http://localhost:8000/dev/development.html> を開く
 
 ## 起動パラメータsource
 
