@@ -4,154 +4,64 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## ショートカットキーFでのモード切り替え
-### 背景
-- モード切り替え時にSpanかEntityが選択されていたら、選択解除する
-- SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
-- Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
-- blurは不要な処理なので削除した
-- 4.5.6で対応
+## メッセージをtoastrで表示
 
-### -- 手段 --
-1. Termモードにする
-1. Entityを選択する
-1. `F`キーを押す
-1. Relationモードになること
-1. `F`キーを押す
-1. Termモードになること
-
-## type編集時のオートコンプリート
-
-### 背景
-
--   4.3.0でオートコンプリートを導入
--   ラベルでconfigとsource serverを検索します
-
-### -- 手段 --
-
-#### Entity
-
-1. Editor1を選択
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-
-#### Relation
-
-1. Editor1を選択
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-
-#### configを優先して表示＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のエディタを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-## Rockなannotationを開く
-
-### 一般的な
-
-3. idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
-5. 行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
-7. cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
-8. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-10. Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
-
-### Entity
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  EntityのラベルがproductionCompanyになること
-9.  二つ目のエディタを選択する
-1.  1_annotations.jsonを読み込む
-10. Entityを選択する
-11. `Change Label[W]`ボタンを押す
-12. 既存のidを消す
-13. `Reg`を入力
-14. `Regulation@http://www.yahoo.co.jp`を選択
-15. EntityのラベルがRegulationになること
-
-## idなしdenotationへのid自動採番
-
-### idなしdenotationの読み込み
+### SimpleモードでのEntity追加
 
 #### 背景
 
-1.  annotation.jsonに記載するdenotationはidが必須でした
-2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
+1.  SimpleモードではEntityを追加しても反応がありません
+2.  4.1.8で追加時にトースト表示することにしました
 
 #### -- 手段 --
 
-1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
-2.  `no id`エンティティをホバーしたらTxxなidが表示されること
-3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
-4.  annotationをソース表示する
-5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
+1.  Simpleモードにする
+2.  既存のSpanを選択する
+3.  `E`キーを連打する
+4.  トーストメッセージが表示されること
+5.  戻してやり直す
+6.  トーストメッセージが表示されないこと
 
-### idなしdenotation入りのmultitrack読み込み
+### 保存時メッセージ
 
 #### 背景
 
-1.  multitrackのannotation.jsonでもidを自動採番します
-2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+1.  ステータスバーにメッセージを表示していました。
+2.  エディタが大きいと隠れていた
+3.  トーストを使って表示します
 
 #### -- 手段 --
 
-1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
-2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
-3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
-4.  idがないRelationにid`R1`が表示されること
-5.  annotationをソース表示する
-6.  idがないModificationにid`M1`が設定されていること
+1.  annotationを保存する
+2.  右上に`annotation saved`と緑色のトースト表示がされること
+3.  サーバを落とす
+4.  サーバにannotationを保存する
+5.  右上に`could not save`と赤色のトースト表示がされること
 
-## オートコンプリートの候補を選択できる
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+
 ### 背景
-- 4.5.5でjQuery UIをtextae.jsに同梱した時に発生
-- jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
-- オートコンプリートの候補を選択したときにエラーが起きた
+
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
 
 ### -- 手段 --
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
 
-## オートコンプリートで検索するときにラベルをクリアする
+1. Editor1を選択する
+2. Termモードにする
+3. Entityを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `par`を入力
+7. 候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8. 編集ダイアログのinput要素の無いところをクリックする
+9. 候補が消えること
+10. 一度消してから、再度`par`を入力
+11. 候補がダイアログの手前に表示されること
+
+## オートコンプリートで検索結果を編集したら、ラベルではなくidを表示する
 
 ### Entity
 
@@ -189,77 +99,31 @@
 14. `OK`ボタンを押す
 15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
 
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+## Rockなannotationを開く
 
+### 一般的な
+
+1. idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
+1. 行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+1. cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+1. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+1. Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+
+## ショートカットキーFでのモード切り替え
 ### 背景
-
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+- モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+- SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+- Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+- blurは不要な処理なので削除した
+- 4.5.6で対応
 
 ### -- 手段 --
-
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. 一度消してから、再度`par`を入力
-11. 候補がダイアログの手前に表示されること
-
-## 起動パラメータsource
-
-### 背景
-
-1.  annotation.jsonを指定するパラメータをtargetからsourceに変えました
-2.  後方互換性を考慮してtargetも使えます
-3.  両方指定された場合はsourceを優先します
-4.  厳密な優先順位は
-5.  htmlの属性のsource
-6.  htmlの属性のtarget
-
-### -- 手段 --
-
-1.  `target`を使ってannotationが読み込めること(editor1)
-2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
-
-## メッセージをtoastrで表示
-
-### SimpleモードでのEntity追加
-
-#### 背景
-
-1.  SimpleモードではEntityを追加しても反応がありません
-2.  4.1.8で追加時にトースト表示することにしました
-
-#### -- 手段 --
-
-1.  Simpleモードにする
-2.  既存のSpanを選択する
-3.  `E`キーを連打する
-4.  トーストメッセージが表示されること
-5.  戻してやり直す
-6.  トーストメッセージが表示されないこと
-
-### 保存時メッセージ
-
-#### 背景
-
-1.  ステータスバーにメッセージを表示していました。
-2.  エディタが大きいと隠れていた
-3.  トーストを使って表示します
-
-#### -- 手段 --
-
-1.  annotationを保存する
-2.  右上に`annotation saved`と緑色のトースト表示がされること
-3.  サーバを落とす
-4.  サーバにannotationを保存する
-5.  右上に`could not save`と赤色のトースト表示がされること
+1. Termモードにする
+1. Entityを選択する
+1. `F`キーを押す
+1. Relationモードになること
+1. `F`キーを押す
+1. Termモードになること
 
 ## 保存
 
@@ -467,3 +331,142 @@
 1.  `Auto Replicate`ボタンを押下状態にする
 2.  単語の一部を選択する
 3.  文字単位でレプリカが作られること
+
+## 削除ボタンが有効になる
+
+### 背景
+
+1.  4.4.1開発中のバグ
+2.  選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
+
+### Termモード
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  削除ボタンが有効になること
+4.  Spanを選択する
+5.  削除ボタンが有効になること
+6.  選択解除する
+7.  削除ボタンが無効になること
+
+### Relation-editモード
+
+1.  Relation-editモードにする
+2.  Relationを選択する
+3.  削除ボタンが有効になること
+4.  選択解除する
+5.  削除ボタンが無効になること
+
+## 選択中に削除すると右の要素を選択する
+
+### Span
+
+1.  Spanを選択する
+2.  Spanを削除する
+3.  右のSpanが選択されること
+
+### Entity label
+
+1.  Entity labelを選択する
+2.  Entity labelを削除する
+3.  右のEntity labelが選択されること
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityを削除する
+3.  右のEntityが選択されること
+
+### Relationは選択解除
+
+1.  Relationを選択する
+2.  Relationを削除する
+3.  選択解除されること
+
+## spanを縮めて消した時に、次のspanを選択
+
+### 背景
+
+1.  4.4.1で対応
+2.  ボタンか`d`キーでspanを削除した時は、右のspanを選択していたが、spanを縮めて削除した時は選択していなかった
+
+## Boundary Detection有効時
+
+### spanの耳をひっぱてちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押下状態にする
+3.  spanを選択せずに右から縮めてspanを消す
+4.  右のspanが選択されること
+5.  spanを選択せずに左から縮めてspanを消す
+6.  右のspanが選択されること
+7.  spanを選択して右から縮めてspanを消す
+8.  右のspanが選択されること
+9.  spanを選択して左から縮めてspanを消す
+10. 右のspanが選択されること
+
+### spanをまたいでちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押下状態にする
+3.  spanを選択せずに右から縮めてspanを消す
+4.  右のspanが選択されること
+5.  spanを選択せずに左から縮めてspanを消す
+6.  右のspanが選択されること
+7.  spanを選択して右から縮めてspanを消す
+8.  右のspanが選択されること
+9.  spanを選択して左から縮めてspanを消す
+10. 右のspanが選択されること
+
+## Boundary Detection無効時
+
+### spanの耳をひっぱてちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押上状態にする
+3.  spanを選択せずに右から縮めてspanを消す
+4.  右のspanが選択されること
+5.  spanを選択せずに左から縮めてspanを消す
+6.  右のspanが選択されること
+7.  spanを選択して右から縮めてspanを消す
+8.  右のspanが選択されること
+9.  spanを選択して左から縮めてspanを消す
+10. 右のspanが選択されること
+
+### spanをまたいでちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押上状態にする
+3.  spanを選択せずに右から縮めてspanを消す
+4.  右のspanが選択されること
+5.  spanを選択せずに左から縮めてspanを消す
+6.  右のspanが選択されること
+7.  spanを選択して右から縮めてspanを消す
+8.  右のspanが選択されること
+9.  spanを選択して左から縮めてspanを消す
+10. 右のspanが選択されること
+
+### アイコンの並び順
+
+#### 背景
+
+1.  以前は`i`がありました。削除しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.13で`setting`アイコンをギアに変更しました
+4.  4.1.17でアイコンの並び順を変更しました
+
+#### -- 手段 --
+
+1.  一番右に`i`アイコンが表示されないこと
+2.  左から次の順でアイコンが並ぶこと
+
+  3.  Import
+  4.  Upload
+  5.  View Mode
+  6.  Term Edit Mode
+  7.  Relation Edit Mode
+  8.  Simple View
+  9.  Adjust LineHeight
+
+10. 一番右にキーボードヘルプアイコンが表示されること
+11. 右から2番目にギアのアイコンが表示されること
