@@ -4,6 +4,35 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## `F`と`M`キーでの切り替え
+### 背景
+- v4.5.6でSimpleモードからRelationモードに遷移するように変更
+
+### -- 手段 --
+#### Fキー
+
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Fキーを押す
+1. Relationモードになること
+1. Fキーを押す
+1. simpleモードになること
+1. Fキーを押す
+1. Relationモードになること
+1. Fキーを押す
+1. simpleモードになること
+
+#### Mキー
+
+1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Mキーを押す
+8.  Relationモードになること
+7.  Mキーを押す
+10. simpleモードになること
+7.  Mキーを押す
+8.  Relationモードになること
+9.  Mキーを押す
+10. simpleモードになること
+
 ## メッセージをtoastrで表示
 
 ### SimpleモードでのEntity追加

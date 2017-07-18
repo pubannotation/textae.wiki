@@ -52,39 +52,6 @@
 5.  `View Mode`ボタンを押す
 6.  `Upload`ボタンが無効になること
 
-## `F`と`M`キーでの切り替え
-
-### Fキー
-
-1.
-
--   Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-
-    （devではeditor2、distでは2_annotations.jsonを読み込む）
-
--   Fキーを押す
-
--   Simpleモードのままであること
--   Simpleボタンを押す
--   Termモードになること
--   Fキーを押す
--   Relationモードになること
--   Fキーを押す
--   simpleモードになること
-
-### Mキー
-
-1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Mキーを押す
-4.  Simpleモードのままであること
-5.  Simpleボタンを押す
-6.  Termモードになること
-7.  Mキーを押す
-8.  Relationモードになること
-9.  Mキーを押す
-10. simpleモードになること
-
 ## コントロールバーのアイコンのtooltip
 
 ### 背景
