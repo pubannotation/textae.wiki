@@ -11,6 +11,10 @@
 - `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
 - v4.5.8で対応
 
+### -- 手段 --
+1. editor8を開く
+1. `stomach`のspanがズレていないこと
+
 ## `F`と`M`キーでの切り替え
 ### 背景
 - v4.5.7でSimpleモードからRelationモードに遷移するように変更
