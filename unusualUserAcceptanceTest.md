@@ -2545,3 +2545,230 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 1.  `target`を使ってannotationが読み込めること(editor1)
 2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
+
+## `F`と`M`キーでの切り替え
+### 背景
+- v4.5.6でSimpleモードからRelationモードに遷移するように変更
+
+### -- 手段 --
+#### Fキー
+
+1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+1. Fキーを押す
+1. Relationモードになること
+1. Fキーを押す
+1. simpleモードになること
+1. Fキーを押す
+1. Relationモードになること
+1. Fキーを押す
+1. simpleモードになること
+
+#### Mキー
+
+1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Mキーを押す
+8.  Relationモードになること
+7.  Mキーを押す
+10. simpleモードになること
+7.  Mキーを押す
+8.  Relationモードになること
+9.  Mキーを押す
+10. simpleモードになること
+
+## メッセージをtoastrで表示
+
+### SimpleモードでのEntity追加
+
+#### 背景
+
+1.  SimpleモードではEntityを追加しても反応がありません
+2.  4.1.8で追加時にトースト表示することにしました
+
+#### -- 手段 --
+
+1.  Simpleモードにする
+2.  既存のSpanを選択する
+3.  `E`キーを連打する
+4.  トーストメッセージが表示されること
+5.  戻してやり直す
+6.  トーストメッセージが表示されないこと
+
+### 保存時メッセージ
+
+#### 背景
+
+1.  ステータスバーにメッセージを表示していました。
+2.  エディタが大きいと隠れていた
+3.  トーストを使って表示します
+
+#### -- 手段 --
+
+1.  annotationを保存する
+2.  右上に`annotation saved`と緑色のトースト表示がされること
+3.  サーバを落とす
+4.  サーバにannotationを保存する
+5.  右上に`could not save`と赤色のトースト表示がされること
+
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+
+### 背景
+
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+
+### -- 手段 --
+
+1. Editor1を選択する
+2. Termモードにする
+3. Entityを選択する
+4. `Change Label[W]`ボタンを押す
+5. 既存のidを消す
+6. `par`を入力
+7. 候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8. 編集ダイアログのinput要素の無いところをクリックする
+9. 候補が消えること
+10. 再度`par`を入力
+11. 候補がダイアログの手前に表示されること
+
+## オートコンプリートで検索結果を編集したら、ラベルではなくidを表示する
+
+### Entity
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  labelが`parent`になること
+9.  idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. Entityのラベルが`parent`になること
+12. `Change Label[W]`ボタンを押す
+13. 既存のidに1を追加する
+14. `OK`ボタンを押す
+15. Entityのラベルが`parent1`になること
+
+### Relation
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  labelが`parent`になること
+9.  idが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+12. `Change Label[W]`ボタンを押す
+13. 既存のidの末尾を1文字消す
+14. `OK`ボタンを押す
+15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
+
+## 保存
+
+### URL
+
+1.  変更する
+2.  保存ダイアログを開く
+3.  URLに保存する
+4.  指定したファイル名`.dev_data.json`のファイルができていること
+5.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+
+### Local
+
+1.  変更する
+2.  保存ダイアログを開く
+3.  Localに保存する
+4.  指定したファイル名のファイルがダウンロードできること (Safariではダウンロードさずに遷移する)
+5.  ダウンロードしたファイルに変更内容が反映されていること
+
+### Clipboard
+
+1.  変更する
+2.  保存ダイアログを開く
+3.  `Click to see the json source in a new window`をクリックする
+4.  新しいタブが開いてannotation.jsonが表示されること
+5.  表示したjsonに変更内容が反映されていること
+
+### saveボタン制御
+
+1.  保存ダイアログを開く
+2.  URLを空にする
+3.  Saveボタンが無効になること
+
+## Simpleモード
+
+### 動作確認
+
+1.  編集モードで開く
+2.  Simpleボタンをおして、Simpleモードに切り替える
+3.  SettingダイアログのtypeGapの背景色がグレーになり変更できないこと
+4.  エディタ上にintstanceが表示されないこと
+5.  エディタ上にRelationが表示されないこと
+
+## ダイアログがjQuery UI ダイアログで統一されていること
+
+1.  Load ダイアログ
+2.  Save ダイアログ
+3.  Change label ダイアログ
+4.  Setting ダイアログ
+5.  Keyboard help ダイアログ
+
+## text-boxの下側の空白が狭い
+
+### 背景
+
+1.  line-heightで行の高さを設定すると上下に伸びる
+2.  上だけに伸びているように見せたい
+3.  上はpadding-topで隙間を開けることができる
+4.  下の隙間を減らしたい
+5.  4.1.8でpadding-topを無視して高さを設定しなおす事で実現
+
+### -- 手段 --
+
+#### 初期表示
+
+1.  annotationを開く
+2.  下側の隙間が狭いこと
+
+#### typeGap変更
+
+1.  Setingダイアログを開く
+2.  typeGapを変更する
+3.  高さが再計算されること
+4.  下側の隙間が狭いこと
+
+### リサイズ時に高さが再計算されること
+
+#### 背景
+
+1.  リサイズすると行数が変わるので、高さを再計算します。
+2.  4.1.11で対応しました。
+
+#### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  リサイズする
+3.  下側の隙間が狭いこと
+
+## ショートカットキーFでのモード切り替え
+### 背景
+- モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+- SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+- Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+- blurは不要な処理なので削除した
+- 4.5.6で対応
+
+### -- 手段 --
+1. Termモードにする
+1. Entityを選択する
+1. `F`キーを押す
+1. Relationモードになること
+1. `F`キーを押す
+1. Termモードになること
