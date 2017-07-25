@@ -4,6 +4,13 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## inlineで連続した空白を含むannotationを開けること
+### 背景
+- inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
+- annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
+- `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
+- v4.5.8で対応
+
 ## `F`と`M`キーでの切り替え
 ### 背景
 - v4.5.7でSimpleモードからRelationモードに遷移するように変更
@@ -499,3 +506,20 @@
 
 10. 一番右にキーボードヘルプアイコンが表示されること
 11. 右から2番目にギアのアイコンが表示されること
+
+## ステータスバーの表示
+
+### annotationsファイルをURLで読み込んだとき
+
+1.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
+2.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor2）
+3.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
+4.  絶対URLパスで読み込んだとき、リンクが開けること（editor2）
+
+### annotationsファイルをローカルファイルから読み込んだとき
+
+1.  annotationsファイルのファイル名と`(local)`が表示されること
+
+### annotationsをinlineで指定したとき
+
+1.  inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor4）
