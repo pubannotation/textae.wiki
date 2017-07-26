@@ -1,185 +1,5 @@
 # たまにやるテスト
 
-## モード切り替えボタン
-
-### 背景
-
-1.  モード切り替えが分かりずらい
-2.  4.1.16でモード切り替え用のボタンを追加しました
-
-### Viewボタン
-
-1.  Viewモードで開く
-2.  Viewボタンをが押下状態であること
-
-### モード切り替えシナリオ
-
-1.  Termモードになるannotationを編集モードで開く（devではeditor1）
-2.  Termボタンを押す
-3.  Termモードに既になっていて、変わらないこと
-4.  Viewボタンを押す
-5.  Readonly-Termモードになること
-6.  Termボタンを押す
-7.  Termモードになること
-8.  Relationボタンを押す
-9.  Relationモードになること
-10. Simpleボタンが無効になること
-11. Viewボタンを押す
-12. Readonly-Termモードになること
-13. Relationボタンを押す
-14. Relationモードになること
-15. Termボタンを押す
-16. Termモードになること
-17. Simpleボタンを押す
-18. Simpleモードになること
-19. Viewボタンを押す
-20. Readonly-Simpleモードになること
-21. Termボタンを押す
-22. Simpleモードになること
-23. Relationボタンを押す
-24. Relationモードになること
-25. Viewボタンを押す
-26. Readonly-Termモードになること
-27. Simpleボタンを押す
-28. View-Simpleモードになること
-
-### Viewモードにすると`Upload`ボタンが無効になる
-
-1.  編集モードで開く
-2.  `invalid.json`を開く
-3.  不正なデータを検出してダイアログを表示すること
-4.  `Upload`ボタンが有効になること
-5.  `View Mode`ボタンを押す
-6.  `Upload`ボタンが無効になること
-
-## コントロールバーのアイコンのtooltip
-
-### 背景
-
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-
-### -- 手段 --
-
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
-
-## Setting Dialog
-
-### タイトル
-
-#### 背景
-
-1.  タイトルを変更しました。
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Setting Dialogのタイトルが`Setting`であること
-
-## ショートカットキー
-
-### 動作確認
-
-#### 背景
-
-1.  ショートカットキーを見直したので動作確認
-
-#### -- 手段 --
-
-1.  図が正しくでること
-2.  図の通りに動作すること
-
-### New Entity
-
-#### 背景
-
-1.  EntityをEntryと間違えて書いた
-
-#### -- 手段 --
-
-1.  ショートカットキー図を表示する
-2.  `E`の説明が`New Entity`であること
-
-### Switch edit mode
-
-#### 背景
-
-1.  `Switch View mode` を `Switch edit mode` に変えた
-2.  4.1.16でアイコンを変更した
-
-#### -- 手段 --
-
-1.  ショートカットキー図を表示する
-2.  `F`と`M`の説明が`Switch edit mode`であること
-3.  `F`と`M`のアイコンが`T/R`アイコンであること
-
-## annotations validator
-
-### 不正データの表示
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でダイアログタイトルのミススペルを修正しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
-4.  `Spans with boundary-cross.`に`T5`が表示されること
-
-### Editモード
-
-#### 背景
-
-1.  4.1.13からEditモードでのみ`Upload`ボタンを有効にします
-
-#### ｰｰ 手段 --
-
-1.  Editモードにする
-2.  invalid.jsonを読みこむ
-3.  `Upload`ボタンが有効になること
-4.  編集して戻す
-5.  `Upload`ボタンが有効なままであること
-6.  保存する
-7.  `Upload`ボタンが無効になること
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは`Upload`ボタンを無効のままにします
-
-#### ｰｰ 手段 --
-
-1.  Viewモードにする
-2.  invalid.jsonを読みこむ
-3.  `Upload`ボタンが無効であること
-
-### 表示内容の更新
-
-#### 背景
-
-1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-2.  4.1.10で修正しました。
-
-#### -- 手段 --
-
-1.  invalid.jsonを読む
-2.  invalid_multi.jsonを読む
-3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
 ## ダイアログの二重表示禁止
 
 ### 背景
@@ -2772,3 +2592,186 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 1. Relationモードになること
 1. `F`キーを押す
 1. Termモードになること
+
+## TypeGap
+
+### TypeGapのデフォルト値
+
+1. Settingダイアログを開く
+1. Simpleモードが0（変更不可）
+1. Termモードが2
+2. Relationモードが2
+
+### TypeGapを変更したらLineHeightを自動計算する
+
+1. TypeGapを変更したらLineHeightを自動計算する
+2. Setting DialogのLineHeightの値が更新されること
+3. Gridが正しい位置に表示されること
+
+### TypeGapの値が保存されている
+
+#### 背景
+
+1. typeGapの値を保存しなくなっていた。
+2. 4.1.8で修正
+
+#### -- 手段 --
+
+1. Relationモードにする
+2. TypeGapを3にする
+3. Simpleモードにする
+4. TypeGapが0になること
+5. Relationモードにする
+6. TypeGapが3になること
+
+## Spanの編集制限
+
+### 背景
+
+- v4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮める
+
+### 子を親の外までのばす
+
+1. 子を親の外までのばす
+2. テキストの選択が解除されること
+
+### 子を選択して親の外までのばす
+
+1. 子を選択する
+2. 子を親の外までのばす
+3. alertが表示されること
+4. テキストの選択が解除されること
+
+### 親を子をかぶってちぢめる
+
+1. 子が複数単語の親子spanを作る
+2. 選択を解除する
+3. 親を子の単語の途中まで縮める
+2. 文字列として選択できないこと
+
+### 親を選択して、子をかぶってちぢめる
+
+1. 子が複数単語の親子spanを作る
+2. 親を選択する
+3. 親を子の単語の途中まで縮める
+4. alertが表示されること
+
+### 重複したSpanは作れない
+
+1. Spanになっている単語をマウスオーバーで選択する
+1. Spanを削除すること
+
+## inlineで連続した空白を含むannotationを開けること
+### 背景
+- inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
+- annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
+- `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
+- v4.5.7で対応
+
+### -- 手段 --
+1. editor8を開く
+1. `stomach`のspanがズレていないこと
+
+## Rockなannotationを開く
+
+### 一般的な
+
+1. idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
+1. 行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+1. cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+1. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+1. Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+
+## 最後のspanを耳をひっぱて縮めて消す
+
+### 背景
+
+1. 4.4.1 の開発中
+2. spanを耳をひっぱて縮めたときに、右のspanを選択する機能を追加
+3. 最後のspanは右にspanがいない。しかし選択しようとしてエラーを起こした
+
+### -- 手段 --
+
+1. 一番最後のspanを耳をひっぱって縮めて消す
+2. エラーが起きないこと
+
+## レプリケーション機能
+
+### 手動Replicate
+
+#### Boundary Detection有効時の動作
+
+1. Spanを選択する
+2. `Replicate`ボタンを押下する
+3. 単語単位でレプリカが作られること
+
+#### Boundary Detection無効時の動作
+
+1. Spanを選択する
+2. `Replicate`ボタンを押下する
+3. 文字単位でレプリカが作られること
+
+### 自動Replicate
+
+#### Boundary Detection有効時の動作
+
+1. `Auto Replicate`ボタンを押下状態にする
+2. 単語の一部を選択する
+3. 単語単位でレプリカが作られること
+
+#### Boundary Detection無効時の動作
+
+1. `Auto Replicate`ボタンを押下状態にする
+2. 単語の一部を選択する
+3. 文字単位でレプリカが作られること
+
+## 削除ボタンが有効になる
+
+### 背景
+
+1. 4.4.1開発中のバグ
+2. 選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
+
+### Termモード
+
+1. Termモードにする
+2. Entityを選択する
+3. 削除ボタンが有効になること
+4. Spanを選択する
+5. 削除ボタンが有効になること
+6. 選択解除する
+7. 削除ボタンが無効になること
+
+### Relation-editモード
+
+1. Relation-editモードにする
+2. Relationを選択する
+3. 削除ボタンが有効になること
+4. 選択解除する
+5. 削除ボタンが無効になること
+
+## 選択中に削除すると右の要素を選択する
+
+### Span
+
+1. Spanを選択する
+2. Spanを削除する
+3. 右のSpanが選択されること
+
+### Entity label
+
+1. Entity labelを選択する
+2. Entity labelを削除する
+3. 右のEntity labelが選択されること
+
+### Entity
+
+1. Entityを選択する
+2. Entityを削除する
+3. 右のEntityが選択されること
+
+### Relationは選択解除
+
+1. Relationを選択する
+2. Relationを削除する
+3. 選択解除されること
