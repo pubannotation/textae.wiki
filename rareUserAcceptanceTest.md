@@ -79,3 +79,26 @@
 - <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
 - 最大化ボタンを何度か押す
 - GridとSpanの位置がずれないこと
+
+## アイコンの並び順
+
+### 背景
+
+1. 以前は`i`がありました。削除しました
+2. 4.1.12で高さ調整アイコンを追加しました
+3. 4.1.13で`setting`アイコンをギアに変更しました
+4. 4.1.17でアイコンの並び順を変更しました
+
+### -- 手段 --
+
+1. 一番右に`i`アイコンが表示されないこと
+2. 左から次の順でアイコンが並ぶこと
+  1. Import
+  1. Upload
+  1. View Mode
+  1. Term Edit Mode
+  1. Relation Edit Mode
+  1. Simple View
+  1. Adjust LineHeight
+1. 一番右にキーボードヘルプアイコンが表示されること
+1. 右から2番目にギアのアイコンが表示されること
