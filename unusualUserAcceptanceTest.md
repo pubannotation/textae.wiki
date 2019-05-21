@@ -320,7 +320,6 @@
 3.  `Q`キーを押す
 4.  パレットが画面からはみ出ないこと
 
-
 ## 作ってundoしてもキーボードショートカットが有効
 
 ### 背景
@@ -572,7 +571,6 @@
 
 1.  TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
 
-
 ## Relationの選択状態
 
 ### Relationを選択解除したときに矢印だけだ大きくなったままにならない
@@ -729,49 +727,6 @@
 2.  ブラウザをリサイズする
 3.  ぐるぐるが出ている間にエディタをクリックする
 4.  一番下のエディタが選択されずに、クリックしたエディタが選択されること
-
-## Viewモード
-
-### 背景
-
-1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました。
-
-### 設定方法
-
-1.  htmlでもurlでも`mode="edit"`が指定されてない（editor4）
-2.  htmlで`mode="edit"`が指定されているが、urlで`mode="View"`が指定されている
-
-### 振る舞い
-
-1.  Viewモードで開く
-2.  Viewボタンが押下状態であること
-3.  要素を選択できない
-
-4.  Span
-5.  type
-6.  Entity
-7.  Relation
-
-8.  Typeラベルがリンクになる
-
-9.  saveできる（`u`キーを押したときのみ）
-
-10. loadできる
-
-11. モードを変更できる
-
-12. TypeGapを変更できる
-
-13. LineHeightを変更できる
-14. EntityをホバーするとRelationも強調される
-
-### annotationファイルの自動修正時に`Upload`ボタンが有効にならない
-
-1.  Viewモードで開く
-2.  invalid.jsonを読み込む
-3.  `Upload`ボタンが有効にならないこと
-4.  Termモードに変更する
-5.  `Upload`ボタンが有効になること
 
 ## モードに応じてパレットに表示するtypeを変更
 
@@ -1740,21 +1695,24 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 5.  右隣のSpanが選択されること
 
 ## Span作成、Relation作成をredoしてもキーボードショートカットが有効
+
 ### 背景
-1. Span作成時、Spanを選択してSpanをfocusする
-1. Relation作成時は、Spanを選択解除して、Spanをblurする
-1. 手動でRelationを作る時はeditorをfocusしていた
-1. RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
-1. キーボードイベントが取得できなくなった
-1. 4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
+
+1.  Span作成時、Spanを選択してSpanをfocusする
+2.  Relation作成時は、Spanを選択解除して、Spanをblurする
+3.  手動でRelationを作る時はeditorをfocusしていた
+4.  RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
+5.  キーボードイベントが取得できなくなった
+6.  4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
 
 ### -- 手段 --
-1. Spanを２つ作る
-1. Relationモードにする
-1. Relationを作る
-1. `z`キーを3回押して、1-3の操作をUNDOする
-1. `y`キーを3回押して、1−3の操作をREDOする
-1. `Hキー`を押してキーボードヘルプが表示されること
+
+1.  Spanを２つ作る
+2.  Relationモードにする
+3.  Relationを作る
+4.  `z`キーを3回押して、1-3の操作をUNDOする
+5.  `y`キーを3回押して、1−3の操作をREDOする
+6.  `Hキー`を押してキーボードヘルプが表示されること
 
 ## 削除してundoしてもキーボードショートカットが有効
 
@@ -1784,7 +1742,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 3.  undoする
 4.  Relationが作成されること
 5.  `Hキー`を押してキーボードヘルプが表示されること
-
 
 ## Relation描画は非同期
 
@@ -1967,50 +1924,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 5.  Spanを作る
 6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
 
-## 読み込み失敗メッセージ
-
-### 背景
-
-1.  読み込み失敗時のメッセージが素っ気なかった
-2.  4.1.12から優しくなりました
-
-### -- 手段 --
-
-1.  存在しないファイルを読み込む
-2.  赤いトーストが表示されること
-3.  `Could not load the target.`が表示されること
-
-## multi tracks
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは、トーストを表示しません。
-2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
-
-#### -- 手段 --
-
-1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
-2.  読み込んだ時にトーストが表示されないこと
-3.  `Upload`ボタンが無効なこと
-
-### Editモード
-
-#### 背景
-
-1.  multi tracksでもjson上のannotation.textの位置は変わりません。
-2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3.  4.1.10でalertからトーストに表示方法を変更しました
-
-#### -- 手段 --
-
-1.  multi_tracks.jsonが読み込めること
-2.  読み込んだ時にトーストが表示されること
-3.  文面は`track annotations have been merged to root annotations.`
-4.  Relationにtrack idが表示されること
-5.  `Upload`ボタンが有効なこと
-
 ## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
 
 ### 背景
@@ -2044,14 +1957,14 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 ## inline annotationのコントロールバーが初期化されること
 
-1. Editor5を選択する
-2. コントロールバーのアイコンが有効になる
-  3. View Mode
-  4. Term Edit Mode
-  5. Relation Edit Mode
-  6. Simple View
-  7. Setting
-  8. Adjust LineHeight
+1.  Editor5を選択する
+2.  コントロールバーのアイコンが有効になる
+3.  View Mode
+4.  Term Edit Mode
+5.  Relation Edit Mode
+6.  Simple View
+7.  Setting
+8.  Adjust LineHeight
 
 ## Term/Simple 自動切り替え
 
@@ -2167,33 +2080,33 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 #### Entity
 
-1. Editor1を選択
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  labelが`parent`になること
+10. idが`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
 
 #### Relation
 
-1. Editor1を選択
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
-9.  idが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  labelが`parent`になること
+10. idが`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
 
 #### configを優先して表示＠distribute
 
@@ -2204,8 +2117,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 5.  既存のidを消す
 6.  `pro`を入力
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-
 
 ## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
 
@@ -2220,13 +2131,13 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
 8.  EntityのラベルがproductionCompanyになること
 9.  二つ目のエディタを選択する
-1.  1_annotations.jsonを読み込む
-10. Entityを選択する
-11. `Change Label[W]`ボタンを押す
-12. 既存のidを消す
-13. `Reg`を入力
-14. `Regulation@http://www.yahoo.co.jp`を選択
-15. EntityのラベルがRegulationになること
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のidを消す
+14. `Reg`を入力
+15. `Regulation@http://www.yahoo.co.jp`を選択
+16. EntityのラベルがRegulationになること
 
 ## idなしdenotationへのid自動採番
 
@@ -2264,12 +2175,15 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 6.  idがないModificationにid`M1`が設定されていること
 
 ## オートコンプリートの候補を選択できる
+
 ### 背景
-- 4.5.5でjQuery UIをtextae.jsに同梱した時に発生
-- jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
-- オートコンプリートの候補を選択したときにエラーが起きた
+
+-   4.5.5でjQuery UIをtextae.jsに同梱した時に発生
+-   jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
+-   オートコンプリートの候補を選択したときにエラーが起きた
 
 ### -- 手段 --
+
 1.  Termモードにする
 2.  Entityを選択する
 3.  `Change Label[W]`ボタンを押す
@@ -2280,6 +2194,7 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 8.  labelが`parent`になること
 
 ## 起動パラメータsource
+
 ### 背景
 
 1.  annotation.jsonを指定するパラメータをtargetからsourceに変えました
@@ -2295,33 +2210,36 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
 
 ## `F`と`M`キーでの切り替え
+
 ### 背景
-- v4.5.6でSimpleモードからRelationモードに遷移するように変更
+
+-   v4.5.6でSimpleモードからRelationモードに遷移するように変更
 
 ### -- 手段 --
+
 #### Fキー
 
-1. Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-1. Fキーを押す
-1. Relationモードになること
-1. Fキーを押す
-1. simpleモードになること
-1. Fキーを押す
-1. Relationモードになること
-1. Fキーを押す
-1. simpleモードになること
+1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+2.  Fキーを押す
+3.  Relationモードになること
+4.  Fキーを押す
+5.  simpleモードになること
+6.  Fキーを押す
+7.  Relationモードになること
+8.  Fキーを押す
+9.  simpleモードになること
 
 #### Mキー
 
 1.  Relationがなく同一typeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Mキーを押す
-8.  Relationモードになること
-7.  Mキーを押す
-10. simpleモードになること
-7.  Mキーを押す
-8.  Relationモードになること
-9.  Mキーを押す
-10. simpleモードになること
+2.  Mキーを押す
+3.  Relationモードになること
+4.  Mキーを押す
+5.  simpleモードになること
+6.  Mキーを押す
+7.  Relationモードになること
+8.  Mキーを押す
+9.  simpleモードになること
 
 ## メッセージをtoastrで表示
 
@@ -2368,15 +2286,15 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 ### -- 手段 --
 
-1. Editor1を選択する
-2. Termモードにする
-3. Entityを選択する
-4. `Change Label[W]`ボタンを押す
-5. 既存のidを消す
-6. `par`を入力
-7. 候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8. 編集ダイアログのinput要素の無いところをクリックする
-9. 候補が消えること
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素の無いところをクリックする
+9.  候補が消えること
 10. 再度`par`を入力
 11. 候補がダイアログの手前に表示されること
 
@@ -2417,38 +2335,6 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 13. 既存のidの末尾を1文字消す
 14. `OK`ボタンを押す
 15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
-
-## 保存
-
-### URL
-
-1.  変更する
-2.  保存ダイアログを開く
-3.  URLに保存する
-4.  指定したファイル名`.dev_data.json`のファイルができていること
-5.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  変更する
-2.  保存ダイアログを開く
-3.  Localに保存する
-4.  指定したファイル名のファイルがダウンロードできること (Safariではダウンロードさずに遷移する)
-5.  ダウンロードしたファイルに変更内容が反映されていること
-
-### Clipboard
-
-1.  変更する
-2.  保存ダイアログを開く
-3.  `Click to see the json source in a new window`をクリックする
-4.  新しいタブが開いてannotation.jsonが表示されること
-5.  表示したjsonに変更内容が反映されていること
-
-### saveボタン制御
-
-1.  保存ダイアログを開く
-2.  URLを空にする
-3.  Saveボタンが無効になること
 
 ## Simpleモード
 
@@ -2506,122 +2392,128 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 3.  下側の隙間が狭いこと
 
 ## ショートカットキーFでのモード切り替え
+
 ### 背景
-- モード切り替え時にSpanかEntityが選択されていたら、選択解除する
-- SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
-- Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
-- blurは不要な処理なので削除した
-- 4.5.6で対応
+
+-   モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+-   SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+-   Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+-   blurは不要な処理なので削除した
+-   4.5.6で対応
 
 ### -- 手段 --
-1. Termモードにする
-1. Entityを選択する
-1. `F`キーを押す
-1. Relationモードになること
-1. `F`キーを押す
-1. Termモードになること
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `F`キーを押す
+4.  Relationモードになること
+5.  `F`キーを押す
+6.  Termモードになること
 
 ## TypeGap
 
 ### TypeGapのデフォルト値
 
-1. Settingダイアログを開く
-1. Simpleモードが0（変更不可）
-1. Termモードが2
-2. Relationモードが2
+1.  Settingダイアログを開く
+2.  Simpleモードが0（変更不可）
+3.  Termモードが2
+4.  Relationモードが2
 
 ### TypeGapを変更したらLineHeightを自動計算する
 
-1. TypeGapを変更したらLineHeightを自動計算する
-2. Setting DialogのLineHeightの値が更新されること
-3. Gridが正しい位置に表示されること
+1.  TypeGapを変更したらLineHeightを自動計算する
+2.  Setting DialogのLineHeightの値が更新されること
+3.  Gridが正しい位置に表示されること
 
 ### TypeGapの値が保存されている
 
 #### 背景
 
-1. typeGapの値を保存しなくなっていた。
-2. 4.1.8で修正
+1.  typeGapの値を保存しなくなっていた。
+2.  4.1.8で修正
 
 #### -- 手段 --
 
-1. Relationモードにする
-2. TypeGapを3にする
-3. Simpleモードにする
-4. TypeGapが0になること
-5. Relationモードにする
-6. TypeGapが3になること
+1.  Relationモードにする
+2.  TypeGapを3にする
+3.  Simpleモードにする
+4.  TypeGapが0になること
+5.  Relationモードにする
+6.  TypeGapが3になること
 
 ## Spanの編集制限
 
 ### 背景
 
-- v4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮める
+-   v4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮める
 
 ### 子を親の外までのばす
 
-1. 子を親の外までのばす
-2. テキストの選択が解除されること
+1.  子を親の外までのばす
+2.  テキストの選択が解除されること
 
 ### 子を選択して親の外までのばす
 
-1. 子を選択する
-2. 子を親の外までのばす
-3. alertが表示されること
-4. テキストの選択が解除されること
+1.  子を選択する
+2.  子を親の外までのばす
+3.  alertが表示されること
+4.  テキストの選択が解除されること
 
 ### 親を子をかぶってちぢめる
 
-1. 子が複数単語の親子spanを作る
-2. 選択を解除する
-3. 親を子の単語の途中まで縮める
-2. 文字列として選択できないこと
+1.  子が複数単語の親子spanを作る
+2.  選択を解除する
+3.  親を子の単語の途中まで縮める
+4.  文字列として選択できないこと
 
 ### 親を選択して、子をかぶってちぢめる
 
-1. 子が複数単語の親子spanを作る
-2. 親を選択する
-3. 親を子の単語の途中まで縮める
-4. alertが表示されること
+1.  子が複数単語の親子spanを作る
+2.  親を選択する
+3.  親を子の単語の途中まで縮める
+4.  alertが表示されること
 
 ### 重複したSpanは作れない
 
-1. Spanになっている単語をマウスオーバーで選択する
-1. Spanを削除すること
+1.  Spanになっている単語をマウスオーバーで選択する
+2.  Spanを削除すること
 
 ## inlineで連続した空白を含むannotationを開けること
+
 ### 背景
-- inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
-- annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
-- `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
-- v4.5.7で対応
+
+-   inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
+-   annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
+-   `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
+-   v4.5.7で対応
 
 ### -- 手段 --
-1. editor8を開く
-1. `stomach`のspanがズレていないこと
+
+1.  editor8を開く
+2.  `stomach`のspanがズレていないこと
 
 ## Rockなannotationを開く
 
 ### 一般的な
 
-1. idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
-1. 行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
-1. cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
-1. Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-1. Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+1.  idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
+2.  行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+3.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+4.  Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+5.  Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
 
 ## 最後のspanを耳をひっぱて縮めて消す
 
 ### 背景
 
-1. 4.4.1 の開発中
-2. spanを耳をひっぱて縮めたときに、右のspanを選択する機能を追加
-3. 最後のspanは右にspanがいない。しかし選択しようとしてエラーを起こした
+1.  4.4.1 の開発中
+2.  spanを耳をひっぱて縮めたときに、右のspanを選択する機能を追加
+3.  最後のspanは右にspanがいない。しかし選択しようとしてエラーを起こした
 
 ### -- 手段 --
 
-1. 一番最後のspanを耳をひっぱって縮めて消す
-2. エラーが起きないこと
+1.  一番最後のspanを耳をひっぱって縮めて消す
+2.  エラーが起きないこと
 
 ## レプリケーション機能
 
@@ -2629,96 +2521,96 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 #### Boundary Detection有効時の動作
 
-1. Spanを選択する
-2. `Replicate`ボタンを押下する
-3. 単語単位でレプリカが作られること
+1.  Spanを選択する
+2.  `Replicate`ボタンを押下する
+3.  単語単位でレプリカが作られること
 
 #### Boundary Detection無効時の動作
 
-1. Spanを選択する
-2. `Replicate`ボタンを押下する
-3. 文字単位でレプリカが作られること
+1.  Spanを選択する
+2.  `Replicate`ボタンを押下する
+3.  文字単位でレプリカが作られること
 
 ### 自動Replicate
 
 #### Boundary Detection有効時の動作
 
-1. `Auto Replicate`ボタンを押下状態にする
-2. 単語の一部を選択する
-3. 単語単位でレプリカが作られること
+1.  `Auto Replicate`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  単語単位でレプリカが作られること
 
 #### Boundary Detection無効時の動作
 
-1. `Auto Replicate`ボタンを押下状態にする
-2. 単語の一部を選択する
-3. 文字単位でレプリカが作られること
+1.  `Auto Replicate`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  文字単位でレプリカが作られること
 
 ## 削除ボタンが有効になる
 
 ### 背景
 
-1. 4.4.1開発中のバグ
-2. 選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
+1.  4.4.1開発中のバグ
+2.  選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
 
 ### Termモード
 
-1. Termモードにする
-2. Entityを選択する
-3. 削除ボタンが有効になること
-4. Spanを選択する
-5. 削除ボタンが有効になること
-6. 選択解除する
-7. 削除ボタンが無効になること
+1.  Termモードにする
+2.  Entityを選択する
+3.  削除ボタンが有効になること
+4.  Spanを選択する
+5.  削除ボタンが有効になること
+6.  選択解除する
+7.  削除ボタンが無効になること
 
 ### Relation-editモード
 
-1. Relation-editモードにする
-2. Relationを選択する
-3. 削除ボタンが有効になること
-4. 選択解除する
-5. 削除ボタンが無効になること
+1.  Relation-editモードにする
+2.  Relationを選択する
+3.  削除ボタンが有効になること
+4.  選択解除する
+5.  削除ボタンが無効になること
 
 ## 選択中に削除すると右の要素を選択する
 
 ### Span
 
-1. Spanを選択する
-2. Spanを削除する
-3. 右のSpanが選択されること
+1.  Spanを選択する
+2.  Spanを削除する
+3.  右のSpanが選択されること
 
 ### Entity label
 
-1. Entity labelを選択する
-2. Entity labelを削除する
-3. 右のEntity labelが選択されること
+1.  Entity labelを選択する
+2.  Entity labelを削除する
+3.  右のEntity labelが選択されること
 
 ### Entity
 
-1. Entityを選択する
-2. Entityを削除する
-3. 右のEntityが選択されること
+1.  Entityを選択する
+2.  Entityを削除する
+3.  右のEntityが選択されること
 
 ### Relationは選択解除
 
-1. Relationを選択する
-2. Relationを削除する
-3. 選択解除されること
+1.  Relationを選択する
+2.  Relationを削除する
+3.  選択解除されること
 
 ## spanを縮めて消した時に、次のspanを選択
 
 ### 背景
 
-1. 4.4.1で対応
-2. ボタンか`d`キーでspanを削除した時は、右のspanを選択していたが、spanを縮めて削除した時は選択していなかった
+1.  4.4.1で対応
+2.  ボタンか`d`キーでspanを削除した時は、右のspanを選択していたが、spanを縮めて削除した時は選択していなかった
 
 ## ステータスバーの表示
 
 ### annotationsファイルをURLで読み込んだとき
 
 1.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor0）
-1.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
-1.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
-1.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
+2.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
+3.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
+4.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
 
 ### annotationsファイルをローカルファイルから読み込んだとき
 
@@ -2732,117 +2624,31 @@ Block SpanにSentence以外のtypeを作ると上手く表示できない。
 
 ### spanの耳をひっぱてちぢめる
 
-1. Termモードにする
-2. `Boundary Detection`ボタンを押下状態にする
-3. spanを選択せずに右から縮めてspanを消す
-4. 右のspanが選択されること
-5. spanを選択せずに左から縮めてspanを消す
-6. 右のspanが選択されること
-7. spanを選択して右から縮めてspanを消す
-8. 右のspanが選択されること
-9. spanを選択して左から縮めてspanを消す
-1. 右のspanが選択されること
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押下状態にする
+3.  spanを選択せずに右から縮めてspanを消す
+4.  右のspanが選択されること
+5.  spanを選択せずに左から縮めてspanを消す
+6.  右のspanが選択されること
+7.  spanを選択して右から縮めてspanを消す
+8.  右のspanが選択されること
+9.  spanを選択して左から縮めてspanを消す
+10. 右のspanが選択されること
 
 ## Boundary Detection無効時
 
 ### spanの耳をひっぱてちぢめる
 
-1. Termモードにする
-2. `Boundary Detection`ボタンを押上状態にする
-3. spanを選択せずに右から縮めてspanを消す
-4. 右のspanが選択されること
-5. spanを選択せずに左から縮めてspanを消す
-6. 右のspanが選択されること
-7. spanを選択して右から縮めてspanを消す
-8. 右のspanが選択されること
-9. spanを選択して左から縮めてspanを消す
-1. 右のspanが選択されること
-
-## spanの耳をひっぱてちぢめる
-
-### 背景
-
-- パラグラフの端にあるspanをパラグラフの外から縮められません
-- v4.4.0から、spanの端からspanの内側へテキストを選択した時に、spanを縮める
-
-### 一番先頭のspanを左からちぢめる
-
-1. Termモードにする
-2. 一番先頭の単語を含む複数語をspanにする
-3. 作ったspanを左からちぢめる
-
-### 一番最後のspanを右からちぢめる
-
-1. Termモードにする
-2. 一番最後のピリオドを含む複数語をspanにする
-3. 作ったspanを右からちぢめる
-
-### span選択時は選択しているspanを縮める
-
-1. Termモードにする
-2. 子が一語の親子spanを作る
-3. 親spanを選択する
-4. 子spanの端をマウスダウン、子spanの途中でマウスアップ
-5. 親spanが縮まること
-
-### 左端の単語をダブルクリックするとspanが縮まる
-
-1. Termモードにする
-2. 複数語をspanにする
-3. 左端の単語をダブルクリックする
-4. ダブルクリックした単語分、spanが短くなること
-
-## モード切り替えボタン
-
-### 背景
-
-1.  モード切り替えが分かりずらい
-2.  4.1.16でモード切り替え用のボタンを追加しました
-
-### Viewボタン
-
-1.  Viewモードで開く
-2.  Viewボタンをが押下状態であること
-
-### モード切り替えシナリオ
-
-1.  Termモードになるannotationを編集モードで開く（devではeditor1）
-2.  Termボタンを押す
-3.  Termモードに既になっていて、変わらないこと
-4.  Viewボタンを押す
-5.  Readonly-Termモードになること
-6.  Termボタンを押す
-7.  Termモードになること
-8.  Relationボタンを押す
-9.  Relationモードになること
-10. Simpleボタンが無効になること
-11. Viewボタンを押す
-12. Readonly-Termモードになること
-13. Relationボタンを押す
-14. Relationモードになること
-15. Termボタンを押す
-16. Termモードになること
-17. Simpleボタンを押す
-18. Simpleモードになること
-19. Viewボタンを押す
-20. Readonly-Simpleモードになること
-21. Termボタンを押す
-22. Simpleモードになること
-23. Relationボタンを押す
-24. Relationモードになること
-25. Viewボタンを押す
-26. Readonly-Termモードになること
-27. Simpleボタンを押す
-28. View-Simpleモードになること
-
-### Viewモードにすると`Upload`ボタンが無効になる
-
-1.  編集モードで開く
-2.  `invalid.json`を開く
-3.  不正なデータを検出してダイアログを表示すること
-4.  `Upload`ボタンが有効になること
-5.  `View Mode`ボタンを押す
-6.  `Upload`ボタンが無効になること
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押上状態にする
+3.  spanを選択せずに右から縮めてspanを消す
+4.  右のspanが選択されること
+5.  spanを選択せずに左から縮めてspanを消す
+6.  右のspanが選択されること
+7.  spanを選択して右から縮めてspanを消す
+8.  右のspanが選択されること
+9.  spanを選択して左から縮めてspanを消す
+10. 右のspanが選択されること
 
 ## コントロールバーのアイコンのtooltip
 
