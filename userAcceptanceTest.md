@@ -69,7 +69,6 @@
 ### 設定方法
 
 1.  htmlでもurlでも`mode="edit"`が指定されてない（editor4）
-2.  htmlで`mode="edit"`が指定されているが、urlで`mode="View"`が指定されている
 
 ### 振る舞い
 
