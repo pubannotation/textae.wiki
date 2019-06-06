@@ -4,9 +4,42 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Boundary Detection有効時
+## 選択中に削除すると右の要素を選択する
 
-### Spanの耳をひっぱてちぢめる
+### Span
+
+1.  Spanを選択する
+2.  Spanを削除する
+3.  右のSpanが選択されること
+
+### Entity label
+
+1.  Entity labelを選択する
+2.  Entity labelを削除する
+3.  右のEntity labelが選択されること
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityを削除する
+3.  右のEntityが選択されること
+
+### Relationは選択解除
+
+1.  Relationを選択する
+2.  Relationを削除する
+3.  選択解除されること
+
+## Spanを縮めて消した時に、次のSpanを選択
+
+### 背景
+
+1.  4.4.1で対応
+2.  ボタンか`d`キーでSpanを削除した時は、右のSpanを選択していたが、Spanを縮めて削除した時は選択していなかった
+
+### Boundary Detection有効時
+
+#### Spanの耳をひっぱてちぢめる
 
 1.  Termモードにする
 2.  `Boundary Detection`ボタンを押下状態にする
@@ -19,9 +52,9 @@
 9.  Spanを選択して左から縮めてSpanを消す
 10. 右のSpanが選択されること
 
-## Boundary Detection無効時
+### Boundary Detection無効時
 
-### Spanの耳をひっぱてちぢめる
+#### Spanの耳をひっぱてちぢめる
 
 1.  Termモードにする
 2.  `Boundary Detection`ボタンを押上状態にする
@@ -33,6 +66,37 @@
 8.  右のSpanが選択されること
 9.  Spanを選択して左から縮めてSpanを消す
 10. 右のSpanが選択されること
+
+## ステータスバーの表示
+
+### annotationsファイルをURLで読み込んだとき
+
+1.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor0）
+2.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
+3.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
+4.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
+
+### annotationsファイルをローカルファイルから読み込んだとき
+
+1.  annotationsファイルのファイル名と`(local file)`が表示されること
+
+### annotationsをinlineで指定したとき
+
+1.  inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor5）
+
+## Attribute付きのSpanを伸ばす/縮める
+
+### 背景
+
+-   5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めたりすると、Attributeが消えることがありました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Attribute付きのSpanを伸ばす/縮める
+5.  Attributeが消えないこと
 
 ## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
 
@@ -49,6 +113,22 @@
 5.  `Replicate Span annotation [R]`ボタンを押下する
 6.  レプリカが作られること
 7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
+
+## Attributeを持つEntityを消したら、Attributeも消えること
+
+### 背景
+
+-   5.0.0の開発中に、Entityを消しても、そのAttributeが画面上から消えずのこることがありました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを2つ作る
+4.  Attributeを追加する
+5.  先頭のEntityを選択する
+6.  削除する
+7.  Attributeが削除されること。EntityをホバーしてもAttributeが表示されないこと
 
 ## 手動Replicate時に元SpanのTypeをコピーすること
 
@@ -114,80 +194,6 @@
 1.  `Auto Replicate`ボタンを押下状態にする
 2.  単語の一部を選択する
 3.  文字単位でレプリカが作られること
-
-## 削除ボタンが有効になる
-
-### 背景
-
-1.  4.4.1開発中のバグ
-2.  選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
-
-### Termモード
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  削除ボタンが有効になること
-4.  Spanを選択する
-5.  削除ボタンが有効になること
-6.  選択解除する
-7.  削除ボタンが無効になること
-
-### Relation-editモード
-
-1.  Relation-editモードにする
-2.  Relationを選択する
-3.  削除ボタンが有効になること
-4.  選択解除する
-5.  削除ボタンが無効になること
-
-## Attributeを持つEntityを消したら、Attributeも消えること
-
-### 背景
-
--   5.0.0の開発中に、Entityを消しても、そのAttributeが画面上から消えずのこることがありました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Entityを2つ作る
-4.  Attributeを追加する
-5.  先頭のEntityを選択する
-6.  削除する
-7.  Attributeが削除されること
-
-## Attribute付きのSpanを伸ばす/縮める
-
-### 背景
-
--   5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めたりすると、Attributeが消えることがありました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Attribute付きのSpanを伸ばす/縮める
-5.  Attributeが消えないこと
-
-## Relation付きのSpanを伸ばす/縮める
-
-1.  Termモードにする
-2.  Relation付きのSpanを伸ばす/縮める
-3.  Relationが選択されないこと
-
-## Setting Dialog
-
-### タイトル
-
-#### 背景
-
-1.  タイトルを変更しました。
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Setting Dialogのタイトルが`Setting`であること
 
 ## Spanの耳をひっぱてちぢめる
 
