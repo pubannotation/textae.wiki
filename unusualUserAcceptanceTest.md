@@ -1,5 +1,55 @@
 # たまにやるテスト
 
+## 未保存変更があるときに、別のアノテーションを読み込もうとすると確認ダイアログを表示
+
+### 背景
+
+1.  保存していない変更があるか状態を持っています
+2.  変更があるときにloadしようとすると確認ダイアログを表示します
+3.  一度保存すると変更状態をリセットします
+4.  確認ダイアログを表示しなくなります
+
+### 手順
+
+1.  変更する
+2.  読込みする
+3.  確認ダイアログが出る
+4.  キャンセルする
+5.  保存する
+6.  読込みする
+7.  保存する
+8.  前回の保存内容と差があること
+
+## レプリケーション機能
+
+### 手動Replicate
+
+#### Boundary Detection有効時の動作
+
+1.  Spanを選択する
+2.  `Replicate`ボタンを押下する
+3.  単語単位でレプリカが作られること
+
+#### Boundary Detection無効時の動作
+
+1.  Spanを選択する
+2.  `Replicate`ボタンを押下する
+3.  文字単位でレプリカが作られること
+
+### 自動Replicate
+
+#### Boundary Detection有効時の動作
+
+1.  `Auto Replicate`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  単語単位でレプリカが作られること
+
+#### Boundary Detection無効時の動作
+
+1.  `Auto Replicate`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  文字単位でレプリカが作られること
+
 ## 削除ボタンが有効になる
 
 ### 背景
@@ -24,12 +74,6 @@
 3.  削除ボタンが有効になること
 4.  選択解除する
 5.  削除ボタンが無効になること
-
-## Relation付きのSpanを伸ばす/縮める
-
-1.  Termモードにする
-2.  Relation付きのSpanを伸ばす/縮める
-3.  Relationが選択されないこと
 
 ## Setting Dialog
 
@@ -63,14 +107,14 @@
 5.  単語の一部を選択する
 6.  単語の選択部分がSpanになること
 
-### Spanを延ばす縮める
+### Spanをのばす縮める
 
 #### Boundary Detection有効時の動作
 
 1.  Spanをのばす
 2.  右に
 3.  左に
-4.  Spanをちぢめる
+4.  Spanを縮める
 5.  戻す
 6.  単語単位で変更されること
 
@@ -79,7 +123,7 @@
 1.  Spanをのばす
 2.  右に
 3.  左に
-4.  Spanをちぢめる
+4.  Spanを縮める
 5.  戻す
 6.  文字単位で変更されること
 
@@ -2842,77 +2886,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  TypeGapが0になること
 5.  Relationモードにする
 6.  TypeGapが3になること
-
-## Spanの編集制限
-
-### 背景
-
--   v4.4.0から、Spanの端からSpanの内側へテキストを選択した時に、Spanを縮める
-
-### 子を親の外までのばす
-
-1.  子を親の外までのばす
-2.  テキストの選択が解除されること
-
-### 子を選択して親の外までのばす
-
-1.  子を選択する
-2.  子を親の外までのばす
-3.  alertが表示されること
-4.  テキストの選択が解除されること
-
-### 親を子をかぶってちぢめる
-
-1.  子が複数単語の親子Spanを作る
-2.  選択を解除する
-3.  親を子の単語の途中まで縮める
-4.  文字列として選択できないこと
-
-### 親を選択して、子をかぶってちぢめる
-
-1.  子が複数単語の親子Spanを作る
-2.  親を選択する
-3.  親を子の単語の途中まで縮める
-4.  alertが表示されること
-
-### 重複したSpanは作れない
-
-1.  Spanになっている単語をマウスオーバーで選択する
-2.  Spanを削除すること
-
-## inlineで連続した空白を含むannotationを開けること
-
-### 背景
-
--   inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
--   annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
--   `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
--   v4.5.7で対応
-
-### -- 手段 --
-
-1.  editor8を開く
-2.  `stomach`のSpanがズレていないこと
-
-## Rockなannotationを開く
-
-### 一般的な
-
-1.  idにコロンを含む <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
-2.  行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
-3.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
-4.  Multi tracks（よく行がズレる。行の高さ調整アイコンをクリックすると正しい表示になる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-5.  Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## 最後のSpanを耳をひっぱて縮めて消す
-
-### 背景
-
-1.  4.4.1 の開発中
-2.  Spanを耳をひっぱて縮めたときに、右のSpanを選択する機能を追加
-3.  最後のSpanは右にSpanがいない。しかし選択しようとしてエラーを起こした
-
-### -- 手段 --
-
-1.  一番最後のSpanを耳をひっぱって縮めて消す
-2.  エラーが起きないこと
