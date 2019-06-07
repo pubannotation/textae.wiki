@@ -4,6 +4,23 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Modification付きのSpanを伸ばす/縮める
+
+### 背景
+
+1.  5.0.0の開発中まで気づかなかった
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Modificationを追加する
+4.  Modification付きのSpanを伸ばす
+5.  Modificationが消えないこと
+6.  Modificationが消えないこと
+7.  Modification付きのSpanを縮める
+8.  Modificationが消えないこと
+
 ## Attributeを持つSpanを消す
 
 ### Attributeを持つSpanを消して戻したら、Attributeが表示されること
