@@ -4,6 +4,110 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Attributeを持つSpanを消す
+
+### Attributeを持つSpanを消して戻したら、Attributeが表示されること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消して戻したときに、元あったAttributeが表示されないことがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Spanを削除する
+5.  戻す
+6.  Attributeが表示されること
+
+### Attributeを持つSpanを消したら、Attributeも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのAttributeがデータ上から消えずのこることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを2つ作る
+4.  Attributeを追加する
+5.  Spanを削除する
+6.  Attributeが削除されること。保存したデータからAttributeが消えていること
+
+## Attributeを持つEntityを消す
+
+### Attributeを持つEntityを消して戻したら、Attributeが表示されること
+
+#### 背景
+
+1.  5.0.0の開発中に、Entityを消して戻したときに、元あったAttributeが表示されないことがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeの異なるEntityを追加する
+4.  どちらかのEntityにAttributeを追加する
+5.  Attributeを持つEntityを削除する
+6.  戻す
+7.  Attributeが表示されること
+
+### Attributeを持つEntityを消したら、Attributeも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Entityを消しても、そのAttributeが画面上から消えずのこることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを2つ作る
+4.  Attributeを追加する
+5.  先頭のEntityを選択する
+6.  削除する
+7.  Attributeが削除されること。EntityをホバーしてもAttributeが表示されないこと
+
+## Attribute付きのSpanを伸ばす/縮める
+
+### 戻したときにAttributeの表示が消えないこと
+
+#### 背景
+
+1.  5.0.0の開発中に新規追加したAttributeのあるSpanを伸ばしたり縮めたあとに戻すと、Attributeが消えることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Attribute付きのSpanを伸ばす
+5.  戻す
+6.  Attributeが消えないこと
+7.  Attribute付きのSpanを縮める
+8.  戻す
+9.  Attributeが消えないこと
+
+## 選択中に削除すると右の要素を選択する
+
+### Attributeの表示が消えないこと
+
+#### 背景
+
+1.  5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めたりすると、Attributeが消えることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Attribute付きのSpanを伸ばす/縮める
+5.  Attributeが消えないこと
+
+## 選択中に削除すると右の要素を選択する
+
 ## inlineで連続した空白を含むannotationを開けること
 
 ### 背景
@@ -133,22 +237,6 @@
 3.  左端の単語をダブルクリックする
 4.  ダブルクリックした単語分、Spanが短くなること
 
-## Attributeを持つEntityを消したら、Attributeも消えること
-
-### 背景
-
--   5.0.0の開発中に、Entityを消しても、そのAttributeが画面上から消えずのこることがありました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Entityを2つ作る
-4.  Attributeを追加する
-5.  先頭のEntityを選択する
-6.  削除する
-7.  Attributeが削除されること。EntityをホバーしてもAttributeが表示されないこと
-
 ## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
 
 ### 背景
@@ -164,22 +252,6 @@
 5.  `Replicate Span annotation [R]`ボタンを押下する
 6.  レプリカが作られること
 7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
-
-## Attribute付きのSpanを伸ばす/縮める
-
-### 背景
-
--   5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めたりすると、Attributeが消えることがありました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Attribute付きのSpanを伸ばす/縮める
-5.  Attributeが消えないこと
-
-## 選択中に削除すると右の要素を選択する
 
 ### Span
 
