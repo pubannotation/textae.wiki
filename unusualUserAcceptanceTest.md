@@ -2331,68 +2331,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  `右キー`を押す
 5.  右隣のSpanが選択されること
 
-## Relation描画は非同期
-
-### 高速にRelationのあるSpanを削除して戻す
-
-#### 背景
-
-1.  Relationの移動時にRelationのカーブを修正しています
-2.  RelationのカーブはEntityの位置から決めます
-3.  Relationの移動が非同期です
-4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
-5.  RelationはModelからは削除されない（？）
-6.  removedフラグをチエックする必要があります
-
-#### -- 手段 --
-
-1.  RelationのあるSpanを削除する
-2.  `z`と`y`をできる限り高速に連打する
-3.  30回、undo/redoを繰り返しても、エラーがでないこと
-
-### 高速にRelationを作ってRelationを作る
-
-#### 背景
-
-1.  Relation描画は非同期です
-2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationを作る
-2.  Relationを作る
-3.  z, z, y, yを10回なるべく高速に繰り返す
-
-### 高速にRelationを作ってModificationを作る
-
-#### 背景
-
-1.  Modificationの描画はRelation描画後に行います
-2.  Relation描画は非同期です
-3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationを作る
-2.  Modificationを足す
-3.  z, z, y, yを10回なるべく高速に繰り返す
-
-### RelationのあるSpanを連続してサイズ変更
-
-#### 背景
-
-1.  Relation描画は非同期です
-2.  Relation描画開始前にEntityを削除するとエラーが起きます
-3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationモードにする
-2.  RelationのあるSpanを4回サイズ変更する
-3.  z4回,y４回を繰り返す
-
 ## Relationを作った時にエディタが選択解除されない
 
 ### 背景
