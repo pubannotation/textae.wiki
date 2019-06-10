@@ -4,6 +4,81 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Span移動を高速で繰り返してもエラーが起きない
+
+### 背景
+
+1.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
+2.  リレーションの移動を同期的にし、エラーが起きないようにしました
+
+### -- 手段 --
+
+1.  spanを移動する
+2.  `z`と`y`をできる限り高速に連打する
+3.  30回、undo/redoを繰り返しても、エラーがでないこと
+
+## Relation描画は非同期
+
+### 高速にRelationのあるSpanを削除して戻す
+
+#### 背景
+
+1.  Relationの移動時にRelationのカーブを修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relationの移動が非同期です
+4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
+5.  RelationはModelからは削除されない（？）
+6.  removedフラグをチエックする必要があります
+
+#### -- 手段 --
+
+1.  RelationのあるSpanを削除する
+2.  `z`と`y`をできる限り高速に連打する
+3.  30回、undo/redoを繰り返しても、エラーがでないこと
+
+### 高速にRelationを作ってRelationを作る
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Relationを作る
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にRelationを作ってModificationを作る
+
+#### 背景
+
+1.  Modificationの描画はRelation描画後に行います
+2.  Relation描画は非同期です
+3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Modificationを足す
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### RelationのあるSpanを連続してサイズ変更
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relation描画開始前にEntityを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
+
 ## 対象Denotationの削除に連動してModificationが消えること
 
 ### Attributeを持つSpanを消したら、Modificationも消えること
