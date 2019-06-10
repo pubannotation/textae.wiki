@@ -107,24 +107,6 @@
 8.  戻す
 9.  Attributeが消えないこと
 
-## 選択中に削除すると右の要素を選択する
-
-### Attributeの表示が消えないこと
-
-#### 背景
-
-1.  5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めたりすると、Attributeが消えることがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Attribute付きのSpanを伸ばす/縮める
-5.  Attributeが消えないこと
-
-## 選択中に削除すると右の要素を選択する
-
 ## inlineで連続した空白を含むannotationを開けること
 
 ### 背景
@@ -269,6 +251,8 @@
 5.  `Replicate Span annotation [R]`ボタンを押下する
 6.  レプリカが作られること
 7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
+
+## 選択中に削除すると右の要素を選択する
 
 ### Span
 
