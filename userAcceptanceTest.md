@@ -4,20 +4,23 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Span移動を高速で繰り返してもエラーが起きない
-
-### 背景
-
-1.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
-2.  リレーションの移動を同期的にし、エラーが起きないようにしました
-
-### -- 手段 --
-
-1.  spanを移動する
-2.  `z`と`y`をできる限り高速に連打する
-3.  30回、undo/redoを繰り返しても、エラーがでないこと
-
 ## Relation描画は非同期
+
+### RelationのあるSpanを連続してサイズ変更
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relation描画開始前にEntityを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+4.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
+5.  リレーションの移動を同期的にし、エラーが起きないようにしました
+
+#### -- 手段 --
+
+1.  Relationモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
 
 ### 高速にRelationのあるSpanを削除して戻す
 
@@ -64,53 +67,6 @@
 1.  Relationを作る
 2.  Modificationを足す
 3.  z, z, y, yを10回なるべく高速に繰り返す
-
-### RelationのあるSpanを連続してサイズ変更
-
-#### 背景
-
-1.  Relation描画は非同期です
-2.  Relation描画開始前にEntityを削除するとエラーが起きます
-3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationモードにする
-2.  RelationのあるSpanを4回サイズ変更する
-3.  z4回,y４回を繰り返す
-
-## 対象Denotationの削除に連動してModificationが消えること
-
-### Attributeを持つSpanを消したら、Modificationも消えること
-
-#### 背景
-
-1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Entityを作る
-4.  Modificationを追加する
-5.  Spanを削除する
-6.  Modificationが削除されること。保存したデータからModificationが消えていること
-
-## Modification付きのSpanを伸ばす/縮める
-
-### 背景
-
-1.  5.0.0の開発中まで気づかなかった
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Modificationを追加する
-4.  Modification付きのSpanを伸ばす
-5.  Modificationが消えないこと
-6.  Modification付きのSpanを縮める
-7.  Modificationが消えないこと
 
 ## 対象Denotationの削除に連動してAttributeが消えること
 
@@ -178,43 +134,38 @@
 6.  戻す
 7.  Attributeが表示されること
 
-## Spanの編集制限
+## 対象Denotationの削除に連動してModificationが消えること
+
+### Modificationを持つSpanを消したら、Modificationも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを作る
+4.  Modificationを追加する
+5.  Spanを削除する
+6.  Modificationが削除されること。保存したデータからModificationが消えていること
+
+## Modification付きのSpanを伸ばす/縮める
 
 ### 背景
 
-1.  v4.4.0から、Spanの端からSpanの内側へテキストを選択した時に、Spanを縮める
+1.  5.0.0の開発中まで気づかなかった
 
-### 子を親の外までのばす
+### -- 手段 --
 
-1.  子を親の外までのばす
-2.  テキストの選択が解除されること
-
-### 子を選択して親の外までのばす
-
-1.  子を選択する
-2.  子を親の外までのばす
-3.  alertが表示されること
-4.  テキストの選択が解除されること
-
-### 親を子をかぶってちぢめる
-
-1.  子が複数単語の親子Spanを作る
-2.  選択を解除する
-3.  親を子の単語の途中まで縮める
-4.  文字列として選択できないこと
-
-### 親を選択して、子をかぶってちぢめる
-
-1.  子が複数単語の親子Spanを作る
-2.  親を選択する
-3.  親を子の単語の途中まで縮める
-4.  alertが表示されること
-
-### 重複したSpanは作れない
-
-1.  Spanを選択する
-2.  Spanになっている単語をマウスオーバーで選択する
-3.  Spanが削除されること
+1.  Termモードにする
+2.  Spanを作る
+3.  Modificationを追加する
+4.  Modification付きのSpanを伸ばす
+5.  Modificationが消えないこと
+6.  Modification付きのSpanを縮める
+7.  Modificationが消えないこと
 
 ## Rockなannotationを開く
 
@@ -225,23 +176,6 @@
 3.  行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
 4.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
 5.  Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## ステータスバーの表示
-
-### annotationsファイルをURLで読み込んだとき
-
-1.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor0）
-2.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
-3.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
-4.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
-
-### annotationsファイルをローカルファイルから読み込んだとき
-
-1.  annotationsファイルのファイル名と`(local file)`が表示されること
-
-### annotationsをinlineで指定したとき
-
-1.  inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor5）
 
 ## 選択中に削除すると右の要素を選択する
 
