@@ -4,6 +4,175 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Spanを伸ばす/縮めるたときに折り返さないこと
+
+### 背景
+
+1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
+2.  Entityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
+3.  画面上のSpan作成時に`textae-editor__span--wrap`（テキスト折り返し用のクラス）を一度追加していたロジックが露見しました。
+4.  Entityを作り直したさいに、`textae-editor__span--wrap`を消していました。
+5.  `textae-editor__span--wrap`追加判定ロジックを、blockスパンのときのみ追加するように修正しました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Spanを伸ばす
+4.  Spanに`textae-editor__span--wrap`CSSクラスが設定されないこと
+
+## SpanにEntityが一つの時、EntityのTypeを変えても消えない
+
+### 背景
+
+1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
+2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
+3.  Entityを削除して、Entityが0個になるとGridを削除します
+4.  （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+5.  新しいEntityを追加する時に、Gridを追加します。
+6.  Gridの配置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
+7.  処理順を新しいEntity追加、古いEntity削除に変えて、Entity数が0にならないようにしました
+
+#### -- 手段 --
+
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  `T1.a.b`のTypeを変更
+4.  表示されていること
+
+## 左右キーで選択Entityを変更
+
+### 通常
+
+1.  Entityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+
+### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
+
+1.  Block Spanの右隣のSpanのEntityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  Block Spanの左隣のSpanのEntityを選択する
+5.  `右キー`を押す
+6.  右隣のEntityが選択されること
+
+## Block Span
+
+### 作る
+
+1.  Termモードにする
+2.  通常のSpanを作る
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+
+### 表示
+
+1.  Block Spanがピンク色のSpanで表示されること
+2.  Block Spanが改行されること（一語は改行しない）
+
+### 編集
+
+1.  のびる
+2.  ちぢむ
+3.  コピーできる
+4.  貼付けできる
+5.  削除できる
+6.  Typeを変えられる
+
+### 選択
+
+1.  ctrl（Macの場合はCmd）を押してSpanを複数選択できる
+2.  shiftを押してSpanを範囲選択できる
+
+## Block Spanの左に作ったEntityに左右キーで移動できる
+
+### 背景
+
+1.  4.2.1から発生
+2.  左右キーで移動するEntityの順序をDOMの順序から取得します
+3.  Gridを作るときは右のSpanのGridの前に挿入します
+4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5.  4.4.2で修正
+6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+### -- 手段 --
+
+1.  Block Spanを作る
+2.  Block Spanのすぐ左に新しいSpanを作る
+3.  新しく作ったSpanのEntityを選択する
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+6.  `左キー`を押す
+7.  左隣のEntityが選択されること
+
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
+
+### 背景
+
+1.  4.2.1の開発中
+2.  selectionModel中ではBlock SpanのEntityも選択する
+3.  選択EntityをselectionModelから取得したら、選択できていることになった
+4.  選択EntityをDOMから取得することにした
+
+### -- 手段 --
+
+1.  Block Spanを選択する
+2.  `上キー`を押す
+3.  Block Spanが選択されたままであること
+4.  Block Spanを選択する
+5.  `下キー`を押す
+6.  Block Spanが選択されたままであること
+
+## Block Span
+
+### Block Spanを通常のSpanに戻したら、Entityが表示されること
+
+#### 背景
+
+1.  4.2.1から発生
+2.  上キーの移動可能チェックにGridのDOMの有無を使うことにした
+3.  EntityがなくなったpaneとGridを消す
+4.  EntityのTypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
+5.  Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
+6.  Block Spanは古いEntityがないため、新しいEntityを削除した
+7.  処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
+
+#### 手段
+
+1.  Termモードにする
+2.  通常のSpanを作る
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+5.  TypeをProteinに変える
+6.  SpanにTypeとEntityが表示されること
+
+### Block Spanに他のTypeをつけたら折り返しをやめる
+
+#### 背景
+
+Block SpanにSentence以外のTypeを作ると上手く表示できない。
+
+1.  Gridはdivなので折り返せない。位置がズレる
+2.  Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
+3.  Block SpanにSentence以外のTypeをつけたら、通常Spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+
+1.  行を越えるSpanを作る
+2.  折り返さないこと
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+5.  折り返すこと
+6.  他のTypeを追加する
+7.  折り返しをやめること
+8.  追加したTypeの高さがBlock Spanの真上であること
+9.  追加したTypeの幅がBlock Spanと同じであること
+10. 追加したTypeの左端がBlock Spanと同じであること
+11. 色はピンクのままであること
+
 ## Relationの曲率設定にEntityの位置が必要
 
 ### 背景
