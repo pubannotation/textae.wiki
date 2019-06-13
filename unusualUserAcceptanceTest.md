@@ -1,5 +1,72 @@
 # たまにやるテスト
 
+## Rockなannotationを開く
+
+### 一般的な
+
+1.  Multi tracks（レンダリングに時間がかかる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+2.  行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+3.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+4.  Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+
+## Block Spanの左に作ったEntityに左右キーで移動できる
+
+### 背景
+
+1.  4.2.1から発生
+2.  左右キーで移動するEntityの順序をDOMの順序から取得します
+3.  Gridを作るときは右のSpanのGridの前に挿入します
+4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5.  4.4.2で修正
+6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+### -- 手段 --
+
+1.  Block Spanを作る
+2.  Block Spanのすぐ左に新しいSpanを作る
+3.  新しく作ったSpanのEntityを選択する
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+6.  `左キー`を押す
+7.  左隣のEntityが選択されること
+
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
+
+### 背景
+
+1.  4.2.1の開発中
+2.  selectionModel中ではBlock SpanのEntityも選択する
+3.  選択EntityをselectionModelから取得したら、選択できていることになった
+4.  選択EntityをDOMから取得することにした
+
+### -- 手段 --
+
+1.  Block Spanを選択する
+2.  `上キー`を押す
+3.  Block Spanが選択されたままであること
+4.  Block Spanを選択する
+5.  `下キー`を押す
+6.  Block Spanが選択されたままであること
+
+## 左右キーで選択Entityを変更
+
+### 通常
+
+1.  Entityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+
+### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
+
+1.  Block Spanの右隣のSpanのEntityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  Block Spanの左隣のSpanのEntityを選択する
+5.  `右キー`を押す
+6.  右隣のEntityが選択されること
+
 ## ダイアログがjQuery UI ダイアログで統一されていること
 
 1.  Load ダイアログ
@@ -2952,26 +3019,3 @@
 3.  サーバを落とす
 4.  サーバにannotationを保存する
 5.  右上に`could not save`と赤色のトースト表示がされること
-
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
-
-### 背景
-
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
-
-### -- 手段 --
-
-1.  Editor1を選択する
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. 再度`par`を入力
-11. 候補がダイアログの手前に表示されること
