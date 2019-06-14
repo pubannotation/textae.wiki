@@ -4,70 +4,21 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Simpleモード
+## Block Span
 
-### 動作確認
-
-1.  Simpleモードにする
-2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
-3.  エディタ上にInstanceが表示されないこと
-4.  エディタ上にAttributeが表示されること
-5.  エディタ上にRelationが表示されないこと
-
-### 上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
+### Block Spanをのばす/縮めたときに通常Spanにならないこと
 
 #### 背景
 
-1.  5.0.0からAttributeを追加しました
-2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
-3.  Simpleモードでは意図したようには表示されませんでした
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Typeを2つ以上作る
-4.  最下段以外のTypeにAttributeを追加する
-5.  Simpleモードでにする
-6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
-
-## Spanを伸ばす/縮めるたときに折り返さないこと
-
-### 背景
-
 1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
-2.  Entityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
-3.  画面上のSpan作成時に`textae-editor__span--wrap`（テキスト折り返し用のクラス）を一度追加し、Entityを作り直した際に、`textae-editor__span--wrap`を消していたロジックが露見しました。
-4.  `textae-editor__span--wrap`追加判定ロジックを、blockスパンのときのみ追加するように修正しました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  行を越えるSpanを作る
-3.  折り返さないこと
-4.  Spanを伸ばす
-5.  折り返さないこと
-
-## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
-
-### 背景
-
-1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
-2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
-3.  Entityを削除して、Entityが0個になるとGridを削除します
-4.  （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-5.  新しいEntityを追加する時に、Gridを追加します。
-6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
-7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
+2.  画面上のEntityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
+3.  SpanがBlock Spanかどうかはモデルのentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
+4.  モデル上のEntityのSpanへの参照更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました
 
 #### -- 手段 --
 
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  `T1.a.b`のTypeを変更
-4.  表示されていること
-
-## Block Span
+1.  Block Spanをのばす
+2.  ピンク色のままであること
 
 ### 作る
 
@@ -139,6 +90,82 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 9.  追加したTypeの幅がBlock Spanと同じであること
 10. 追加したTypeの左端がBlock Spanと同じであること
 11. 色はピンクのままであること
+
+## 初期表示されたSpanをのばす/縮めて戻す
+
+### 背景
+
+1.  v5.0.0の開発中に、初期表示されたSpanをのばす/縮めるて戻したときにエラーが起きました。
+
+### -- 手段 --
+
+1.  初期表示されたSpanをのばす
+2.  戻す
+3.  初期表示されたSpanを縮める
+4.  戻す
+
+## Simpleモード
+
+### 動作確認
+
+1.  Simpleモードにする
+2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
+3.  エディタ上にInstanceが表示されないこと
+4.  エディタ上にAttributeが表示されること
+5.  エディタ上にRelationが表示されないこと
+
+### 上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
+
+#### 背景
+
+1.  5.0.0からAttributeを追加しました
+2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
+3.  Simpleモードでは意図したようには表示されませんでした
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを2つ以上作る
+4.  最下段以外のTypeにAttributeを追加する
+5.  Simpleモードでにする
+6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
+## Spanを伸ばす/縮めるたときに折り返さないこと
+
+### 背景
+
+1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
+2.  Entityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
+3.  画面上のSpan作成時に`textae-editor__span--wrap`（テキスト折り返し用のクラス）を一度追加し、Entityを作り直した際に、`textae-editor__span--wrap`を消していたロジックが露見しました。
+4.  `textae-editor__span--wrap`追加判定ロジックを、blockスパンのときのみ追加するように修正しました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  行を越えるSpanを作る
+3.  折り返さないこと
+4.  Spanを伸ばす
+5.  折り返さないこと
+
+## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
+
+### 背景
+
+1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
+2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
+3.  Entityを削除して、Entityが0個になるとGridを削除します
+4.  （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+5.  新しいEntityを追加する時に、Gridを追加します。
+6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
+7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
+
+#### -- 手段 --
+
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  `T1.a.b`のTypeを変更
+4.  表示されていること
 
 ## Relationの曲率設定にEntityの位置が必要
 
