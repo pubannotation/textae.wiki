@@ -4,6 +4,33 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Simpleモード
+
+### 動作確認
+
+1.  Simpleモードにする
+2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
+3.  エディタ上にInstanceが表示されないこと
+4.  エディタ上にAttributeが表示されること
+5.  エディタ上にRelationが表示されないこと
+
+### 上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
+
+#### 背景
+
+1.  5.0.0からAttributeを追加しました
+2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
+3.  Simpleモードでは意図したようには表示されませんでした
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを2つ以上作る
+4.  最下段以外のTypeにAttributeを追加する
+5.  Simpleモードでにする
+6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
 ## Spanを伸ばす/縮めるたときに折り返さないこと
 
 ### 背景
@@ -16,9 +43,10 @@
 ### -- 手段 --
 
 1.  Termモードにする
-2.  Spanを作る
-3.  Spanを伸ばす
-4.  Spanに`textae-editor__span--wrap`CSSクラスが設定されないこと
+2.  行を越えるSpanを作る
+3.  折り返さないこと
+4.  Spanを伸ばす
+5.  折り返さないこと
 
 ## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
 
@@ -218,17 +246,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  editor8を開く
 2.  `stomach`のSpanがズレていないこと
-
-## Simpleモード
-
-### 動作確認
-
-1.  編集モードで開く
-2.  Simpleボタンをおして、Simpleモードに切り替える
-3.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
-4.  エディタ上にInstanceが表示されないこと
-5.  エディタ上にAttributeが表示されること
-6.  エディタ上にRelationが表示されないこと
 
 ## オートコンプリートで検索結果を編集したら、ラベルではなくidを表示する
 
