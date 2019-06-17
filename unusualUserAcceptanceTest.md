@@ -1,5 +1,145 @@
 # たまにやるテスト
 
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+
+### 背景
+
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+
+### -- 手段 --
+
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素の無いところをクリックする
+9.  候補が消えること
+10. 再度`par`を入力
+11. 候補がダイアログの手前に表示されること
+
+## Spanを伸ばす/縮めるたときに折り返さないこと
+
+### 背景
+
+1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
+2.  Entityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
+3.  画面上のSpan作成時に`textae-editor__span--wrap`（テキスト折り返し用のクラス）を一度追加し、Entityを作り直した際に、`textae-editor__span--wrap`を消していたロジックが露見しました。
+4.  `textae-editor__span--wrap`追加判定ロジックを、blockスパンのときのみ追加するように修正しました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  行を越えるSpanを作る
+3.  折り返さないこと
+4.  Spanを伸ばす
+5.  折り返さないこと
+
+## 初期表示されたSpanをのばす/縮めて戻す
+
+### 背景
+
+1.  v5.0.0の開発中に、初期表示されたSpanをのばす/縮めるて戻したときにエラーが起きました。
+
+### -- 手段 --
+
+1.  初期表示されたSpanをのばす
+2.  戻す
+3.  初期表示されたSpanを縮める
+4.  戻す
+
+## Block Span
+
+### Block Spanをのばす/縮めたときに通常Spanにならないこと
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
+2.  画面上のEntityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
+3.  SpanがBlock Spanかどうかはモデルのentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
+4.  モデル上のEntityのSpanへの参照更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました
+
+#### -- 手段 --
+
+1.  Block Spanをのばす
+2.  ピンク色のままであること
+
+### 作る
+
+1.  Termモードにする
+2.  通常のSpanを作る
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+
+### 表示
+
+1.  Block Spanがピンク色のSpanで表示されること
+2.  Block Spanが改行されること（一語は改行しない）
+
+### 編集
+
+1.  のびる
+2.  ちぢむ
+3.  コピーできる
+4.  貼付けできる
+5.  削除できる
+6.  Typeを変えられる
+
+### 選択
+
+1.  ctrl（Macの場合はCmd）を押してSpanを複数選択できる
+2.  shiftを押してSpanを範囲選択できる
+
+### Block Spanを通常のSpanに戻したら、Entityが表示されること
+
+#### 背景
+
+1.  4.2.1から発生
+2.  上キーの移動可能チェックにGridのDOMの有無を使うことにした
+3.  EntityがなくなったpaneとGridを消す
+4.  EntityのTypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
+5.  Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
+6.  Block Spanは古いEntityがないため、新しいEntityを削除した
+7.  処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
+
+#### 手段
+
+1.  Termモードにする
+2.  通常のSpanを作る
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+5.  TypeをProteinに変える
+6.  SpanにTypeとEntityが表示されること
+
+### Block Spanに他のTypeをつけたら折り返しをやめる
+
+#### 背景
+
+Block SpanにSentence以外のTypeを作ると上手く表示できない。
+
+1.  Gridはdivなので折り返せない。位置がズレる
+2.  Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
+3.  Block SpanにSentence以外のTypeをつけたら、通常Spanになって正しい位置に表示されることを確認
+
+#### -- 手段 --
+
+1.  行を越えるSpanを作る
+2.  折り返さないこと
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+5.  折り返すこと
+6.  他のTypeを追加する
+7.  折り返しをやめること
+8.  追加したTypeの高さがBlock Spanの真上であること
+9.  追加したTypeの幅がBlock Spanと同じであること
+10. 追加したTypeの左端がBlock Spanと同じであること
+11. 色はピンクのままであること
+
 ## Rockなannotationを開く
 
 ### 一般的な
@@ -194,26 +334,6 @@
 8.  RelationのType変更
 9.  RelationのModification追加・削除
 10. Relationの削除
-
-## Attribute付きのSpanを伸ばす/縮める
-
-### 戻したときにAttributeの表示が消えないこと
-
-#### 背景
-
-1.  5.0.0の開発中に新規追加したAttributeのあるSpanを伸ばしたり縮めたあとに戻すと、Attributeが消えることがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Attribute付きのSpanを伸ばす
-5.  戻す
-6.  Attributeが消えないこと
-7.  Attribute付きのSpanを縮める
-8.  戻す
-9.  Attributeが消えないこと
 
 ## 選択中に削除すると右の要素を選択する
 
