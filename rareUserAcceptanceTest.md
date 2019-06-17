@@ -64,22 +64,6 @@
 2. Firefoxでinline annotationを開く(editor4)
 3. コントロールバーのアイコンに無効のものがあること
 
-## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
-
-### 背景
-
-- 4.4.3で発見
-- リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
-- リサイズ時のGridの移動を二回行うことで解消
-- 本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
-
-### -- 手段 --
-
-- development.htmlを編集してeditorを一つにする
-- <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
-- 最大化ボタンを何度か押す
-- GridとSpanの位置がずれないこと
-
 ## アイコンの並び順
 
 ### 背景
