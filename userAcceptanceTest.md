@@ -4,6 +4,22 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
+
+### 背景
+
+- 4.4.3で発見
+- リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+- リサイズ時のGridの移動を二回行うことで解消
+- 本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+
+### -- 手段 --
+
+- development.htmlを編集してeditorを一つにする
+- <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
+- 最大化ボタンを何度か押す
+- GridとSpanの位置がずれないこと
+
 ## Attribute付きのSpanを伸ばす/縮める
 
 ### 画面上のAttributeが増えないこと
@@ -11,6 +27,8 @@
 #### 背景
 
 1.  5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めると、画面上のAttributeが増えることがありました。
+1.  Entityの場合は既にDOMがある場合に二重に描かないチェックを指定していました。
+1.  Attributeでは同様のチェックが抜けていました。
 
 #### -- 手段 --
 
