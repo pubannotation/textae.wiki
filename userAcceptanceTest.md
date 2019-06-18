@@ -8,113 +8,28 @@
 
 ### 背景
 
-- 4.4.3で発見
-- リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
-- リサイズ時のGridの移動を二回行うことで解消
-- 本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+1.  4.4.3で発見
+2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+3.  リサイズ時のGridの移動を二回行うことで解消
+4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+5.  5.0.0の開発中に不要な処理であることを確認した
 
 ### -- 手段 --
 
-- development.htmlを編集してeditorを一つにする
-- <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
-- 最大化ボタンを何度か押す
-- GridとSpanの位置がずれないこと
+1.  development.htmlを編集してeditorを一つにする
+2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
+3.  最大化ボタンを何度か押す
+4.  GridとSpanの位置がずれないこと
 
-## Attribute付きのSpanを伸ばす/縮める
+## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
-### 画面上のAttributeが増えないこと
-
-#### 背景
-
-1.  5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めると、画面上のAttributeが増えることがありました。
-1.  Entityの場合は既にDOMがある場合に二重に描かないチェックを指定していました。
-1.  Attributeでは同様のチェックが抜けていました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Attribute付きのSpanを伸ばす
-5.  画面上のAttributeの数が増えないこと
-6.  Attribute付きのSpanを縮める
-7.  画面上のAttributeの数が増えないこと
-
-### 戻したときにAttributeの表示が消えないこと
-
-#### 背景
-
-1.  5.0.0の開発中に新規追加したAttributeのあるSpanを伸ばしたり縮めたあとに戻すと、Attributeが消えることがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Attribute付きのSpanを伸ばす
-5.  戻す
-6.  Attributeが消えないこと
-7.  Attribute付きのSpanを縮める
-8.  戻す
-9.  Attributeが消えないこと
-
-## オートコンプリートで検索結果を編集したら、Value欄にラベルではなくidを表示する
-
-### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-9.  Valueが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-9.  Valueが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
-
-## Simpleモード
-
-### 動作確認
-
-1.  Simpleモードにする
-2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
-3.  エディタ上にInstanceが表示されないこと
-4.  エディタ上にAttributeが表示されること
-5.  エディタ上にRelationが表示されないこと
-
-### 上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
-
-#### 背景
+### 背景
 
 1.  5.0.0からAttributeを追加しました
 2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
 3.  Simpleモードでは意図したようには表示されませんでした
 
-#### -- 手段 --
+### -- 手段 --
 
 1.  Termモードにする
 2.  Spanを作る
@@ -122,6 +37,21 @@
 4.  最下段以外のTypeにAttributeを追加する
 5.  Simpleモードでにする
 6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
+## SpanのEntityにAttributeがある時、EntityのTypeを変えてもAttributeが消えない
+
+### 背景
+
+1.  5.0.0 の開発中に、AttributeのあるEntityのTypeを変えると、Attributeが消えました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを作る
+4.  Attributeを作る
+5.  Typeを変更
+6.  Attributeが表示されていること
 
 ## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
 
@@ -135,7 +65,7 @@
 6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
 7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
 
-#### -- 手段 --
+### -- 手段 --
 
 1.  Relationがあるannotationを読み込む
 2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
@@ -192,32 +122,15 @@
 6.  削除する
 7.  Attributeが削除されること。EntityをホバーしてもAttributeが表示されないこと
 
-## ステータスバーの表示
+## 特定のURLからannotationsファイルを読み込んだときにステータスバーにファイルの絶対パスが表示されること
 
-### 特定のURLからannotationsファイルを読み込んだときにステータスバーにファイルの絶対パスが表示されること
-
-#### 背景
+### 背景
 
 1.  5.0.0の開発中にステータスバーにパスが表示されないURLを発見しました。
 
-#### 手段
+### 手段
 
 1.  日本語text(ChromeとSafariでステータスバーの表示がおかしい) <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
-
-### annotationsファイルをURLで読み込んだとき
-
-1.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor0）
-2.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
-3.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
-4.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
-
-### annotationsファイルをローカルファイルから読み込んだとき
-
-1.  annotationsファイルのファイル名と`(local file)`が表示されること
-
-### annotationsをinlineで指定したとき
-
-1.  inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor5）
 
 ## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
 
