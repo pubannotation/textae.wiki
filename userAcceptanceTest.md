@@ -4,6 +4,24 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Block Spanを通常のSpanに戻したら、折り返しをやめる
+
+### 背景
+
+1.  5.0.0の開発中に発生
+2.  `textae-editor__span--wrap`追加判定ロジックを、Block Spanのときのみ追加するように修正しました。
+3.  `textae-editor__span--wrap`削除判定ロジックも、Block Spanのときのみ実行していました。
+4.  Block Span出なかったときも、`textae-editor__span--wrap`削除します。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  通常のSpanを作る
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+5.  通常のSpanに戻す
+6.  Spanが改行されること
+
 ## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
 
 ### 背景
