@@ -133,7 +133,7 @@
 1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
 2.  Entityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
 3.  画面上のSpan作成時に`textae-editor__span--wrap`（テキスト折り返し用のクラス）を一度追加し、Entityを作り直した際に、`textae-editor__span--wrap`を消していたロジックが露見しました。
-4.  `textae-editor__span--wrap`追加判定ロジックを、blockスパンのときのみ追加するように修正しました。
+4.  `textae-editor__span--wrap`追加判定ロジックを、Block Spanのときのみ追加するように修正しました。
 
 ### -- 手段 --
 
