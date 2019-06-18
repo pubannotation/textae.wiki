@@ -1,5 +1,108 @@
 # たまにやるテスト
 
+## ステータスバーの表示
+
+### annotationsファイルをURLで読み込んだとき
+
+1.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor0）
+2.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
+3.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
+4.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
+
+### annotationsファイルをローカルファイルから読み込んだとき
+
+1.  annotationsファイルのファイル名と`(local file)`が表示されること
+
+### annotationsをinlineで指定したとき
+
+1.  inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor5）
+
+## Simpleモード
+
+### 動作確認
+
+1.  Simpleモードにする
+2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
+3.  エディタ上にInstanceが表示されないこと
+4.  エディタ上にAttributeが表示されること
+5.  エディタ上にRelationが表示されないこと
+
+## Attribute付きのSpanを伸ばす/縮める
+
+### 画面上のAttributeが増えないこと
+
+#### 背景
+
+1.  5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めると、画面上のAttributeが増えることがありました。
+1.  Entityの場合は既にDOMがある場合に二重に描かないチェックを指定していました。
+1.  Attributeでは同様のチェックが抜けていました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Attribute付きのSpanを伸ばす
+5.  画面上のAttributeの数が増えないこと
+6.  Attribute付きのSpanを縮める
+7.  画面上のAttributeの数が増えないこと
+
+### 戻したときにAttributeの表示が消えないこと
+
+#### 背景
+
+1.  5.0.0の開発中に新規追加したAttributeのあるSpanを伸ばしたり縮めたあとに戻すと、Attributeが消えることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Attribute付きのSpanを伸ばす
+5.  戻す
+6.  Attributeが消えないこと
+7.  Attribute付きのSpanを縮める
+8.  戻す
+9.  Attributeが消えないこと
+
+## オートコンプリートで検索結果を編集したら、Value欄にラベルではなくidを表示する
+
+### Entity
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のValueを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  Valueの右に`parent`が表示されること
+9.  Valueが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. Entityのラベルが`parent`になること
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueに1を追加する
+14. `OK`ボタンを押す
+15. Entityのラベルが`parent1`になること
+
+### Relation
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のValueを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  Valueの右に`parent`が表示されること
+9.  Valueが`http://dbpedia.org/ontology/parent`になること
+10. `OK`ボタンを押す
+11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueの末尾を1文字消す
+14. `OK`ボタンを押す
+15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
+
 ## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
 
 ### 背景
