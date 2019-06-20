@@ -1,5 +1,40 @@
 # たまにやるテスト
 
+## Block Spanを通常のSpanに戻したら、折り返しをやめる
+
+### 背景
+
+1.  5.0.0の開発中に発生
+2.  `textae-editor__span--wrap`追加判定ロジックを、Block Spanのときのみ追加するように修正しました。
+3.  `textae-editor__span--wrap`削除判定ロジックも、Block Spanのときのみ実行していました。
+4.  Block Span出なかったときも、`textae-editor__span--wrap`削除します。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  通常のSpanを作る
+3.  TypeをSentenceに変える
+4.  Block Spanに変わる
+5.  通常のSpanに戻す
+6.  Spanが改行されること
+
+## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
+
+### 背景
+
+1.  4.4.3で発見
+2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+3.  リサイズ時のGridの移動を二回行うことで解消
+4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+5.  5.0.0の開発中に不要な処理であることを確認した
+
+### -- 手段 --
+
+1.  development.htmlを編集してeditorを一つにする
+2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
+3.  最大化ボタンを何度か押す
+4.  GridとSpanの位置がずれないこと
+
 ## ステータスバーの表示
 
 ### annotationsファイルをURLで読み込んだとき
@@ -3163,69 +3198,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  `target`を使ってannotationが読み込めること(editor1)
 2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
-
-## `F`と`M`キーでの切り替え
-
-### 背景
-
--   v4.5.6でSimpleモードからRelationモードに遷移するように変更
-
-### -- 手段 --
-
-#### Fキー
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-2.  Fキーを押す
-3.  Relationモードになること
-4.  Fキーを押す
-5.  simpleモードになること
-6.  Fキーを押す
-7.  Relationモードになること
-8.  Fキーを押す
-9.  simpleモードになること
-
-#### Mキー
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-2.  Mキーを押す
-3.  Relationモードになること
-4.  Mキーを押す
-5.  simpleモードになること
-6.  Mキーを押す
-7.  Relationモードになること
-8.  Mキーを押す
-9.  simpleモードになること
-
-## メッセージをtoastrで表示
-
-### SimpleモードでのEntity追加
-
-#### 背景
-
-1.  SimpleモードではEntityを追加しても反応がありません
-2.  4.1.8で追加時にトースト表示することにしました
-
-#### -- 手段 --
-
-1.  Simpleモードにする
-2.  既存のSpanを選択する
-3.  `E`キーを連打する
-4.  トーストメッセージが表示されること
-5.  戻してやり直す
-6.  トーストメッセージが表示されないこと
-
-### 保存時メッセージ
-
-#### 背景
-
-1.  ステータスバーにメッセージを表示していました。
-2.  エディタが大きいと隠れていた
-3.  トーストを使って表示します
-
-#### -- 手段 --
-
-1.  annotationを保存する
-2.  右上に`annotation saved`と緑色のトースト表示がされること
-3.  サーバを落とす
-4.  サーバにannotationを保存する
-5.  右上に`could not save`と赤色のトースト表示がされること
