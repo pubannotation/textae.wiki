@@ -4,37 +4,69 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## `F`と`M`キーでの切り替え
+## 起動パラメータsource
 
 ### 背景
 
--   v4.5.6でSimpleモードからRelationモードに遷移するように変更
+1.  annotation.jsonを指定するパラメータをtargetからsourceに変えました
+2.  後方互換性を考慮してtargetも使えます
+3.  両方指定された場合はsourceを優先します
+4.  厳密な優先順位は
+5.  htmlの属性のsource
+6.  htmlの属性のtarget
 
 ### -- 手段 --
 
-#### Fキー
+1.  `target`を使ってannotationが読み込めること(editor1)
+2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
 
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-2.  Fキーを押す
-3.  Relationモードになること
-4.  Fキーを押す
-5.  simpleモードになること
-6.  Fキーを押す
-7.  Relationモードになること
-8.  Fキーを押す
-9.  simpleモードになること
+## Relationの曲率設定にEntityの位置が必要
 
-#### Mキー
+### 背景
 
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-2.  Mキーを押す
-3.  Relationモードになること
-4.  Mキーを押す
-5.  simpleモードになること
-6.  Mキーを押す
-7.  Relationモードになること
-8.  Mキーを押す
-9.  simpleモードになること
+1.  Relationの移動時にRelationのカーブの曲率を修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relation描画開始前にEntityを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+5.  Entityの位置はキャッシュしたGridの位置から求めています
+6.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
+
+## 選択時の見た目の変化
+
+### Entity自身
+
+1.  Entityを選択する
+2.  Entityの真ん中が黄色になること
+
+### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  コントロールバーの`label変更`アイコンが有効になること
+4.  コントロールバーの`label入力`アイコンが有効になること
+5.  コントロールバーの`negation`アイコンが有効になること
+6.  コントロールバーの`speculation`アイコンが有効になること
+7.  コントロールバーの`delete`アイコンが有効になること
+8.  コントロールバーの`copy`アイコンが有効になること
+
+### Relation
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  Modificationが太字になること
+4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
+5.  Relationを選択したときに、speculationが隠れないこと
+6.  コントロールバーの`label変更`アイコンが有効になること
+7.  コントロールバーの`label入力`アイコンが有効になること
+8.  コントロールバーの`negation`アイコンが有効になること
+9.  コントロールバーの`speculation`アイコンが有効になること
+10. コントロールバーの`delete`アイコンが有効になること
 
 ## メッセージをtoastrで表示
 
@@ -120,23 +152,6 @@
 2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
 3.  `T1.a.b`のTypeを変更
 4.  表示されていること
-
-## Relationの曲率設定にEntityの位置が必要
-
-### 背景
-
-1.  Relationの移動時にRelationのカーブの曲率を修正しています
-2.  RelationのカーブはEntityの位置から決めます
-3.  Relation描画開始前にEntityを削除するとエラーが起きます
-4.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-5.  Entityの位置はキャッシュしたGridの位置から求めています
-6.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  RelationのあるSpanを4回サイズ変更する
-3.  z4回,y４回を繰り返す
 
 ## 対象Denotationの削除に連動してAttributeが消えること
 
