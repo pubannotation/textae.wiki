@@ -1,5 +1,37 @@
 # たまにやるテスト
 
+## `F`と`M`キーでの切り替え
+
+### 背景
+
+-   v4.5.6でSimpleモードからRelationモードに遷移するように変更
+
+### -- 手段 --
+
+#### Fキー
+
+1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+2.  Fキーを押す
+3.  Relationモードになること
+4.  Fキーを押す
+5.  simpleモードになること
+6.  Fキーを押す
+7.  Relationモードになること
+8.  Fキーを押す
+9.  simpleモードになること
+
+#### Mキー
+
+1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
+2.  Mキーを押す
+3.  Relationモードになること
+4.  Mキーを押す
+5.  simpleモードになること
+6.  Mキーを押す
+7.  Relationモードになること
+8.  Mキーを押す
+9.  simpleモードになること
+
 ## Block Spanを通常のSpanに戻したら、折り返しをやめる
 
 ### 背景
@@ -1171,37 +1203,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 3.  `Upload`ボタンに星マークがつくこと
 4.  Termモードに変更する
 5.  `Upload`ボタンに星マークがついたままであること
-
-## 選択時の見た目の変化
-
-### Entity自身
-
-1.  Entityを選択する
-2.  Entityの真ん中が黄色になること
-
-### コントロールバー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  コントロールバーの`label変更`アイコンが有効になること
-4.  コントロールバーの`label入力`アイコンが有効になること
-5.  コントロールバーの`negation`アイコンが有効になること
-6.  コントロールバーの`speculation`アイコンが有効になること
-7.  コントロールバーの`delete`アイコンが有効になること
-8.  コントロールバーの`copy`アイコンが有効になること
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  Modificationが太字になること
-4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
-5.  Relationを選択したときに、speculationが隠れないこと
-6.  コントロールバーの`label変更`アイコンが有効になること
-7.  コントロールバーの`label入力`アイコンが有効になること
-8.  コントロールバーの`negation`アイコンが有効になること
-9.  コントロールバーの`speculation`アイコンが有効になること
-10. コントロールバーの`delete`アイコンが有効になること
 
 ## コンテキストメニュー
 
@@ -3182,19 +3183,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 7.  `parent@http://dbpedia.org/ontology/parent`を選択する
 8.  labelが`parent`になること
-
-## 起動パラメータsource
-
-### 背景
-
-1.  annotation.jsonを指定するパラメータをtargetからsourceに変えました
-2.  後方互換性を考慮してtargetも使えます
-3.  両方指定された場合はsourceを優先します
-4.  厳密な優先順位は
-5.  htmlの属性のsource
-6.  htmlの属性のtarget
-
-### -- 手段 --
-
-1.  `target`を使ってannotationが読み込めること(editor1)
-2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
