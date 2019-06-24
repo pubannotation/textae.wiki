@@ -1,5 +1,72 @@
 # たまにやるテスト
 
+## メッセージをtoastrで表示
+
+### SimpleモードでのEntity追加
+
+#### 背景
+
+1.  SimpleモードではEntityを追加しても反応がありません
+2.  4.1.8で追加時にトースト表示することにしました
+
+#### -- 手段 --
+
+1.  Simpleモードにする
+2.  既存のSpanを選択する
+3.  `E`キーを連打する
+4.  トーストメッセージが表示されること
+5.  戻してやり直す
+6.  トーストメッセージが表示されないこと
+
+### 保存時メッセージ
+
+#### 背景
+
+1.  ステータスバーにメッセージを表示していました。
+2.  エディタが大きいと隠れていた
+3.  トーストを使って表示します
+
+#### -- 手段 --
+
+1.  annotationを保存する
+2.  右上に`annotation saved`と緑色のトースト表示がされること
+3.  サーバを落とす
+4.  サーバにannotationを保存する
+5.  右上に`could not save`と赤色のトースト表示がされること
+
+## 起動パラメータsource
+
+### 背景
+
+1.  annotation.jsonを指定するパラメータをtargetからsourceに変えました
+2.  後方互換性を考慮してtargetも使えます
+3.  両方指定された場合はsourceを優先します
+4.  厳密な優先順位は
+5.  htmlの属性のsource
+6.  htmlの属性のtarget
+
+### -- 手段 --
+
+1.  `target`を使ってannotationが読み込めること(editor1)
+2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
+
+## Relationの曲率設定にEntityの位置が必要
+
+### 背景
+
+1.  Relationの移動時にRelationのカーブの曲率を修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relation描画開始前にEntityを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+5.  Entityの位置はキャッシュしたGridの位置から求めています
+6.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
+
 ## `F`と`M`キーでの切り替え
 
 ### 背景
@@ -3129,57 +3196,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 14. `Reg`を入力
 15. `Regulation@http://www.yahoo.co.jp`を選択
 16. EntityのラベルがRegulationになること
-
-## idなしdenotationへのid自動採番
-
-### idなしdenotationの読み込み
-
-#### 背景
-
-1.  annotation.jsonに記載するdenotationはidが必須でした
-2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
-
-#### -- 手段 --
-
-1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
-2.  `no id`エンティティをホバーしたらTxxなidが表示されること
-3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
-4.  annotationをソース表示する
-5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
-
-### idなしdenotation入りのmultitrack読み込み
-
-#### 背景
-
-1.  multitrackのannotation.jsonでもidを自動採番します
-2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
-
-#### -- 手段 --
-
-1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
-2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
-3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
-4.  idがないRelationにid`R1`が表示されること
-5.  annotationをソース表示する
-6.  idがないModificationにid`M1`が設定されていること
-
-## オートコンプリートの候補を選択できる
-
-### 背景
-
--   4.5.5でjQuery UIをtextae.jsに同梱した時に発生
--   jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
--   オートコンプリートの候補を選択したときにエラーが起きた
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
