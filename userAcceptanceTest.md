@@ -2,15 +2,36 @@
 
 共通確認項目
 
--   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
+1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
+
+## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+
+### Entity
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  Editor1を選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  EntityのラベルがproductionCompanyになること
+9.  二つ目のエディタを選択する
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のidを消す
+14. `Reg`を入力
+15. `Regulation@http://www.yahoo.co.jp`を選択
+16. EntityのラベルがRegulationになること
 
 ## オートコンプリートの候補を選択できる
 
 ### 背景
 
--   4.5.5でjQuery UIをtextae.jsに同梱した時に発生
--   jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
--   オートコンプリートの候補を選択したときにエラーが起きた
+1.  4.5.5でjQuery UIをtextae.jsに同梱した時に発生
+2.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
+3.  オートコンプリートの候補を選択したときにエラーが起きた
 
 ### -- 手段 --
 
@@ -172,10 +193,10 @@
 
 ### 背景
 
--   inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
--   annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
--   `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
--   v4.5.7で対応
+1.  inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
+2.  annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
+3.  `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
+4.  v4.5.7で対応
 
 ### -- 手段 --
 
