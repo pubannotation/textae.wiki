@@ -3210,24 +3210,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  既存のidを消す
 6.  `pro`を入力
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
-
-### Entity
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  EntityのラベルがproductionCompanyになること
-9.  二つ目のエディタを選択する
-10. 1_annotations.jsonを読み込む
-11. Entityを選択する
-12. `Change Label[W]`ボタンを押す
-13. 既存のidを消す
-14. `Reg`を入力
-15. `Regulation@http://www.yahoo.co.jp`を選択
-16. EntityのラベルがRegulationになること
