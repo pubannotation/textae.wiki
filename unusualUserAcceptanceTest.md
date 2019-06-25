@@ -1,5 +1,40 @@
 # たまにやるテスト
 
+## idなしdenotationへのid自動採番
+
+### idなしdenotationの読み込み
+
+#### 背景
+
+1.  annotation.jsonに記載するdenotationはidが必須でした
+2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
+
+#### -- 手段 --
+
+1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
+2.  `no id`エンティティをホバーしたらTxxなidが表示されること
+3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
+4.  annotationをソース表示する
+5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
+
+### idなしdenotation入りのmultitrack読み込み
+
+#### 背景
+
+1.  multitrackのannotation.jsonでもidを自動採番します
+2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+
+#### -- 手段 --
+
+1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
+2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
+3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
+4.  idがないRelationにid`R1`が表示されること
+5.  annotationをソース表示する
+6.  idがないModificationにid`M1`が設定されていること
+
 ## メッセージをtoastrで表示
 
 ### SimpleモードでのEntity追加
