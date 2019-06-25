@@ -4,41 +4,6 @@
 
 -   ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## idなしdenotationへのid自動採番
-
-### idなしdenotationの読み込み
-
-#### 背景
-
-1.  annotation.jsonに記載するdenotationはidが必須でした
-2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
-
-#### -- 手段 --
-
-1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
-2.  `no id`エンティティをホバーしたらTxxなidが表示されること
-3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
-4.  annotationをソース表示する
-5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
-
-### idなしdenotation入りのmultitrack読み込み
-
-#### 背景
-
-1.  multitrackのannotation.jsonでもidを自動採番します
-2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
-3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
-4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
-
-#### -- 手段 --
-
-1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
-2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
-3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
-4.  idがないRelationにid`R1`が表示されること
-5.  annotationをソース表示する
-6.  idがないModificationにid`M1`が設定されていること
-
 ## オートコンプリートの候補を選択できる
 
 ### 背景
@@ -56,9 +21,15 @@
 5.  `par`を入力
 6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  labelが`parent`になること
+8.  Valueの右に`parent`が表示されること
 
 ## 選択時の見た目の変化
+
+### 背景
+
+1.  5.0.0になるときに、labelの編集機能を追加しました。
+2.  `label変更`アイコンで開くパレットで、labelを編集します。
+3.  変更対象を選んでいるかどうかによらず、`label変更`は常に有効です。
 
 ### Relation
 
@@ -67,11 +38,10 @@
 3.  Modificationが太字になること
 4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
 5.  Relationを選択したときに、speculationが隠れないこと
-6.  コントロールバーの`label変更`アイコンが有効になること
-7.  コントロールバーの`label入力`アイコンが有効になること
-8.  コントロールバーの`negation`アイコンが有効になること
-9.  コントロールバーの`speculation`アイコンが有効になること
-10. コントロールバーの`delete`アイコンが有効になること
+6.  コントロールバーの`label入力`アイコンが有効になること
+7.  コントロールバーの`negation`アイコンが有効になること
+8.  コントロールバーの`speculation`アイコンが有効になること
+9.  コントロールバーの`delete`アイコンが有効になること
 
 ### Entity自身
 
@@ -82,12 +52,11 @@
 
 1.  Termモードにする
 2.  Entityを選択する
-3.  コントロールバーの`label変更`アイコンが有効になること
-4.  コントロールバーの`label入力`アイコンが有効になること
-5.  コントロールバーの`negation`アイコンが有効になること
-6.  コントロールバーの`speculation`アイコンが有効になること
-7.  コントロールバーの`delete`アイコンが有効になること
-8.  コントロールバーの`copy`アイコンが有効になること
+3.  コントロールバーの`label入力`アイコンが有効になること
+4.  コントロールバーの`negation`アイコンが有効になること
+5.  コントロールバーの`speculation`アイコンが有効になること
+6.  コントロールバーの`delete`アイコンが有効になること
+7.  コントロールバーの`copy`アイコンが有効になること
 
 ## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
