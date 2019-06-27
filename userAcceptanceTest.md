@@ -4,80 +4,73 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 複数エディタを切り替えた時に、オートコンプリートのsourceとtargetも切り替わる
+## Type編集時のオートコンプリート
 
-### Entity
+### 背景
 
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
+-   4.3.0でオートコンプリートを導入
+-   ラベルでconfigとsource serverを検索します
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  labelが`parent`になること
+10. idが`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  labelが`parent`になること
+10. idが`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+#### configを優先して表示＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2.  二つ目のエディタを選択する
 3.  Entityを選択する
 4.  `Change Label[W]`ボタンを押す
 5.  既存のidを消す
 6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## 複数エディタを切り替えた時に、オートコンプリートのsourceが切り替わる
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く(オートコンプリートの問い合わせ先サーバーはHTML上のautocompletion_ws属性で設定します)
+2.  Editor1を選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
 7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  EntityのラベルがproductionCompanyになること
+8.  Entityのラベルが`productionCompany`になること
 9.  二つ目のエディタを選択する
 10. 1_annotations.jsonを読み込む
 11. Entityを選択する
 12. `Change Label[W]`ボタンを押す
-13. 既存のidを消す
-14. `Reg`を入力
-15. `Regulation@http://www.yahoo.co.jp`を選択
-16. EntityのラベルがRegulationになること
-
-## オートコンプリートの候補を選択できる
-
-### 背景
-
-1.  4.5.5でjQuery UIをtextae.jsに同梱した時に発生
-2.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
-3.  オートコンプリートの候補を選択したときにエラーが起きた
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-
-## 選択時の見た目の変化
-
-### 背景
-
-1.  5.0.0になるときに、labelの編集機能を追加しました。
-2.  `label変更`アイコンで開くパレットで、labelを編集します。
-3.  変更対象を選んでいるかどうかによらず、`label変更`は常に有効です。
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  Modificationが太字になること
-4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
-5.  Relationを選択したときに、speculationが隠れないこと
-6.  コントロールバーの`label入力`アイコンが有効になること
-7.  コントロールバーの`negation`アイコンが有効になること
-8.  コントロールバーの`speculation`アイコンが有効になること
-9.  コントロールバーの`delete`アイコンが有効になること
-
-### Entity自身
-
-1.  Entityを選択する
-2.  Entityの真ん中が黄色になること
-
-### コントロールバー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  コントロールバーの`label入力`アイコンが有効になること
-4.  コントロールバーの`negation`アイコンが有効になること
-5.  コントロールバーの`speculation`アイコンが有効になること
-6.  コントロールバーの`delete`アイコンが有効になること
-7.  コントロールバーの`copy`アイコンが有効になること
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
 
 ## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
