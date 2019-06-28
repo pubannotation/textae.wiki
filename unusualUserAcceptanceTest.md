@@ -1,24 +1,5 @@
 # たまにやるテスト
 
-## オートコンプリートの候補を選択できる
-
-### 背景
-
-1.  4.5.5でjQuery UIをtextae.jsに同梱した時に発生
-2.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
-3.  オートコンプリートの候補を選択したときにエラーが起きた
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-
 ## 選択時の見た目の変化
 
 ### 背景
@@ -287,67 +268,6 @@
 7.  Attribute付きのSpanを縮める
 8.  戻す
 9.  Attributeが消えないこと
-
-## オートコンプリートで検索結果を編集したら、Value欄にラベルではなくidを表示する
-
-### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-9.  Valueが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-9.  Valueが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
-
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
-
-### 背景
-
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
-
-### -- 手段 --
-
-1.  Editor1を選択する
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. 再度`par`を入力
-11. 候補がダイアログの手前に表示されること
 
 ## Spanを伸ばす/縮めるたときに折り返さないこと
 
@@ -2556,48 +2476,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  エディタが選択されていないこと（背景色が白い）
 2.  エディタをクリック
 3.  エディタが選択されること（背景色がベージュ）
-
-## Typeのconfigのundo/redo
-
-### 背景
-
--   オートコンプリートで選択したTypeをconfigに保存します
--   undo/redoが可能です
-
-### Entity 追加
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  `parent@http://dbpedia.org/ontology/parent`を選択する
-7.  `OK`ボタンを押す
-8.  `Select Label [Q]`ボタンをクリックする
-9.  パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Entityのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`があること
-15. `http://dbpedia.org/ontology/parent`のラベルが空であること
-
-### Relation 追加
-
-1.  Termモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  `parent@http://dbpedia.org/ontology/parent`を選択する
-7.  `OK`ボタンを押す
-8.  `Select Label [Q]`ボタンをクリックする
-9.  パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Relationのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`がないこと
 
 ## undo
 
