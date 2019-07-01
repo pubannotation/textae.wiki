@@ -4,48 +4,6 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Typeのconfigのundo/redo
-
-### 背景
-
-1.  オートコンプリートで選択したTypeをconfigに保存します
-2.  undo/redoが可能です
-
-### Entity 追加
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  `parent@http://dbpedia.org/ontology/parent`を選択する
-7.  `OK`ボタンを押す
-8.  `Select Label [Q]`ボタンをクリックする
-9.  パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Entityのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`があること
-15. `http://dbpedia.org/ontology/parent`のラベルが空であること
-
-### Relation 追加
-
-1.  Termモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pa`を入力
-6.  `parent@http://dbpedia.org/ontology/parent`を選択する
-7.  `OK`ボタンを押す
-8.  `Select Label [Q]`ボタンをクリックする
-9.  パレットに`http://dbpedia.org/ontology/parent`があること
-10. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-11. `Unod [Z]`ボタンをクリックする
-12. Relationのラベルが変更前に戻ること
-13. `Select Label [Q]`ボタンをクリックする
-14. パレットに`http://dbpedia.org/ontology/parent`がないこと
-
 ## オートコンプリート
 
 ### 背景
@@ -85,15 +43,15 @@
 11. `OK`ボタンを押す
 12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
 
-#### オートコンプリートの候補を選択できる
+### オートコンプリートの候補を選択できる
 
-##### 背景
+#### 背景
 
 1.  4.5.5でjQuery UIをtextae.jsに同梱した時に発生
 2.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
 3.  オートコンプリートの候補を選択したときにエラーが起きた
 
-##### -- 手段 --
+#### -- 手段 --
 
 1.  Termモードにする
 2.  Entityを選択する
@@ -104,38 +62,54 @@
 7.  `parent@http://dbpedia.org/ontology/parent`を選択する
 8.  Valueの右に`parent`が表示されること
 
-#### configを優先して表示＠distribute
+### Typeのconfigのundo/redo
 
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のエディタを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+#### 背景
 
-#### 複数エディタを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+1.  オートコンプリートで選択したTypeをconfigに保存します
+2.  undo/redoが可能です
 
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  Entityのラベルが`productionCompany`になること
-9.  二つ目のエディタを選択する
-10. 1_annotations.jsonを読み込む
-11. Entityを選択する
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueを消す
-14. `pro`を入力
-15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
-16. Entityのラベルが`production coompany`になること
+#### Entity 追加
 
-## オートコンプリートで検索結果を編集したら、Value欄にラベルではなくidを表示する
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  パレットに`http://dbpedia.org/ontology/parent`があること
+4.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+5.  Entityを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+13. `Unod [Z]`ボタンをクリックする
+14. Entityのラベルが変更前に戻ること
+15. `Select Label [Q]`ボタンをクリックする
+16. パレットに`http://dbpedia.org/ontology/parent`があること
+17. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
-### Entity
+#### Relation 追加
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+4.  Relationを選択する
+5.  `Change Label[W]`ボタンを押す
+6.  `par`を入力
+7.  `parent@http://dbpedia.org/ontology/parent`を選択する
+8.  `OK`ボタンを押す
+9.  `Select Label [Q]`ボタンをクリックする
+10. パレットに`http://dbpedia.org/ontology/parent`があること
+11. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+12. `Unod [Z]`ボタンをクリックする
+13. Relationのラベルが変更前に戻ること
+14. `Select Label [Q]`ボタンをクリックする
+15. パレットに`http://dbpedia.org/ontology/parent`がないこと
+
+### オートコンプリートで検索結果を選択したら、Value欄にラベルではなくidを表示する
+
+#### Entity
 
 1.  Termモードにする
 2.  Entityを選択する
@@ -153,7 +127,7 @@
 14. `OK`ボタンを押す
 15. Entityのラベルが`parent1`になること
 
-### Relation
+#### Relation
 
 1.  Relationモードにする
 2.  Relationを選択する
@@ -170,6 +144,35 @@
 13. 既存のValueの末尾を1文字消す
 14. `OK`ボタンを押す
 15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
+
+### configを優先して表示＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2.  二つ目のエディタを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+### 複数エディタを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  Editor1を選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  Entityのラベルが`productionCompany`になること
+9.  二つ目のエディタを選択する
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
 
 ## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
 
@@ -210,40 +213,6 @@
 4.  最下段以外のTypeにAttributeを追加する
 5.  Simpleモードでにする
 6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
-
-## SpanのEntityにAttributeがある時、EntityのTypeを変えてもAttributeが消えない
-
-### 背景
-
-1.  5.0.0 の開発中に、AttributeのあるEntityのTypeを変えると、Attributeが消えました
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Typeを作る
-4.  Attributeを作る
-5.  Typeを変更
-6.  Attributeが表示されていること
-
-## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
-
-### 背景
-
-1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
-2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
-3.  Entityを削除して、Entityが0個になるとGridを削除します
-4.  （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-5.  新しいEntityを追加する時に、Gridを追加します。
-6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
-7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
-
-### -- 手段 --
-
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  `T1.a.b`のTypeを変更
-4.  表示されていること
 
 ## 対象Denotationの削除に連動してAttributeが消えること
 
