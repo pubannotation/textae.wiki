@@ -1,5 +1,39 @@
 # たまにやるテスト
 
+## SpanのEntityにAttributeがある時、EntityのTypeを変えてもAttributeが消えない
+
+### 背景
+
+1.  5.0.0 の開発中に、AttributeのあるEntityのTypeを変えると、Attributeが消えました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを作る
+4.  Attributeを作る
+5.  Typeを変更
+6.  Attributeが表示されていること
+
+## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
+
+### 背景
+
+1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
+2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
+3.  Entityを削除して、Entityが0個になるとGridを削除します
+4.  （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+5.  新しいEntityを追加する時に、Gridを追加します。
+6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
+7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
+
+### -- 手段 --
+
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  `T1.a.b`のTypeを変更
+4.  表示されていること
+
 ## 選択時の見た目の変化
 
 ### 背景
