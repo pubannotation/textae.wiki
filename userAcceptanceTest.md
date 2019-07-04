@@ -4,12 +4,94 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Typeの編集
+
+### 背景
+
+1.  5.0.0でTypeの編集機能を追加しました
+
+### -- 手段 --
+
+#### Entity Typeの追加
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  `Upload`ボタンに星マークがつくこと
+10. 新しくSpanを作る
+11. Entityのラベルが`Label`欄の文字列になること
+12. すべてもどす
+13. 追加したTypeが消えること
+14. `Upload`ボタンの星マークが消えること
+
+#### Relation Typeの追加
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  `Upload`ボタンに星マークがつくこと
+10. 新しくRelationを作る
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. すべてもどす
+13. 追加したTypeが消えること
+14. `Upload`ボタンの星マークが消えること
+
+#### Entity Typeの変更
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  `Upload`ボタンに星マークがつくこと
+10. Entityのラベルが`Label`欄の文字列になること
+11. 新しくSpanを作る
+12. Entityのラベルが`Label`欄の文字列になること
+13. すべてもどす
+14. 変更したTypeがもとにもどること
+15. `Upload`ボタンの星マークが消えること
+
+#### Relation Typeの変更
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  `Upload`ボタンに星マークがつくこと
+10. RelationのラベルがRelation IDと`Id`欄の文字列になること
+11. 新しくRelationを作る
+12. RelationのラベルがRelation IDと`Id`欄の文字列になること
+13. すべてもどす
+14. 変更したTypeがもとにもどること
+15. `Upload`ボタンの星マークが消えること
+
 ## オートコンプリート
 
 ### 背景
 
 1.  4.3.0でオートコンプリートを導入
 2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idを
+    Value欄に表示するように変更しました
 
 ### -- 手段 --
 
@@ -43,25 +125,6 @@
 11. `OK`ボタンを押す
 12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
 
-### オートコンプリートの候補を選択できる
-
-#### 背景
-
-1.  4.5.5でjQuery UIをtextae.jsに同梱した時に発生
-2.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致
-3.  オートコンプリートの候補を選択したときにエラーが起きた
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-
 ### Typeのconfigのundo/redo
 
 #### 背景
@@ -71,11 +134,32 @@
 
 #### Entity 追加
 
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  パレットに`http://dbpedia.org/ontology/parent`があること
-4.  `http://dbpedia.org/ontology/parent`のラベルが空であること
-5.  Entityを選択する
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`があること
+5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+6.  Entityを選択する
+7.  `Change Label[W]`ボタンを押す
+8.  `par`を入力
+9.  `parent@http://dbpedia.org/ontology/parent`を選択する
+10. `OK`ボタンを押す
+11. `Select Label [Q]`ボタンをクリックする
+12. パレットに`http://dbpedia.org/ontology/parent`があること
+13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. `Unod [Z]`ボタンをクリックする
+15. Entityのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`があること
+18. `http://dbpedia.org/ontology/parent`のラベルが空であること
+
+#### Relation 追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  Relationを選択する
 6.  `Change Label[W]`ボタンを押す
 7.  `par`を入力
 8.  `parent@http://dbpedia.org/ontology/parent`を選択する
@@ -84,66 +168,9 @@
 11. パレットに`http://dbpedia.org/ontology/parent`があること
 12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
 13. `Unod [Z]`ボタンをクリックする
-14. Entityのラベルが変更前に戻ること
+14. Relationのラベルが変更前に戻ること
 15. `Select Label [Q]`ボタンをクリックする
-16. パレットに`http://dbpedia.org/ontology/parent`があること
-17. `http://dbpedia.org/ontology/parent`のラベルが空であること
-
-#### Relation 追加
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  パレットに`http://dbpedia.org/ontology/parent`がないこと
-4.  Relationを選択する
-5.  `Change Label[W]`ボタンを押す
-6.  `par`を入力
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  `OK`ボタンを押す
-9.  `Select Label [Q]`ボタンをクリックする
-10. パレットに`http://dbpedia.org/ontology/parent`があること
-11. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-12. `Unod [Z]`ボタンをクリックする
-13. Relationのラベルが変更前に戻ること
-14. `Select Label [Q]`ボタンをクリックする
-15. パレットに`http://dbpedia.org/ontology/parent`がないこと
-
-### オートコンプリートで検索結果を選択したら、Value欄にラベルではなくidを表示する
-
-#### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-9.  Valueが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. Entityのラベルが`parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueに1を追加する
-14. `OK`ボタンを押す
-15. Entityのラベルが`parent1`になること
-
-#### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-7.  `parent@http://dbpedia.org/ontology/parent`を選択する
-8.  Valueの右に`parent`が表示されること
-9.  Valueが`http://dbpedia.org/ontology/parent`になること
-10. `OK`ボタンを押す
-11. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueの末尾を1文字消す
-14. `OK`ボタンを押す
-15. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/paren`になること
+16. パレットに`http://dbpedia.org/ontology/parent`がないこと
 
 ### configを優先して表示＠distribute
 
