@@ -4,7 +4,356 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Typeの編集
+## Firefox用
+
+### パレットのアイコン
+
+#### 背景
+
+1.  5.0.0でType定義の編集機能を追加しました
+2.  編集機能用のアイコンのボタンのデフォルトスタイルが、Firefoxで異なるため、パレットのレイアウトが崩れていました。
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットの操作アイコンが1行で表示されること
+
+### コンテキストメニュー
+
+#### 背景
+
+1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
+2.  Firefoxではマウスの右クリックでclickイベントが発火します。
+3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
+
+#### -- 手段 --
+
+1.  Firefoxでエディタを開く
+2.  マウスの右ボタンを押下する
+3.  コンテキストメニューが表示されること
+4.  マウスの右ボタンを放す
+5.  コンテキストメニューが表示されたままであること
+
+### Gridの位置
+
+#### 背景
+
+1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+2.  代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+
+1.  Multi tracks
+2.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+3.  Gridの位置がずれないこと
+
+## Firofoxでのみ起こるバグ
+
+### 背景
+
+1.  Firofoxでのみ起こるバグがありました。
+
+### -- 手段 --
+
+1.  FirefoxでRelationを作る
+2.  Firefoxでinline annotationを開く(editor4)
+3.  コントロールバーのアイコンに無効のものがあること
+
+## config指定
+
+### configなし
+
+1.  空のエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2.  configなしのannotationを開く(2_annotation.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  Typeが`something`であること
+6.  パレットを開く
+7.  Typeが`something`だけであること
+
+### 属性よりannotationファイル内をを優先
+
+1.  configありのエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
+2.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  annotation内のconfigが使用され、Proteinがピンクであること
+
+## DenotationのTypeを変更
+
+### 編集ダイアログ
+
+#### Change Label[W]ボタン
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  編集ダイアログが開くこと
+5.  ダイアログのタイトルが`Please enter new id`であること
+6.  選択したEntityのTypeのidが表示されること
+
+#### Wキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+
+### Relationモード
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  選択したRelationのTypeのidが表示されること
+
+### 編集確定
+
+#### OKボタン
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `OK`ボタンを押す
+7.  Entityのidが変わること
+
+#### Enterキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Enter`キーを押す
+7.  Entityのidが変わること
+
+### 編集キャンセル
+
+#### 閉じるボタン
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `X`ボタンを押す
+7.  Entityのidが変わらないこと
+
+#### Escキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Esc`キーを押す
+7.  Entityのidが変わらないこと
+
+### 複数Entity選択時は元の文字列は表示されない
+
+#### 背景
+
+1.  どの要素のTypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  複数Entityを選択する
+3.  Typeを編集する
+4.  空文字が表示されること
+5.  Relationモードにする
+6.  複数Relationを選択する
+7.  Typeを編集する
+8.  空文字が表示されること
+
+### 編集後も選択状態を保持
+
+1.  Simpleモードにする
+2.  Typeを選択する
+3.  Typeを編集する
+4.  Type編集後もラベルが選択されていること
+
+## パレットの表示項目
+
+### Termモード
+
+1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+2.  Termモードにする
+3.  パレットを開く
+4.  全行にTypeのidが表示されること
+5.  idが`http://wwww.yahoo.co.jp`のTypeのlabelに`Regulation`が表示されること
+6.  idがURLのTypeの右端にアイコンが表示される
+
+### Relationモード
+
+1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+2.  Relationモードにする
+3.  パレットを開く
+4.  全行にTypeのidが表示されること
+
+## モードに応じてパレットに表示するTypeを変更
+
+### Termモード
+
+1.  Termモードにする
+2.  パレットを開く
+3.  EntityのTypeが表示されること
+
+### Simpleモード
+
+1.  Simpleモードにする
+2.  パレットを開く
+3.  EntityのTypeが表示されること
+
+### Relationモード
+
+1.  Relationモードにする
+2.  パレットを開く
+3.  RelationのTypeが表示されること
+
+### Readonly-Termモード
+
+1.  Readonly-Termモードにする
+2.  パレットが開けないこと
+
+## パレットの表示位置
+
+### パレットを開く
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットがボタンの近くに開くこと
+5.  `Q`キーを押す
+6.  パレットがマウスカーソルの近くに開くこと
+
+### パレットは画面サイズに合わせて縮小する
+
+#### 上下
+
+1.  ブラウザの上下のサイズをパレットより小さくする
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Q`キーを押す
+5.  パレットが画面からはみ出ないこと
+6.  パレットの上下に1pxずつ隙間ができること
+7.  スクロールして、画面外のTypeを選択できること
+
+#### 左右
+
+1.  ブラウザの左右のサイズをパレットより小さくする
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Q`キーを押す
+5.  パレットが画面からはみ出ないこと
+6.  パレットの左右に1pxずつ隙間ができること
+
+### パレットは画面からはみ出ない
+
+#### 下
+
+1.  Termモードにする
+2.  一番下の行のEntityを選択する
+3.  `Q`キーを押す
+4.  パレットが画面からはみ出ないこと
+
+#### 右
+
+1.  Termモードにする
+2.  右端ギリギリのEntityを選択する
+3.  `Q`キーを押す
+4.  パレットが画面からはみ出ないこと
+
+## パレットの操作
+
+### Typeの変更
+
+1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  idが`http://wwww.yahoo.co.jp`のTypeを選択する
+6.  Entityのラベルが`Regulation`になること
+7.  Vアイコンを押してReadonly-Termモードに切り替える
+8.  Typeのラベルがリンクになること
+9.  リンクをクリックすると`http://www.yahoo.co.jp`が新しいタブで開くこと
+
+### default Typeの変更
+
+1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  idが`Gene_expression`のTypeのラジオボタンを選択する
+6.  新しくSpanを作る
+7.  SpanのEntityのTypeが`Gene_expression`であること
+8.  パレットを開く
+9.  idが`Gene_expression`のTypeのラジオボタンが選択されていること
+
+## editorを選択して、editor外をクリックすると、editorが選択解除される
+
+1.  フォーカスされない要素をclickしても、エディタを選択解除していませんでした
+2.  4.4.2からエディタ外をclick時に、エディタを選択解除します
+
+### -- 手段 --
+
+1.  エディタをクリックする
+2.  エディタが選択されていること（背景色がベージュ）
+3.  一番上のinputの横の`Wellcome!`をクリックする
+4.  エディタが選択解除されること（背景色が白）
+
+### パレットを開いて、エディタを選択解除するとパレットが閉じる
+
+1.  エディタをクリックする
+2.  エディタが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Entityを選択する
+5.  `Select Label [Q]`ボタンをクリックする
+6.  パレットがボタンの近くに開くこと
+7.  一番上のinputをクリックする
+8.  エディタが選択解除されること（背景色が白）
+9.  パレットが閉じること
+
+## 選択時の見た目の変化
+
+### 背景
+
+1.  5.0.0になるときに、labelの編集機能を追加しました。
+2.  `label変更`アイコンで開くパレットで、labelを編集します。
+3.  変更対象を選んでいるかどうかによらず、`label変更`は常に有効です。
+
+### Relation
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  Modificationが太字になること
+4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
+5.  Relationを選択したときに、speculationが隠れないこと
+6.  コントロールバーの`label入力`アイコンが有効になること
+7.  コントロールバーの`negation`アイコンが有効になること
+8.  コントロールバーの`speculation`アイコンが有効になること
+9.  コントロールバーの`delete`アイコンが有効になること
+
+### Entity自身
+
+1.  Entityを選択する
+2.  Entityの真ん中が黄色になること
+
+### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  コントロールバーの`label入力`アイコンが有効になること
+4.  コントロールバーの`negation`アイコンが有効になること
+5.  コントロールバーの`speculation`アイコンが有効になること
+6.  コントロールバーの`delete`アイコンが有効になること
+7.  コントロールバーの`copy`アイコンが有効になること
+
+## Type定義の編集
 
 ### 背景
 
@@ -22,7 +371,7 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  `Upload`ボタンに星マークがつくこと
+9.  パレットの`Upload`ボタンに星マークがつくこと
 10. 新しくSpanを作る
 11. Entityのラベルが`Label`欄の文字列になること
 12. すべてもどす
@@ -39,7 +388,7 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  `Upload`ボタンに星マークがつくこと
+9.  パレットの`Upload`ボタンに星マークがつくこと
 10. 新しくRelationを作る
 11. RelationのラベルがRelation IDと`Id`欄の文字列になること
 12. すべてもどす
@@ -56,13 +405,14 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  `Upload`ボタンに星マークがつくこと
-10. Entityのラベルが`Label`欄の文字列になること
-11. 新しくSpanを作る
-12. Entityのラベルが`Label`欄の文字列になること
-13. すべてもどす
-14. 変更したTypeがもとにもどること
-15. `Upload`ボタンの星マークが消えること
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. Entityのラベルが`Label`欄の文字列になること
+12. 新しくSpanを作る
+13. Entityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. `Upload`ボタンの星マークが消えること
 
 #### Relation Typeの変更
 
@@ -74,13 +424,65 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  `Upload`ボタンに星マークがつくこと
-10. RelationのラベルがRelation IDと`Id`欄の文字列になること
-11. 新しくRelationを作る
-12. RelationのラベルがRelation IDと`Id`欄の文字列になること
-13. すべてもどす
-14. 変更したTypeがもとにもどること
-15. `Upload`ボタンの星マークが消えること
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. `Upload`ボタンの星マークが消えること
+
+### オートコンプリートからTypeを追加更新したときのundo
+
+#### 背景
+
+1.  オートコンプリートで選択したTypeをconfigに保存します
+2.  undo/redoが可能です
+
+#### Entity 追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`があること
+5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+6.  Entityを選択する
+7.  `Change Label[W]`ボタンを押す
+8.  `par`を入力
+9.  `parent@http://dbpedia.org/ontology/parent`を選択する
+10. `OK`ボタンを押す
+11. `Select Label [Q]`ボタンをクリックする
+12. パレットに`http://dbpedia.org/ontology/parent`があること
+13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. パレットの`Upload`ボタンに星マークがつくこと
+15. `Undo [Z]`ボタンをクリックする
+16. Entityのラベルが変更前に戻ること
+17. `Select Label [Q]`ボタンをクリックする
+18. パレットに`http://dbpedia.org/ontology/parent`があること
+19. `http://dbpedia.org/ontology/parent`のラベルが空であること
+20. `Upload`ボタンの星マークが消えること
+
+#### Relation 追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  Relationを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+13. パレットの`Upload`ボタンに星マークがつくこと
+14. `Undo [Z]`ボタンをクリックする
+15. Relationのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+18. `Upload`ボタンの星マークが消えること
 
 ## オートコンプリート
 
@@ -125,52 +527,28 @@
 11. `OK`ボタンを押す
 12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
 
-### Typeのconfigのundo/redo
+### ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
 
 #### 背景
 
-1.  オートコンプリートで選択したTypeをconfigに保存します
-2.  undo/redoが可能です
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
 
-#### Entity 追加
+#### -- 手段 --
 
-1.  Editor1を選択
+1.  Editor1を選択する
 2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`があること
-5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
-6.  Entityを選択する
-7.  `Change Label[W]`ボタンを押す
-8.  `par`を入力
-9.  `parent@http://dbpedia.org/ontology/parent`を選択する
-10. `OK`ボタンを押す
-11. `Select Label [Q]`ボタンをクリックする
-12. パレットに`http://dbpedia.org/ontology/parent`があること
-13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-14. `Unod [Z]`ボタンをクリックする
-15. Entityのラベルが変更前に戻ること
-16. `Select Label [Q]`ボタンをクリックする
-17. パレットに`http://dbpedia.org/ontology/parent`があること
-18. `http://dbpedia.org/ontology/parent`のラベルが空であること
-
-#### Relation 追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
-5.  Relationを選択する
-6.  `Change Label[W]`ボタンを押す
-7.  `par`を入力
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  `OK`ボタンを押す
-10. `Select Label [Q]`ボタンをクリックする
-11. パレットに`http://dbpedia.org/ontology/parent`があること
-12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-13. `Unod [Z]`ボタンをクリックする
-14. Relationのラベルが変更前に戻ること
-15. `Select Label [Q]`ボタンをクリックする
-16. パレットに`http://dbpedia.org/ontology/parent`がないこと
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素の無いところをクリックする
+9.  候補が消えること
+10. 再度`par`を入力
+11. 候補がダイアログの手前に表示されること
 
 ### configを優先して表示＠distribute
 
@@ -200,29 +578,6 @@
 14. `pro`を入力
 15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
 16. Entityのラベルが`production coompany`になること
-
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
-
-### 背景
-
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
-
-### -- 手段 --
-
-1.  Editor1を選択する
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. 再度`par`を入力
-11. 候補がダイアログの手前に表示されること
 
 ## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
