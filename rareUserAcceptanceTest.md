@@ -52,18 +52,6 @@
 
 1. ubuntuで`grunt dev`できること
 
-## Firofoxでのみ起こるバグ
-
-### 背景
-
-1. Firofoxでのみ起こるバグがありました。
-
-### -- 手段 --
-
-1. FirefoxでRelationを作る
-2. Firefoxでinline annotationを開く(editor4)
-3. コントロールバーのアイコンに無効のものがあること
-
 ## アイコンの並び順
 
 ### 背景
