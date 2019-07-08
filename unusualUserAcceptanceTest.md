@@ -34,41 +34,6 @@
 3.  `T1.a.b`のTypeを変更
 4.  表示されていること
 
-## 選択時の見た目の変化
-
-### 背景
-
-1.  5.0.0になるときに、labelの編集機能を追加しました。
-2.  `label変更`アイコンで開くパレットで、labelを編集します。
-3.  変更対象を選んでいるかどうかによらず、`label変更`は常に有効です。
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  Modificationが太字になること
-4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
-5.  Relationを選択したときに、speculationが隠れないこと
-6.  コントロールバーの`label入力`アイコンが有効になること
-7.  コントロールバーの`negation`アイコンが有効になること
-8.  コントロールバーの`speculation`アイコンが有効になること
-9.  コントロールバーの`delete`アイコンが有効になること
-
-### Entity自身
-
-1.  Entityを選択する
-2.  Entityの真ん中が黄色になること
-
-### コントロールバー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  コントロールバーの`label入力`アイコンが有効になること
-4.  コントロールバーの`negation`アイコンが有効になること
-5.  コントロールバーの`speculation`アイコンが有効になること
-6.  コントロールバーの`delete`アイコンが有効になること
-7.  コントロールバーの`copy`アイコンが有効になること
-
 ## idなしdenotationへのid自動採番
 
 ### idなしdenotationの読み込み
@@ -1115,37 +1080,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 3.  無限ループになって固まらないこと
 4.  Spanが削除されること
 
-## Firefox用
-
-### コンテキストメニュー
-
-#### 背景
-
-1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
-2.  Firefoxではマウスの右クリックでclickイベントが発火します。
-3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
-
-#### -- 手段 --
-
-1.  Firefoxでエディタを開く
-2.  マウスの右ボタンを押下する
-3.  コンテキストメニューが表示されること
-4.  マウスの右ボタンを放す
-5.  コンテキストメニューが表示されたままであること
-
-### Gridの位置
-
-#### 背景
-
-1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-2.  代わりにgetBoundingClientRect()を使います
-
-#### -- 手段 --
-
-1.  Multi tracks
-2.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-3.  Gridの位置がずれないこと
-
 ## コントロールバー
 
 ### スクロールしたときにエディタの表示領域上部に張り付く
@@ -1252,30 +1186,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 4.  `View Mode`ボタンが押下状態であること
 5.  `Simple View`ボタンが押下状態であること
-
-## editorを選択して、editor外をクリックすると、editorが選択解除される
-
-1.  フォーカスされない要素をclickしても、エディタを選択解除していませんでした
-2.  4.4.2からエディタ外をclick時に、エディタを選択解除します
-
-### -- 手段 --
-
-1.  エディタをクリックする
-2.  エディタが選択されていること（背景色がベージュ）
-3.  一番上のinputの横の`Wellcome!`をクリックする
-4.  エディタが選択解除されること（背景色が白）
-
-### パレットを開いて、エディタを選択解除するとパレットが閉じる
-
-1.  エディタをクリックする
-2.  エディタが選択されていること（背景色がベージュ）
-3.  Termモードにする
-4.  Entityを選択する
-5.  `Select Label [Q]`ボタンをクリックする
-6.  パレットがボタンの近くに開くこと
-7.  一番上のinputをクリックする
-8.  エディタが選択解除されること（背景色が白）
-9.  パレットが閉じること
 
 ## Viewモード
 
@@ -1893,32 +1803,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  Spanの他にEntityを選択していても選ばれる
 6.  パラグラフが違っても選ばれる
 
-## パレットの操作
-
-### Typeの変更
-
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  idが`http://wwww.yahoo.co.jp`のTypeを選択する
-6.  Entityのラベルが`Regulation`になること
-7.  Vアイコンを押してReadonly-Termモードに切り替える
-8.  Typeのラベルがリンクになること
-9.  リンクをクリックすると`http://www.yahoo.co.jp`が新しいタブで開くこと
-
-### default Typeの変更
-
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  idが`Gene_expression`のTypeのラジオボタンを選択する
-6.  新しくSpanを作る
-7.  SpanのEntityのTypeが`Gene_expression`であること
-8.  パレットを開く
-9.  idが`Gene_expression`のTypeのラジオボタンが選択されていること
-
 ## Relationモード
 
 ### 背景色
@@ -1929,54 +1813,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  Entityを選択する
 2.  コピーボタンが有効にならないこと
-
-## パレットの表示位置
-
-### パレットを開く
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットがボタンの近くに開くこと
-5.  `Q`キーを押す
-6.  パレットがマウスカーソルの近くに開くこと
-
-### パレットは画面サイズに合わせて縮小する
-
-#### 上下
-
-1.  ブラウザの上下のサイズをパレットより小さくする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Q`キーを押す
-5.  パレットが画面からはみ出ないこと
-6.  パレットの上下に1pxずつ隙間ができること
-7.  スクロールして、画面外のTypeを選択できること
-
-#### 左右
-
-1.  ブラウザの左右のサイズをパレットより小さくする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Q`キーを押す
-5.  パレットが画面からはみ出ないこと
-6.  パレットの左右に1pxずつ隙間ができること
-
-### パレットは画面からはみ出ない
-
-#### 下
-
-1.  Termモードにする
-2.  一番下の行のEntityを選択する
-3.  `Q`キーを押す
-4.  パレットが画面からはみ出ないこと
-
-#### 右
-
-1.  Termモードにする
-2.  右端ギリギリのEntityを選択する
-3.  `Q`キーを押す
-4.  パレットが画面からはみ出ないこと
 
 ## 最後から2番目のEntityと最後のEntityを消したときに削除ボタンが有効にならない
 
@@ -2222,49 +2058,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 6.  エディタが選択されること（背景色が白）
 7.  Entityが選択されたままであることこと
 
-## パレットの表示項目
-
-### Termモード
-
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-2.  Termモードにする
-3.  パレットを開く
-4.  全行にTypeのidが表示されること
-5.  idが`http://wwww.yahoo.co.jp`のTypeのlabelに`Regulation`が表示されること
-6.  idがURLのTypeの右端にアイコンが表示される
-
-### Relationモード
-
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-2.  Relationモードにする
-3.  パレットを開く
-4.  全行にTypeのidが表示されること
-
-## モードに応じてパレットに表示するTypeを変更
-
-### Termモード
-
-1.  Termモードにする
-2.  パレットを開く
-3.  EntityのTypeが表示されること
-
-### Simpleモード
-
-1.  Simpleモードにする
-2.  パレットを開く
-3.  EntityのTypeが表示されること
-
-### Relationモード
-
-1.  Relationモードにする
-2.  パレットを開く
-3.  RelationのTypeが表示されること
-
-### Readonly-Termモード
-
-1.  Readonly-Termモードにする
-2.  パレットが開けないこと
-
 ## 新しく作ったRelationをラベルを使って複数選択
 
 1.  新規にRelationを作る
@@ -2276,102 +2069,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  <http://localhost:8000/dist/textae.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
 2.  Editor1が選択されていること（背景色がベージュ）
-
-## Typeの編集
-
-### 編集ダイアログ
-
-#### Change Label[W]ボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  編集ダイアログが開くこと
-5.  ダイアログのタイトルが`Please enter new id`であること
-6.  選択したEntityのTypeのidが表示されること
-
-#### Wキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-
-### Relationモード
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  選択したRelationのTypeのidが表示されること
-
-### 編集確定
-
-#### OKボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `OK`ボタンを押す
-7.  Entityのidが変わること
-
-#### Enterキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `Enter`キーを押す
-7.  Entityのidが変わること
-
-### 編集キャンセル
-
-#### 閉じるボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `X`ボタンを押す
-7.  Entityのidが変わらないこと
-
-#### Escキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `Esc`キーを押す
-7.  Entityのidが変わらないこと
-
-### 複数Entity選択時は元の文字列は表示されない
-
-#### 背景
-
-1.  どの要素のTypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  複数Entityを選択する
-3.  Typeを編集する
-4.  空文字が表示されること
-5.  Relationモードにする
-6.  複数Relationを選択する
-7.  Typeを編集する
-8.  空文字が表示されること
-
-### 編集後も選択状態を保持
-
-1.  Simpleモードにする
-2.  Typeを選択する
-3.  Typeを編集する
-4.  Type編集後もラベルが選択されていること
 
 ## Spanは必ずEntityを持つ
 
@@ -2432,59 +2129,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  複数EntityがあるTypeのlabelを選択する
 5.  `下キー`を押す
 6.  TypeのSpanが選択されること
-
-## line-heightスタイル指定
-
-### line-heightを指定しない時の最低値は41px
-
-#### 背景
-
-1.  4.1.12でtextae-editorの`line-height`スタイルで、デフォルトの行の高さを指定できるようになりました。
-2.  4.4.2で
-    でも、最低値が守られるようになりました。
-
-#### -- 手段 --
-
-1.  editor2の`textae-editor__body__text-box`の`line-height`が48pxであること
-2.  editor3の`textae-editor__body__text-box`の`line-height`が41pxであること
-3.  editor3でSpanを複数行に作ると、EntityがSpanにかぶさらないこと
-4.  editor2でSpanを作って、行の高さを手動調整すると71pxになること
-
-### ステータスバーにline-heightが反映されない
-
-#### 背景
-
-1.  4.4.2でtextae-editorに`line-height`指定したときに、ステータスバーに継承されデザインが崩れました。
-
-#### -- 手段 --
-
-1.  editor1のステータスバーの文字が隠れていないこと
-
-### パレットにline-heightが反映されない
-
-#### 背景
-
-1.  4.4.2でtextae-editorに`line-height`指定したときにパレットに継承されデザインが崩れました。
-
-#### -- 手段 --
-
-1.  パレットを開く
-2.  行の`height`がデフォルト値(Chromeでは11px、Firefoxの日本語版では14px、Firefoxの英語版では12.6px、Safariで12px)であること
-
-### 他のdivに影響を与えない
-
-#### 背景
-
-1.  `text-editor`に`line-height`を指定すると`text-editor__Entity-pane`に継承されます
-2.  `text-editor`の`line-height`を48px以上にするとSpanを覆います
-3.  Spanが選択できません
-4.  4.1.13で`text-editor__Entity-pane`の`line-height`の初期値を`normal`にしました。
-
-#### -- 手段 --
-
-1.  editor2に新しいEntityを追加する
-2.  Termモードに切り替える
-3.  Spanを選択できること
 
 ## Spanを選んで上キーを押すと表示順で一番上のTypeを選択
 
@@ -3102,26 +2746,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  1_annotations.jsonを開く
 2.  Modificationを持つEntityを削除します
 3.  Modificationを持つRelationを削除します
-
-## config指定
-
-### configなし
-
-1.  空のエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
-2.  configなしのannotationを開く(2_annotation.json)
-3.  Termモードにする
-4.  Spanを作る
-5.  Typeが`something`であること
-6.  パレットを開く
-7.  Typeが`something`だけであること
-
-### 属性よりannotationファイル内をを優先
-
-1.  configありのエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
-2.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-3.  Termモードにする
-4.  Spanを作る
-5.  annotation内のconfigが使用され、Proteinがピンクであること
 
 ## ブラウザ対応
 
