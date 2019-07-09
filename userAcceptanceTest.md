@@ -81,7 +81,13 @@
 4.  Spanを作る
 5.  annotation内のconfigが使用され、Proteinがピンクであること
 
-## DenotationのTypeを変更
+## Entity/RelationのTypeを変更
+
+### 背景
+
+1.  5.0.0 からAttributeが追加されました。
+2.  Typeは`Predicate`が`type`になりました。
+3.  Typeの`id`は`Value`に呼び方が変りました。
 
 ### 編集ダイアログ
 
@@ -91,8 +97,9 @@
 2.  Entityを選択する
 3.  `Change Label[W]`ボタンを押す
 4.  編集ダイアログが開くこと
-5.  ダイアログのタイトルが`Please enter new id`であること
-6.  選択したEntityのTypeのidが表示されること
+5.  ダイアログのタイトルが`Please enter new values`であること
+6.  `Predicate`欄に`type`が表示されること
+7.  `Value`欄に選択したEntityのTypeのidが表示されること
 
 #### Wキー
 
@@ -100,6 +107,16 @@
 2.  Entityを選択する
 3.  `W`キーを押す
 4.  編集ダイアログが開くこと
+
+#### コンテキストメニュー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  右クリックする
+4.  コンテキストメニューが開くこと
+5.  コンテキストメニューの
+6.  `Change Label[W]`ボタンを押す
+7.  編集ダイアログが開くこと
 
 ### Relationモード
 
@@ -177,9 +194,15 @@
 3.  Typeを編集する
 4.  Type編集後もラベルが選択されていること
 
-## パレットの表示項目
+## Type定義の編集
 
-### Termモード
+### 背景
+
+1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
+
+### パレットの表示項目
+
+#### Termモード
 
 1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
 2.  Termモードにする
@@ -187,42 +210,59 @@
 4.  全行にTypeのidが表示されること
 5.  idが`http://wwww.yahoo.co.jp`のTypeのlabelに`Regulation`が表示されること
 6.  idがURLのTypeの右端にアイコンが表示される
+7.  Typeの使用数が表示されること
+8.  全選択ボタンが表示されること
+9.  編集ボタンが表示されること
+10. 削除ボタンが表示されること
 
-### Relationモード
+#### Relationモード
 
 1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
 2.  Relationモードにする
 3.  パレットを開く
 4.  全行にTypeのidが表示されること
+5.  idがURLのTypeの右端にアイコンが表示される
+6.  Typeの使用数が表示されること
+7.  全選択ボタンが表示されること
+8.  編集ボタンが表示されること
+9.  削除ボタンが表示されること
 
-## モードに応じてパレットに表示するTypeを変更
+#### Lock Edit Config
 
-### Termモード
+1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+2.  Termモードにする
+3.  設定ダイアログをひらく`Lock Edit Config`にチェックを入れること
+4.  パレットを開く
+5.  全選択ボタンが表示されないこと
+6.  編集ボタンが表示されないこと
+7.  削除ボタンが表示されないこと
+
+### モードに応じてパレットに表示するTypeを変更
+
+#### Termモード
 
 1.  Termモードにする
 2.  パレットを開く
 3.  EntityのTypeが表示されること
 
-### Simpleモード
+#### Simpleモード
 
 1.  Simpleモードにする
 2.  パレットを開く
 3.  EntityのTypeが表示されること
 
-### Relationモード
+#### Relationモード
 
 1.  Relationモードにする
 2.  パレットを開く
 3.  RelationのTypeが表示されること
 
-### Readonly-Termモード
+#### Readonly-Termモード
 
 1.  Readonly-Termモードにする
 2.  パレットが開けないこと
 
-## パレットの表示位置
-
-### パレットを開く
+### パレットの表示位置
 
 1.  Termモードにする
 2.  Entityを選択する
@@ -268,31 +308,135 @@
 3.  `Q`キーを押す
 4.  パレットが画面からはみ出ないこと
 
-## パレットの操作
+### パレットはドラッグできる
 
-### Typeの変更
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Q`キーを押す
+4.  パレットがドラッグアンドドロップで移動できること
 
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+### EntityのTypeを追加
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. 新しくSpanを作る
+11. Entityのラベルが`Label`欄の文字列になること
+12. すべてもどす
+13. 追加したTypeが消えること
+14. `Upload`ボタンの星マークが消えること
+
+### RelationのTypeを追加
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. 新しくRelationを作る
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. すべてもどす
+13. 追加したTypeが消えること
+14. `Upload`ボタンの星マークが消えること
+
+### EntityのTypeを変更
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. Entityのラベルが`Label`欄の文字列になること
+12. 新しくSpanを作る
+13. Entityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. `Upload`ボタンの星マークが消えること
+
+### RelationのTypeを変更
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. `Upload`ボタンの星マークが消えること
+
+### オートコンプリートからTypeを追加更新したときのundo
+
+#### 背景
+
+1.  オートコンプリートで選択したTypeをconfigに保存します
+2.  undo/redoが可能です
+
+#### EntityのTypeを追加
+
+1.  Editor1を選択
 2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  idが`http://wwww.yahoo.co.jp`のTypeを選択する
-6.  Entityのラベルが`Regulation`になること
-7.  Vアイコンを押してReadonly-Termモードに切り替える
-8.  Typeのラベルがリンクになること
-9.  リンクをクリックすると`http://www.yahoo.co.jp`が新しいタブで開くこと
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`があること
+5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+6.  Entityを選択する
+7.  `Change Label[W]`ボタンを押す
+8.  `par`を入力
+9.  `parent@http://dbpedia.org/ontology/parent`を選択する
+10. `OK`ボタンを押す
+11. `Select Label [Q]`ボタンをクリックする
+12. パレットに`http://dbpedia.org/ontology/parent`があること
+13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. パレットの`Upload`ボタンに星マークがつくこと
+15. `Undo [Z]`ボタンをクリックする
+16. Entityのラベルが変更前に戻ること
+17. `Select Label [Q]`ボタンをクリックする
+18. パレットに`http://dbpedia.org/ontology/parent`があること
+19. `http://dbpedia.org/ontology/parent`のラベルが空であること
+20. `Upload`ボタンの星マークが消えること
 
-### default Typeの変更
+#### RelationのTypeを追加
 
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+1.  Editor1を選択
 2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  idが`Gene_expression`のTypeのラジオボタンを選択する
-6.  新しくSpanを作る
-7.  SpanのEntityのTypeが`Gene_expression`であること
-8.  パレットを開く
-9.  idが`Gene_expression`のTypeのラジオボタンが選択されていること
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  Relationを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+13. パレットの`Upload`ボタンに星マークがつくこと
+14. `Undo [Z]`ボタンをクリックする
+15. Relationのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+18. `Upload`ボタンの星マークが消えること
 
 ## editorを選択して、editor外をクリックすると、editorが選択解除される
 
@@ -352,137 +496,6 @@
 5.  コントロールバーの`speculation`アイコンが有効になること
 6.  コントロールバーの`delete`アイコンが有効になること
 7.  コントロールバーの`copy`アイコンが有効になること
-
-## Type定義の編集
-
-### 背景
-
-1.  5.0.0でTypeの編集機能を追加しました
-
-### -- 手段 --
-
-#### Entity Typeの追加
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. 新しくSpanを作る
-11. Entityのラベルが`Label`欄の文字列になること
-12. すべてもどす
-13. 追加したTypeが消えること
-14. `Upload`ボタンの星マークが消えること
-
-#### Relation Typeの追加
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. 新しくRelationを作る
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. すべてもどす
-13. 追加したTypeが消えること
-14. `Upload`ボタンの星マークが消えること
-
-#### Entity Typeの変更
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. Entityのラベルが`Label`欄の文字列になること
-12. 新しくSpanを作る
-13. Entityのラベルが`Label`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. `Upload`ボタンの星マークが消えること
-
-#### Relation Typeの変更
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. 新しくRelationを作る
-13. RelationのラベルがRelation IDと`Id`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. `Upload`ボタンの星マークが消えること
-
-### オートコンプリートからTypeを追加更新したときのundo
-
-#### 背景
-
-1.  オートコンプリートで選択したTypeをconfigに保存します
-2.  undo/redoが可能です
-
-#### Entity 追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`があること
-5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
-6.  Entityを選択する
-7.  `Change Label[W]`ボタンを押す
-8.  `par`を入力
-9.  `parent@http://dbpedia.org/ontology/parent`を選択する
-10. `OK`ボタンを押す
-11. `Select Label [Q]`ボタンをクリックする
-12. パレットに`http://dbpedia.org/ontology/parent`があること
-13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-14. パレットの`Upload`ボタンに星マークがつくこと
-15. `Undo [Z]`ボタンをクリックする
-16. Entityのラベルが変更前に戻ること
-17. `Select Label [Q]`ボタンをクリックする
-18. パレットに`http://dbpedia.org/ontology/parent`があること
-19. `http://dbpedia.org/ontology/parent`のラベルが空であること
-20. `Upload`ボタンの星マークが消えること
-
-#### Relation 追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
-5.  Relationを選択する
-6.  `Change Label[W]`ボタンを押す
-7.  `par`を入力
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  `OK`ボタンを押す
-10. `Select Label [Q]`ボタンをクリックする
-11. パレットに`http://dbpedia.org/ontology/parent`があること
-12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-13. パレットの`Upload`ボタンに星マークがつくこと
-14. `Undo [Z]`ボタンをクリックする
-15. Relationのラベルが変更前に戻ること
-16. `Select Label [Q]`ボタンをクリックする
-17. パレットに`http://dbpedia.org/ontology/parent`がないこと
-18. `Upload`ボタンの星マークが消えること
 
 ## オートコンプリート
 
