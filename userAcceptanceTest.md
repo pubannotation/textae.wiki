@@ -4,6 +4,258 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Spanを作成して戻す
+
+### 背景
+
+1.  UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
+2.  削除処理を変更するとrevert処理にまで影響が出ていました
+3.  revert処理は個々のcommandの情報だけで作れる
+4.  4.1.8でfactoryを参照せずにロジカルに生成するようにしました
+5.  4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+
+1.  Spanを作る
+2.  戻す
+
+## Entityが無いSpanは削除する
+
+### 背景
+
+1.  Entityを一つずつ消して行く場合は正常に動いていました
+2.  Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました。
+3.  4.1.8で対応しました
+4.  4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+
+1.  Spanに複数のEntityを作る
+2.  Spanを選択解除する
+3.  すべてのEntityを選択し、削除
+4.  Spanが削除されること
+
+## 左右キーに連動してスクロールすること
+
+### Span
+
+1.  Spanを選択する
+2.  `左キー`を何回も押して、表示領域外のSpanを選択する
+3.  選択したSpanが表示される位置に表示されること
+4.  `右キー`を何回も押して、表示領域外のSpanを選択する
+5.  選択したSpanが表示される位置に表示されること
+
+### TermモードのEntity
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `左キー`を何回も押して、表示領域外のEntityを選択する
+4.  選択したEntityが表示される位置に表示されること
+5.  `右キー`を何回も押して、表示領域外のEntityを選択する
+6.  選択したEntityが表示される位置に表示されること
+
+### SimpleモードのEntity
+
+#### 背景
+
+1.  SimpleモードではEntityが非表示のためfocusが当たらない
+2.  Entityを選んだ時はlabelをfocusを当てて対応した
+
+#### -- 手段 --
+
+1.  Simpleモードにする
+2.  Entityを選択する
+3.  `左キー`を何回も押して、表示領域外のEntityを選択する
+4.  選択したEntityが表示される位置に表示されること
+5.  `右キー`を何回も押して、表示領域外のEntityを選択する
+6.  選択したEntityが表示される位置に表示されること
+
+## Spanを選択して削除
+
+### 背景
+
+1.  4.2.1の開発中に、Span削除時にunfocusするためのdomが取得できずにエラーが起きました
+
+### -- 手段 --
+
+1.  Spanを選択する
+2.  `Dキー`を押す
+3.  選択したSpanが削除されること
+4.  Spanを選択する
+5.  `Deleteボタン`（ゴミ箱アイコン）を押す
+6.  選択したSpanが削除されること
+
+## 作ってundoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
+2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
+3.  通常の削除時は右要素を自動選択する
+4.  作成のundo時は、削除を実行するが、自動選択しない
+5.  Focus対象がなくなった時に自動でeditorを選択するようにした
+
+### -- 手段 --
+
+#### Termモード
+
+1.  Termモードにする
+2.  Spanを作成する
+3.  Spanが選択されること
+4.  undoする
+5.  Spanが削除されること
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
+#### Relationモード
+
+1.  Relationモードにする
+2.  Relationを作成する
+3.  undoする
+4.  Relationが削除されること
+5.  `Hキー`を押してキーボードヘルプが表示されること
+
+## Span作成、Relation作成をredoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  Span作成時、Spanを選択してSpanをfocusする
+2.  Relation作成時は、Spanを選択解除して、Spanをblurする
+3.  手動でRelationを作る時はeditorをfocusしていた
+4.  RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
+5.  キーボードイベントが取得できなくなった
+6.  4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
+
+### -- 手段 --
+
+1.  Spanを２つ作る
+2.  Relationモードにする
+3.  Relationを作る
+4.  `z`キーを3回押して、1-3の操作をUNDOする
+5.  `y`キーを3回押して、1−3の操作をREDOする
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
+## ブラウザをリサイズして、カーソルがぐるぐる中にEditorをクリックした
+
+### 背景
+
+1.  4.3.4開発中のできごと
+2.  ぐるぐる表示中は、操作禁止にするためEditorのbefore擬似要素をz−index最大で表示しています
+3.  before擬似要素の表示位置はwindowサイズ100%です
+4.  before擬似要素のfocusイベントも親要素のfocusイベントとして発火します
+5.  z−indexが同じ要素html上後の要素の方が上に描画されます
+6.  ぐるぐる表示中はどのEditorをクリックしても、一番したのEditorのfocusイベントが発火します
+7.  ぐるぐる表示をbefore擬似要素から、divに変更します。また、divはtoolが管理して一つだけ持ちます。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  ブラウザをリサイズする
+3.  ぐるぐるが出ている間にEditorをクリックする
+4.  一番下のEditorが選択されずに、クリックしたEditorが選択されること
+
+## 意図しないスクロールが起きないこと
+
+### 背景
+
+1.  Editorを選択切り替えの検知にブラウザのfocusイベントを監視し、focusメソッドでfocusイベントを発生させていました
+2.  Editorのfocusメソッドを呼ぶと、ブラウザによってEditorがスクロールします（SafariではEditorの最上部がスクロールイン、ChromeではEditorの最下部がスクロールイン）
+3.  5.0.0 で、意図しないスクロールを防止するため、Editor選択をブラウザのfocusイベントからEditor内のカスタムイベントに置き換えました
+
+### Editor内のGrid, Relation, Spanをクリックしたときにeditorを選択すること
+
+1. Editorを選択解除する
+1. Editor内のGridをクリックする
+1. Editorが選択されること
+1. Editorを選択解除する
+1. Editor内のSpanをクリックする
+1. Editorが選択されること
+1. Editorを選択解除する
+1. Editor内のRelationをクリックする
+1. Editorが選択されること
+
+### Gridをクリックして意図しないスクロールしないこと
+
+1. ChromeまたはSafariでEditorを開く
+1. Editorをスクロールして、上部をスクロールアウトさせること
+1. Gridをクリックする
+1. Editorがスクロールしないこと
+
+### Relationを作成して意図しないスクロールしないこと
+
+1. ChromeまたはSafariでEditorを開く
+1. Editorをスクロールして、上部をスクロールアウトさせること
+1. Relationを作成する
+1. Editorがスクロールしないこと
+
+## Relationを作った時にEditorが選択解除されない
+
+### 背景
+
+1.  4.4.0からEditorのfocus out時に、Editorを選択解除します
+2.  Relationを作った時は、Editorを選択解除されたくないので、focusし直します
+1.  5.0.0でEditor選択をfocusイベントから、カスタムイベントに変更しました
+
+### -- 手段 --
+
+1.  Relationボタンを押す
+2.  Entityを選択する
+3.  異なるEntityを選択する
+4.  Relationができること
+5.  Editorが選択されていること（背景色がピンク）
+
+## Editorを選択解除してもSpanとEntityとRelationは選択解除しない
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+
+#### Span
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Spanを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+#### Entity
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Entityを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+#### Relation
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Relationモードにする
+4.  Relationを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+## editorを選択して、Entityをクリックすると、Entityが選択される
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Editorをクリックする
+3.  Entityをクリックする
+4.  Entityの真ん中が赤くなること
+
 ## Firefox用
 
 ### パレットのアイコン
@@ -30,7 +282,7 @@
 
 #### -- 手段 --
 
-1.  Firefoxでエディタを開く
+1.  FirefoxでEditorを開く
 2.  マウスの右ボタンを押下する
 3.  コンテキストメニューが表示されること
 4.  マウスの右ボタンを放す
@@ -49,162 +301,13 @@
 2.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
 3.  Gridの位置がずれないこと
 
-## Firofoxでのみ起こるバグ
-
-### 背景
-
-1.  Firofoxでのみ起こるバグがありました。
-
-### -- 手段 --
-
-1.  FirefoxでRelationを作る
-2.  Firefoxでinline annotationを開く(editor4)
-3.  コントロールバーのアイコンに無効のものがあること
-
-## config指定
-
-### configなし
-
-1.  空のエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
-2.  configなしのannotationを開く(2_annotation.json)
-3.  Termモードにする
-4.  Spanを作る
-5.  Typeが`something`であること
-6.  パレットを開く
-7.  Typeが`something`だけであること
-
-### 属性よりannotationファイル内をを優先
-
-1.  configありのエディタを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
-2.  config入りannotationを指定してエディタをひらく(1_annotations.json)
-3.  Termモードにする
-4.  Spanを作る
-5.  annotation内のconfigが使用され、Proteinがピンクであること
-
-## Entity/RelationのTypeを変更
-
-### 背景
-
-1.  5.0.0 からAttributeが追加されました。
-2.  Typeは`Predicate`が`type`になりました。
-3.  Typeの`id`は`Value`に呼び方が変りました。
-
-### 編集ダイアログ
-
-#### Change Label[W]ボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  編集ダイアログが開くこと
-5.  ダイアログのタイトルが`Please enter new values`であること
-6.  `Predicate`欄に`type`が表示されること
-7.  `Value`欄に選択したEntityのTypeのidが表示されること
-
-#### Wキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-
-#### コンテキストメニュー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  右クリックする
-4.  コンテキストメニューが開くこと
-5.  コンテキストメニューの
-6.  `Change Label[W]`ボタンを押す
-7.  編集ダイアログが開くこと
-
-### Relationモード
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  選択したRelationのTypeのidが表示されること
-
-### 編集確定
-
-#### OKボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `OK`ボタンを押す
-7.  Entityのidが変わること
-
-#### Enterキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `Enter`キーを押す
-7.  Entityのidが変わること
-
-### 編集キャンセル
-
-#### 閉じるボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `X`ボタンを押す
-7.  Entityのidが変わらないこと
-
-#### Escキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `Esc`キーを押す
-7.  Entityのidが変わらないこと
-
-### 複数Entity選択時は元の文字列は表示されない
-
-#### 背景
-
-1.  どの要素のTypeを表示すればいいのかわからないので
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  複数Entityを選択する
-3.  Typeを編集する
-4.  空文字が表示されること
-5.  Relationモードにする
-6.  複数Relationを選択する
-7.  Typeを編集する
-8.  空文字が表示されること
-
-### 編集後も選択状態を保持
-
-1.  Simpleモードにする
-2.  Typeを選択する
-3.  Typeを編集する
-4.  Type編集後もラベルが選択されていること
-
-## Type定義の編集
-
-### 背景
-
-1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
+## Type定義編集パレットの表示
 
 ### パレットの表示項目
 
 #### Termモード
 
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
 2.  Termモードにする
 3.  パレットを開く
 4.  全行にTypeのidが表示されること
@@ -214,10 +317,11 @@
 8.  全選択ボタンが表示されること
 9.  編集ボタンが表示されること
 10. 削除ボタンが表示されること
+11. EntityがないTypeの削除ボタンが有効であること
 
 #### Relationモード
 
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
 2.  Relationモードにする
 3.  パレットを開く
 4.  全行にTypeのidが表示されること
@@ -229,7 +333,7 @@
 
 #### Lock Edit Config
 
-1.  config入りannotationを指定してエディタをひらく(1_annotations.json)
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
 2.  Termモードにする
 3.  設定ダイアログをひらく`Lock Edit Config`にチェックを入れること
 4.  パレットを開く
@@ -315,6 +419,12 @@
 3.  `Q`キーを押す
 4.  パレットがドラッグアンドドロップで移動できること
 
+## Type定義の編集
+
+### 背景
+
+1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
+
 ### EntityのTypeを追加
 
 1.  Termモードにする
@@ -326,11 +436,14 @@
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
 9.  パレットの`Upload`ボタンに星マークがつくこと
-10. 新しくSpanを作る
-11. Entityのラベルが`Label`欄の文字列になること
-12. すべてもどす
-13. 追加したTypeが消えること
-14. `Upload`ボタンの星マークが消えること
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくSpanを作る
+14. Entityのラベルが`Label`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
 
 ### RelationのTypeを追加
 
@@ -343,11 +456,14 @@
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
 9.  パレットの`Upload`ボタンに星マークがつくこと
-10. 新しくRelationを作る
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. すべてもどす
-13. 追加したTypeが消えること
-14. `Upload`ボタンの星マークが消えること
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくRelationを作る
+14. RelationのラベルがRelation IDと`Id`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
 
 ### EntityのTypeを変更
 
@@ -366,7 +482,7 @@
 13. Entityのラベルが`Label`欄の文字列になること
 14. すべてもどす
 15. 変更したTypeがもとにもどること
-16. `Upload`ボタンの星マークが消えること
+16. パレットの`Upload`ボタンの星マークが消えること
 
 ### RelationのTypeを変更
 
@@ -385,7 +501,33 @@
 13. RelationのラベルがRelation IDと`Id`欄の文字列になること
 14. すべてもどす
 15. 変更したTypeがもとにもどること
-16. `Upload`ボタンの星マークが消えること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### EntityのTypeを削除
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Remove this type`ボタンをクリックする
+4.  Typeが行ごと消えること
+5.  パレットの`Upload`ボタンに星マークがつくこと
+6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
+7.  すべてもどす
+8.  変更したTypeがもとにもどること
+9.  パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのTypeを削除
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  追加したTypeの`Remove this type`ボタンをクリックする
+10. Typeが行ごと消えること
+11. すべてもどす
 
 ### オートコンプリートからTypeを追加更新したときのundo
 
@@ -440,26 +582,26 @@
 
 ## editorを選択して、editor外をクリックすると、editorが選択解除される
 
-1.  フォーカスされない要素をclickしても、エディタを選択解除していませんでした
-2.  4.4.2からエディタ外をclick時に、エディタを選択解除します
+1.  フォーカスされない要素をclickしても、Editorを選択解除していませんでした
+2.  4.4.2からEditor外をclick時に、Editorを選択解除します
 
 ### -- 手段 --
 
-1.  エディタをクリックする
-2.  エディタが選択されていること（背景色がベージュ）
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
 3.  一番上のinputの横の`Wellcome!`をクリックする
-4.  エディタが選択解除されること（背景色が白）
+4.  Editorが選択解除されること（背景色が白）
 
-### パレットを開いて、エディタを選択解除するとパレットが閉じる
+### パレットを開いて、Editorを選択解除するとパレットが閉じる
 
-1.  エディタをクリックする
-2.  エディタが選択されていること（背景色がベージュ）
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
 3.  Termモードにする
 4.  Entityを選択する
 5.  `Select Label [Q]`ボタンをクリックする
 6.  パレットがボタンの近くに開くこと
 7.  一番上のinputをクリックする
-8.  エディタが選択解除されること（背景色が白）
+8.  Editorが選択解除されること（背景色が白）
 9.  パレットが閉じること
 
 ## 選択時の見た目の変化
@@ -566,14 +708,14 @@
 ### configを優先して表示＠distribute
 
 1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のエディタを選択する
+2.  二つ目のEditorを選択する
 3.  Entityを選択する
 4.  `Change Label[W]`ボタンを押す
 5.  既存のidを消す
 6.  `pro`を入力
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
-### 複数エディタを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+### 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
 
 1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
 2.  Editor1を選択する
@@ -583,7 +725,7 @@
 6.  `pro`を入力
 7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
 8.  Entityのラベルが`productionCompany`になること
-9.  二つ目のエディタを選択する
+9.  二つ目のEditorを選択する
 10. 1_annotations.jsonを読み込む
 11. Entityを選択する
 12. `Change Label[W]`ボタンを押す
@@ -673,7 +815,7 @@
 ### 背景
 
 1.  inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
-2.  annotationのtexteに、連続した空白が含まれていた場合、エディタ上に表示する文字列ので、１つの空白にまとめられていた
+2.  annotationのtexteに、連続した空白が含まれていた場合、Editor上に表示する文字列ので、１つの空白にまとめられていた
 3.  `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
 4.  v4.5.7で対応
 
@@ -681,3 +823,23 @@
 
 1.  editor8を開く
 2.  `stomach`のSpanがズレていないこと
+
+## config指定
+
+### configなし
+
+1.  空のEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2.  configなしのannotationを開く(2_annotation.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  Typeが`something`であること
+6.  パレットを開く
+7.  Typeが`something`だけであること
+
+### 属性よりannotationファイル内をを優先
+
+1.  configありのEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html>)
+2.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  annotation内のconfigが使用され、Proteinがピンクであること
