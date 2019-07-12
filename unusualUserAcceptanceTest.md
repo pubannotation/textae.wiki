@@ -1,5 +1,97 @@
 # たまにやるテスト
 
+## Spanを選択して削除
+
+### 背景
+
+1.  4.2.1の開発中に、Span削除時にunfocusするためのDOM要素が取得できずにエラーが起きました
+
+### -- 手段 --
+
+1.  Spanを選択する
+2.  `Dキー`を押す
+3.  選択したSpanが削除されること
+4.  Spanを選択する
+5.  `Deleteボタン`（ゴミ箱アイコン）を押す
+6.  選択したSpanが削除されること
+
+## Spanを作成して戻す
+
+### 背景
+
+1.  UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
+2.  削除処理を変更するとrevert処理にまで影響が出ていました
+3.  revert処理は個々のcommandの情報だけで作れる
+4.  4.1.8でfactoryを参照せずにロジカルに生成するようにしました
+5.  4.2.1の開発中に、Span削除時にunfocusするためのDOM要素が取得できずにエラーが起きました
+
+### -- 手段 --
+
+1.  Spanを作る
+2.  戻す
+
+## Editorを選択解除してもSpanとEntityとRelationは選択解除しない
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+
+#### Span
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Spanを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Spanが選択されたままであることこと
+
+#### Entity
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Entityを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+#### Relation
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Relationモードにする
+4.  Relationを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+## 選択時の見た目の変化
+
+### 背景
+
+1.  5.0.0になるときに、labelの編集機能を追加しました。
+2.  `label変更`アイコンで開くパレットで、labelを編集します。
+3.  変更対象を選んでいるかどうかによらず、`label変更`は常に有効です。
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityの真ん中が赤色になること
+
+### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  コントロールバーの`label入力`アイコンが有効になること
+4.  コントロールバーの`negation`アイコンが有効になること
+5.  コントロールバーの`speculation`アイコンが有効になること
+6.  コントロールバーの`delete`アイコンが有効になること
+7.  コントロールバーの`copy`アイコンが有効になること
+
 ## editorを選択して、editor外をクリックすると、editorが選択解除される
 
 1.  フォーカスされない要素をclickしても、Editorを選択解除していませんでした
@@ -619,8 +711,8 @@
 #### 背景
 
 1.  5.0.0の開発中にAttributeのあるSpanを伸ばしたり縮めると、画面上のAttributeが増えることがありました。
-1.  Entityの場合は既にDOMがある場合に二重に描かないチェックを指定していました。
-1.  Attributeでは同様のチェックが抜けていました。
+2.  Entityの場合は既にDOMがある場合に二重に描かないチェックを指定していました。
+3.  Attributeでは同様のチェックが抜けていました。
 
 #### -- 手段 --
 
@@ -2913,8 +3005,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  1_annotations.jsonを開く
 2.  Modificationを持つEntityを削除します
 3.  Modificationを持つRelationを削除します
-
-## ブラウザ対応
-
-1.  Safariで <http://localhost:8000/dev/development.html> を開く
-2.  Firefoxで <http://localhost:8000/dev/development.html> を開く
