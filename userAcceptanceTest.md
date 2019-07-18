@@ -4,14 +4,37 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Spanをのばす/縮めたときにGridのDOM要素が重複しない
+## Spanのばす/縮める処理のロジック変更
 
 ### 背景
 
 1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
-2.  画面上のEntityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
-3.  SpanがBlock Spanかどうかはモデルのentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
-4.  モデル上のEntityのSpanへの参照更新をSpanのレンダリングの前に行ったため、GridのDOMが既にあるかの判定に失敗して、Spanに対するGridのDOM要素を追加して作成していました。
+2.  それまで、モデル上でSpan,Entity,Modificationを消して作り直していました。
+3.  モデル上のSpanのみを削除して追加しなおし、EntityはSpanへの参照を新しいSpanに変更するロジックに変更しました。
+4.  DOM上では、Spanの削除に連動してSpanとGridを削除し、Spanの追加に連動してSpanとGridを追加するロジックに変更しました。
+
+### Block Spanをのばす/縮めたときに通常Spanにならないこと
+
+#### 背景
+
+5.  SpanのDOMをレンダリングする時に、SpanがBlock Spanかどうかはモデル上のentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
+6.  モデル上のEntityのSpan ID更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました。
+7.  モデル上のEntityのSpan ID更新をSpanのレンダリングの前に行って対応しました。
+
+#### -- 手段 --
+
+1.  Block Spanをのばす
+2.  ピンク色のままであること
+
+### Spanをのばす/縮めたときにGridのDOM要素が重複しない
+
+#### 背景
+
+5.  モデル上のSpan追加時に、SpanがEntityを持っていて、Type DOMがレンダリングされていない場合に、EntityのDOMをレンダリングします。
+6.  Spanのレンダリングの前に、モデル上のEntityのSpan ID更新を行うと、DOM上のGridは古いSpan IDを持つため、GridのDOMが既にあるかの判定に失敗し、Spanに対するGridのDOM要素を追加して作成していました。
+7.  `span.move`イベントのタイミングで、GridとTypeのDOMのidを旧Span IDから、新Span IDに書き換えて、Gridの幅をSpan
+    に合わせて調整する処理をしていたため、重複した両方のGridが更新されて、正しく動いているように見えていました。
+8.  Spanの削除に連動したGridを削除処理を追加して、旧GridのDOMを削除、GridのDOMが重複しないようにしました。
 
 ### -- 手段 --
 
@@ -23,93 +46,6 @@
 6.  REDO
 7.  戻す
 8.  Gridが2つ表示されないこと
-
-## Block Span
-
-### Block Spanをのばす/縮めたときに通常Spanにならないこと
-
-#### 背景
-
-1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
-2.  画面上のEntityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
-3.  SpanがBlock Spanかどうかはモデルのentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
-4.  モデル上のEntityのSpanへの参照更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました
-
-#### -- 手段 --
-
-1.  Block Spanをのばす
-2.  ピンク色のままであること
-
-### 作る
-
-1.  Termモードにする
-2.  通常のSpanを作る
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-
-### 表示
-
-1.  Block Spanがピンク色のSpanで表示されること
-2.  Block Spanが改行されること（一語は改行しない）
-
-### 編集
-
-1.  のびる
-2.  ちぢむ
-3.  コピーできる
-4.  貼付けできる
-5.  削除できる
-6.  Typeを変えられる
-
-### 選択
-
-1.  ctrl（Macの場合はCmd）を押してSpanを複数選択できる
-2.  shiftを押してSpanを範囲選択できる
-
-### Block Spanを通常のSpanに戻したら、Entityが表示されること
-
-#### 背景
-
-1.  4.2.1から発生
-2.  上キーの移動可能チェックにGridのDOMの有無を使うことにした
-3.  EntityがなくなったpaneとGridを消す
-4.  EntityのTypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
-5.  Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
-6.  Block Spanは古いEntityがないため、新しいEntityを削除した
-7.  処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
-
-#### 手段
-
-1.  Termモードにする
-2.  通常のSpanを作る
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-5.  TypeをProteinに変える
-6.  SpanにTypeとEntityが表示されること
-
-### Block Spanに他のTypeをつけたら折り返しをやめる
-
-#### 背景
-
-Block SpanにSentence以外のTypeを作ると上手く表示できない。
-
-1.  Gridはdivなので折り返せない。位置がズレる
-2.  Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
-3.  Block SpanにSentence以外のTypeをつけたら、通常Spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-
-1.  行を越えるSpanを作る
-2.  折り返さないこと
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-5.  折り返すこと
-6.  他のTypeを追加する
-7.  折り返しをやめること
-8.  追加したTypeの高さがBlock Spanの真上であること
-9.  追加したTypeの幅がBlock Spanと同じであること
-10. 追加したTypeの左端がBlock Spanと同じであること
-11. 色はピンクのままであること
 
 ## 親子Span編集
 
