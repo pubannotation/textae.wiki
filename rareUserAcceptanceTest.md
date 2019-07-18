@@ -1,5 +1,10 @@
 # 極めて稀にやるテスト
 
+## ブラウザ対応
+
+1.  Safariで <http://localhost:8000/dev/development.html> を開く
+2.  Firefoxで <http://localhost:8000/dev/development.html> を開く
+
 ## Termになるannotationを初期表示するときに行の高さが自動調整されること
 
 ### 背景
