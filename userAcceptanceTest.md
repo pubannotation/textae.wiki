@@ -4,23 +4,40 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Spanを削除して左右キー選択を変更
+## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
 ### 背景
 
-1.  4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
-2.  左右Spanが削除後のSpanを参照していた。
+1.  5.0.0からAttributeを追加しました
+2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
+3.  Simpleモードでは意図したようには表示されませんでした
 
 ### -- 手段 --
 
-1.  Spanを選択する
-2.  `Dキー`を押す
-3.  選択したSpanが削除されること
-4.  削除したSpanの左隣のSpanを選択する
-5.  `右キー`を押す
-6.  右隣のSpanが選択されること
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを2つ以上作る
+4.  最下段以外のTypeにAttributeを追加する
+5.  Simpleモードでにする
+6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
+## Modificationのあるオブジェクトを削除
+
+### 背景
+
+1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
+3.  4.1.8の開発中に発生して修正しました
+
+### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  Modificationを持つEntityを削除します
+3.  Modificationを持つRelationを削除します
 
 ## 左右キーで選択Spanを変更
+
+### -- 手段 --
 
 1.  Spanを選択する
 2.  `左キー`を押す
@@ -28,50 +45,29 @@
 4.  `右キー`を押す
 5.  右隣のSpanが選択されること
 
-## 左右キーで端っこより先に選択を変更できない
+### 左右キーで端っこより先に選択を変更できない
 
-### Termモード
-
-1.  先頭のSpanを選択する
-2.  `左キー`を押す
-3.  選択するSpanが変わらないこと
-4.  先頭のEntityを選択する
-5.  `左キー`を押す
-6.  選択するEntityが変わらないこと
-7.  最後のSpanを選択する
-8.  `右キー`を押す
-9.  選択するSpanが変わらないこと
-10. 最後のEntityを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Simpleモード
+#### Termモード
 
 1.  先頭のSpanを選択する
 2.  `左キー`を押す
 3.  選択するSpanが変わらないこと
-4.  先頭のEntity labelを選択する
-5.  `左キー`を押す
-6.  選択するEntity labelが変わらないこと
-7.  最後のSpanを選択する
-8.  `右キー`を押す
-9.  選択するSpanが変わらないこと
-10. 最後のEntity labelを選択する
-11. `右キー`を押す
-12. 選択するEntityが変わらないこと
-
-### Relationモード
-
-1.  先頭のEntityを選択する
-2.  `左キー`を押す
-3.  選択するEntityが変わらないこと
-4.  最後のEntityを選択する
+4.  最後のSpanを選択する
 5.  `右キー`を押す
-6.  選択するEntityが変わらないこと
+6.  選択するSpanが変わらないこと
 
-## Block Spanの左に作ったEntityに左右キーで移動できる
+#### Simpleモード
 
-### 背景
+1.  先頭のSpanを選択する
+2.  `左キー`を押す
+3.  選択するSpanが変わらないこと
+4.  最後のSpanを選択する
+5.  `右キー`を押す
+6.  選択するSpanが変わらないこと
+
+### Block Spanの左に作ったEntityに左右キーで移動できる
+
+#### 背景
 
 1.  4.2.1から発生
 2.  左右キーで移動するEntityの順序をDOMの順序から取得します
@@ -80,7 +76,7 @@
 5.  4.4.2で修正
 6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
 
-### -- 手段 --
+#### -- 手段 --
 
 1.  Block Spanを作る
 2.  Block Spanのすぐ左に新しいSpanを作る
@@ -90,7 +86,102 @@
 6.  `左キー`を押す
 7.  左隣のEntityが選択されること
 
+### Spanを削除して左右キー選択を変更
+
+#### 背景
+
+1.  4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
+2.  左右Spanが削除後のSpanを参照していた。
+
+#### -- 手段 --
+
+1.  Spanを選択する
+2.  `Dキー`を押す
+3.  選択したSpanが削除されること
+4.  削除したSpanの左隣のSpanを選択する
+5.  `右キー`を押す
+6.  右隣のSpanが選択されること
+
+## 左右キーで選択Entityを変更
+
+### -- 手段 --
+
+1.  Entityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+
+### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
+
+1.  Block Spanの右隣のSpanのEntityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  Block Spanの左隣のSpanのEntityを選択する
+5.  `右キー`を押す
+6.  右隣のEntityが選択されること
+
+### 左右キーで端っこより先に選択を変更できない
+
+#### Termモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Simpleモード
+
+1.  先頭のEntity labelを選択する
+2.  `左キー`を押す
+3.  選択するEntity labelが変わらないこと
+4.  最後のEntity labelを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Relationモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+## 上キーでSpanとEntityの選択を切り替える
+
+### -- 通常 --
+
+1.  Spanを選択する
+2.  `上キー`を押す
+3.  Spanの一番先頭のTypeのlabelが選択されること
+4.  複数EntityがあるTypeのlabelを選択する
+5.  `上キー`を押す
+6.  Typeの一番先頭のEntityが選択されること
+
+### Spanを選んで上キーを押すと表示順で一番上のTypeを選択
+
+1.  Spanを作る
+2.  Spanに`Protein`を追加する
+3.  Spanに`Gene_expression`を追加する
+4.  `Protein`を`Regulation`に変更する
+5.  labelが`Gene_expression`, `Regulation`の順に並ぶこと
+6.  Spanを選択する
+7.  `上キー`を押す
+8.  `Gene_expression`が選択されること
+
 ## 下キーでSpanとEntityの選択を切り替える
+
+### -- 手段 --
+
+1.  複数EntityがあるTypeの一つのEntityを選択する
+2.  `下キー`を押す
+3.  Typeのlabelが選択されること
+4.  複数EntityがあるTypeのlabelを選択する
+5.  `下キー`を押す
+6.  TypeのSpanが選択されること
 
 ### Safari対応
 
@@ -104,35 +195,6 @@
 1.  Spanを選択
 2.  上キーでEntityを選択
 3.  下キーでSpanを選択
-
-## 下キーでSpanとEntityの選択を切り替える
-
-1.  複数EntityがあるTypeの一つのEntityを選択する
-2.  `下キー`を押す
-3.  Typeのlabelが選択されること
-4.  複数EntityがあるTypeのlabelを選択する
-5.  `下キー`を押す
-6.  TypeのSpanが選択されること
-
-## Spanを選んで上キーを押すと表示順で一番上のTypeを選択
-
-1.  Spanを作る
-2.  Spanに`Protein`を追加する
-3.  Spanに`Gene_expression`を追加する
-4.  `Protein`を`Regulation`に変更する
-5.  labelが`Gene_expression`, `Regulation`の順に並ぶこと
-6.  Spanを選択する
-7.  `上キー`を押す
-8.  `Gene_expression`が選択されること
-
-## 上キーでSpanとEntityの選択を切り替える
-
-1.  Spanを選択する
-2.  `上キー`を押す
-3.  Spanの一番先頭のTypeのlabelが選択されること
-4.  複数EntityがあるTypeのlabelを選択する
-5.  `上キー`を押す
-6.  Typeの一番先頭のEntityが選択されること
 
 ## Block Spanを選択して、上下キーを押しても選択が切り替わらない
 
@@ -151,157 +213,6 @@
 4.  Block Spanを選択する
 5.  `下キー`を押す
 6.  Block Spanが選択されたままであること
-
-## 左右キーで選択Entityを変更
-
-### 通常
-
-1.  Entityを選択する
-2.  `左キー`を押す
-3.  左隣のEntityが選択されること
-4.  `右キー`を押す
-5.  右隣のEntityが選択されること
-
-### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
-
-1.  Block Spanの右隣のSpanのEntityを選択する
-2.  `左キー`を押す
-3.  左隣のEntityが選択されること
-4.  Block Spanの左隣のSpanのEntityを選択する
-5.  `右キー`を押す
-6.  右隣のEntityが選択されること
-
-## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
-
-### 背景
-
-1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
-2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
-3.  Entityを削除して、Entityが0個になるとGridを削除します
-4.  （Block Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
-5.  新しいEntityを追加する時に、Gridを追加します。
-6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
-7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
-
-### -- 手段 --
-
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  `T1.a.b`のTypeを変更
-4.  表示されていること
-
-## 左右キーに連動してスクロールすること
-
-### 背景
-
-1.  5.0.0 でAttributeを追加した際に、TypeのDOM構造を変更しました
-2.  DOMの取得にpreviousElementSibling, nextElementSiblingを使っているところをElement.closestまたはElement.querySelectorにおきかえました。
-3. 機能が壊れていないか確認します。
-
-### TermモードのEntity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `左キー`を何回も押して、表示領域外のEntityを選択する
-4.  選択したEntityが表示される位置に表示されること
-5.  `右キー`を何回も押して、表示領域外のEntityを選択する
-6.  選択したEntityが表示される位置に表示されること
-
-### SimpleモードのEntity
-
-#### 背景
-
-1.  SimpleモードではEntityが非表示のためfocusが当たらない
-2.  Entityを選んだ時はlabelをfocusを当てて対応した
-
-#### -- 手段 --
-
-1.  Simpleモードにする
-2.  Entityを選択する
-3.  `左キー`を何回も押して、表示領域外のEntityを選択する
-4.  選択したEntityが表示される位置に表示されること
-5.  `右キー`を何回も押して、表示領域外のEntityを選択する
-6.  選択したEntityが表示される位置に表示されること
-
-### Span
-
-1.  Spanを選択する
-2.  `左キー`を何回も押して、表示領域外のSpanを選択する
-3.  選択したSpanが表示される位置に表示されること
-4.  `右キー`を何回も押して、表示領域外のSpanを選択する
-5.  選択したSpanが表示される位置に表示されること
-
-## Block Span
-### 作る
-
-1.  Termモードにする
-2.  通常のSpanを作る
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-
-### 表示
-
-1.  Block Spanがピンク色のSpanで表示されること
-2.  Block Spanが改行されること（一語は改行しない）
-
-### 編集
-
-1.  のびる
-2.  ちぢむ
-3.  コピーできる
-4.  貼付けできる
-5.  削除できる
-6.  Typeを変えられる
-
-### 選択
-
-1.  ctrl（Macの場合はCmd）を押してSpanを複数選択できる
-2.  shiftを押してSpanを範囲選択できる
-
-### Block Spanを通常のSpanに戻したら、Entityが表示されること
-
-#### 背景
-
-1.  4.2.1から発生
-2.  上キーの移動可能チェックにGridのDOMの有無を使うことにした
-3.  EntityがなくなったpaneとGridを消す
-4.  EntityのTypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
-5.  Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
-6.  Block Spanは古いEntityがないため、新しいEntityを削除した
-7.  処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
-
-#### 手段
-
-1.  Termモードにする
-2.  通常のSpanを作る
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-5.  TypeをProteinに変える
-6.  SpanにTypeとEntityが表示されること
-
-### Block Spanに他のTypeをつけたら折り返しをやめる
-
-#### 背景
-
-Block SpanにSentence以外のTypeを作ると上手く表示できない。
-
-1.  Gridはdivなので折り返せない。位置がズレる
-2.  Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
-3.  Block SpanにSentence以外のTypeをつけたら、通常Spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-
-1.  行を越えるSpanを作る
-2.  折り返さないこと
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-5.  折り返すこと
-6.  他のTypeを追加する
-7.  折り返しをやめること
-8.  追加したTypeの高さがBlock Spanの真上であること
-9.  追加したTypeの幅がBlock Spanと同じであること
-10. 追加したTypeの左端がBlock Spanと同じであること
-11. 色はピンクのままであること
 
 ## 意図しないスクロールが起きないこと
 
@@ -608,23 +519,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 14. `pro`を入力
 15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
 16. Entityのラベルが`production coompany`になること
-
-## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
-
-### 背景
-
-1.  5.0.0からAttributeを追加しました
-2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
-3.  Simpleモードでは意図したようには表示されませんでした
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Typeを2つ以上作る
-4.  最下段以外のTypeにAttributeを追加する
-5.  Simpleモードでにする
-6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
 
 ## 対象Denotationの削除に連動してAttributeが消えること
 
