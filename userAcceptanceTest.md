@@ -4,13 +4,39 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 上キーでSpanとEntityの選択を切り替える
+
+### -- 通常 --
+
+1.  Spanを選択する
+2.  `上キー`を押す
+3.  Spanの一番先頭のTypeのlabelが選択されること
+4.  複数EntityがあるTypeのlabelを選択する
+5.  `上キー`を押す
+6.  Typeの一番先頭のEntityが選択されること
+
+### Spanを選んで上キーを押すと表示順で一番上のTypeを選択
+
+1.  Spanを作る
+2.  Spanに`Protein`を追加する
+3.  Spanに`Gene_expression`を追加する
+4.  `Protein`を`Regulation`に変更する
+5.  labelが`Gene_expression`, `Regulation`の順に並ぶこと
+6.  Spanを選択する
+7.  `上キー`を押す
+8.  `Gene_expression`が選択されること
+
 ## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
 ### 背景
 
 1.  5.0.0からAttributeを追加しました
-2.  最下段以外のTypeの高さを決定するロジックからAttributeの高さを抜きました
-3.  Simpleモードでは意図したようには表示されませんでした
+2.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
+3.  いままではTypeGapを含めた高さをTypeDomに設定していました。
+4.  TypeGap用のDomを追加し、TypeGapの高さをそこに指定するように変更しました。
+5.  LabelとAttributeを表示するTypeValuesを追加しました。この高さをautoとしAttributeの数に応じて可変としました。
+6.  Gridの位置は、TypeGap + EntityPane + Label + Attributeから計算します。
+7.  Simpleモードでは意図したようには表示されませんでした
 
 ### -- 手段 --
 
@@ -21,87 +47,6 @@
 5.  Simpleモードでにする
 6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
 
-## Modificationのあるオブジェクトを削除
-
-### 背景
-
-1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
-2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
-3.  4.1.8の開発中に発生して修正しました
-
-### -- 手段 --
-
-1.  1_annotations.jsonを開く
-2.  Modificationを持つEntityを削除します
-3.  Modificationを持つRelationを削除します
-
-## 左右キーで選択Spanを変更
-
-### -- 手段 --
-
-1.  Spanを選択する
-2.  `左キー`を押す
-3.  左隣のSpanが選択されること
-4.  `右キー`を押す
-5.  右隣のSpanが選択されること
-
-### 左右キーで端っこより先に選択を変更できない
-
-#### Termモード
-
-1.  先頭のSpanを選択する
-2.  `左キー`を押す
-3.  選択するSpanが変わらないこと
-4.  最後のSpanを選択する
-5.  `右キー`を押す
-6.  選択するSpanが変わらないこと
-
-#### Simpleモード
-
-1.  先頭のSpanを選択する
-2.  `左キー`を押す
-3.  選択するSpanが変わらないこと
-4.  最後のSpanを選択する
-5.  `右キー`を押す
-6.  選択するSpanが変わらないこと
-
-### Block Spanの左に作ったEntityに左右キーで移動できる
-
-#### 背景
-
-1.  4.2.1から発生
-2.  左右キーで移動するEntityの順序をDOMの順序から取得します
-3.  Gridを作るときは右のSpanのGridの前に挿入します
-4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
-5.  4.4.2で修正
-6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
-
-#### -- 手段 --
-
-1.  Block Spanを作る
-2.  Block Spanのすぐ左に新しいSpanを作る
-3.  新しく作ったSpanのEntityを選択する
-4.  `右キー`を押す
-5.  右隣のEntityが選択されること
-6.  `左キー`を押す
-7.  左隣のEntityが選択されること
-
-### Spanを削除して左右キー選択を変更
-
-#### 背景
-
-1.  4.2.1の開発中に判明。Span削除時にSpanTreeを更新しておらず、
-2.  左右Spanが削除後のSpanを参照していた。
-
-#### -- 手段 --
-
-1.  Spanを選択する
-2.  `Dキー`を押す
-3.  選択したSpanが削除されること
-4.  削除したSpanの左隣のSpanを選択する
-5.  `右キー`を押す
-6.  右隣のSpanが選択されること
-
 ## 左右キーで選択Entityを変更
 
 ### -- 手段 --
@@ -111,15 +56,6 @@
 3.  左隣のEntityが選択されること
 4.  `右キー`を押す
 5.  右隣のEntityが選択されること
-
-### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
-
-1.  Block Spanの右隣のSpanのEntityを選択する
-2.  `左キー`を押す
-3.  左隣のEntityが選択されること
-4.  Block Spanの左隣のSpanのEntityを選択する
-5.  `右キー`を押す
-6.  右隣のEntityが選択されること
 
 ### 左右キーで端っこより先に選択を変更できない
 
@@ -150,27 +86,35 @@
 5.  `右キー`を押す
 6.  選択するEntityが変わらないこと
 
-## 上キーでSpanとEntityの選択を切り替える
+### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
 
-### -- 通常 --
+1.  Block Spanの右隣のSpanのEntityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  Block Spanの左隣のSpanのEntityを選択する
+5.  `右キー`を押す
+6.  右隣のEntityが選択されること
 
-1.  Spanを選択する
-2.  `上キー`を押す
-3.  Spanの一番先頭のTypeのlabelが選択されること
-4.  複数EntityがあるTypeのlabelを選択する
-5.  `上キー`を押す
-6.  Typeの一番先頭のEntityが選択されること
+### Block Spanの左に作ったEntityに左右キーで移動できる
 
-### Spanを選んで上キーを押すと表示順で一番上のTypeを選択
+#### 背景
 
-1.  Spanを作る
-2.  Spanに`Protein`を追加する
-3.  Spanに`Gene_expression`を追加する
-4.  `Protein`を`Regulation`に変更する
-5.  labelが`Gene_expression`, `Regulation`の順に並ぶこと
-6.  Spanを選択する
-7.  `上キー`を押す
-8.  `Gene_expression`が選択されること
+1.  4.2.1から発生
+2.  左右キーで移動するEntityの順序をDOMの順序から取得します
+3.  Gridを作るときは右のSpanのGridの前に挿入します
+4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5.  4.4.2で修正
+6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+#### -- 手段 --
+
+1.  Block Spanを作る
+2.  Block Spanのすぐ左に新しいSpanを作る
+3.  新しく作ったSpanのEntityを選択する
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+6.  `左キー`を押す
+7.  左隣のEntityが選択されること
 
 ## 下キーでSpanとEntityの選択を切り替える
 
@@ -213,56 +157,6 @@
 4.  Block Spanを選択する
 5.  `下キー`を押す
 6.  Block Spanが選択されたままであること
-
-## 意図しないスクロールが起きないこと
-
-### 背景
-
-1.  Editorを選択切り替えの検知にブラウザのfocusイベントを監視し、focusメソッドでfocusイベントを発生させていました
-2.  Editorのfocusメソッドを呼ぶと、ブラウザによってEditorがスクロールします（SafariではEditorの最上部がスクロールイン、ChromeではEditorの最下部がスクロールイン）
-3.  5.0.0 で、意図しないスクロールを防止するため、Editor選択をブラウザのfocusイベントからEditor内のカスタムイベントに置き換えました
-
-### Editor内のGrid, Relation, Spanをクリックしたときにeditorを選択すること
-
-1.  Editorを選択解除する
-2.  Editor内のGridをクリックする
-3.  Editorが選択されること
-4.  Editorを選択解除する
-5.  Editor内のSpanをクリックする
-6.  Editorが選択されること
-7.  Editorを選択解除する
-8.  Editor内のRelationをクリックする
-9.  Editorが選択されること
-
-### Gridをクリックして意図しないスクロールしないこと
-
-1.  ChromeまたはSafariでEditorを開く
-2.  Editorをスクロールして、上部をスクロールアウトさせること
-3.  Gridをクリックする
-4.  Editorがスクロールしないこと
-
-### Relationを作成して意図しないスクロールしないこと
-
-1.  ChromeまたはSafariでEditorを開く
-2.  Editorをスクロールして、上部をスクロールアウトさせること
-3.  Relationを作成する
-4.  Editorがスクロールしないこと
-
-## Relationを作った時にEditorが選択解除されない
-
-### 背景
-
-1.  4.4.0からEditorのfocus out時に、Editorを選択解除します
-2.  Relationを作った時は、Editorを選択解除されたくないので、focusし直します
-3.  5.0.0でEditor選択をfocusイベントから、カスタムイベントに変更しました
-
-### -- 手段 --
-
-1.  Relationボタンを押す
-2.  Entityを選択する
-3.  異なるEntityを選択する
-4.  Relationができること
-5.  Editorが選択されていること（背景色がピンク）
 
 ## Type定義の編集
 
@@ -612,3 +506,53 @@
 3.  Termモードにする
 4.  Spanを作る
 5.  annotation内のconfigが使用され、Proteinがピンクであること
+
+## 意図しないスクロールが起きないこと
+
+### 背景
+
+1.  Editorを選択切り替えの検知にブラウザのfocusイベントを監視し、focusメソッドでfocusイベントを発生させていました
+2.  Editorのfocusメソッドを呼ぶと、ブラウザによってEditorがスクロールします（SafariではEditorの最上部がスクロールイン、ChromeではEditorの最下部がスクロールイン）
+3.  5.0.0 で、意図しないスクロールを防止するため、Editor選択をブラウザのfocusイベントからEditor内のカスタムイベントに置き換えました
+
+### Editor内のGrid, Relation, Spanをクリックしたときにeditorを選択すること
+
+1.  Editorを選択解除する
+2.  Editor内のGridをクリックする
+3.  Editorが選択されること
+4.  Editorを選択解除する
+5.  Editor内のSpanをクリックする
+6.  Editorが選択されること
+7.  Editorを選択解除する
+8.  Editor内のRelationをクリックする
+9.  Editorが選択されること
+
+### Gridをクリックして意図しないスクロールしないこと
+
+1.  ChromeまたはSafariでEditorを開く
+2.  Editorをスクロールして、上部をスクロールアウトさせること
+3.  Gridをクリックする
+4.  Editorがスクロールしないこと
+
+### Relationを作成して意図しないスクロールしないこと
+
+1.  ChromeまたはSafariでEditorを開く
+2.  Editorをスクロールして、上部をスクロールアウトさせること
+3.  Relationを作成する
+4.  Editorがスクロールしないこと
+
+## Relationを作った時にEditorが選択解除されない
+
+### 背景
+
+1.  4.4.0からEditorのfocus out時に、Editorを選択解除します
+2.  Relationを作った時は、Editorを選択解除されたくないので、focusし直します
+3.  5.0.0でEditor選択をfocusイベントから、カスタムイベントに変更しました
+
+### -- 手段 --
+
+1.  Relationボタンを押す
+2.  Entityを選択する
+3.  異なるEntityを選択する
+4.  Relationができること
+5.  Editorが選択されていること（背景色がピンク）
