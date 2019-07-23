@@ -4,6 +4,15 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Ctrl/Cmdを押して複数選択
+
+1.  要素を複数選択する
+    1.  Span
+    2.  Entity
+    3.  Relation
+2.  SpanとEntityは同時に選択できる
+3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
 ## 上キーでSpanとEntityの選択を切り替える
 
 ### -- 通常 --
@@ -126,19 +135,6 @@
 4.  複数EntityがあるTypeのlabelを選択する
 5.  `下キー`を押す
 6.  TypeのSpanが選択されること
-
-### Safari対応
-
-#### 背景
-
--   SafariにはElement.protoType.closestがない。エラーが起きていた
--   4.3.0でpolyfillを入れて対応
-
-#### 手段
-
-1.  Spanを選択
-2.  上キーでEntityを選択
-3.  下キーでSpanを選択
 
 ## Block Spanを選択して、上下キーを押しても選択が切り替わらない
 
