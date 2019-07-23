@@ -2989,12 +2989,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  Relationモードになること
 5.  Termボタンを押す
 6.  Simpleモードになること
-
-## Ctrl/Cmdを押して複数選択
-
-1.  要素を複数選択する
-    1.  Span
-    2.  Entity
-    3.  Relation
-2.  SpanとEntityは同時に選択できる
-3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
