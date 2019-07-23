@@ -1,5 +1,19 @@
 # 極めて稀にやるテスト
 
+## Element.closest()のSafari対応
+
+### 背景
+
+-   SafariにはElement.protoType.closestがない。エラーが起きていた
+-   4.3.0でpolyfillを入れて対応
+-   Safari 6移行で対応済み。palyfillを削除しました。
+
+### 手段
+
+1.  Spanを選択
+2.  上キーでEntityを選択
+3.  下キーでSpanを選択
+
 ## ブラウザ対応
 
 1.  Safariで <http://localhost:8000/dev/development.html> を開く
@@ -9,73 +23,73 @@
 
 ### 背景
 
-1. 4.4.2で、annotationsを読み込み時にEditモードにするかViewにするかを、現在のモードで判断していたのをmodeパラメータから判断することにした
-2. 初期化時にもmodeパラメータに応じてtermかterm-viewかにモード遷移することで、1を実現していた
-3. Termになるannotationsを読み込んだときに、モードが遷移せず行が再計算されなかった
-4. 4.4.3で、初期化時はInitモードのままにし、読み込み時にmodeパラメータを元に判断するように修正
+1.  4.4.2で、annotationsを読み込み時にEditモードにするかViewにするかを、現在のモードで判断していたのをmodeパラメータから判断することにした
+2.  初期化時にもmodeパラメータに応じてtermかterm-viewかにモード遷移することで、1を実現していた
+3.  Termになるannotationsを読み込んだときに、モードが遷移せず行が再計算されなかった
+4.  4.4.3で、初期化時はInitモードのままにし、読み込み時にmodeパラメータを元に判断するように修正
 
 ### -- 手段 --
 
-1. [http://localhost:8000/dev/development.html?config=1_config.json%3Faaa⌖=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json](http://localhost:8000/dev/development.html?config=1_config.json%3Faaa&target=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json) を開く
-2. typeが上の行にかぶらないこと
+1.  [http://localhost:8000/dev/development.html?config=1_config.json%3Faaa⌖=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json](http://localhost:8000/dev/development.html?config=1_config.json%3Faaa&target=http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json) を開く
+2.  typeが上の行にかぶらないこと
 
 ## 行の高さのスタイル指定 grunt dist用
 
 ### 他のdivに影響を与えない
 
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
-2. `2_annotation.json`を開く
-3. 新しいEntityを追加する
-4. Termモードに切り替える
-5. Spanを選択できること
+1.  `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html?mode=edit"`
+2.  `2_annotation.json`を開く
+3.  新しいEntityを追加する
+4.  Termモードに切り替える
+5.  Spanを選択できること
 
 ### line-heightを指定しない時の最低値は41px
 
-1. `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
-2. `2_annotation.json`を開く
-3. `textae-editor__body__text-box`の`line-height`が41pxであること
+1.  `open "http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html"`
+2.  `2_annotation.json`を開く
+3.  `textae-editor__body__text-box`の`line-height`が41pxであること
 
 ## ダイアログ表示時のベールが欠けない
 
 ### 背景
 
-1. jQuery UI 1.10.4のcssを使うとベールが欠けていました。
+1.  jQuery UI 1.10.4のcssを使うとベールが欠けていました。
 
 ### -- 手段 --
 
-1. `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
-2. Settingダイアログを開く
-3. ベールが欠けないこと
+1.  `open 'http://localhost:8000/dist/demo/bionlp-st-ge/demo-cdn.html'`
+2.  Settingダイアログを開く
+3.  ベールが欠けないこと
 
 ## grunt dev
 
 ### 背景
 
-1. ubuntuでgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
+1.  ubuntuでgrunt-browserifyの一部のバージョンでモジュールを解決できないエラーが出ました
 
 ### -- 手段 --
 
-1. ubuntuで`grunt dev`できること
+1.  ubuntuで`grunt dev`できること
 
 ## アイコンの並び順
 
 ### 背景
 
-1. 以前は`i`がありました。削除しました
-2. 4.1.12で高さ調整アイコンを追加しました
-3. 4.1.13で`setting`アイコンをギアに変更しました
-4. 4.1.17でアイコンの並び順を変更しました
+1.  以前は`i`がありました。削除しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.13で`setting`アイコンをギアに変更しました
+4.  4.1.17でアイコンの並び順を変更しました
 
 ### -- 手段 --
 
-1. 一番右に`i`アイコンが表示されないこと
-2. 左から次の順でアイコンが並ぶこと
-  1. Import
-  1. Upload
-  1. View Mode
-  1. Term Edit Mode
-  1. Relation Edit Mode
-  1. Simple View
-  1. Adjust LineHeight
-1. 一番右にキーボードヘルプアイコンが表示されること
-1. 右から2番目にギアのアイコンが表示されること
+1.  一番右に`i`アイコンが表示されないこと
+2.  左から次の順でアイコンが並ぶこと
+3.  Import
+4.  Upload
+5.  View Mode
+6.  Term Edit Mode
+7.  Relation Edit Mode
+8.  Simple View
+9.  Adjust LineHeight
+10. 一番右にキーボードヘルプアイコンが表示されること
+11. 右から2番目にギアのアイコンが表示されること
