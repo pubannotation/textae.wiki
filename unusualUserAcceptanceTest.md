@@ -702,28 +702,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 6.  Editorが選択解除されること（背景色が白）
 7.  Entityが選択されたままであることこと
 
-## 選択時の見た目の変化
-
-### 背景
-
-1.  5.0.0になるときに、labelの編集機能を追加しました。
-2.  `label変更`アイコンで開くパレットで、labelを編集します。
-3.  変更対象を選んでいるかどうかによらず、`label変更`は常に有効です。
-
-### Entity
-
-1.  Entityを選択する
-2.  Entityの真ん中が赤色になること
-
-### コントロールバー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  コントロールバーの`label入力`アイコンが有効になること
-4.  コントロールバーの`negation`アイコンが有効になること
-5.  コントロールバーの`speculation`アイコンが有効になること
-6.  コントロールバーの`delete`アイコンが有効になること
-7.  コントロールバーの`copy`アイコンが有効になること
 
 ## editorを選択して、editor外をクリックすると、editorが選択解除される
 
@@ -1403,58 +1381,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  Relationモードにする
 6.  TypeGapが3になること
 
-## 選択
-
-### 連動
-
-1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
-2.  ラベルを選択すると全てのEntityが選択される
-
-### モード変更時は選択を解除
-
-#### 背景
-
-1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Typeの全てのEntityを選択する
-3.  ラベルに赤いシャドウがつくこと
-4.  Relationモードにする
-5.  ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-
--   要素を選択する
-
-    1.  Span
-    2.  Entity
-    3.  Relation
-
--   Bodyをクリックする
-
--   選択が解除される
--   各ビューで実施（安定している時は1モードに省略する）
-
-    1.  simple-View
-    2.  instance-Relation
-    3.  Relation-edit
-
-### Ctrl/Cmdを押して複数選択して編集
-
-1.  複数選択した要素を編集できる
-
-2.  SpanのEntityをコピー
-3.  Spanへの貼付け
-4.  Entityのコピー
-5.  EntityのType変更
-6.  EntityのModification追加・削除
-7.  Entityの削除
-8.  RelationのType変更
-9.  RelationのModification追加・削除
-10. Relationの削除
-
 ## 選択中に削除すると右の要素を選択する
 
 ### Span
@@ -2023,39 +1949,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  ショートカットキー図を表示する
 2.  `F`と`M`の説明が`Switch edit mode`であること
 3.  `F`と`M`のアイコンが`T/R`アイコンであること
-
-## ダイアログの二重表示禁止
-
-### 背景
-
-1.  ショートカットキーでダイアログが開けます
-2.  ダイアログ表示中にショートカットキーの動作を止めないとダイアログが多重に開きます
-
-### -- 手段 --
-
-#### 保存ダイアログ
-
-1.  保存ダイアログを開く
-2.  `i`,`u`,`h`を入力する
-3.  `×`ボタンを一回だけ押してダイアログが閉じれること
-
-#### 読込みダイアログ
-
-1.  読込みダイアログを開く
-2.  `i`,`u`,`h`を入力する
-3.  `×`ボタンを一回だけ押してダイアログが閉じれること
-
-#### 設定ダイアログ
-
-1.  設定ダイアログを開く
-2.  `i`,`u`,`h`を入力する
-3.  `×`ボタンを一回だけ押してダイアログが閉じれること
-
-#### ヘルプダイアログ
-
-1.  ヘルプダイアログを開く
-2.  `i`,`u`,`h`を入力する
-3.  `×`ボタンを一回だけ押してダイアログが閉じれること
 
 ## ショートカットキーFでのモード切り替え
 
@@ -2794,24 +2687,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 8.  `Click to see the json source in a new window.`をクリック
 9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-## EntityとRelationを同時に選択した時のType編集はRelationのTypeを表示
-
-### 背景
-
-1.  selectionModelはidだけを保持しています
-2.  idは外部（anntation.js）から指定されることがあります
-3.  idだけでは何を選択しているかわかりません
-4.  selectionModelはEntityとRelationに分かれています
-5.  編集モードに応じて参照するselectionModelを切り替えます
-
-### -- 手段 --
-
-1.  Relationモードにする
-2.  Entityを選択する
-3.  Ctrlを押しながらRelationを選択する
-4.  Typeを編集する
-5.  Relationの元の文字列が表示されること
-
 ## SpanのEntityを同じものに変更してもEntityが消えない
 
 ### 背景
@@ -2825,21 +2700,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  `w`キーを押す
 3.  変更せずに`OK`ボタンを押す
 4.  Entityが消えないこと
-
-## コピー&ペースト
-
--   選択してコピーする
-
-    1.  Span
-    2.  Type
-    3.  Entity
-
--   貼付ける
-
-    1.  選択したSpanの全てのEntityが張り付く
-    2.  選択したTypeの全てのEntityが張り付く
-    3.  選択したEntityが全て張り付く
-    4.  Relation、Modificationはコピーされない
 
 ## 特殊なType文字列
 
