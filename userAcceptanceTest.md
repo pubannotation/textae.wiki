@@ -4,6 +4,280 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 選択
+
+### 連動
+
+#### 背景
+
+1.  5.0.0でラベルの下にAttributeを表示するようになりました。
+2.  Attributeをクリックした際もラベルをクリックしたのと同様に、すべてのEntityを選択します。
+
+#### -- 手段 --
+
+1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
+2.  ラベルをクリックすると全てのEntityが選択される
+3.  Attributeをクリックすると全てのEntityが選択される
+
+### モード変更時は選択を解除
+
+#### 背景
+
+1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Typeの全てのEntityを選択する
+3.  ラベルに赤いシャドウがつくこと
+4.  Relationモードにする
+5.  ラベルの赤いシャドウが消えること
+
+### Bodyクリックで選択解除
+
+#### 要素を選択する
+
+1.  Span
+2.  Entity
+3.  Relation
+
+#### Bodyをクリックする
+
+1.  選択が解除される
+2.  各ビューで実施（安定している時は1モードに省略する）
+    1.  simple-View
+    2.  instance-Relation
+    3.  Relation-edit
+
+### Ctrl/Cmdを押して複数選択して編集
+
+1.  複数選択した要素を編集できる
+
+2.  SpanのEntityをコピー
+3.  Spanへの貼付け
+4.  Entityのコピー
+5.  EntityのType変更
+6.  EntityのModification追加・削除
+7.  Entityの削除
+8.  RelationのType変更
+9.  RelationのModification追加・削除
+10. Relationの削除
+
+## コピー&ペースト
+
+### 選択してコピーする
+
+    1.  Span
+    2.  Type
+    3.  Entity
+
+### 貼付ける
+
+    1.  選択したSpanの全てのEntityが張り付く
+    2.  選択したTypeの全てのEntityが張り付く
+    3.  選択したEntityが全て張り付く
+    4.  Relation、Modificationはコピーされない
+
+## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
+
+### 背景
+
+1.  selectionModelはidだけを保持しています
+2.  idは外部（anntation.js）から指定されることがあります
+3.  idだけでは何を選択しているかわかりません
+4.  selectionModelはEntityとRelationに分かれています
+5.  編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+
+1.  Relationモードにする
+2.  Entityを選択する
+3.  Ctrlを押しながらRelationを選択する
+4.  Labelを編集する
+5.  Relationの元の文字列が表示されること
+
+## 選択時の見た目の変化
+
+### 背景
+
+1.  5.0.0になるときに、labelの編集機能を追加しました。
+2.  `Show label list editor [Q]`ボタンをクリックするとパレットで、labelを編集します。
+3.  変更対象を選んでいるかどうかによらず、`Show label list editor [Q]`は常に有効です。
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityの真ん中が赤色になること
+
+### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  コントロールバーの`label入力`アイコンが有効になること
+4.  コントロールバーの`negation`アイコンが有効になること
+5.  コントロールバーの`speculation`アイコンが有効になること
+6.  コントロールバーの`delete`アイコンが有効になること
+7.  コントロールバーの`copy`アイコンが有効になること
+
+## ダイアログの二重表示禁止
+
+### 背景
+
+1.  ショートカットキーでダイアログが開けます
+2.  ダイアログ表示中にショートカットキーの動作を止めないとダイアログが多重に開きます
+3.  ダイアログ開いた時に、ダイアログ中の要素にフォーカスを移すことで、エディタへのキー入力を無効化します
+4.  5.0.0でラベル編集、Attribute編集、Type編集のダイアログの対応を追加しました
+
+### -- 手段 --
+
+#### ラベル編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  ラベル編集ダイアログを開く
+5.  `i`,`u`,`h`を入力する
+6.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### Attribute編集ダイアログ
+
+1.  Termモードにする
+2.  AttributeがあるEntityを選択する
+3.  Attribute編集ボタンを押す
+4.  Attribute編集ダイアログを開く
+5.  `i`,`u`,`h`を入力する
+6.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### Type編集ダイアログ
+
+1.  Type編集ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 保存ダイアログ
+
+1.  保存ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 保存ダイアログ
+
+1.  保存ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 読込みダイアログ
+
+1.  読込みダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 設定ダイアログ
+
+1.  設定ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### ヘルプダイアログ
+
+1.  ヘルプダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+## オートコンプリート
+
+### 背景
+
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+### ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+
+#### 背景
+
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+
+#### -- 手段 --
+
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素の無いところをクリックする
+9.  候補が消えること
+10. 再度`par`を入力
+11. 候補がダイアログの手前に表示されること
+
+### configを優先して表示＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+### 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  Editor1を選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  Entityのラベルが`productionCompany`になること
+9.  二つ目のEditorを選択する
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
+
 ## RelationモードからTerm/Simpleへの自動切り替え
 
 ### Termモードになる場合
@@ -281,101 +555,6 @@
 9.  追加したTypeの`Remove this type`ボタンをクリックする
 10. Typeが行ごと消えること
 11. すべてもどす
-
-## オートコンプリート
-
-### 背景
-
-1.  4.3.0でオートコンプリートを導入
-2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
-3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
-4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
-5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idを
-    Value欄に表示するように変更しました
-
-### -- 手段 --
-
-#### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Entityのラベルが`parent`になること
-
-#### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-
-### ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
-
-#### 背景
-
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
-
-#### -- 手段 --
-
-1.  Editor1を選択する
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. 再度`par`を入力
-11. 候補がダイアログの手前に表示されること
-
-### configを優先して表示＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-### 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  Entityのラベルが`productionCompany`になること
-9.  二つ目のEditorを選択する
-10. 1_annotations.jsonを読み込む
-11. Entityを選択する
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueを消す
-14. `pro`を入力
-15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
-16. Entityのラベルが`production coompany`になること
 
 ## 対象Denotationの削除に連動してAttributeが消えること
 
