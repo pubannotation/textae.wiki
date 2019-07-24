@@ -4,18 +4,29 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Ctrl/Cmdを押して複数選択
+## RelationモードからTerm/Simpleへの自動切り替え
 
-1.  要素を複数選択する
-    1.  Span
-    2.  Entity
-    3.  Relation
-2.  SpanとEntityは同時に選択できる
-3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+### Termモードになる場合
 
-## 上キーでSpanとEntityの選択を切り替える
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Termモードになること
 
-### -- 通常 --
+### Simpleモードになる場合
+
+1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
+2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Simpleモードになること
+
+## 上下キーでSpanとEntityの選択を切り替える
+
+### 上キーでSpanとEntityの選択を切り替える
 
 1.  Spanを選択する
 2.  `上キー`を押す
@@ -24,28 +35,26 @@
 5.  `上キー`を押す
 6.  Typeの一番先頭のEntityが選択されること
 
-### Spanを選んで上キーを押すと表示順で一番上のTypeを選択
+### 下キーでSpanとEntityの選択を切り替える
 
-1.  Spanを作る
-2.  Spanに`Protein`を追加する
-3.  Spanに`Gene_expression`を追加する
-4.  `Protein`を`Regulation`に変更する
-5.  labelが`Gene_expression`, `Regulation`の順に並ぶこと
-6.  Spanを選択する
-7.  `上キー`を押す
-8.  `Gene_expression`が選択されること
+1.  複数EntityがあるTypeの一つのEntityを選択する
+2.  `下キー`を押す
+3.  Typeのlabelが選択されること
+4.  複数EntityがあるTypeのlabelを選択する
+5.  `下キー`を押す
+6.  TypeのSpanが選択されること
 
 ## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
 ### 背景
 
 1.  5.0.0からAttributeを追加しました
-2.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
-3.  いままではTypeGapを含めた高さをTypeDomに設定していました。
-4.  TypeGap用のDomを追加し、TypeGapの高さをそこに指定するように変更しました。
-5.  LabelとAttributeを表示するTypeValuesを追加しました。この高さをautoとしAttributeの数に応じて可変としました。
-6.  Gridの位置は、TypeGap + EntityPane + Label + Attributeから計算します。
-7.  Simpleモードでは意図したようには表示されませんでした
+2.  Simpleモードでは、Attributeが下のTypeに隠れてしまいました。
+3.  いままではTypeGapを含めた高さをTypeDomに固定値で設定していました。SimpleモードではLabelの高さの固定値でした。
+4.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
+5.  TypeDomの中に、TypeGapの高さを設定するためのTypeGap用のDOM要素を追加し、TypeGapに応じた高さの設定をTypeDomから分離しました。
+6.  LabelとAttributeを表示するDOM要素TypeValuesを追加しました。この高さをautoにしAttributeの数に応じて可変にしました。
+7.  Gridの位置は、TypeGap + EntityPane + Label + Attributeの高さの和を、Span座標から引いた位置に絶対指定で配置します。
 
 ### -- 手段 --
 
@@ -56,46 +65,15 @@
 5.  Simpleモードでにする
 6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
 
-## 左右キーで選択Entityを変更
+## 左右キーで選択Entityを変更するときBlock Span（のDOM上に表示されていないEntity）を飛ばす
+
+### 背景
+
+1.  データモデル上ではBlockSpanもEntityを持っています
+2.  データモデル上でEntityを探すと、DOM上に存在しないEntityも検出していまいます。
+3.  左右の要素はDOM要素上で検索しています。
 
 ### -- 手段 --
-
-1.  Entityを選択する
-2.  `左キー`を押す
-3.  左隣のEntityが選択されること
-4.  `右キー`を押す
-5.  右隣のEntityが選択されること
-
-### 左右キーで端っこより先に選択を変更できない
-
-#### Termモード
-
-1.  先頭のEntityを選択する
-2.  `左キー`を押す
-3.  選択するEntityが変わらないこと
-4.  最後のEntityを選択する
-5.  `右キー`を押す
-6.  選択するEntityが変わらないこと
-
-#### Simpleモード
-
-1.  先頭のEntity labelを選択する
-2.  `左キー`を押す
-3.  選択するEntity labelが変わらないこと
-4.  最後のEntity labelを選択する
-5.  `右キー`を押す
-6.  選択するEntityが変わらないこと
-
-#### Relationモード
-
-1.  先頭のEntityを選択する
-2.  `左キー`を押す
-3.  選択するEntityが変わらないこと
-4.  最後のEntityを選択する
-5.  `右キー`を押す
-6.  選択するEntityが変わらないこと
-
-### 左右キーで選択Entityを変更するときBlock Spanを飛ばす
 
 1.  Block Spanの右隣のSpanのEntityを選択する
 2.  `左キー`を押す
@@ -125,23 +103,12 @@
 6.  `左キー`を押す
 7.  左隣のEntityが選択されること
 
-## 下キーでSpanとEntityの選択を切り替える
-
-### -- 手段 --
-
-1.  複数EntityがあるTypeの一つのEntityを選択する
-2.  `下キー`を押す
-3.  Typeのlabelが選択されること
-4.  複数EntityがあるTypeのlabelを選択する
-5.  `下キー`を押す
-6.  TypeのSpanが選択されること
-
 ## Block Spanを選択して、上下キーを押しても選択が切り替わらない
 
 ### 背景
 
 1.  4.2.1の開発中
-2.  selectionModel中ではBlock SpanのEntityも選択する
+2.  selectionModel中では、Type編集等の対象とするために、Block SpanのEntityも選択する
 3.  選択EntityをselectionModelから取得したら、選択できていることになった
 4.  選択EntityをDOMから取得することにした
 
