@@ -1,5 +1,53 @@
 # たまにやるテスト
 
+## 左右キーで選択Entityを変更
+
+### -- 手段 --
+
+1.  Entityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+
+### 左右キーで端っこより先に選択を変更できない
+
+#### Termモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Simpleモード
+
+1.  先頭のEntity labelを選択する
+2.  `左キー`を押す
+3.  選択するEntity labelが変わらないこと
+4.  最後のEntity labelを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Relationモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+## Ctrl/Cmdを押して複数選択
+
+1.  要素を複数選択する
+    1.  Span
+    2.  Entity
+    3.  Relation
+2.  SpanとEntityは同時に選択できる
+3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
 ## 左右キーで選択Spanを変更
 
 ### -- 手段 --
@@ -2969,23 +3017,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
 3.  Termボタンが押下状態であること
 4.  Simpleボタンが押下状態であること
-
-## RelationモードからTerm/Simpleへの自動切り替え
-
-### Termモードになる場合
-
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Termモードになること
-
-### Simpleモードになる場合
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Simpleモードになること
