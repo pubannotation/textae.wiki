@@ -1,5 +1,198 @@
 # たまにやるテスト
 
+## オートコンプリート
+
+### 背景
+
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+## ダイアログの二重表示禁止
+
+### 背景
+
+1.  ショートカットキーでダイアログが開けます
+2.  ダイアログ表示中にショートカットキーの動作を止めないとダイアログが多重に開きます
+3.  ダイアログ開いた時に、ダイアログ中の要素にフォーカスを移すことで、エディタへのキー入力を無効化します
+4.  5.0.0でラベル編集、Attribute編集、Type編集のダイアログの対応を追加しました
+
+### -- 手段 --
+
+#### ラベル編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  ラベル編集ダイアログを開く
+5.  `i`,`u`,`h`を入力する
+6.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### Attribute編集ダイアログ
+
+1.  Termモードにする
+2.  AttributeがあるEntityを選択する
+3.  Attribute編集ボタンを押す
+4.  Attribute編集ダイアログを開く
+5.  `i`,`u`,`h`を入力する
+6.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### Type編集ダイアログ
+
+1.  Type編集ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 保存ダイアログ
+
+1.  保存ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 保存ダイアログ
+
+1.  保存ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 読込みダイアログ
+
+1.  読込みダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### 設定ダイアログ
+
+1.  設定ダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+#### ヘルプダイアログ
+
+1.  ヘルプダイアログを開く
+2.  `i`,`u`,`h`を入力する
+3.  `×`ボタンを一回だけ押してダイアログが閉じれること
+
+## 選択時の見た目の変化
+
+### 背景
+
+1.  5.0.0になるときに、labelの編集機能を追加しました。
+2.  `Show label list editor [Q]`ボタンをクリックするとパレットで、labelを編集します。
+3.  変更対象を選んでいるかどうかによらず、`Show label list editor [Q]`は常に有効です。
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityの真ん中が赤色になること
+
+### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  コントロールバーの`label入力`アイコンが有効になること
+4.  コントロールバーの`negation`アイコンが有効になること
+5.  コントロールバーの`speculation`アイコンが有効になること
+6.  コントロールバーの`delete`アイコンが有効になること
+7.  コントロールバーの`copy`アイコンが有効になること
+
+## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
+
+### 背景
+
+1.  selectionModelはidだけを保持しています
+2.  idは外部（anntation.js）から指定されることがあります
+3.  idだけでは何を選択しているかわかりません
+4.  selectionModelはEntityとRelationに分かれています
+5.  編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+
+1.  Relationモードにする
+2.  Entityを選択する
+3.  Ctrlを押しながらRelationを選択する
+4.  Labelを編集する
+5.  Relationの元の文字列が表示されること
+
+## 選択
+
+### 連動
+
+#### 背景
+
+1.  5.0.0でラベルの下にAttributeを表示するようになりました。
+2.  Attributeをクリックした際もラベルをクリックしたのと同様に、すべてのEntityを選択します。
+
+#### -- 手段 --
+
+1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
+2.  ラベルをクリックすると全てのEntityが選択される
+3.  Attributeをクリックすると全てのEntityが選択される
+
+### モード変更時は選択を解除
+
+#### 背景
+
+1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Typeの全てのEntityを選択する
+3.  ラベルに赤いシャドウがつくこと
+4.  Relationモードにする
+5.  ラベルの赤いシャドウが消えること
+
+### Bodyクリックで選択解除
+
+#### 要素を選択する
+
+1.  Span
+2.  Entity
+3.  Relation
+
+#### Bodyをクリックする
+
+1.  選択が解除される
+2.  各ビューで実施（安定している時は1モードに省略する）
+    1.  simple-View
+    2.  instance-Relation
+    3.  Relation-edit
+
 ## 左右キーで選択Entityを変更
 
 ### -- 手段 --
@@ -2860,20 +3053,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  もっとも高いGridより高いGridを作る
 5.  `Adjust LineHeight`アイコンをクリックする
 6.  高さが調整されること
-
-## Term/Simple 自動切り替え
-
-### Termモードになるannotationの初期表示
-
-1.  編集モードで開く
-2.  Relationのあるannotationを読み込む
-3.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-4.  Termボタンが押下状態であること
-5.  Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Termボタンが押下状態であること
-4.  Simpleボタンが押下状態であること
