@@ -4,6 +4,44 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 行の高さ調整アイコン
+
+### 背景
+
+1.  4.1.12で行の高さ調整アイコンを追加しました。
+2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+
+1.  もっとも高いGridを削除する
+2.  `Adjust LineHeight`アイコンをクリックする
+3.  高さが調整されること
+4.  もっとも高いGridより高いGridを作る
+5.  `Adjust LineHeight`アイコンをクリックする
+6.  高さが調整されること
+
+## 上下キーでSpanとEntityの選択を切り替える
+
+### 上キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  Spanを選択する
+3.  `上キー`を押す
+4.  Spanの一番先頭のTypeのlabelが選択されること
+5.  複数EntityがあるTypeのlabelを選択する
+6.  `上キー`を押す
+7.  Typeの一番先頭のEntityが選択されること
+
+### 下キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  複数EntityがあるTypeの一つのEntityを選択する
+3.  `下キー`を押す
+4.  Typeのlabelが選択されること
+5.  複数EntityがあるTypeのlabelを選択する
+6.  `下キー`を押す
+7.  TypeのSpanが選択されること
+
 ## Term/Simple 自動切り替え
 
 ### Termモードになるannotationの初期表示
@@ -21,37 +59,56 @@
 3.  Termボタンが押下状態であること
 4.  Simpleボタンが押下状態であること
 
+### RelationモードからTerm/Simpleへの自動切り替え
+
+#### Termモードになる場合
+
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Termモードになること
+
+#### Simpleモードになる場合
+
+1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
+2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Simpleモードになること
+
 ## Ctrl/Cmdを押して複数選択して編集
 
 1.  複数選択した要素を編集できる
-
-2.  SpanのEntityをコピー
-3.  Spanへの貼付け
-4.  Entityのコピー
-5.  EntityのType変更
-6.  EntityのAttribute追加
-7.  EntityのAttribute編集
-8.  EntityのAttribute削除
-9.  EntityのModification追加・削除
-10. Entityの削除
-11. RelationのType変更
-12. RelationのModification追加・削除
-13. Relationの削除
+2.  Spanを複数選択してEntityをコピー
+3.  Spanを複数選択して貼付け
+4.  Entityを複数選択してコピー
+5.  Entityを複数選択してType変更
+6.  Entityを複数選択してAttribute追加
+7.  Entityを複数選択してAttribute編集
+8.  Entityを複数選択してAttribute削除
+9.  Entityを複数選択してModification追加・削除
+10. Entityを複数選択して削除
+11. Relationを複数選択してType変更
+12. Relationを複数選択してModification追加・削除
+13. Relationを複数選択して削除
 
 ## コピー&ペースト
 
 ### 選択してコピーする
 
-    1.  Span
-    2.  Type
-    3.  Entity
+1.  Spanを選択してコピーする
+2.  Typeを選択してコピーする
+3.  Entityを選択してコピーする
 
 ### 貼付ける
 
-    1.  選択したSpanの全てのEntityが張り付く
-    2.  選択したTypeの全てのEntityが張り付く
-    3.  選択したEntityが全て張り付く
-    4.  Relation、Modificationはコピーされない
+1.  選択したSpanの全てのEntityが、対象Spanに張り付く
+2.  選択したTypeの全てのEntityが、対象Spanに張り付く
+3.  選択したEntityが全て、対象Spanに張り付く
+4.  Relation、Modificationはコピーされない
 
 ## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
 
@@ -104,123 +161,6 @@
 14. `pro`を入力
 15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
 16. Entityのラベルが`production coompany`になること
-
-## RelationモードからTerm/Simpleへの自動切り替え
-
-### Termモードになる場合
-
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Termモードになること
-
-### Simpleモードになる場合
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Simpleモードになること
-
-## 上下キーでSpanとEntityの選択を切り替える
-
-### 上キーでSpanとEntityの選択を切り替える
-
-1.  Spanを選択する
-2.  `上キー`を押す
-3.  Spanの一番先頭のTypeのlabelが選択されること
-4.  複数EntityがあるTypeのlabelを選択する
-5.  `上キー`を押す
-6.  Typeの一番先頭のEntityが選択されること
-
-### 下キーでSpanとEntityの選択を切り替える
-
-1.  複数EntityがあるTypeの一つのEntityを選択する
-2.  `下キー`を押す
-3.  Typeのlabelが選択されること
-4.  複数EntityがあるTypeのlabelを選択する
-5.  `下キー`を押す
-6.  TypeのSpanが選択されること
-
-## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
-
-### 背景
-
-1.  5.0.0からAttributeを追加しました
-2.  Simpleモードでは、Attributeが下のTypeに隠れてしまいました。
-3.  いままではTypeGapを含めた高さをTypeDomに固定値で設定していました。SimpleモードではLabelの高さの固定値でした。
-4.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
-5.  TypeDomの中に、TypeGapの高さを設定するためのTypeGap用のDOM要素を追加し、TypeGapに応じた高さの設定をTypeDomから分離しました。
-6.  LabelとAttributeを表示するDOM要素TypeValuesを追加しました。この高さをautoにしAttributeの数に応じて可変にしました。
-7.  Gridの位置は、TypeGap + EntityPane + Label + Attributeの高さの和を、Span座標から引いた位置に絶対指定で配置します。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Typeを2つ以上作る
-4.  最下段以外のTypeにAttributeを追加する
-5.  Simpleモードでにする
-6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
-
-## 左右キーで選択Entityを変更するときBlock Span（のDOM上に表示されていないEntity）を飛ばす
-
-### 背景
-
-1.  データモデル上ではBlockSpanもEntityを持っています
-2.  データモデル上でEntityを探すと、DOM上に存在しないEntityも検出していまいます。
-3.  左右の要素はDOM要素上で検索しています。
-
-### -- 手段 --
-
-1.  Block Spanの右隣のSpanのEntityを選択する
-2.  `左キー`を押す
-3.  左隣のEntityが選択されること
-4.  Block Spanの左隣のSpanのEntityを選択する
-5.  `右キー`を押す
-6.  右隣のEntityが選択されること
-
-### Block Spanの左に作ったEntityに左右キーで移動できる
-
-#### 背景
-
-1.  4.2.1から発生
-2.  左右キーで移動するEntityの順序をDOMの順序から取得します
-3.  Gridを作るときは右のSpanのGridの前に挿入します
-4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
-5.  4.4.2で修正
-6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
-
-#### -- 手段 --
-
-1.  Block Spanを作る
-2.  Block Spanのすぐ左に新しいSpanを作る
-3.  新しく作ったSpanのEntityを選択する
-4.  `右キー`を押す
-5.  右隣のEntityが選択されること
-6.  `左キー`を押す
-7.  左隣のEntityが選択されること
-
-## Block Spanを選択して、上下キーを押しても選択が切り替わらない
-
-### 背景
-
-1.  4.2.1の開発中
-2.  selectionModel中では、Type編集等の対象とするために、Block SpanのEntityも選択する
-3.  選択EntityをselectionModelから取得したら、選択できていることになった
-4.  選択EntityをDOMから取得することにした
-
-### -- 手段 --
-
-1.  Block Spanを選択する
-2.  `上キー`を押す
-3.  Block Spanが選択されたままであること
-4.  Block Spanを選択する
-5.  `下キー`を押す
-6.  Block Spanが選択されたままであること
 
 ## Type定義の編集
 
