@@ -1,5 +1,82 @@
 # たまにやるテスト
 
+## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
+
+### 背景
+
+1.  5.0.0からAttributeを追加しました
+2.  Simpleモードでは、Attributeが下のTypeに隠れてしまいました。
+3.  いままではTypeGapを含めた高さをTypeDomに固定値で設定していました。SimpleモードではLabelの高さの固定値でした。
+4.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
+5.  TypeDomの中に、TypeGapの高さを設定するためのTypeGap用のDOM要素を追加し、TypeGapに応じた高さの設定をTypeDomから分離しました。
+6.  LabelとAttributeを表示するDOM要素TypeValuesを追加しました。この高さをautoにしAttributeの数に応じて可変にしました。
+7.  Gridの位置は、TypeGap + EntityPane + Label + Attributeの高さの和を、Span座標から引いた位置に絶対指定で配置します。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを2つ以上作る
+4.  最下段以外のTypeにAttributeを追加する
+5.  Simpleモードでにする
+6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
+## 左右キーで選択Entityを変更するときBlock Span（のDOM上に表示されていないEntity）を飛ばす
+
+### 背景
+
+1.  データモデル上ではBlockSpanもEntityを持っています
+2.  データモデル上でEntityを探すと、DOM上に存在しないEntityも検出していまいます。
+3.  左右の要素はDOM要素上で検索しています。
+
+### -- 手段 --
+
+1.  Block Spanの右隣のSpanのEntityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  Block Spanの左隣のSpanのEntityを選択する
+5.  `右キー`を押す
+6.  右隣のEntityが選択されること
+
+### Block Spanの左に作ったEntityに左右キーで移動できる
+
+#### 背景
+
+1.  4.2.1から発生
+2.  左右キーで移動するEntityの順序をDOMの順序から取得します
+3.  Gridを作るときは右のSpanのGridの前に挿入します
+4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5.  4.4.2で修正
+6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+#### -- 手段 --
+
+1.  Block Spanを作る
+2.  Block Spanのすぐ左に新しいSpanを作る
+3.  新しく作ったSpanのEntityを選択する
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+6.  `左キー`を押す
+7.  左隣のEntityが選択されること
+
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
+
+### 背景
+
+1.  4.2.1の開発中
+2.  selectionModel中では、Type編集等の対象とするために、Block SpanのEntityも選択する
+3.  選択EntityをselectionModelから取得したら、選択できていることになった
+4.  選択EntityをDOMから取得することにした
+
+### -- 手段 --
+
+1.  Block Spanを選択する
+2.  `上キー`を押す
+3.  Block Spanが選択されたままであること
+4.  Block Spanを選択する
+5.  `下キー`を押す
+6.  Block Spanが選択されたままであること
+
 ## オートコンプリート
 
 ### 背景
@@ -894,7 +971,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  一番上のinputをクリックする
 6.  Editorが選択解除されること（背景色が白）
 7.  Entityが選択されたままであることこと
-
 
 ## editorを選択して、editor外をクリックすると、editorが選択解除される
 
@@ -3037,19 +3113,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  1_annotationsが表示されること
 3.  Editor1を選択する
 4.  Editモードであること
-
-## 行の高さ調整アイコン
-
-### 背景
-
-1.  4.1.12で行の高さ調整アイコンを追加しました。
-2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1.  もっとも高いGridを削除する
-2.  `Adjust LineHeight`アイコンをクリックする
-3.  高さが調整されること
-4.  もっとも高いGridより高いGridを作る
-5.  `Adjust LineHeight`アイコンをクリックする
-6.  高さが調整されること
