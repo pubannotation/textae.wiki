@@ -1,5 +1,80 @@
 # たまにやるテスト
 
+## 上下キーでSpanとEntityの選択を切り替える
+
+### 上キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  Spanを選択する
+3.  `上キー`を押す
+4.  Spanの一番先頭のTypeのlabelが選択されること
+5.  複数EntityがあるTypeのlabelを選択する
+6.  `上キー`を押す
+7.  Typeの一番先頭のEntityが選択されること
+
+### 下キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  複数EntityがあるTypeの一つのEntityを選択する
+3.  `下キー`を押す
+4.  Typeのlabelが選択されること
+5.  複数EntityがあるTypeのlabelを選択する
+6.  `下キー`を押す
+7.  TypeのSpanが選択されること
+
+## Term/Simple 自動切り替え
+
+### Termモードになるannotationの初期表示
+
+1.  編集モードで開く
+2.  Relationのあるannotationを読み込む
+3.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+4.  Termボタンが押下状態であること
+5.  Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+
+1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
+2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Termボタンが押下状態であること
+4.  Simpleボタンが押下状態であること
+
+### RelationモードからTerm/Simpleへの自動切り替え
+
+#### Termモードになる場合
+
+1.  Relationがあるannotationを読み込む
+2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Termモードになること
+
+#### Simpleモードになる場合
+
+1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
+2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
+3.  Relationボタンを押す
+4.  Relationモードになること
+5.  Termボタンを押す
+6.  Simpleモードになること
+
+## 行の高さ調整アイコン
+
+### 背景
+
+1.  4.1.12で行の高さ調整アイコンを追加しました。
+2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+
+1.  もっとも高いGridを削除する
+2.  `Adjust LineHeight`アイコンをクリックする
+3.  高さが調整されること
+4.  もっとも高いGridより高いGridを作る
+5.  `Adjust LineHeight`アイコンをクリックする
+6.  高さが調整されること
+
 ## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
 
 ### 背景
