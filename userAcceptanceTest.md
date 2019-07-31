@@ -4,96 +4,27 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 行の高さ調整アイコン
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
 
-### 背景
+#### 背景
 
-1.  4.1.12で行の高さ調整アイコンを追加しました。
-2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+5.  5.0.0の開発中に、ことなる再現手順があることを発見しました
 
-### -- 手段 --
+#### -- 手段 --
 
-1.  もっとも高いGridを削除する
-2.  `Adjust LineHeight`アイコンをクリックする
-3.  高さが調整されること
-4.  もっとも高いGridより高いGridを作る
-5.  `Adjust LineHeight`アイコンをクリックする
-6.  高さが調整されること
-
-## 上下キーでSpanとEntityの選択を切り替える
-
-### 上キーでSpanとEntityの選択を切り替える
-
-1.  Termモードにする
-2.  Spanを選択する
-3.  `上キー`を押す
-4.  Spanの一番先頭のTypeのlabelが選択されること
-5.  複数EntityがあるTypeのlabelを選択する
-6.  `上キー`を押す
-7.  Typeの一番先頭のEntityが選択されること
-
-### 下キーでSpanとEntityの選択を切り替える
-
-1.  Termモードにする
-2.  複数EntityがあるTypeの一つのEntityを選択する
-3.  `下キー`を押す
-4.  Typeのlabelが選択されること
-5.  複数EntityがあるTypeのlabelを選択する
-6.  `下キー`を押す
-7.  TypeのSpanが選択されること
-
-## Term/Simple 自動切り替え
-
-### Termモードになるannotationの初期表示
-
-1.  編集モードで開く
-2.  Relationのあるannotationを読み込む
-3.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-4.  Termボタンが押下状態であること
-5.  Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Termボタンが押下状態であること
-4.  Simpleボタンが押下状態であること
-
-### RelationモードからTerm/Simpleへの自動切り替え
-
-#### Termモードになる場合
-
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Termモードになること
-
-#### Simpleモードになる場合
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （devではeditor2、distでは2_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Simpleモードになること
-
-## Ctrl/Cmdを押して複数選択して編集
-
-1.  複数選択した要素を編集できる
-2.  Spanを複数選択してEntityをコピー
-3.  Spanを複数選択して貼付け
-4.  Entityを複数選択してコピー
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択してModification追加・削除
-10. Entityを複数選択して削除
-11. Relationを複数選択してType変更
-12. Relationを複数選択してModification追加・削除
-13. Relationを複数選択して削除
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素をクリックする
+9.  候補がダイアログの手前に表示されつづけること
 
 ## コピー&ペースト
 
@@ -105,33 +36,41 @@
 
 ### 貼付ける
 
-1.  選択したSpanの全てのEntityが、対象Spanに張り付く
-2.  選択したTypeの全てのEntityが、対象Spanに張り付く
-3.  選択したEntityが全て、対象Spanに張り付く
+1.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
+2.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
+3.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
 4.  Relation、Modificationはコピーされない
 
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+## Ctrl/Cmdを押して複数選択した要素を編集できる
+
+1.  Spanを複数選択してEntityをコピー
+2.  Spanを複数選択して貼付け
+3.  Spanを複数選択して削除
+4.  Entityを複数選択してコピーして、Spanに貼りけ
+5.  Entityを複数選択してType変更
+6.  Entityを複数選択してAttribute追加
+7.  Entityを複数選択してAttribute編集
+8.  Entityを複数選択してAttribute削除
+9.  Entityを複数選択してModification追加・削除
+10. Entityを複数選択して削除
+11. Relationを複数選択してType変更
+12. Relationを複数選択してModification追加・削除
+13. Relationを複数選択して削除
+
+### AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを削除する
 
 #### 背景
 
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
 
-#### -- 手段 --
+#### -- 手動 --
 
-1.  Editor1を選択する
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素の無いところをクリックする
-9.  候補が消えること
-10. 再度`par`を入力
-11. 候補がダイアログの手前に表示されること
+1.  AttributeがないEntityを選択
+2.  AttributeがあるEntityも選択
+3.  Attributeを削除する
+4.  エラーが発生しないこと
+
+* * *
 
 ## オートコンプリートの候補はconfigを優先して表示＠distribute
 
