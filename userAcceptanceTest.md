@@ -4,6 +4,54 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
+
+### 背景
+
+1.  4.5.0でURLパラメータを読むのをやめました
+2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
+3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
+
+### -- 手段 --
+
+1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
+2.  1_annotationsが表示されること
+3.  Editor1を選択する
+4.  Editモードであること
+
+## Ctrl/Cmdを押して複数選択した要素を編集できる
+
+1.  Spanを複数選択してEntityをコピー
+2.  Spanを複数選択して貼付け
+3.  Spanを複数選択して削除
+4.  Entityを複数選択してコピーして、Spanに貼りけ
+5.  Entityを複数選択してType変更
+6.  Entityを複数選択してAttribute追加
+7.  Entityを複数選択してAttribute編集
+8.  Entityを複数選択してAttribute削除
+9.  Entityを複数選択してModification追加・削除
+10. Entityを複数選択して削除
+11. Relationを複数選択してType変更
+12. Relationを複数選択してModification追加・削除
+13. Relationを複数選択して削除
+
+### AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
+
+#### 背景
+
+1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
+
+#### -- 手動 --
+
+1.  AttributeがないEntityを選択
+2.  AttributeがあるEntityも選択
+3.  Attributeを編集する
+4.  エラーが発生せずに更新されること
+5.  Attributeを削除する
+6.  エラーが発生せずに削除されること
+
+* * *
+
 ## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
 
 #### 背景
@@ -40,37 +88,6 @@
 2.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
 3.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
 4.  Relation、Modificationはコピーされない
-
-## Ctrl/Cmdを押して複数選択した要素を編集できる
-
-1.  Spanを複数選択してEntityをコピー
-2.  Spanを複数選択して貼付け
-3.  Spanを複数選択して削除
-4.  Entityを複数選択してコピーして、Spanに貼りけ
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択してModification追加・削除
-10. Entityを複数選択して削除
-11. Relationを複数選択してType変更
-12. Relationを複数選択してModification追加・削除
-13. Relationを複数選択して削除
-
-### AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを削除する
-
-#### 背景
-
-1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
-
-#### -- 手動 --
-
-1.  AttributeがないEntityを選択
-2.  AttributeがあるEntityも選択
-3.  Attributeを削除する
-4.  エラーが発生しないこと
-
-* * *
 
 ## オートコンプリートの候補はconfigを優先して表示＠distribute
 
