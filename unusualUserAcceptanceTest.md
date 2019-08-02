@@ -3173,18 +3173,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  二つの作ったEntityが選択されること
 5.  Spanを作る
 6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
-
-## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
-
-### 背景
-
-1.  4.5.0でURLパラメータを読むのをやめました
-2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
-3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
-
-### -- 手段 --
-
-1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
-2.  1_annotationsが表示されること
-3.  Editor1を選択する
-4.  Editモードであること
