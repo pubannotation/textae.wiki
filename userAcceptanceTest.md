@@ -4,51 +4,26 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
+## Entityを作成すると自動選択
 
 ### 背景
 
-1.  4.5.0でURLパラメータを読むのをやめました
-2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
-3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
+1.  新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
+2.  TではじまるIDを生成したIDとして扱っていました
+3.  annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+4.  Entityを何個作ってもTNaNが振られます
+5.  作成後IDでDOMを選択する際に、最初の一個が選択されます
+6.  4.1.14で対応しました
+7.  生成したIDをT数字のみに制限しました
 
 ### -- 手段 --
 
-1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
-2.  1_annotationsが表示されること
-3.  Editor1を選択する
-4.  Editモードであること
-
-## Ctrl/Cmdを押して複数選択した要素を編集できる
-
-1.  Spanを複数選択してEntityをコピー
-2.  Spanを複数選択して貼付け
-3.  Spanを複数選択して削除
-4.  Entityを複数選択してコピーして、Spanに貼りけ
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択してModification追加・削除
-10. Entityを複数選択して削除
-11. Relationを複数選択してType変更
-12. Relationを複数選択してModification追加・削除
-13. Relationを複数選択して削除
-
-### AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
-
-#### 背景
-
-1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
-
-#### -- 手動 --
-
-1.  AttributeがないEntityを選択
-2.  AttributeがあるEntityも選択
-3.  Attributeを編集する
-4.  エラーが発生せずに更新されること
-5.  Attributeを削除する
-6.  エラーが発生せずに削除されること
+1.  Editモードで実施
+2.  Spanを作る
+3.  Entityを追加する
+4.  二つの作ったEntityが選択されること
+5.  Spanを作る
+6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
 
 * * *
 
