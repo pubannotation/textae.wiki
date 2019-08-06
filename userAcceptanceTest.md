@@ -4,94 +4,50 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Entityを作成すると自動選択
+## Firefox用
 
-### 背景
-
-1.  新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
-2.  TではじまるIDを生成したIDとして扱っていました
-3.  annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
-4.  Entityを何個作ってもTNaNが振られます
-5.  作成後IDでDOMを選択する際に、最初の一個が選択されます
-6.  4.1.14で対応しました
-7.  生成したIDをT数字のみに制限しました
-
-### -- 手段 --
-
-1.  Editモードで実施
-2.  Spanを作る
-3.  Entityを追加する
-4.  二つの作ったEntityが選択されること
-5.  Spanを作る
-6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
-
-* * *
-
-## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+### パレットのアイコン
 
 #### 背景
 
-1.  4.4.2で対応
-2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
-3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
-4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
-5.  5.0.0の開発中に、ことなる再現手順があることを発見しました
+1.  5.0.0でType定義の編集機能を追加しました
+2.  編集機能用のアイコンのボタンのデフォルトスタイルが、Firefoxで異なるため、パレットのレイアウトが崩れていました。
 
 #### -- 手段 --
 
-1.  Editor1を選択する
+1.  Editor1を選択
 2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  編集ダイアログのinput要素をクリックする
-9.  候補がダイアログの手前に表示されつづけること
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットの操作アイコンが1行で表示されること
 
-## コピー&ペースト
+### コンテキストメニュー
 
-### 選択してコピーする
+#### 背景
 
-1.  Spanを選択してコピーする
-2.  Typeを選択してコピーする
-3.  Entityを選択してコピーする
+1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
+2.  Firefoxではマウスの右クリックでclickイベントが発火します。
+3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
 
-### 貼付ける
+#### -- 手段 --
 
-1.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
-2.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
-3.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
-4.  Relation、Modificationはコピーされない
+1.  FirefoxでEditorを開く
+2.  マウスの右ボタンを押下する
+3.  コンテキストメニューが表示されること
+4.  マウスの右ボタンを放す
+5.  コンテキストメニューが表示されたままであること
 
-## オートコンプリートの候補はconfigを優先して表示＠distribute
+### Gridの位置
 
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+#### 背景
 
-## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+2.  代わりにgetBoundingClientRect()を使います
 
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  Entityのラベルが`productionCompany`になること
-9.  二つ目のEditorを選択する
-10. 1_annotations.jsonを読み込む
-11. Entityを選択する
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueを消す
-14. `pro`を入力
-15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
-16. Entityのラベルが`production coompany`になること
+#### -- 手段 --
+
+1.  Multi tracks
+2.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+3.  Gridの位置がずれないこと
 
 ## Type定義の編集
 
@@ -253,6 +209,95 @@
 9.  追加したTypeの`Remove this type`ボタンをクリックする
 10. Typeが行ごと消えること
 11. すべてもどす
+
+## Entityを作成すると自動選択
+
+### 背景
+
+1.  新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
+2.  TではじまるIDを生成したIDとして扱っていました
+3.  annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+4.  Entityを何個作ってもTNaNが振られます
+5.  作成後IDでDOMを選択する際に、最初の一個が選択されます
+6.  4.1.14で対応しました
+7.  生成したIDをT数字のみに制限しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを追加する
+4.  二つの作ったEntityが選択されること
+5.  Spanを作る
+6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
+
+* * *
+
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示されないこと
+
+#### 背景
+
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+5.  5.0.0の開発中に、ことなる再現手順があることを発見しました
+
+#### -- 手段 --
+
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素をクリックする
+9.  候補がダイアログの手前に表示されつづけること
+
+## コピー&ペースト
+
+### 選択してコピーする
+
+1.  Spanを選択してコピーする
+2.  Typeを選択してコピーする
+3.  Entityを選択してコピーする
+
+### 貼付ける
+
+1.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
+2.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
+3.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
+4.  Relation、Modificationはコピーされない
+
+## オートコンプリートの候補はconfigを優先して表示＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  Editor1を選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  Entityのラベルが`productionCompany`になること
+9.  二つ目のEditorを選択する
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
 
 ## 対象Denotationの削除に連動してAttributeが消えること
 
