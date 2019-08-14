@@ -1,5 +1,37 @@
 # たまにやるテスト
 
+## パレットからのインスタンス選択
+
+### 背景
+
+1.  5.0.0でTypeの編集機能に、Typeのインスタンスを選択する機能を追加しました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Select all the cases of this type`ボタンをクリックする
+5.  Typeを持つEntityがすべて選択されること
+6.  TypeにAttributeはあってもなくても選択されること
+7.  Relationモードにする
+8.  `Select Label [Q]`ボタンをクリックする
+9.  `Select all the cases of this type`ボタンをクリックする
+10. Typeを持つRelationがすべて選択されること
+
+## 別のannotatianを開いて高さが再計算されること
+
+### 背景
+
+1.  annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  multi_tracks.jsonを開く
+3.  高さが再計算されること
+4.  下側の隙間が狭いこと
+
 ## line-height変更
 
 ### 背景
@@ -3325,16 +3357,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  URLが空の時はOKボタンは無効
 2.  Localのファイルが選択されていない時はOKボタンは無効
-
-## 非multi trackファイル読み込み
-
-### 背景
-
-1.  非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
-
-### -- 手段 --
-
-1.  Editモードにする
-2.  通常のjsonを読み込む(1_annotations.json)
-3.  トーストが表示されないこと
-4.  Relationに`undefined`が表示されないこと(idとTypeを表示)
