@@ -1951,23 +1951,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  `target`を使ってannotationが読み込めること(editor1)
 2.  htmlの属性で、`source`と`target`を両方指定したら`source`に指定したannotation.jsonが読み込まれること(editor2)
 
-## Relationの曲率設定にEntityの位置が必要
-
-### 背景
-
-1.  Relationの移動時にRelationのカーブの曲率を修正しています
-2.  RelationのカーブはEntityの位置から決めます
-3.  Relation描画開始前にEntityを削除するとエラーが起きます
-4.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-5.  Entityの位置はキャッシュしたGridの位置から求めています
-6.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  RelationのあるSpanを4回サイズ変更する
-3.  z4回,y４回を繰り返す
-
 ## `F`と`M`キーでの切り替え
 
 ### 背景
