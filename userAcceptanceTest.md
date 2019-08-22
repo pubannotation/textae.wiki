@@ -4,48 +4,35 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## アノテーション読み込み
+## 特殊なType文字列
 
-### URLが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  URLが空の時は`Open`ボタンは無効
-3.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### ローカルファイルからはテキストファイルが読み込める
+### ドメインな文字列
 
 #### 背景
 
-1.  5.0.0 で機能を追加
+1.  Typeにurlを指定した場合は短縮してラベルに表示します
+2.  Typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+3.  ラベルが空だと正しくレンダリングできません
+4.  4.1.8で対応しました
 
-#### 手段
+#### -- 手段 --
 
-1.  `target.txt`をファイルから読み込む
-2.  アノテーションが読み込めること
-3.  `target.txt`をサーバーから読み込む
-4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+1.  Typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotations.json)
+2.  Typeの表示が`pubmed.org`になること
 
-### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
+### ドメインがlocalhost
 
-#### 背景
+1.  既存のEntityを選択する
+2.  Typeを`http://localhost:8000/abc`に変更する
+3.  Typeの表示がabcになること
 
-1.  エラーが起きていました
-2.  5.0.0 で対応
+### httpで始まるURLではない文字列
 
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+1.  既存のEntityを選択する
+2.  Typeを`http://hoge`に変更する
+3.  Typeの表示が`http://hoge`になること
 
 ## コンフィグレーション読み込み
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URLが空の時は`Open`ボタンは無効
-5.  Localのファイルが選択されていない時は`Open`ボタンは無効
 
 ### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
 
@@ -59,7 +46,7 @@
 1.  editor1を選択
 2.  `Select Label [Q]`ボタンをクリックする
 3.  コンフィグレーション読み込みダイアログを開く
-4.  `development.html`を読み込む
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
 5.  右上に`http://localhost:8000/dev/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
 
 ### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
@@ -77,6 +64,49 @@
 1.  適当なjsonでもtextでもないファイルを読み込む
 2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
 
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+## アノテーション読み込み
+
+### ローカルファイルからはテキストファイルが読み込める
+
+#### 背景
+
+1.  5.0.0 で機能を追加
+
+#### 手段
+
+1.  `target.txt`をファイルから読み込む
+2.  アノテーションが読み込めること
+3.  URL欄に`target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
+4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  エラーが起きていました
+2.  5.0.0 で対応
+
+#### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  アノテーション読み込みダイアログを開く
+2.  URLが空の時は`Open`ボタンは無効
+3.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+* * *
+
 ## コンフィグレーション保存時にメッセージをtoastrで表示
 
 ### 背景
@@ -91,59 +121,6 @@
 3.  コンフィグレーション保存ダイアログを開く
 4.  `Save`ボタンをクリックする
 5.  右上に`configuration saved`と緑色のトースト表示がされること
-
-## アノテーション保存時にメッセージをtoastrで表示
-
-### 背景
-
-1.  ステータスバーにメッセージを表示していました。
-2.  Editorが大きいと隠れていた
-3.  トーストを使って表示します
-
-### -- 手段 --
-
-1.  annotationを保存する
-2.  右上に`annotation saved`と緑色のトースト表示がされること
-3.  サーバを落とす
-4.  サーバにannotationを保存する
-5.  右上に`could not save`と赤色のトースト表示がされること
-
-## DOMのidから`:`または`.`を削除
-
-### 背景
-
-1.  annotation.jsonのidからEntityのDOMのidを生成している
-2.  idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
-3.  4.1.14で対応しました。
-4.  DOMのidからidの`:`または`.`を削除します。
-
-### -- 手段 --
-
-1.  Editor1で1_annotations.jsonを読みこむ
-2.  `null`のEntityをクリックできること
-3.  `null`のEntityのDOM要素の`id`属性が`editor0__EE1ab`であること
-4.  `null`のEntityのDOM要素の`title`属性が`E1:a:b`であること
-5.  `parent`のEntityをクリックできること
-6.  `parent`のEntityのDOM要素の`id`属性が`editor0__ET1ab`であること
-7.  `parent`のEntityのDOM要素の`title`属性が`T1.a.b`であること
-
-## SimpleモードでのEntity追加したらメッセージをtoastrで表示
-
-### 背景
-
-1.  SimpleモードではEntityを追加しても反応がありません
-2.  4.1.8で追加時にトースト表示することにしました
-
-### -- 手段 --
-
-1.  Simpleモードにする
-2.  既存のSpanを選択する
-3.  `E`キーを連打する
-4.  トーストメッセージが表示されること
-5.  戻してやり直す
-6.  トーストメッセージが表示されないこと
-
-* * *
 
 ## コピー&ペースト
 
