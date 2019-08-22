@@ -1,5 +1,56 @@
 # たまにやるテスト
 
+## アノテーション保存時にメッセージをtoastrで表示
+
+### 背景
+
+1.  ステータスバーにメッセージを表示していました。
+2.  Editorが大きいと隠れていた
+3.  トーストを使って表示します
+
+### -- 手段 --
+
+1.  annotationを保存する
+2.  右上に`annotation saved`と緑色のトースト表示がされること
+3.  サーバを落とす
+4.  サーバにannotationを保存する
+5.  右上に`could not save`と赤色のトースト表示がされること
+
+## DOMのidから`:`または`.`を削除
+
+### 背景
+
+1.  annotation.jsonのidからEntityのDOMのidを生成している
+2.  idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+3.  4.1.14で対応しました。
+4.  DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+
+1.  Editor1で1_annotations.jsonを読みこむ
+2.  `null`のEntityをクリックできること
+3.  `null`のEntityのDOM要素の`id`属性が`editor0__EE1ab`であること
+4.  `null`のEntityのDOM要素の`title`属性が`E1:a:b`であること
+5.  `parent`のEntityをクリックできること
+6.  `parent`のEntityのDOM要素の`id`属性が`editor0__ET1ab`であること
+7.  `parent`のEntityのDOM要素の`title`属性が`T1.a.b`であること
+
+## SimpleモードでのEntity追加したらメッセージをtoastrで表示
+
+### 背景
+
+1.  SimpleモードではEntityを追加しても反応がありません
+2.  4.1.8で追加時にトースト表示することにしました
+
+### -- 手段 --
+
+1.  Simpleモードにする
+2.  既存のSpanを選択する
+3.  `E`キーを連打する
+4.  トーストメッセージが表示されること
+5.  戻してやり直す
+6.  トーストメッセージが表示されないこと
+
 ## アノテーション保存
 
 ### URL
@@ -3443,31 +3494,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  `w`キーを押す
 3.  変更せずに`OK`ボタンを押す
 4.  Entityが消えないこと
-
-## 特殊なType文字列
-
-### ドメインな文字列
-
-#### 背景
-
-1.  Typeにurlを指定した場合は短縮してラベルに表示します
-2.  Typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-3.  ラベルが空だと正しくレンダリングできません
-4.  4.1.8で対応しました
-
-#### -- 手段 --
-
-1.  Typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotations.json)
-2.  Typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-
-1.  既存のEntityを選択する
-2.  Typeを`http://localhost:8000/abc`に変更する
-3.  Typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-
-1.  既存のEntityを選択する
-2.  Typeを`http://hoge`に変更する
-3.  Typeの表示が`http://hoge`になること
