@@ -1,5 +1,78 @@
 # たまにやるテスト
 
+## アノテーション読み込み
+
+### ローカルファイルからはテキストファイルが読み込める
+
+#### 背景
+
+1.  5.0.0 で機能を追加
+
+#### 手段
+
+1.  `target.txt`をファイルから読み込む
+2.  アノテーションが読み込めること
+3.  URL欄に`target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
+4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  エラーが起きていました
+2.  5.0.0 で対応
+
+#### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  アノテーション読み込みダイアログを開く
+2.  URLが空の時は`Open`ボタンは無効
+3.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+## コンフィグレーション読み込み
+
+### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  エラーが起きていました
+2.  5.0.0 で対応
+
+#### 手段
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dev/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+
+#### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
 ## アノテーション保存時にメッセージをtoastrで表示
 
 ### 背景
@@ -3480,17 +3553,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 7.  `Upload [U]`ボタンを押す
 8.  `Click to see the json source in a new window.`をクリック
 9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-## SpanのEntityを同じものに変更してもEntityが消えない
-
-### 背景
-
-1.  4.2.2でSpanのEntityを同じものに変えると消えました
-2.  Typeを同じものに変更した場合は、実行しません
-
-### -- 手段 --
-
-1.  Entityを一つ選択する
-2.  `w`キーを押す
-3.  変更せずに`OK`ボタンを押す
-4.  Entityが消えないこと
