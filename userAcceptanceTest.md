@@ -4,47 +4,63 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## SpanのEntityを同じものに変更してもEntityが消えない
+## Editorの下の要素をクリックできる
 
 ### 背景
 
-1.  4.2.2でSpanのEntityを同じものに変えると消えました
-2.  Typeを同じものに変更した場合は、実行しません
+1.  テキストの余白が上に大きく、下は少ないようにみせています
+2.  実際のテキストはパラグラフの中央にあります
+3.  Editorの下に透明のパラグラフがはみ出しています
+4.  はみ出たパラグラフの下の要素がクリックできません
+5.  4.4.0でEditorの`over-flow`スタイルに`hidden`属性を設定。はみ出たパラグラフを非表示にしました
 
 ### -- 手段 --
 
-1.  Entityを一つ選択する
-2.  `w`キーを押す
-3.  変更せずに`OK`ボタンを押す
-4.  Entityが消えないこと
+1.  Editor1の下のinputをクリックする
+2.  inputにフォーカスがうつること
+3.  inputに文字が入力できること
 
-## 特殊なType文字列
+## Type編集をannotationファイルに保存
 
-### ドメインな文字列
+### Entity
 
-#### 背景
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `pr`を入力
+6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7.  `Upload [U]`ボタンを押す
+8.  `Click to see the json source in a new window.`をクリック
+9.  `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-1.  TypeのValueにurlを指定した場合は短縮してラベルに表示します
-2.  Typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-3.  ラベルが空だと正しくレンダリングできません
-4.  4.1.8で対応しました
+### Relation
 
-#### -- 手段 --
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `pr`を入力
+6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7.  `Upload [U]`ボタンを押す
+8.  `Click to see the json source in a new window.`をクリック
+9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-1.  Typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotations.json)
-2.  Typeの表示が`pubmed.org`になること
+## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
 
-### ドメインがlocalhost
+### 背景
 
-1.  既存のEntityを選択する
-2.  TypeのValueを`http://localhost:8000/abc`に変更する
-3.  Typeの表示がabcになること
+1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
 
-### httpで始まるURLではない文字列
+### -- 手段 --
 
-1.  既存のEntityを選択する
-2.  TypeのValueを`http://hoge`に変更する
-3.  Typeの表示が`http://hoge`になること
+1.  Termモードにする
+2.  文字列`suppressor`のSpanにTypeを作る
+3.  Attributeを追加する
+4.  上記Spanだけを選択する
+5.  `Replicate Span annotation [R]`ボタンを押下する
+6.  レプリカが作られること
+7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
 
 * * *
 
@@ -116,22 +132,6 @@
 ### 手段
 
 1.  日本語text(ChromeとSafariでステータスバーの表示がおかしい) <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
-
-## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
-
-### 背景
-
-1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  文字列`suppressor`のSpanにTypeを作る
-3.  Attributeを追加する
-4.  上記Spanだけを選択する
-5.  `Replicate Span annotation [R]`ボタンを押下する
-6.  レプリカが作られること
-7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
 
 ## inlineで連続した空白を含むannotationを開けること
 
