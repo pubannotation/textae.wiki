@@ -592,12 +592,12 @@
 4.  `http://exapmle.com/first-directory/last-directory/`を編集する
 5.  `OK`ボタンを押下した時にエラーが起きないこと
 
-### オートコンプリートからTypeを追加更新したときのundo
+### オートコンプリートからTypeを追加更新したときのUndo
 
 #### 背景
 
 1.  オートコンプリートで選択したTypeをconfigに保存します
-2.  undo/redoが可能です
+2.  Undo/Redoが可能です
 
 #### EntityのTypeを追加
 
@@ -1371,8 +1371,8 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  のばす
 3.  戻す
 4.  戻す
-5.  REDO
-6.  REDO
+5.  Redo
+6.  Redo
 7.  戻す
 8.  Gridが2つ表示されないこと
 
@@ -1746,7 +1746,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 ### 背景
 
-1.  UNDO時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
+1.  Undo時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
 2.  削除処理を変更するとrevert処理にまで影響が出ていました
 3.  revert処理は個々のcommandの情報だけで作れる
 4.  4.1.8でfactoryを参照せずにロジカルに生成するようにしました
@@ -1952,14 +1952,14 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 3.  Entityをクリックする
 4.  Entityの真ん中が赤くなること
 
-## 作ってundoしてもキーボードショートカットが有効
+## 作ってUndoしてもキーボードショートカットが有効
 
 ### 背景
 
 1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
 2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
 3.  通常の削除時は右要素を自動選択する
-4.  作成のundo時は、削除を実行するが、自動選択しない
+4.  作成のUndo時は、削除を実行するが、自動選択しない
 5.  Focus対象がなくなった時に自動でeditorを選択するようにした
 
 ### -- 手段 --
@@ -1969,7 +1969,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  Termモードにする
 2.  Spanを作成する
 3.  Spanが選択されること
-4.  undoする
+4.  Undoする
 5.  Spanが削除されること
 6.  `Hキー`を押してキーボードヘルプが表示されること
 
@@ -1977,11 +1977,11 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  Relationモードにする
 2.  Relationを作成する
-3.  undoする
+3.  Undoする
 4.  Relationが削除されること
 5.  `Hキー`を押してキーボードヘルプが表示されること
 
-## Span作成、Relation作成をredoしてもキーボードショートカットが有効
+## Span作成、Relation作成をRedoしてもキーボードショートカットが有効
 
 ### 背景
 
@@ -1997,8 +1997,8 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  Spanを２つ作る
 2.  Relationモードにする
 3.  Relationを作る
-4.  `z`キーを3回押して、1-3の操作をUNDOする
-5.  `y`キーを3回押して、1−3の操作をREDOする
+4.  `z`キーを3回押して、1-3の操作をUndoする
+5.  `y`キーを3回押して、1−3の操作をRedoする
 6.  `Hキー`を押してキーボードヘルプが表示されること
 
 ## ブラウザをリサイズして、カーソルがぐるぐる中にEditorをクリックした
@@ -2508,7 +2508,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  RelationのあるSpanを削除する
 2.  `z`と`y`をできる限り高速に連打する
-3.  30回、undo/redoを繰り返しても、エラーがでないこと
+3.  30回、Undo/Redoを繰り返しても、エラーがでないこと
 
 ### 高速にRelationを作ってRelationを作る
 
@@ -2924,15 +2924,15 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  右上のXボタンをクリックする
 5.  Editor1を選択されたままであること（背景色がベージュ）
 
-## 削除してundoしてもキーボードショートカットが有効
+## 削除してUndoしてもキーボードショートカットが有効
 
 ### 背景
 
 1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
 2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
 3.  通常の作成時は新要素を自動選択する
-4.  削除のundo時は、作成を実行するが、自動選択しない
-5.  undoの時は自動でeditorを選択するようにした
+4.  削除のUndo時は、作成を実行するが、自動選択しない
+5.  Undoの時は自動でeditorを選択するようにした
 
 ### -- 手段 --
 
@@ -2941,7 +2941,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  Termモードにする
 2.  Spanを削除する
 3.  右のSpanが選択されること
-4.  undoする
+4.  Undoする
 5.  Spanが作成されること
 6.  `Hキー`を押してキーボードヘルプが表示されること
 
@@ -2949,7 +2949,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  Relationモードにする
 2.  Relationを削除する
-3.  undoする
+3.  Undoする
 4.  Relationが作成されること
 5.  `Hキー`を押してキーボードヘルプが表示されること
 
@@ -3455,7 +3455,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  Editorをクリック
 3.  Editorが選択されること（背景色がベージュ）
 
-## undo
+## Undo
 
 ### タイプ変更
 
@@ -3531,25 +3531,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  Vアイコンを押してReadonly-Termモードに切り替える
 6.  Typeのラベルがリンクになること
 7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## namespace
-
-### 背景
-
-1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2.  prefixが\_baseだとhttpで始まらない全てのTypeに反映されます。
-3.  uriで指定した値とTypeが結合して、uriになります。
-4.  prefixが\_http以外はprefixと一致した部分が置きかわります。
-
-### -- 手段 --
-
-1.  Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
-2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
-3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
-4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-
-1.  prefix.jsonを開く
-2.  ソースを表示する
-3.  namespace に id を追加していないこと
