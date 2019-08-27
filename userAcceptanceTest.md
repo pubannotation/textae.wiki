@@ -4,6 +4,79 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+
+## namespace
+
+### 背景
+
+1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+2.  prefixが\_baseだとhttpで始まらない全てのTypeに反映されます。
+3.  uriで指定した値とTypeが結合して、uriになります。
+4.  prefixが\_http以外はprefixと一致した部分が置きかわります。
+
+### -- 手段 --
+
+1.  Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  prefix.jsonを開く
+2.  ソースを表示する
+3.  namespace に id を追加していないこと
+
+## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
+
+### 背景
+
+1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
+2.  アトリビュートを作成するためには対象となるEntityのidが必要です。
+3.  コマンド実行時にEntityを作成してからアトリビュートを作成するコマンドを生成していました。
+4.  Redoでコマンドを実行するときに、前回実行時に作成したアトリビュートを作るコマンドを破棄せずに追加するバグがありました。
+5.  Redo後にUndoした際に、同じアトリビュートを2回消そうとしてエラーが起きていました。
+6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  文字列`suppressor`のSpanにTypeを作る
+3.  Attributeを追加する
+4.  上記Spanだけを選択する
+5.  `Replicate Span annotation [R]`ボタンを押下する
+6.  レプリカが作られること
+7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
+8.  Undoする
+9.  Redoする
+10. もう一度Undoする
+
+## Type編集をannotationファイルに保存
+
+### Entity
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のValueを消す
+5.  `pro`を入力
+6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7.  `Upload [U]`ボタンを押す
+8.  `Click to see the json source in a new window.`をクリック
+9.  `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### Relation
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のValueを消す
+5.  `pro`を入力
+6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7.  `Upload [U]`ボタンを押す
+8.  `Click to see the json source in a new window.`をクリック
+9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
 ## Editorの下の要素をクリックできる
 
 ### 背景
@@ -19,48 +92,6 @@
 1.  Editor1の下のinputをクリックする
 2.  inputにフォーカスがうつること
 3.  inputに文字が入力できること
-
-## Type編集をannotationファイルに保存
-
-### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pr`を入力
-6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7.  `Upload [U]`ボタンを押す
-8.  `Click to see the json source in a new window.`をクリック
-9.  `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `pr`を入力
-6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7.  `Upload [U]`ボタンを押す
-8.  `Click to see the json source in a new window.`をクリック
-9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
-
-### 背景
-
-1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  文字列`suppressor`のSpanにTypeを作る
-3.  Attributeを追加する
-4.  上記Spanだけを選択する
-5.  `Replicate Span annotation [R]`ボタンを押下する
-6.  レプリカが作られること
-7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
 
 * * *
 
