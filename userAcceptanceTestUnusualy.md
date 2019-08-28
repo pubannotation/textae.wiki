@@ -1,5 +1,47 @@
 # たまにやるテスト
 
+## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
+
+### 背景
+
+1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
+2.  アトリビュートを作成するためには対象となるEntityのidが必要です。
+3.  コマンド実行時にEntityを作成してからアトリビュートを作成するコマンドを生成していました。
+4.  Redoでコマンドを実行するときに、前回実行時に作成したアトリビュートを作るコマンドを破棄せずに追加するバグがありました。
+5.  Redo後にUndoした際に、同じアトリビュートを2回消そうとしてエラーが起きていました。
+6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  文字列`suppressor`のSpanにTypeを作る
+3.  Attributeを追加する
+4.  上記Spanだけを選択する
+5.  `Replicate Span annotation [R]`ボタンを押下する
+6.  レプリカが作られること
+7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
+8.  Undoする
+9.  Redoする
+10. もう一度Undoする
+
+## Editorの下の要素をクリックできる
+
+### 背景
+
+1.  テキストの余白が上に大きく、下は少ないように見せています
+2.  実際のテキストはパラグラフの中央にあります
+3.  Editorの下に透明のパラグラフがはみ出しています
+4.  はみ出たパラグラフの下の要素がクリックできません
+5.  4.4.0でEditorの`over-flow`スタイルに`hidden`属性を設定。はみ出たパラグラフを非表示にしました
+6.  5.0.0でコンテキストメニューを追加したときに、コンテキストメニューをEditorからはみ出させたくなりました
+7.  `over-flow`スタイルを設定する要素を、`.textae-editor`から、パラグラフのすぐ親の要素`.textae-editor__body__text-box`に変更しました
+
+### -- 手段 --
+
+1.  Editor1の下のinputをクリックする
+2.  inputにフォーカスがうつること
+3.  inputに文字が入力できること
+
 ## 特殊なType文字列
 
 ### ドメインな文字列
@@ -3515,19 +3557,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  編集モードで開く
 2.  Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
 3.  textがRelationとRelationのラベルの手前に表示されること
-
-## configのlabel属性
-
-### 背景
-
-1.  4.3.0からconfigにlabelを設定できるようになりました
-
-### -- 手段 --
-
-1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
-2.  Entityを選択する
-3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
-4.  Typeの表示が`Regulation`になること
-5.  Vアイコンを押してReadonly-Termモードに切り替える
-6.  Typeのラベルがリンクになること
-7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
