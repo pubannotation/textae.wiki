@@ -4,6 +4,55 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Undo
+
+### タイプ変更
+
+-   タイプを変更する
+
+    1.  Entity
+    2.  Relation
+
+-   戻す
+
+-   選択されないこと
+
+## Modification
+
+### 見た目
+
+1.  Entityにnegationだけならx
+2.  Entityにspeculationだけなら?
+3.  Entityにnegationてspeculationがついたらxの上に?
+
+### ボタン
+
+1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+
+1.  Entity/Relationを選択し
+2.  negation/speculationボタンを押下状態にするとx/?がつく
+3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### revert
+
+1.  RelationモードでEntityのModification編集を戻す
+2.  RelationモードでRelationのModification編集を戻す
+
+## コピーしたEntityを削除してから貼付ける
+
+1.  Entityを選択する
+2.  コピーする
+3.  削除する
+4.  別のSpanを選択する
+5.  貼付ける
+
+## 重複してコピーしない
+
+1.  SpanとそのEntityを選択してコピーする
+2.  貼付けたときに重複しないこと
+
 ## Termモード
 
 ### 背景
