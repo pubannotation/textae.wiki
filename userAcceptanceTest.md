@@ -4,6 +4,18 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Termモード
+
+### 背景
+
+1.  4.1.18でtextをRelationより前に表示するようにしました。
+
+### -- 手段 --
+
+1.  編集モードで開く
+2.  Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
+3.  textがRelationとRelationのラベルの手前に表示されること
+
 ## configのlabel属性
 
 ### 背景
@@ -25,9 +37,9 @@
 ### 背景
 
 1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2.  prefixが\_baseだとhttpで始まらない全てのTypeに反映されます。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます。
 3.  uriで指定した値とTypeが結合して、uriになります。
-4.  prefixが\_http以外はprefixと一致した部分が置きかわります。
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります。
 
 ### -- 手段 --
 
@@ -41,32 +53,6 @@
 1.  prefix.jsonを開く
 2.  ソースを表示する
 3.  namespace に id を追加していないこと
-
-## Type編集をannotationファイルに保存
-
-### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `pro`を入力
-6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7.  `Upload [U]`ボタンを押す
-8.  `Click to see the json source in a new window.`をクリック
-9.  `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `pro`を入力
-6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7.  `Upload [U]`ボタンを押す
-8.  `Click to see the json source in a new window.`をクリック
-9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
 * * *
 
