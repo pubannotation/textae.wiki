@@ -1,5 +1,31 @@
 # たまにやるテスト
 
+## Type編集をannotationファイルに保存
+
+### Entity
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のValueを消す
+5.  `pro`を入力
+6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7.  `Upload [U]`ボタンを押す
+8.  `Click to see the json source in a new window.`をクリック
+9.  `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### Relation
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のValueを消す
+5.  `pro`を入力
+6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+7.  `Upload [U]`ボタンを押す
+8.  `Click to see the json source in a new window.`をクリック
+9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
 ## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
 
 ### 背景
@@ -3545,15 +3571,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  SpanとそのEntityを選択してコピーする
 2.  貼付けたときに重複しないこと
-
-## Termモード
-
-### 背景
-
-1.  4.1.18でtextをRelationより前に表示するようにしました。
-
-### -- 手段 --
-
-1.  編集モードで開く
-2.  Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
-3.  textがRelationとRelationのラベルの手前に表示されること
