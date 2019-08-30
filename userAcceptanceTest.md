@@ -4,19 +4,6 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Undo
-
-### タイプ変更
-
--   タイプを変更する
-
-    1.  Entity
-    2.  Relation
-
--   戻す
-
--   選択されないこと
-
 ## Modification
 
 ### 見た目
@@ -35,10 +22,28 @@
 2.  negation/speculationボタンを押下状態にするとx/?がつく
 3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
 
-### revert
+### Undo/Redo
 
-1.  RelationモードでEntityのModification編集を戻す
-2.  RelationモードでRelationのModification編集を戻す
+1.  RelationモードでEntityのModification編集を戻す、やりなおす
+2.  RelationモードでRelationのModification編集を戻す、やりなおす
+
+## タイプ変更をUndoしたとき、変更対象を選択しない
+
+### Entity
+
+### Relation
+
+1.  Termモードにする
+2.  タイプを変更する
+3.  戻す
+4.  選択されないこと
+
+### タイプ変更
+
+1.  Relationモードにする
+2.  タイプを変更する
+3.  戻す
+4.  選択されないこと
 
 ## コピーしたEntityを削除してから貼付ける
 
