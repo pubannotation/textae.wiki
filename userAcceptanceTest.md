@@ -4,13 +4,89 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## Viewモード
+
+### 背景
+
+1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました
+2.  4.5.0でurlパラメーターを廃止し、必要な場合は外部のJavaScriptで属性に設定することにしました
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+4.  5.0.0の開発中にTypeDomのDOM要素の構成を変更したときに、TypeValuesへのイベントハンドラー無効化処理をいれわすれたため、Typeラベルのリンクがクリックできないバグがありました
+
+### 期待する振る舞い
+
+#### -- 手段 --
+
+1.  Viewモードにする
+2.  Viewボタンが押下状態であること
+3.  要素を選択できないこと
+    1.  Span
+    2.  Type
+    3.  Entity
+    4.  Relation
+4.  Typeラベルがリンクになる
+5.  saveできる
+6.  loadできる
+7.  モードを変更できる
+8.  TypeGapを変更できる
+9.  LineHeightを変更できる
+10. EntityをホバーするとRelationも強調される
+
+### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
+
+#### -- 手段 --
+
+1.  Viewモードで開く
+2.  invalid.jsonを読み込む
+3.  `Upload`ボタンに星マークがつくこと
+4.  Termモードに変更する
+5.  `Upload`ボタンに星マークがついたままであること
+
+## configのlabel属性
+
+### 背景
+
+1.  4.3.0からconfigにlabelを設定できるようになりました
+
+### -- 手段 --
+
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+2.  Entityを選択する
+3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
+4.  Typeの表示が`Regulation`になること
+5.  Vアイコンを押してReadonly-Termモードに切り替える
+6.  Typeのラベルがリンクになること
+7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+## namespace
+
+### 背景
+
+1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+
+### -- 手段 --
+
+1.  Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  prefix.jsonを開く
+2.  ソースを表示する
+3.  namespace に id を追加していないこと
+
 ## Spanは必ずEntityを持つ
 
 ### Entityを自動作成
 
 #### 背景
 
-1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
+1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました
 
 #### -- 手段 --
 
@@ -50,9 +126,9 @@
 
 ### 背景
 
-1.  `4.4.0`からデフォルト文字列を表示します。
-2.  annotationがない場合も、Editorはサイズがありクリックできます。
-3.  起動時に一番上のEditorを選択する機能を消します。
+1.  `4.4.0`からデフォルト文字列を表示します
+2.  annotationがない場合も、Editorはサイズがありクリックできます
+3.  起動時に一番上のEditorを選択する機能を消します
 
 ### -- 手段 --
 
@@ -77,44 +153,6 @@
 4.  選択されないこと
 
 * * *
-
-## configのlabel属性
-
-### 背景
-
-1.  4.3.0からconfigにlabelを設定できるようになりました
-
-### -- 手段 --
-
-1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
-2.  Entityを選択する
-3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
-4.  Typeの表示が`Regulation`になること
-5.  Vアイコンを押してReadonly-Termモードに切り替える
-6.  Typeのラベルがリンクになること
-7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## namespace
-
-### 背景
-
-1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます。
-3.  uriで指定した値とTypeが結合して、uriになります。
-4.  prefixが`_http`以外はprefixと一致した部分が置きかわります。
-
-### -- 手段 --
-
-1.  Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
-2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
-3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
-4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-
-1.  prefix.jsonを開く
-2.  ソースを表示する
-3.  namespace に id を追加していないこと
 
 ## コンフィグレーション保存時にメッセージをtoastrで表示
 
