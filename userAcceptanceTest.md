@@ -4,71 +4,79 @@
 
 1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## Modification
+## Spanは必ずEntityを持つ
 
-### 見た目
+### Entityを自動作成
 
-1.  Entityにnegationだけならx
-2.  Entityにspeculationだけなら?
-3.  Entityにnegationてspeculationがついたらxの上に?
+#### 背景
 
-### ボタン
+1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました。
 
-1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
+#### -- 手段 --
 
-### 編集
+1.  Termモードにする
+2.  Spanを作成する
+3.  defaultのTypeのEntityができること
+4.  Entityのidが`T`で始まること
 
-1.  Entity/Relationを選択し
-2.  negation/speculationボタンを押下状態にするとx/?がつく
-3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
+## shiftを押してSpanを選択
 
-### Undo/Redo
+### 背景
 
-1.  RelationモードでEntityのModification編集を戻す、やりなおす
-2.  RelationモードでRelationのModification編集を戻す、やりなおす
+1.  Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
+
+### -- 手段 --
+
+1.  idが100を跨いぐSpanを含む範囲を、後ろから選択する
+2.  範囲内のSpanを全て選択できること
+
+## shiftでSpanを選んで編集
+
+### コピー
+
+1.  shiftで複数のSpanをえらぶ
+2.  コピーする
+3.  貼り付けする
+4.  選択してるSpanの全てのEntityがコピーされること
+
+### 削除
+
+1.  shiftで複数のSpanをえらぶ
+2.  削除する
+3.  貼り付けする
+4.  選択してるSpanが全て削除されること
+
+## 起動直後
+
+### 背景
+
+1.  `4.4.0`からデフォルト文字列を表示します。
+2.  annotationがない場合も、Editorはサイズがありクリックできます。
+3.  起動時に一番上のEditorを選択する機能を消します。
+
+### -- 手段 --
+
+1.  Editorが選択されていないこと（背景色が白い）
+2.  Editorをクリック
+3.  Editorが選択されること（背景色がベージュ）
 
 ## タイプ変更をUndoしたとき、変更対象を選択しない
 
 ### Entity
-
-### Relation
 
 1.  Termモードにする
 2.  タイプを変更する
 3.  戻す
 4.  選択されないこと
 
-### タイプ変更
+### Relation
 
 1.  Relationモードにする
 2.  タイプを変更する
 3.  戻す
 4.  選択されないこと
 
-## コピーしたEntityを削除してから貼付ける
-
-1.  Entityを選択する
-2.  コピーする
-3.  削除する
-4.  別のSpanを選択する
-5.  貼付ける
-
-## 重複してコピーしない
-
-1.  SpanとそのEntityを選択してコピーする
-2.  貼付けたときに重複しないこと
-
-## Termモード
-
-### 背景
-
-1.  4.1.18でtextをRelationより前に表示するようにしました。
-
-### -- 手段 --
-
-1.  編集モードで開く
-2.  Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
-3.  textがRelationとRelationのラベルの手前に表示されること
+* * *
 
 ## configのlabel属性
 
@@ -107,8 +115,6 @@
 1.  prefix.jsonを開く
 2.  ソースを表示する
 3.  namespace に id を追加していないこと
-
-* * *
 
 ## コンフィグレーション保存時にメッセージをtoastrで表示
 
