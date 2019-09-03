@@ -2,7 +2,215 @@
 
 共通確認項目
 
-1.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
+1.  `npm run dist`を実行します
+2.  <http://localhost:8000/dist/demo/development.html> を開いてテストを実行します
+3.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
+
+## shiftでSpanを選んで編集
+
+### コピー
+
+1.  shiftで複数のSpanをえらぶ
+2.  コピーする
+3.  貼り付けする
+4.  選択してるSpanの全てのEntityがコピーされること
+
+### 削除
+
+1.  shiftで複数のSpanをえらぶ
+2.  削除する
+3.  選択してるSpanが全て削除されること
+
+## namespace
+
+### 背景
+
+1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+
+### -- 手段 --
+
+1.  Viewモードで`prefix.json`を開く
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  `prefix.json`を開く
+2.  ソースを表示する
+3.  namespace に id を追加していないこと
+
+## モード切り替えボタン
+
+### 背景
+
+1.  モード切り替えが分かりずらい
+2.  4.1.16でモード切り替え用のボタンを追加しました
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+### -- 手段 --
+
+#### モード切り替えシナリオ
+
+1.  Termモードになるannotationを編集モードで開く（devではeditor1）
+2.  Termボタンを押す
+3.  Termモードに既になっていて、変わらないこと
+4.  Viewボタンを押す
+5.  Viewモードになること
+6.  Termボタンを押す
+7.  Termモードになること
+8.  Relationボタンを押す
+9.  Relationモードになること
+10. Simpleボタンが無効になること
+11. Viewボタンを押す
+12. Viewモードになること
+13. Relationボタンを押す
+14. Relationモードになること
+15. Termボタンを押す
+16. Termモードになること
+17. Simpleボタンを押す
+18. Simpleモードになること
+19. Viewボタンを押す
+20. Viewモードになること
+21. Simpleボタンが押下されたままであること
+22. Termボタンを押す
+23. Simpleモードになること
+24. Relationボタンを押す
+25. Relationモードになること
+26. Viewボタンを押す
+27. Viewモードになること
+28. Simpleボタンを押す
+29. View-Simpleモードになること
+
+#### Viewモードにしても`Upload`ボタンに星マークがついたままである
+
+1.  編集モードで開く
+2.  `invalid.json`を開く
+3.  不正なデータを検出してダイアログを表示すること
+4.  `Upload`ボタンに星マークがつくこと
+5.  `View Mode`ボタンを押す
+6.  `Upload`ボタンに星マークがついたままであること
+
+## Type定義編集パレットの表示
+
+### パレットの表示項目
+
+#### Termモード
+
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+2.  Termモードにする
+3.  パレットを開く
+4.  全行にTypeのidが表示されること
+5.  idが`http://wwww.yahoo.co.jp`のTypeのlabelに`Regulation`が表示されること
+6.  idがURLのTypeの右端にアイコンが表示される
+7.  Typeの使用数が表示されること
+8.  全選択ボタンが表示されること
+9.  編集ボタンが表示されること
+10. 削除ボタンが表示されること
+11. EntityがないTypeの削除ボタンが有効であること
+
+#### Relationモード
+
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+2.  Relationモードにする
+3.  パレットを開く
+4.  全行にTypeのidが表示されること
+5.  idがURLのTypeの右端にアイコンが表示される
+6.  Typeの使用数が表示されること
+7.  全選択ボタンが表示されること
+8.  編集ボタンが表示されること
+9.  削除ボタンが表示されること
+
+#### Lock Edit Config
+
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+2.  Termモードにする
+3.  設定ダイアログをひらく`Lock Edit Config`にチェックを入れること
+4.  パレットを開く
+5.  全選択ボタンが表示されないこと
+6.  編集ボタンが表示されないこと
+7.  削除ボタンが表示されないこと
+
+### モードに応じてパレットに表示するTypeを変更
+
+#### Termモード
+
+1.  Termモードにする
+2.  パレットを開く
+3.  EntityのTypeが表示されること
+
+#### Simpleモード
+
+1.  Simpleモードにする
+2.  パレットを開く
+3.  EntityのTypeが表示されること
+
+#### Relationモード
+
+1.  Relationモードにする
+2.  パレットを開く
+3.  RelationのTypeが表示されること
+
+#### Viewモード
+
+1.  Viewモードにする
+2.  パレットが開けないこと
+
+### パレットの表示位置
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットがボタンの近くに開くこと
+5.  `Q`キーを押す
+6.  パレットがマウスカーソルの近くに開くこと
+
+### パレットは画面サイズに合わせて縮小する
+
+#### 上下
+
+1.  ブラウザの上下のサイズをパレットより小さくする
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Q`キーを押す
+5.  パレットが画面からはみ出ないこと
+6.  パレットの上下に1pxずつ隙間ができること
+7.  スクロールして、画面外のTypeを選択できること
+
+#### 左右
+
+1.  ブラウザの左右のサイズをパレットより小さくする
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Q`キーを押す
+5.  パレットが画面からはみ出ないこと
+6.  パレットの左右に1pxずつ隙間ができること
+
+### パレットは画面からはみ出ない
+
+#### 下
+
+1.  Termモードにする
+2.  一番下の行のEntityを選択する
+3.  `Q`キーを押す
+4.  パレットが画面からはみ出ないこと
+
+#### 右
+
+1.  Termモードにする
+2.  右端ギリギリのEntityを選択する
+3.  `Q`キーを押す
+4.  パレットが画面からはみ出ないこと
+
+### パレットはドラッグできる
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Q`キーを押す
+4.  パレットがドラッグアンドドロップで移動できること
 
 ## Viewモード
 
@@ -27,10 +235,11 @@
 4.  Typeラベルがリンクになる
 5.  saveできる
 6.  loadできる
-7.  モードを変更できる
-8.  TypeGapを変更できる
-9.  LineHeightを変更できる
-10. EntityをホバーするとRelationも強調される
+7.  TypeGapを変更できる
+8.  LineHeightを変更できる
+9.  EntityをホバーするとRelationも強調される
+10. Termモードを変更できる
+11. Relationモードを変更できる
 
 ### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
 
@@ -54,73 +263,9 @@
 2.  Entityを選択する
 3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
 4.  Typeの表示が`Regulation`になること
-5.  Vアイコンを押してReadonly-Termモードに切り替える
+5.  Vアイコンを押してViewモードに切り替える
 6.  Typeのラベルがリンクになること
 7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## namespace
-
-### 背景
-
-1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
-3.  uriで指定した値とTypeが結合して、uriになります
-4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
-
-### -- 手段 --
-
-1.  Readonlyモードでprefix.jsonを開く `open http://localhost:8000/dev/development.html?config=1_config.json⌖=prefix.json&mode=View`
-2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
-3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
-4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-
-1.  prefix.jsonを開く
-2.  ソースを表示する
-3.  namespace に id を追加していないこと
-
-## Spanは必ずEntityを持つ
-
-### Entityを自動作成
-
-#### 背景
-
-1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作成する
-3.  defaultのTypeのEntityができること
-4.  Entityのidが`T`で始まること
-
-## shiftを押してSpanを選択
-
-### 背景
-
-1.  Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-
-1.  idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2.  範囲内のSpanを全て選択できること
-
-## shiftでSpanを選んで編集
-
-### コピー
-
-1.  shiftで複数のSpanをえらぶ
-2.  コピーする
-3.  貼り付けする
-4.  選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-
-1.  shiftで複数のSpanをえらぶ
-2.  削除する
-3.  貼り付けする
-4.  選択してるSpanが全て削除されること
 
 ## 起動直後
 
