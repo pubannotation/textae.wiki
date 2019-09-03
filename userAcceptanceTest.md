@@ -6,6 +6,21 @@
 2.  <http://localhost:8000/dist/demo/development.html> を開いてテストを実行します
 3.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
+## パスに日本語を含むURLからannotationsファイルを読み込んだときにステータスバーにデコードしたURLを表示する
+
+### 背景
+
+1.  5.0.0の開発中にステータスバーにパスが表示されないURLを発見しました。
+2.  パスに日本語を含むURLをURLエンコードしたままステータスバーに表示すると、URLが長くなりすぎます
+3.  Firefoxでは一定長で切られ、ChromeとSafariでは改行されて、見えなくなります
+4.  長過ぎるURLを省略して表示するで統一してもいいのですが、人間が見たいのはデコードしたURLなので、ステータスバーに表示する
+    URLをデコードします
+
+### 手段
+
+1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込む
+2.  ステータスバーに表示されるURLがデコードされていて、日本語になっていること
+
 ## shiftでSpanを選んで編集
 
 ### コピー
@@ -357,16 +372,6 @@
 14. `pro`を入力
 15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
 16. Entityのラベルが`production coompany`になること
-
-## 特定のURLからannotationsファイルを読み込んだときにステータスバーにファイルの絶対パスが表示されること
-
-### 背景
-
-1.  5.0.0の開発中にステータスバーにパスが表示されないURLを発見しました。
-
-### 手段
-
-1.  日本語text(ChromeとSafariでステータスバーの表示がおかしい) <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json>
 
 ## inlineで連続した空白を含むannotationを開けること
 
