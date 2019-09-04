@@ -6,109 +6,6 @@
 2.  <http://localhost:8000/dist/demo/development.html> を開いてテストを実行します
 3.  ブラウザの開発ツールを起動して実行して、エラーが出ないこと
 
-## パスに日本語を含むURLからannotationsファイルを読み込んだときにステータスバーにデコードしたURLを表示する
-
-### 背景
-
-1.  5.0.0の開発中にステータスバーにパスが表示されないURLを発見しました。
-2.  パスに日本語を含むURLをURLエンコードしたままステータスバーに表示すると、URLが長くなりすぎます
-3.  Firefoxでは一定長で切られ、ChromeとSafariでは改行されて、見えなくなります
-4.  長過ぎるURLを省略して表示するで統一してもいいのですが、人間が見たいのはデコードしたURLなので、ステータスバーに表示する
-    URLをデコードします
-
-### 手段
-
-1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込む
-2.  ステータスバーに表示されるURLがデコードされていて、日本語になっていること
-
-## shiftでSpanを選んで編集
-
-### コピー
-
-1.  shiftで複数のSpanをえらぶ
-2.  コピーする
-3.  貼り付けする
-4.  選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-
-1.  shiftで複数のSpanをえらぶ
-2.  削除する
-3.  選択してるSpanが全て削除されること
-
-## namespace
-
-### 背景
-
-1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
-2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
-3.  uriで指定した値とTypeが結合して、uriになります
-4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
-
-### -- 手段 --
-
-1.  Viewモードで`prefix.json`を開く
-2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
-3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
-4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-
-1.  `prefix.json`を開く
-2.  ソースを表示する
-3.  namespace に id を追加していないこと
-
-## モード切り替えボタン
-
-### 背景
-
-1.  モード切り替えが分かりずらい
-2.  4.1.16でモード切り替え用のボタンを追加しました
-3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-### -- 手段 --
-
-#### モード切り替えシナリオ
-
-1.  Termモードになるannotationを編集モードで開く（devではeditor1）
-2.  Termボタンを押す
-3.  Termモードに既になっていて、変わらないこと
-4.  Viewボタンを押す
-5.  Viewモードになること
-6.  Termボタンを押す
-7.  Termモードになること
-8.  Relationボタンを押す
-9.  Relationモードになること
-10. Simpleボタンが無効になること
-11. Viewボタンを押す
-12. Viewモードになること
-13. Relationボタンを押す
-14. Relationモードになること
-15. Termボタンを押す
-16. Termモードになること
-17. Simpleボタンを押す
-18. Simpleモードになること
-19. Viewボタンを押す
-20. Viewモードになること
-21. Simpleボタンが押下されたままであること
-22. Termボタンを押す
-23. Simpleモードになること
-24. Relationボタンを押す
-25. Relationモードになること
-26. Viewボタンを押す
-27. Viewモードになること
-28. Simpleボタンを押す
-29. View-Simpleモードになること
-
-#### Viewモードにしても`Upload`ボタンに星マークがついたままである
-
-1.  編集モードで開く
-2.  `invalid.json`を開く
-3.  不正なデータを検出してダイアログを表示すること
-4.  `Upload`ボタンに星マークがつくこと
-5.  `View Mode`ボタンを押す
-6.  `Upload`ボタンに星マークがついたままであること
-
 ## Type定義編集パレットの表示
 
 ### パレットの表示項目
@@ -226,6 +123,29 @@
 2.  Entityを選択する
 3.  `Q`キーを押す
 4.  パレットがドラッグアンドドロップで移動できること
+
+## namespace
+
+### 背景
+
+1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+
+### -- 手段 --
+
+1.  Viewモードで`prefix.json`を開く
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  アノテーション保存ダイアログを開く
+2.  `prefix.json`を開く
+3.  ソースを表示する
+4.  namespace に id を追加していないこと
 
 ## Viewモード
 
