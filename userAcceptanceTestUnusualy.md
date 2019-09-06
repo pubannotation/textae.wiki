@@ -1,5 +1,89 @@
 # たまにやるテスト
 
+## コピー&ペースト
+
+### 選択してコピーする
+
+1.  Spanを選択してコピーする
+2.  Typeを選択してコピーする
+3.  Entityを選択してコピーする
+
+### 貼付ける
+
+1.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
+2.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
+3.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
+4.  Relation、Modificationはコピーされない
+
+## タイプ変更をUndoしたとき、変更対象を選択しない
+
+### Entity
+
+1.  Termモードにする
+2.  タイプを変更する
+3.  戻す
+4.  選択されないこと
+
+### Relation
+
+1.  Relationモードにする
+2.  タイプを変更する
+3.  戻す
+4.  選択されないこと
+
+## 起動直後
+
+### 背景
+
+1.  `4.4.0`からデフォルト文字列を表示します
+2.  annotationがない場合も、Editorはサイズがありクリックできます
+3.  起動時に一番上のEditorを選択する機能を消します
+
+### -- 手段 --
+
+1.  Editorが選択されていないこと（背景色が白い）
+2.  Editorをクリック
+3.  Editorが選択されること（背景色がベージュ）
+
+## configのlabel属性
+
+### 背景
+
+1.  4.3.0からconfigにlabelを設定できるようになりました
+
+### -- 手段 --
+
+1.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+2.  Entityを選択する
+3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
+4.  Typeの表示が`Regulation`になること
+5.  Vアイコンを押してViewモードに切り替える
+6.  Typeのラベルがリンクになること
+7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+## namespace
+
+### 背景
+
+1.  4.1.11からannotations.jsonにnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+
+### -- 手段 --
+
+1.  Viewモードで`prefix.json`を開く
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+4.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  アノテーション保存ダイアログを開く
+2.  `prefix.json`を開く
+3.  ソースを表示する
+4.  namespace に id を追加していないこと
+
 ## Type定義編集パレットの表示
 
 ### パレットの表示項目
@@ -3405,127 +3489,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  最大500pxまで選べること
 5.  設定した値に応じて行の高さが変わること
 6.  行の高さに合わせてGridが移動すること
-
-## リサイズするとGridを移動する
-
-### 背景
-
-1.  4.1.10の修正中に、リサイズしても、二段目より上のTypeが横に移動するだけで縦に移動しなくなりました。
-2.  4.4.3の修正中に、Gridだけ移動して、Relationが移動しなくなりました
-
-### -- 手段 --
-
-1.  ウインドウをリサイズする
-2.  GridがSpanに追従して移動すること
-3.  RelationがGridに追従して移動すること
-
-### 親Spanを消したあともGridが移動する
-
-#### 背景
-
-1.  Gridの位置変更はSpanの親子をたどって計算しています
-2.  親Spanを消した時に子から親の参照を消しを忘れるバグがありました
-3.  親を持つSpanは位置変更が掛からなくなっていました
-
-#### -- 手段 --
-
-1.  Spanを覆うSpanを作る
-2.  作ったSpanを削除する
-3.  リサイズするとGridが移動すること
-
-### Relationを選択してリサイズする
-
-1.  Relationモードにする
-2.  Relationを選択
-3.  リサイズして選択したRelationを移動する
-4.  矢印が小さくならないこと
-5.  ホバーしても、線が細くならないこと
-
-## Relationの選択状態
-
-### Relationを選択解除したときに矢印だけだ大きくなったままにならない
-
-1.  Relationモードに変更
-2.  Relationをホーバーしながら選択
-3.  選択を解除
-4.  大きい矢印が残らないこと
-
-### Relationを選択してTermモードに切り替える
-
-1.  Relationを選択
-2.  Termモードに切り替える
-3.  Relationモードに切り替える
-4.  同じRelationを選択できること
-
-## 既存の要素を消す
-
-### メイン
-
-1.  Relationを消す
-2.  Entityを消す
-3.  Spanを消す
-4.  RelationのあるSpanを消す
-5.  RelationのあるEntityを消す
-6.  全て戻す
-7.  選択されないこと
-8.  やり直す
-9.  全て戻してからやり直すのを4回繰り返す
-
-## Relationのラベル
-
-1.  Relationモードにする
-2.  Relationのラベルをクリックする
-3.  Relationが選択されること
-4.  Relationのラベルをホバーする
-5.  Relationがホバーされること
-
-## Relationの編集
-
-### 作る、変える、消す
-
-1.  Spanを２つ作る
-2.  Relationモードにする
-3.  Relationを作る
-4.  作ったRelationが選択される
-5.  Relationのpredicateを変更する
-6.  Relationの線が細くならないこと
-7.  Modificationを追加する
-8.  作ったRelationを消す
-9.  Entityを片方消す
-10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
-11. 全て戻す
-
-## ホバー
-
-### 連動
-
-1.  EntityをホバーするとRelationも強調する
-2.  RelationのラベルをホバーするとRelationも強調する
-
-### 見た目の変化
-
-1.  ホバーするとModificationにシャドウ
-
-2.  Entity自身にもシャドウ
-3.  Relationはラベルのテキストにもシャドウ
-
-## Relationの作成
-
-### ctrl
-
-1.  Relationモードにする
-2.  ctrlを押しながらRelationを作る
-3.  選んでいたEntityと作ったRelationが選択される
-
-### shift
-
-1.  Relationモードにする
-2.  shiftを押しながらRelationを作る
-3.  あとに選んだEntityと作ったRelationが選択される
-
-## 新しく作ったRelationをラベルを使って複数選択
-
-1.  新規にRelationを作る
-2.  他のRelationを選択
-3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
-4.  両方のRelationが選択されること
