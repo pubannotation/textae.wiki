@@ -8,78 +8,36 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## リサイズするとGridを移動する
+## Setting Dialog
 
-### 背景
-
-1.  4.1.10の修正中に、リサイズしても、二段目より上のTypeが横に移動するだけで縦に移動しなくなりました。
-2.  4.4.3の修正中に、Gridだけ移動して、Relationが移動しなくなりました
-
-### -- 手段 --
-
-1.  ウインドウをリサイズする
-2.  GridがSpanに追従して移動すること
-3.  RelationがGridに追従して移動すること
-
-### 親Spanを消したあともGridが移動する
+### 設定項目
 
 #### 背景
 
-1.  Gridの位置変更はSpanの親子をたどって計算しています
-2.  親Spanを消した時に子から親の参照を消しを忘れるバグがありました
-3.  親を持つSpanは位置変更が掛からなくなっていました
+1.  4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
 
 #### -- 手段 --
 
-1.  Spanを覆うSpanを作る
-2.  作ったSpanを削除する
-3.  リサイズするとGridが移動すること
+1.  Setting Dialogを開く
+2.  Type Gapがあること
+3.  Line Heightがあること
 
-### Relationを選択してリサイズする
+### Line Heightをpxで指定
 
-1.  Relationモードにする
-2.  Relationを選択
-3.  リサイズして選択したRelationを移動する
-4.  矢印が小さくならないこと
-5.  ホバーしても、線が細くならないこと
+#### 背景
 
-## Relationの選択状態
+1.  4.1.12でLine Heightの単位をpxに変えました
+2.  4.1.11までは指定値x16pxを行の高さに設定していました
+3.  4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
 
-### Relationを選択解除したときに矢印だけだ大きくなったままにならない
+#### -- 手段 --
 
-1.  Relationモードに変更
-2.  Relationをホーバーしながら選択
-3.  選択を解除
-4.  大きい矢印が残らないこと
-
-### Relationを選択してTermモードに切り替える
-
-1.  Relationを選択
-2.  Termモードに切り替える
-3.  Relationモードに切り替える
-4.  同じRelationを選択できること
-
-## 既存の要素を消す
-
-### メイン
-
-1.  Relationを消す
-2.  Entityを消す
-3.  Spanを消す
-4.  RelationのあるSpanを消す
-5.  RelationのあるEntityを消す
-6.  全て戻す
-7.  選択されないこと
-8.  やり直す
-9.  全て戻してからやり直すのを4回繰り返す
-
-## Relationのラベル
-
-1.  Relationモードにする
-2.  Relationのラベルをクリックする
-3.  Relationが選択されること
-4.  Relationのラベルをホバーする
-5.  Relationがホバーされること
+1.  Setting Dialogを開く
+2.  Line Heightを増やす
+3.  行の高さがpx単位で変更できること
+4.  最大500pxまで選べること
+5.  設定した値に応じて行の高さが変わること
+6.  行の高さに合わせてGridが移動すること
 
 ## Relationの編集
 
@@ -125,56 +83,15 @@
 2.  shiftを押しながらRelationを作る
 3.  あとに選んだEntityと作ったRelationが選択される
 
-## 新しく作ったRelationをラベルを使って複数選択
+## オートコンプリートの候補はconfigを優先して表示＠distribute
 
-1.  新規にRelationを作る
-2.  他のRelationを選択
-3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
-4.  両方のRelationが選択されること
-
-## Viewモード
-
-### 背景
-
-1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました
-2.  4.5.0でurlパラメーターを廃止し、必要な場合は外部のJavaScriptで属性に設定することにしました
-3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-4.  5.0.0の開発中にTypeDomのDOM要素の構成を変更したときに、TypeValuesへのイベントハンドラー無効化処理をいれわすれたため、Typeラベルのリンクがクリックできないバグがありました
-
-### 期待する振る舞い
-
-#### -- 手段 --
-
-1.  Viewモードにする
-2.  Viewボタンが押下状態であること
-3.  要素を選択できないこと
-    1.  Span
-    2.  Type
-    3.  Entity
-    4.  Relation
-4.  Typeラベルがリンクになる
-5.  saveできる
-6.  loadできる
-7.  TypeGapを変更できる
-8.  LineHeightを変更できる
-9.  EntityをホバーするとRelationも強調される
-10. Termモードに変更できる
-11. Relationモードに変更できる
-
-### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
-
-#### -- 手段 --
-
-1.  Viewモードで開く
-2.  invalid.jsonを読み込む
-3.  `Upload`ボタンに星マークがつくこと
-4.  Termモードに変更する
-5.  `Upload`ボタンに星マークがついたままであること
-
-## 外部JavaScriptでEditorを初期フォーカスできること
-
-1.  <http://localhost:8000/dist/editor.html> を開く
-2.  Editor1が選択されていること（背景色がベージュ）
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 * * *
 
@@ -192,16 +109,6 @@
 3.  コンフィグレーション保存ダイアログを開く
 4.  `Save`ボタンをクリックする
 5.  右上に`configuration saved`と緑色のトースト表示がされること
-
-## オートコンプリートの候補はconfigを優先して表示＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 ## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
 
