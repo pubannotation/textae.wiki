@@ -8,36 +8,118 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Setting Dialog
+## オートコンプリートからType定義を追加更新したときのUndo
 
-### 設定項目
+### 背景
 
-#### 背景
+1.  オートコンプリートで選択したTypeをconfigに保存します
+2.  Undo/Redoが可能です
 
-1.  4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
+### EntityのTypeを追加
 
-#### -- 手段 --
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`があること
+5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+6.  Entityを選択する
+7.  `Change Label[W]`ボタンを押す
+8.  `par`を入力
+9.  `parent@http://dbpedia.org/ontology/parent`を選択する
+10. `OK`ボタンを押す
+11. `Select Label [Q]`ボタンをクリックする
+12. パレットに`http://dbpedia.org/ontology/parent`があること
+13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. パレットの`Upload`ボタンに星マークがつくこと
+15. `Undo [Z]`ボタンをクリックする
+16. Entityのラベルが変更前に戻ること
+17. `Select Label [Q]`ボタンをクリックする
+18. パレットに`http://dbpedia.org/ontology/parent`があること
+19. `http://dbpedia.org/ontology/parent`のラベルが空であること
+20. `Upload`ボタンの星マークが消えること
 
-1.  Setting Dialogを開く
-2.  Type Gapがあること
-3.  Line Heightがあること
+### RelationのTypeを追加
 
-### Line Heightをpxで指定
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  Relationを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+13. パレットの`Upload`ボタンに星マークがつくこと
+14. `Undo [Z]`ボタンをクリックする
+15. Relationのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+18. `Upload`ボタンの星マークが消えること
 
-#### 背景
+## オートコンプリート
 
-1.  4.1.12でLine Heightの単位をpxに変えました
-2.  4.1.11までは指定値x16pxを行の高さに設定していました
-3.  4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
+### 背景
 
-#### -- 手段 --
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
 
-1.  Setting Dialogを開く
-2.  Line Heightを増やす
-3.  行の高さがpx単位で変更できること
-4.  最大500pxまで選べること
-5.  設定した値に応じて行の高さが変わること
-6.  行の高さに合わせてGridが移動すること
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+## autocompletion_ws属性で指定したサーバからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  一つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `Yah`を入力
+7.  候補に`Yahoo!@http://www.yahoo.co.jp`が表示されること
+
+## cofigからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 ## Relationの編集
 
@@ -47,7 +129,7 @@
 2.  Relationモードにする
 3.  Relationを作る
 4.  作ったRelationが選択される
-5.  Relationのpredicateを変更する
+5.  RelationのValueを変更する
 6.  Relationの線が細くならないこと
 7.  Modificationを追加する
 8.  作ったRelationを消す
@@ -74,7 +156,7 @@
 ### ctrl
 
 1.  Relationモードにする
-2.  ctrlを押しながらRelationを作る
+2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
 3.  選んでいたEntityと作ったRelationが選択される
 
 ### shift
@@ -83,15 +165,6 @@
 2.  shiftを押しながらRelationを作る
 3.  あとに選んだEntityと作ったRelationが選択される
 
-## オートコンプリートの候補はconfigを優先して表示＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html?autocompletion_ws=%2Fdev%2Fautocomplete&mode=edit> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 * * *
 
