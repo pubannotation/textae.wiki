@@ -5,6 +5,37 @@
 1.  <http://localhost:8000/dist/editor.html> を開く
 2.  Editor1が選択されていること（背景色がベージュ）
 
+## Setting Dialog
+
+### 設定項目
+
+#### 背景
+
+1.  4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
+
+#### -- 手段 --
+
+1.  Setting Dialogを開く
+2.  Type Gapがあること
+3.  Line Heightがあること
+
+### Line Heightをpxで指定
+
+#### 背景
+
+1.  4.1.12でLine Heightの単位をpxに変えました
+2.  4.1.11までは指定値x16pxを行の高さに設定していました
+3.  4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
+
+#### -- 手段 --
+
+1.  Setting Dialogを開く
+2.  Line Heightを増やす
+3.  行の高さがpx単位で変更できること
+4.  最大500pxまで選べること
+5.  設定した値に応じて行の高さが変わること
+6.  行の高さに合わせてGridが移動すること
+
 ## Viewモード
 
 ### 背景
@@ -1104,57 +1135,6 @@
 4.  `http://exapmle.com/first-directory/last-directory/`を編集する
 5.  `OK`ボタンを押下した時にエラーが起きないこと
 
-### オートコンプリートからTypeを追加更新したときのUndo
-
-#### 背景
-
-1.  オートコンプリートで選択したTypeをconfigに保存します
-2.  Undo/Redoが可能です
-
-#### EntityのTypeを追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`があること
-5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
-6.  Entityを選択する
-7.  `Change Label[W]`ボタンを押す
-8.  `par`を入力
-9.  `parent@http://dbpedia.org/ontology/parent`を選択する
-10. `OK`ボタンを押す
-11. `Select Label [Q]`ボタンをクリックする
-12. パレットに`http://dbpedia.org/ontology/parent`があること
-13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-14. パレットの`Upload`ボタンに星マークがつくこと
-15. `Undo [Z]`ボタンをクリックする
-16. Entityのラベルが変更前に戻ること
-17. `Select Label [Q]`ボタンをクリックする
-18. パレットに`http://dbpedia.org/ontology/parent`があること
-19. `http://dbpedia.org/ontology/parent`のラベルが空であること
-20. `Upload`ボタンの星マークが消えること
-
-#### RelationのTypeを追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
-5.  Relationを選択する
-6.  `Change Label[W]`ボタンを押す
-7.  `par`を入力
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  `OK`ボタンを押す
-10. `Select Label [Q]`ボタンをクリックする
-11. パレットに`http://dbpedia.org/ontology/parent`があること
-12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-13. パレットの`Upload`ボタンに星マークがつくこと
-14. `Undo [Z]`ボタンをクリックする
-15. Relationのラベルが変更前に戻ること
-16. `Select Label [Q]`ボタンをクリックする
-17. パレットに`http://dbpedia.org/ontology/parent`がないこと
-18. `Upload`ボタンの星マークが消えること
-
 ### EntityのTypeを追加
 
 1.  Termモードにする
@@ -1477,48 +1457,6 @@
 4.  Block Spanを選択する
 5.  `下キー`を押す
 6.  Block Spanが選択されたままであること
-
-## オートコンプリート
-
-### 背景
-
-1.  4.3.0でオートコンプリートを導入
-2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
-3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
-4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
-5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
-
-### -- 手段 --
-
-#### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Entityのラベルが`parent`になること
-
-#### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
 
 ## 選択時の見た目の変化
 
