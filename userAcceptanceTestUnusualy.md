@@ -675,30 +675,6 @@
 8.  `Click to see the json source in a new window.`をクリック
 9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-## 手動Replicate時に元SpanのTypeのAttributeをコピーすること
-
-### 背景
-
-1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-2.  アトリビュートを作成するためには対象となるEntityのidが必要です。
-3.  コマンド実行時にEntityを作成してからアトリビュートを作成するコマンドを生成していました。
-4.  Redoでコマンドを実行するときに、前回実行時に作成したアトリビュートを作るコマンドを破棄せずに追加するバグがありました。
-5.  Redo後にUndoした際に、同じアトリビュートを2回消そうとしてエラーが起きていました。
-6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  文字列`suppressor`のSpanにTypeを作る
-3.  Attributeを追加する
-4.  上記Spanだけを選択する
-5.  `Replicate Span annotation [R]`ボタンを押下する
-6.  レプリカが作られること
-7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
-8.  Undoする
-9.  Redoする
-10. もう一度Undoする
-
 ## Editorの下の要素をクリックできる
 
 ### 背景
