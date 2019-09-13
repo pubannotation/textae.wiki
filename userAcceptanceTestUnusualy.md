@@ -142,37 +142,6 @@
 1.  <http://localhost:8000/dist/editor.html> を開く
 2.  Editor1が選択されていること（背景色がベージュ）
 
-## Setting Dialog
-
-### 設定項目
-
-#### 背景
-
-1.  4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Type Gapがあること
-3.  Line Heightがあること
-
-### Line Heightをpxで指定
-
-#### 背景
-
-1.  4.1.12でLine Heightの単位をpxに変えました
-2.  4.1.11までは指定値x16pxを行の高さに設定していました
-3.  4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Line Heightを増やす
-3.  行の高さがpx単位で変更できること
-4.  最大500pxまで選べること
-5.  設定した値に応じて行の高さが変わること
-6.  行の高さに合わせてGridが移動すること
-
 ## Viewモード
 
 ### 背景
@@ -734,79 +703,6 @@
 2.  `w`キーを押す
 3.  変更せずに`OK`ボタンを押す
 4.  Entityが消えないこと
-
-## アノテーション読み込み
-
-### ローカルファイルからはテキストファイルが読み込める
-
-#### 背景
-
-1.  5.0.0 で機能を追加
-
-#### 手段
-
-1.  `target.txt`をファイルから読み込む
-2.  アノテーションが読み込めること
-3.  URL欄に`target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
-4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  URLが空の時は`Open`ボタンは無効
-3.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-## コンフィグレーション読み込み
-
-### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
-5.  右上に`http://localhost:8000/dev/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  エラーが起きていました
-5.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URLが空の時は`Open`ボタンは無効
-5.  Localのファイルが選択されていない時は`Open`ボタンは無効
 
 ## アノテーション保存時にメッセージをtoastrで表示
 
@@ -1611,51 +1507,6 @@
 3.  Ctrlを押しながらRelationを選択する
 4.  Labelを編集する
 5.  Relationの元の文字列が表示されること
-
-## 選択
-
-### 連動
-
-#### 背景
-
-1.  5.0.0でラベルの下にAttributeを表示するようになりました。
-2.  Attributeをクリックした際もラベルをクリックしたのと同様に、すべてのEntityを選択します。
-
-#### -- 手段 --
-
-1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
-2.  ラベルをクリックすると全てのEntityが選択される
-3.  Attributeをクリックすると全てのEntityが選択される
-
-### モード変更時は選択を解除
-
-#### 背景
-
-1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Typeの全てのEntityを選択する
-3.  ラベルに赤いシャドウがつくこと
-4.  Relationモードにする
-5.  ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-
-#### 要素を選択する
-
-1.  Span
-2.  Entity
-3.  Relation
-
-#### Bodyをクリックする
-
-1.  選択が解除される
-2.  各ビューで実施（安定している時は1モードに省略する）
-    1.  simple-View
-    2.  instance-Relation
-    3.  Relation-edit
 
 ## 左右キーで選択Entityを変更
 
