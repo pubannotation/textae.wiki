@@ -8,26 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## コントロールバーのアイコンのtooltip
-
-### 背景
-
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-4.  5.0.0で`Add Attributes [T]`を追加しました
-
-### -- 手段 --
-
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
-4.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
-
 ## レプリケーション機能
 
 ### 手動Replicate
@@ -66,10 +46,10 @@
 ##### 背景
 
 1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-2.  アトリビュートを作成するためには対象となるEntityのidが必要です。
-3.  コマンド実行時にEntityを作成してからアトリビュートを作成するコマンドを生成していました。
-4.  Redoでコマンドを実行するときに、前回実行時に作成したアトリビュートを作るコマンドを破棄せずに追加するバグがありました。
-5.  Redo後にUndoした際に、同じアトリビュートを2回消そうとしてエラーが起きていました。
+2.  Attributeを作成するためには対象となるEntityのidが必要です。
+3.  コマンド実行時にEntityを作成してからAttributeを作成するコマンドを生成していました。
+4.  Redoでコマンドを実行するときに、前回実行時に作成したAttributeを作るコマンドを破棄せずに追加するバグがありました。
+5.  Redo後にUndoした際に、同じAttributeを2回消そうとしてエラーが起きていました。
 6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
 
 ##### -- 手段 --
@@ -98,6 +78,26 @@
 1.  `Auto Replicate`ボタンを押下状態にする
 2.  単語の一部を選択する
 3.  文字単位でレプリカが作られること
+
+## コントロールバーのアイコンのtooltip
+
+### 背景
+
+1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
+4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+4.  5.0.0で`Add Attributes [T]`を追加しました
+
+### -- 手段 --
+
+1.  Relation Edit Modeをホバーする
+2.  tooltipが`Relation Edit Mode`であること
+3.  Simple Viewをホバーする
+4.  tooltipが`Simple View`であること
+5.  リフレッシュアイコンをホバーする
+6.  tooltipが`Adjust LineHeight`であること
+4.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
 
 ## 重たい操作にカーソルがぐるぐるになる
 
