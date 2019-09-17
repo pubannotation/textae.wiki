@@ -2,360 +2,31 @@
 
 共通確認項目
 
-# 受け入れテスト
-
-共通確認項目
-
 1.  `npm run dist`を実行します
 2.  `npm run watch`を実行します
 3.  <http://localhost:8000/dist/demo/development.html> を開きます
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 重たい操作にカーソルがぐるぐるになる
-
-1.  次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
-2.  初回読み込み
-3.  annotationデータ<http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>読込み時
-4.  リサイズ時
-5.  Simpleモードとその他のモード切り替え時
-
-## アノテーション読み込み
-
-### ローカルファイルからはテキストファイルが読み込める
-
-#### 背景
-
-1.  5.0.0 で機能を追加
-
-#### 手段
-
-1.  `target.txt`をファイルから読み込む
-2.  アノテーションが読み込めること
-3.  URL欄に`target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
-4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
-
-#### 背景
-
-1.  コンソールにエラーを表示して、ぐるぐるが出たままでした。
-2.  継続して使うことができませんでした。
-3.  4.4.3で導入
-
-#### -- 手段 --
-
-1.  読込みダイアログを表示
-2.  URLに`development.html`を入力
-3.  `Open`ボタンをクリック
-4.  赤いトーストが表示されること
-5.  `This is not a json file of annotations.`が表示されること
-
-### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  URLが空の時は`Open`ボタンは無効
-3.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-## コンフィグレーション読み込み
-
-### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
-5.  右上に`http://localhost:8000/dev/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  エラーが起きていました
-5.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URLが空の時は`Open`ボタンは無効
-5.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-## annotationなし
+## コントロールバーのアイコンのtooltip
 
 ### 背景
 
-1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
-2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
+4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+4.  5.0.0で`Add Attributes [T]`を追加しました
 
 ### -- 手段 --
 
-#### Viewモード
-
-1.  アノテーションのないEditorを表示する(devの場合はeditor7)
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  コントロールバーのアイコンが有効になる
-
-    1.  Import
-    2.  View Mode
-    3.  Term Edit Mode
-    4.  Relation Edit Mode
-    5.  Simple View
-    6.  Setting
-    7.  Help
-
-4.  `View Mode`ボタンが押下状態であること
-5.  `Simple View`ボタンが押下状態であること
-
-## コントロールバー
-
-### スクロールしたときにEditorの表示領域上部に張り付く
-
-#### 背景
-
-1.  5.0.0のコンテキストメニュー追加時に、コントロールバーのみstickyして、コンテキストメニューはstickyしないことにしました。
-
-#### -- 手段 --
-
-1.  Editorを選択する
-2.  ブラウザをスクロールする
-3.  Editorがスクロールしても、コントロールバーがスクロールアウトせず、Editorの最上部にいつづけること
-4.  ブラウザをもっとスクロールする
-5.  Editorがスクロールアウトするときに、コントロールバーも一緒にスクロールアウトすること
-
-### control属性
-
-#### 背景
-
-1.  4.5.0からhtml上のcontrol属性でコントロールバーを表示・非表示を設定できるようになりました
-
-#### -- 手段 --
-
-1.  control属性が`visible`のEditorは選択しなくてもコントロールバーが表示されていること（devではeditor2）
-2.  control属性が`hidden`のEditorを選択する
-3.  コントロールバーが表示されないこと（devではeditor3）
-
-### Editor毎に表示
-
-#### 背景
-
-1.  4.4.3まで複数Editorがあってもコントロールバーを一つ表示していました
-2.  4.5.0からコントロールバーはEditor毎に表示します
-
-#### -- 手段 --
-
-1.  各Editorの最上部にコントロールバーが表示されないこと
-2.  編集可能なEditorを選択する（devではeditor1）
-3.  Editorの上部にコントロールバーが表示されること
-4.  Viewモードにする
-5.  コントロールバーが表示されたままであること
-
-### Editorの幅に合わせて折り返し
-
-#### 背景
-
-1.  コントロールバーはEditorの幅に合わせて、折り返してアイコンを表示します
-2.  コントロールバーの高さが固定であったため、2段目以降はにアイコンだけが表示されていました
-3.  4.5.1からコンロトールバーの高さも調整します
-
-#### -- 手段 --
-
-1.  ウインドウの幅をコントロールバーより短くする
-2.  アイコンが2段以上に折り返されて表示されること
-3.  アイコンの高さに合わせて、コントロールバーの高さが伸びること
-
-### TextAE
-
-1.  TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-## バウンダリー
-
-### 動作確認
-
-#### 背景
-
-1.  テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
-2.  4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
-3.  ショートカットキーは`b`です
-
-### -- 手段 --
-
-1.  `Boundary Detection`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  単語全体がSpanになること
-4.  `Boundary Detection`ボタンを押上状態にする
-5.  単語の一部を選択する
-6.  単語の選択部分がSpanになること
-
-### Spanをのばす縮める
-
-#### Boundary Detection有効時の動作
-
-1.  Spanをのばす
-2.  右に
-3.  左に
-4.  Spanを縮める
-5.  戻す
-6.  単語単位で変更されること
-
-#### Boundary Detection無効時の動作
-
-1.  Spanをのばす
-2.  右に
-3.  左に
-4.  Spanを縮める
-5.  戻す
-6.  文字単位で変更されること
-
-### 隣の単語と単語の一部がSpanになっているときに残りをSpanにする
-
-#### Boundary Detection有効時の動作
-
-1.  隣の単語と単語の一部までがSpanになっている単語（例：`oter met`）の、残りの部分を選択する
-2.  Spanができないこと
-3.  テキストの選択が解除されること
-
-#### Boundary Detection無効時の動作
-
-1.  隣の単語と単語の一部までがSpanになっている単語（例：`oter met`）の、残りの部分を選択する
-2.  Spanができること
-
-### Boundary Detectionの境界検出
-
-#### 背景
-
-1.  前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
-2.  4.1.8で対応しました。
-
-#### パラグラフの端っこでのBoundary Detection
-
-1.  `Boundary Detection`ボタンを押下状態にする
-2.  最初の単語をSpanにする
-3.  パラグラフの最後の単語をSpanにする
-4.  最後の単語（ピリオドなどがあれば含む）をSpanにする
-5.  全て戻す
-
-#### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないSpanを縮める
-
-1.  一番先頭の単語を区切り文字（空白やハイフン）を含めずにSpanにする
-2.  後ろから前に縮める
-3.  無限ループになって固まらないこと
-4.  Spanが削除されること
-
-## Setting Dialog
-
-### タイトル
-
-#### 背景
-
-1.  タイトルを変更しました。
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Setting Dialogのタイトルが`Setting`であること
-
-### 設定項目
-
-#### 背景
-
-1.  4.1.16でinstance/Simpleモードの切り替えチェックボックスを消しました。
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Type Gapがあること
-3.  Line Heightがあること
-
-### Line Heightをpxで指定
-
-#### 背景
-
-1.  4.1.12でLine Heightの単位をpxに変えました
-2.  4.1.11までは指定値x16pxを行の高さに設定していました
-3.  4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
-
-#### -- 手段 --
-
-1.  Setting Dialogを開く
-2.  Line Heightを増やす
-3.  行の高さがpx単位で変更できること
-4.  最大500pxまで選べること
-5.  設定した値に応じて行の高さが変わること
-6.  行の高さに合わせてGridが移動すること
-
-## 選択
-
-### 連動
-
-#### 背景
-
-1.  5.0.0でラベルの下にAttributeを表示するようになりました。
-2.  Attributeをクリックした際もラベルをクリックしたのと同様に、すべてのEntityを選択します。
-
-#### -- 手段 --
-
-1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
-2.  ラベルをクリックすると全てのEntityが選択される
-3.  Attributeをクリックすると全てのEntityが選択される
-
-### モード変更時は選択を解除
-
-#### 背景
-
-1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Typeの全てのEntityを選択する
-3.  ラベルに赤いシャドウがつくこと
-4.  Relationモードにする
-5.  ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-
-#### 要素を選択する
-
-1.  Span
-2.  Entity
-3.  Relation
-
-#### Bodyをクリックする
-
-1.  選択が解除される
-2.  各ビューで実施（安定している時は1モードに省略する）
-    1.  Simpleモード
-    2.  Termモード
-    3.  Relationモード
+1.  Relation Edit Modeをホバーする
+2.  tooltipが`Relation Edit Mode`であること
+3.  Simple Viewをホバーする
+4.  tooltipが`Simple View`であること
+5.  リフレッシュアイコンをホバーする
+6.  tooltipが`Adjust LineHeight`であること
+4.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
 
 ## レプリケーション機能
 
@@ -373,6 +44,47 @@
 2.  `Replicate`ボタンを押下する
 3.  文字単位でレプリカが作られること
 
+#### 元SpanのTypeのAttributeをコピーすること
+
+##### 背景
+
+1.  4.4.1でSpanをレプリケーションする際につけるTypeをdefaultから、元SpanについているTypeに変更しました
+2.  5.0.0でEntityのTypeにAttributeが追加されました
+3.  Attributeもレプリケーションできるようになりました
+
+##### -- 手段 --
+
+1.  Termモードにする
+2.  レプリケーション可能な文字列のSpanにTypeを二種類以上、いずれかのTypeに複数のEntity、1つ以上のAttributeを作る
+3.  上記Spanだけを選択する
+4.  `Replicate Span annotation [R]`ボタンを押下する
+5.  レプリカが作られること
+6.  レプリカに、選択していたSpanのTypeのEntityとAttributeが一つずつ作られること
+
+#### AttributeのついたSpanをReplicateしてUndo/Redoできること
+
+##### 背景
+
+1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
+2.  アトリビュートを作成するためには対象となるEntityのidが必要です。
+3.  コマンド実行時にEntityを作成してからアトリビュートを作成するコマンドを生成していました。
+4.  Redoでコマンドを実行するときに、前回実行時に作成したアトリビュートを作るコマンドを破棄せずに追加するバグがありました。
+5.  Redo後にUndoした際に、同じアトリビュートを2回消そうとしてエラーが起きていました。
+6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
+
+##### -- 手段 --
+
+1.  Termモードにする
+2.  文字列`suppressor`のSpanにTypeを作る
+3.  Attributeを追加する
+4.  上記Spanだけを選択する
+5.  `Replicate Span annotation [R]`ボタンを押下する
+6.  レプリカが作られること
+7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
+8.  Undoする
+9.  Redoする
+10. もう一度Undoする
+
 ### 自動Replicate
 
 #### Boundary Detection有効時の動作
@@ -387,89 +99,131 @@
 2.  単語の一部を選択する
 3.  文字単位でレプリカが作られること
 
-### 手動Replicate時に元SpanのTypeのAttributeをコピーすること
+## 重たい操作にカーソルがぐるぐるになる
 
-#### 背景
+1.  次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
+2.  初回読み込み
+3.  annotationデータ<http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>読込み時
+4.  リサイズ時
+5.  Simpleモードとその他のモード切り替え時
 
-1.  4.4.1でSpanをレプリケーションする際につけるTypeをdefaultから、元SpanについているTypeに変更しました
-2.  5.0.0でEntityのTypeにAttributeが追加されました
-3.  Attributeもレプリケーションできるようになりました
+## アノテーション読み込み
 
-#### -- 手段 --
+### URLからの読み込み
 
-1.  Termモードにする
-2.  レプリケーション可能な文字列のSpanにTypeを二種類以上、いずれかのTypeに複数のEntity、1つ以上のAttributeを作る
-3.  上記Spanだけを選択する
-4.  `Replicate Span annotation [R]`ボタンを押下する
-5.  レプリカが作られること
-6.  レプリカに、選択していたSpanのTypeのEntityとAttributeが一つずつ作られること
+#### URLが指定されていなければOpenボタンを押せない
 
-### AttributeのついたSpanをReplicateしてUndo/Redoできること
+1.  アノテーション読み込みダイアログを開く
+2.  URLが空の時は`Open`ボタンは無効
+3.  Localのファイルが選択されていない時は`Open`ボタンは無効
 
-#### 背景
+#### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
 
-1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-2.  アトリビュートを作成するためには対象となるEntityのidが必要です。
-3.  コマンド実行時にEntityを作成してからアトリビュートを作成するコマンドを生成していました。
-4.  Redoでコマンドを実行するときに、前回実行時に作成したアトリビュートを作るコマンドを破棄せずに追加するバグがありました。
-5.  Redo後にUndoした際に、同じアトリビュートを2回消そうとしてエラーが起きていました。
-6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
+##### 背景
 
-#### -- 手段 --
+1.  コンソールにエラーを表示して、ぐるぐるが出たままでした。
+2.  継続して使うことができませんでした。
+3.  4.4.3で導入
+4.  5.0.0でエラーメッセージを`This is not a json file of annotations.`から詳細化しました。
 
-1.  Termモードにする
-2.  文字列`suppressor`のSpanにTypeを作る
-3.  Attributeを追加する
-4.  上記Spanだけを選択する
-5.  `Replicate Span annotation [R]`ボタンを押下する
-6.  レプリカが作られること
-7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
-8.  Undoする
-9.  Redoする
-10. もう一度Undoする
+##### -- 手段 --
 
-## 削除ボタンが有効になる
+1.  読込みダイアログを表示
+2.  URLに`development.html`を入力
+3.  `Open`ボタンをクリック
+4.  赤いトーストが表示されること
+5.  `http://localhost:8000/dist/demo/development.html is not a annotation file or its format is invalid.`が表示されること
 
-### 背景
+### ローカルファイルからの読み込み
 
-1.  4.4.1開発中のバグ
-2.  選択モデル中のリファクタリング中に、関数を呼ぶべきところを()をつけずに呼んでいました
+#### ローカルファイルからはテキストファイルが読み込める、がURLからは読み込めない
 
-### Termモード
+##### 背景
 
-1.  Termモードにする
-2.  Entityを選択する
-3.  削除ボタンが有効になること
-4.  Spanを選択する
-5.  削除ボタンが有効になること
-6.  選択解除する
-7.  削除ボタンが無効になること
+1.  5.0.0 で機能を追加
 
-### Relationモード
+##### 手段
 
-1.  Relationモードにする
-2.  Relationを選択する
-3.  削除ボタンが有効になること
-4.  選択解除する
-5.  削除ボタンが無効になること
+1.  `target.txt`をファイルから読み込む
+2.  アノテーションが読み込めること
+3.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
+4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
 
-## コントロールバーのアイコンのtooltip
+#### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+##### 背景
+
+1.  エラーが起きていました
+2.  5.0.0 で対応
+
+##### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
+## コンフィグレーション読み込み
 
 ### 背景
 
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+1.  5.0.0 でEntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
 
-### -- 手段 --
+### URLが指定されていなければOpenボタンを押せない
 
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  5.0.0の開発中にエラーが起きていました
+2.  5.0.0 で対応
+
+#### 手段
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+
+#### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+## annotationなし
+
+### 背景
+
+1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
+2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
+
+### Editモード
+
+1.  アノテーションのないEditorを表示する(devの場合はeditor7)
+2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3.  エディタを選択するとコントロールバーが表示されること
+
+### Viewモード
+
+1.  アノテーションのないEditorを表示する(devの場合はeditor8)
+2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3.  エディタを選択してもコントロールバーが表示されないこと
 
 ## inline annotationのコントロールバーが初期化されること
 
