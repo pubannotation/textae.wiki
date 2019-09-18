@@ -1,5 +1,137 @@
 # たまにやるテスト
 
+## attributesの編集
+
+### 背景
+
+1.  5.0.0の開発中にattributesを二重表示するバグがありました
+
+### -- 手段 --
+
+1.  Spanを作る
+2.  attributesを追加する
+3.  包含Spanを作る
+4.  最初に作ったSpanのattributesが2個表示されないこと
+
+## 削除してUndoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
+2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
+3.  通常の作成時は新要素を自動選択する
+4.  削除のUndo時は、作成を実行するが、自動選択しない
+5.  Undoの時は自動でeditorを選択するようにした
+
+### -- 手段 --
+
+#### Termモード
+
+1.  Termモードにする
+2.  Spanを削除する
+3.  右のSpanが選択されること
+4.  Undoする
+5.  Spanが作成されること
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
+#### Relationモード
+
+1.  Relationモードにする
+2.  Relationを削除する
+3.  Undoする
+4.  Relationが作成されること
+5.  `Hキー`を押してキーボードヘルプが表示されること
+
+## ダイアログを閉じたときにEditorが選択されている
+
+### 背景
+
+1.  jQueryダイアログの閉じるボタンをクリックしたときに、Editor外をクリックしたと判定してEditorの選択を解除していました
+2.  4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
+
+### -- 手段 --
+
+1.  Editor1を選択する
+2.  `Hキー`を押す
+3.  キーボードヘルプが表示されること
+4.  右上のXボタンをクリックする
+5.  Editor1を選択されたままであること（背景色がベージュ）
+
+## inline annotationのコントロールバーが初期化されること
+
+1.  Editor5を選択する
+2.  コントロールバーのアイコンが有効になる
+    1.  View Mode
+    2.  Term Edit Mode
+    3.  Relation Edit Mode
+    4.  Simple View
+    5.  Setting
+    6.  Adjust LineHeight
+
+## annotationなし
+
+### 背景
+
+1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
+2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
+
+### Editモード
+
+1.  アノテーションのないEditorを表示する(devの場合はeditor7)
+2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3.  エディタを選択するとコントロールバーが表示されること
+
+### Viewモード
+
+1.  アノテーションのないEditorを表示する(devの場合はeditor8)
+2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3.  エディタを選択してもコントロールバーが表示されないこと
+
+## コンフィグレーション読み込み
+
+### 背景
+
+1.  5.0.0 でEntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  5.0.0の開発中にエラーが起きていました
+2.  5.0.0 で対応
+
+#### 手段
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+
+#### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
 ## 選択
 
 ### 連動
