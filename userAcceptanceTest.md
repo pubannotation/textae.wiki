@@ -8,6 +8,88 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## ステータスバーの表示非表示
+
+### 背景
+
+1.  4.1.6でステータスバーのデフォルト非表示になりました
+2.  status_barオプションで切り替えます
+3.  値はonとoffの２つです
+
+### -- 手段 --
+
+1.  属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
+2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor4）
+
+## ショートカットキー
+
+### Editor未選択時にエラーが出ない
+
+#### 背景
+
+1.  5.0.0の開発時に、Editorの初期化前にEditorのDOM要素をフォーカスすると、ショートカットキー入力時にエラーが起きていました。
+2.  開発用のdevelopment.htmlに、Editorの初期化前にEditorのDOM要素をフォーカスするスクリプトを追加しました。
+
+#### -- 手段 --
+
+1.  <http://localhost:8000/dev/development.html> を開きます
+2.  Editorを選択する前にショートカットキーを押す
+3.  開発ツールのコンソールにエラーが表示されないこと
+
+### 全体的な動作確認
+
+#### 背景
+
+1.  ショートカットキーを見直したので動作確認
+
+#### -- 手段 --
+
+1.  図が正しくでること
+2.  図の通りに動作すること
+
+### New Entity
+
+#### 背景
+
+1.  EntityをEntryと間違えて書いた
+
+#### -- 手段 --
+
+1.  ショートカットキー図を表示する
+2.  `E`の説明が`New Entity`であること
+
+### Switch edit mode
+
+#### 背景
+
+1.  `Switch View mode` を `Switch edit mode` に変えた
+2.  4.1.16でアイコンを変更した
+
+#### -- 手段 --
+
+1.  ショートカットキー図を表示する
+2.  `F`と`M`の説明が`Switch edit mode`であること
+3.  `F`と`M`のアイコンが`T/R`アイコンであること
+
+### ショートカットキーFでのモード切り替え
+
+#### 背景
+
+-   モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+-   SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+-   Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+-   blurは不要な処理なので削除した
+-   4.5.6で対応
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `F`キーを押す
+4.  Relationモードになること
+5.  `F`キーを押す
+6.  Termモードになること
+
 ## レプリケーション機能
 
 ### 手動Replicate
@@ -39,7 +121,8 @@
 3.  上記Spanだけを選択する
 4.  `Replicate Span annotation [R]`ボタンを押下する
 5.  レプリカが作られること
-6.  レプリカに、選択していたSpanのTypeのEntityとAttributeが一つずつ作られること
+6.  レプリカに、選択していたSpanのTypeのEntityが一つずつ作られること
+7.  レプリカに、選択していたSpanのTypeのすべてのAttributeが作られること
 
 #### AttributeのついたSpanをReplicateしてUndo/Redoできること
 
@@ -87,7 +170,7 @@
 2.  4.1.12で高さ調整アイコンを追加しました
 3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
 4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-4.  5.0.0で`Add Attributes [T]`を追加しました
+5.  5.0.0で`Add Attributes [T]`を追加しました
 
 ### -- 手段 --
 
@@ -97,15 +180,7 @@
 4.  tooltipが`Simple View`であること
 5.  リフレッシュアイコンをホバーする
 6.  tooltipが`Adjust LineHeight`であること
-4.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
-
-## 重たい操作にカーソルがぐるぐるになる
-
-1.  次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
-2.  初回読み込み
-3.  annotationデータ<http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>読込み時
-4.  リサイズ時
-5.  Simpleモードとその他のモード切り替え時
+7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
 
 ## アノテーション読み込み
 
@@ -114,8 +189,21 @@
 #### URLが指定されていなければOpenボタンを押せない
 
 1.  アノテーション読み込みダイアログを開く
-2.  URLが空の時は`Open`ボタンは無効
+2.  URL欄が空の時は`Open`ボタンは無効
 3.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+#### 読み込み失敗メッセージ
+
+##### 背景
+
+1.  読み込み失敗時のメッセージが素っ気なかった
+2.  4.1.12から優しくなりました
+
+##### -- 手段 --
+
+1.  存在しないファイルを読み込む
+2.  赤いトーストが表示されること
+3.  `Could not load the target.`が表示されること
 
 #### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
 
@@ -129,14 +217,31 @@
 ##### -- 手段 --
 
 1.  読込みダイアログを表示
-2.  URLに`development.html`を入力
+2.  URL欄に`development.html`を入力
 3.  `Open`ボタンをクリック
 4.  赤いトーストが表示されること
 5.  `http://localhost:8000/dist/demo/development.html is not a annotation file or its format is invalid.`が表示されること
 
+#### URLからはテキストファイルは読み込めない
+
+##### 背景
+
+1.  5.0.0 で機能を追加
+
+##### 手段
+
+1.  読込みダイアログを表示
+2.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
+3.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
 ### ローカルファイルからの読み込み
 
-#### ローカルファイルからはテキストファイルが読み込める、がURLからは読み込めない
+#### ファイルが指定されていなければOpenボタンを押せない
+
+1.  アノテーション読み込みダイアログを開く
+2.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+#### ローカルファイルからはテキストファイルが読み込める
 
 ##### 背景
 
@@ -146,8 +251,6 @@
 
 1.  `target.txt`をファイルから読み込む
 2.  アノテーションが読み込めること
-3.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
-4.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
 
 #### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
 
@@ -160,234 +263,6 @@
 
 1.  適当なjsonでもtextでもないファイルを読み込む
 2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-## コンフィグレーション読み込み
-
-### 背景
-
-1.  5.0.0 でEntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URLが空の時は`Open`ボタンは無効
-5.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  5.0.0の開発中にエラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
-5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  エラーが起きていました
-5.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-## annotationなし
-
-### 背景
-
-1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
-2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
-
-### Editモード
-
-1.  アノテーションのないEditorを表示する(devの場合はeditor7)
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択するとコントロールバーが表示されること
-
-### Viewモード
-
-1.  アノテーションのないEditorを表示する(devの場合はeditor8)
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択してもコントロールバーが表示されないこと
-
-## inline annotationのコントロールバーが初期化されること
-
-1.  Editor5を選択する
-2.  コントロールバーのアイコンが有効になる
-    1.  View Mode
-    2.  Term Edit Mode
-    3.  Relation Edit Mode
-    4.  Simple View
-    5.  Setting
-    6.  Adjust LineHeight
-
-## ショートカットキー
-
-### Editor未選択時にエラーが出ない
-
-#### 背景
-
-1.  5.0.0の開発時に、Editorの初期化前にEditorのDOM要素をフォーカスすると、ショートカットキー入力時にエラーが起きていました。
-2.  開発用のdevelopment.htmlに、Editorの初期化前にEditorのDOM要素をフォーカスするスクリプトを追加しました。
-
-#### -- 手段 --
-
-1.  Editorを選択する前にショートカットキーを押す
-2.  開発ツールのコンソールにエラーが表示されないこと
-
-### 全体的な動作確認
-
-#### 背景
-
-1.  ショートカットキーを見直したので動作確認
-
-#### -- 手段 --
-
-1.  図が正しくでること
-2.  図の通りに動作すること
-
-### New Entity
-
-#### 背景
-
-1.  EntityをEntryと間違えて書いた
-
-#### -- 手段 --
-
-1.  ショートカットキー図を表示する
-2.  `E`の説明が`New Entity`であること
-
-### Switch edit mode
-
-#### 背景
-
-1.  `Switch View mode` を `Switch edit mode` に変えた
-2.  4.1.16でアイコンを変更した
-
-#### -- 手段 --
-
-1.  ショートカットキー図を表示する
-2.  `F`と`M`の説明が`Switch edit mode`であること
-3.  `F`と`M`のアイコンが`T/R`アイコンであること
-
-## ショートカットキーFでのモード切り替え
-
-### 背景
-
--   モード切り替え時にSpanかEntityが選択されていたら、選択解除する
--   SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
--   Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
--   blurは不要な処理なので削除した
--   4.5.6で対応
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `F`キーを押す
-4.  Relationモードになること
-5.  `F`キーを押す
-6.  Termモードになること
-
-## ダイアログを閉じたときにEditorが選択されている
-
-### 背景
-
-1.  jQueryダイアログの閉じるボタンをクリックしたときに、Editor外をクリックしたと判定してEditorの選択を解除していました
-2.  4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
-
-### -- 手段 --
-
-1.  Editor1を選択する
-2.  `Hキー`を押す
-3.  キーボードヘルプが表示されること
-4.  右上のXボタンをクリックする
-5.  Editor1を選択されたままであること（背景色がベージュ）
-
-## 削除してUndoしてもキーボードショートカットが有効
-
-### 背景
-
-1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
-2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
-3.  通常の作成時は新要素を自動選択する
-4.  削除のUndo時は、作成を実行するが、自動選択しない
-5.  Undoの時は自動でeditorを選択するようにした
-
-### -- 手段 --
-
-#### Termモード
-
-1.  Termモードにする
-2.  Spanを削除する
-3.  右のSpanが選択されること
-4.  Undoする
-5.  Spanが作成されること
-6.  `Hキー`を押してキーボードヘルプが表示されること
-
-#### Relationモード
-
-1.  Relationモードにする
-2.  Relationを削除する
-3.  Undoする
-4.  Relationが作成されること
-5.  `Hキー`を押してキーボードヘルプが表示されること
-
-## attributesの編集
-
-### 背景
-
-1.  5.0.0の開発中にattributesを二重表示するバグがありました
-
-### -- 手段 --
-
-1.  Spanを作る
-2.  attributesを追加する
-3.  包含Spanを作る
-4.  最初に作ったSpanのattributesが2個表示されないこと
-
-## 保存と読み込み
-
-## ステータスバーの表示非表示
-
-### 背景
-
-1.  4.1.6でステータスバーのデフォルト非表示になりました
-2.  status_barオプションで切り替えます
-3.  値はonとoffの２つです
-
-### -- 手段 --
-
-1.  属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
-2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
-
-## 読み込み失敗メッセージ
-
-### 背景
-
-1.  読み込み失敗時のメッセージが素っ気なかった
-2.  4.1.12から優しくなりました
-
-### -- 手段 --
-
-1.  存在しないファイルを読み込む
-2.  赤いトーストが表示されること
-3.  `Could not load the target.`が表示されること
 
 ## multi tracks
 
@@ -644,6 +519,14 @@
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 * * *
+
+## 重たい操作にカーソルがぐるぐるになる
+
+1.  次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
+2.  初回読み込み
+3.  annotationデータ<http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>読込み時
+4.  リサイズ時
+5.  Simpleモードとその他のモード切り替え時
 
 ## コンフィグレーション保存時にメッセージをtoastrで表示
 
