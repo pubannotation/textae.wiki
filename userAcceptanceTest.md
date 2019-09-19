@@ -8,6 +8,19 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## 最後のSpanを耳をひっぱて縮めて消す
+
+### 背景
+
+1.  4.4.1 の開発中
+2.  Spanを耳をひっぱて縮めたときに、右のSpanを選択する機能を追加
+3.  最後のSpanは右にSpanがいない。しかし選択しようとしてエラーを起こした
+
+### -- 手段 --
+
+1.  一番最後のSpanを耳をひっぱって縮めて消す
+2.  エラーが起きないこと
+
 ## ステータスバーの表示非表示
 
 ### 背景
@@ -19,114 +32,42 @@
 ### -- 手段 --
 
 1.  属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
-2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor4）
+2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
 
-## ショートカットキー
+## 手動レプリケーション機能
 
-### Editor未選択時にエラーが出ない
-
-#### 背景
-
-1.  5.0.0の開発時に、Editorの初期化前にEditorのDOM要素をフォーカスすると、ショートカットキー入力時にエラーが起きていました。
-2.  開発用のdevelopment.htmlに、Editorの初期化前にEditorのDOM要素をフォーカスするスクリプトを追加しました。
-
-#### -- 手段 --
-
-1.  <http://localhost:8000/dev/development.html> を開きます
-2.  Editorを選択する前にショートカットキーを押す
-3.  開発ツールのコンソールにエラーが表示されないこと
-
-### 全体的な動作確認
-
-#### 背景
-
-1.  ショートカットキーを見直したので動作確認
-
-#### -- 手段 --
-
-1.  図が正しくでること
-2.  図の通りに動作すること
-
-### New Entity
-
-#### 背景
-
-1.  EntityをEntryと間違えて書いた
-
-#### -- 手段 --
-
-1.  ショートカットキー図を表示する
-2.  `E`の説明が`New Entity`であること
-
-### Switch edit mode
-
-#### 背景
-
-1.  `Switch View mode` を `Switch edit mode` に変えた
-2.  4.1.16でアイコンを変更した
-
-#### -- 手段 --
-
-1.  ショートカットキー図を表示する
-2.  `F`と`M`の説明が`Switch edit mode`であること
-3.  `F`と`M`のアイコンが`T/R`アイコンであること
-
-### ショートカットキーFでのモード切り替え
-
-#### 背景
-
--   モード切り替え時にSpanかEntityが選択されていたら、選択解除する
--   SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
--   Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
--   blurは不要な処理なので削除した
--   4.5.6で対応
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `F`キーを押す
-4.  Relationモードになること
-5.  `F`キーを押す
-6.  Termモードになること
-
-## レプリケーション機能
-
-### 手動Replicate
-
-#### Boundary Detection有効時の動作
+### Boundary Detection有効時の動作
 
 1.  Spanを選択する
 2.  `Replicate`ボタンを押下する
 3.  単語単位でレプリカが作られること
 
-#### Boundary Detection無効時の動作
+### Boundary Detection無効時の動作
 
 1.  Spanを選択する
 2.  `Replicate`ボタンを押下する
 3.  文字単位でレプリカが作られること
 
-#### 元SpanのTypeのAttributeをコピーすること
+### 元SpanのTypeのAttributeをコピーすること
 
-##### 背景
+#### 背景
 
 1.  4.4.1でSpanをレプリケーションする際につけるTypeをdefaultから、元SpanについているTypeに変更しました
 2.  5.0.0でEntityのTypeにAttributeが追加されました
 3.  Attributeもレプリケーションできるようになりました
 
-##### -- 手段 --
+#### -- 手段 --
 
 1.  Termモードにする
 2.  レプリケーション可能な文字列のSpanにTypeを二種類以上、いずれかのTypeに複数のEntity、1つ以上のAttributeを作る
 3.  上記Spanだけを選択する
 4.  `Replicate Span annotation [R]`ボタンを押下する
 5.  レプリカが作られること
-6.  レプリカに、選択していたSpanのTypeのEntityが一つずつ作られること
-7.  レプリカに、選択していたSpanのTypeのすべてのAttributeが作られること
+6.  レプリカに、選択していたSpanのType（1つのラベルとすべてのAttribute）のEntityが一つずつ作られること
 
-#### AttributeのついたSpanをReplicateしてUndo/Redoできること
+### AttributeのついたSpanをReplicateしてUndo/Redoできること
 
-##### 背景
+#### 背景
 
 1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
 2.  Attributeを作成するためには対象となるEntityのidが必要です。
@@ -135,7 +76,7 @@
 5.  Redo後にUndoした際に、同じAttributeを2回消そうとしてエラーが起きていました。
 6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
 
-##### -- 手段 --
+#### -- 手段 --
 
 1.  Termモードにする
 2.  文字列`suppressor`のSpanにTypeを作る
@@ -148,73 +89,81 @@
 9.  Redoする
 10. もう一度Undoする
 
-### 自動Replicate
+## 自動レプリケーション機能
 
-#### Boundary Detection有効時の動作
+### Boundary Detection有効時の動作
 
 1.  `Auto Replicate`ボタンを押下状態にする
 2.  単語の一部を選択する
 3.  単語単位でレプリカが作られること
 
-#### Boundary Detection無効時の動作
+### Boundary Detection無効時の動作
 
 1.  `Auto Replicate`ボタンを押下状態にする
 2.  単語の一部を選択する
 3.  文字単位でレプリカが作られること
 
-## コントロールバーのアイコンのtooltip
+## ローカルファイルからアノテーション読み込み
 
-### 背景
+### ファイルが指定されていなければOpenボタンを押せない
 
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-5.  5.0.0で`Add Attributes [T]`を追加しました
+1.  アノテーション読み込みダイアログを開く
+2.  Localのファイルが選択されていない時は`Open`ボタンは無効
 
-### -- 手段 --
+### ローカルファイルからはテキストファイルが読み込める
 
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
-7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
+#### 背景
 
-## アノテーション読み込み
+1.  5.0.0 で機能を追加
 
-### URLからの読み込み
+#### 手段
 
-#### URLが指定されていなければOpenボタンを押せない
+1.  `target.txt`をファイルから読み込む
+2.  アノテーションが読み込めること
+
+### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
+
+#### 背景
+
+1.  エラーが起きていました
+2.  5.0.0 で対応
+
+#### 手段
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
+## URLからアノテーション読み込み
+
+### URLが指定されていなければOpenボタンを押せない
 
 1.  アノテーション読み込みダイアログを開く
 2.  URL欄が空の時は`Open`ボタンは無効
 3.  Localのファイルが選択されていない時は`Open`ボタンは無効
 
-#### 読み込み失敗メッセージ
+### 読み込み失敗メッセージ
 
-##### 背景
+#### 背景
 
 1.  読み込み失敗時のメッセージが素っ気なかった
 2.  4.1.12から優しくなりました
 
-##### -- 手段 --
+#### -- 手段 --
 
 1.  存在しないファイルを読み込む
 2.  赤いトーストが表示されること
 3.  `Could not load the target.`が表示されること
 
-#### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
+### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
 
-##### 背景
+#### 背景
 
 1.  コンソールにエラーを表示して、ぐるぐるが出たままでした。
 2.  継続して使うことができませんでした。
 3.  4.4.3で導入
 4.  5.0.0でエラーメッセージを`This is not a json file of annotations.`から詳細化しました。
 
-##### -- 手段 --
+#### -- 手段 --
 
 1.  読込みダイアログを表示
 2.  URL欄に`development.html`を入力
@@ -222,153 +171,17 @@
 4.  赤いトーストが表示されること
 5.  `http://localhost:8000/dist/demo/development.html is not a annotation file or its format is invalid.`が表示されること
 
-#### URLからはテキストファイルは読み込めない
+### URLからはテキストファイルは読み込めない
 
-##### 背景
+#### 背景
 
-1.  5.0.0 で機能を追加
+1.  5.0.0 でローカルファイルからのテストファイル読み込み機能を追加しました。
 
-##### 手段
+#### 手段
 
 1.  読込みダイアログを表示
 2.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
 3.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-### ローカルファイルからの読み込み
-
-#### ファイルが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-#### ローカルファイルからはテキストファイルが読み込める
-
-##### 背景
-
-1.  5.0.0 で機能を追加
-
-##### 手段
-
-1.  `target.txt`をファイルから読み込む
-2.  アノテーションが読み込めること
-
-#### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-##### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-##### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-## multi tracks
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは、トーストを表示しません。
-2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
-3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
-2.  読み込んだ時にトーストが表示されないこと
-3.  `Upload`ボタンに星マークがつくこと
-
-### Editモード
-
-#### 背景
-
-1.  multi tracksでもjson上のannotation.textの位置は変わりません。
-2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3.  4.1.10でalertからトーストに表示方法を変更しました
-4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  multi_tracks.jsonが読み込めること
-2.  読み込んだ時にトーストが表示されること
-3.  文面は`track annotations have been merged to root annotations.`
-4.  Relationにtrack idが表示されること
-5.  `Upload`ボタンに星マークがつくこと
-
-## annotations validator
-
-### 不正データの表示
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でダイアログタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
-4.  `Spans with boundary-cross.`に`T5`が表示されること
-
-### 表示内容の更新
-
-#### 背景
-
-1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-2.  4.1.10で修正しました。
-
-#### -- 手段 --
-
-1.  invalid.jsonを読む
-2.  invalid_multi.jsonを読む
-3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
-## モデルからModificationを削除
-
-### 背景
-
-1.  Modificationの表示だけ消してモデルから消さないバグがありました
-2.  同じIDのEntityを作った時に最初からModificationがついて表示されていました
-3.  同じIDのRelationを作った時に最初からModificationがついて表示されていました
-4.  4.4.1でEntity => Relation => Modificationの連鎖削除時に、モデルから消さないバグを修正しました
-
-### Entity
-
-1.  Entityを作る
-2.  作ったEntityにModificationをつける
-3.  作ったEntityを消す
-4.  Entityを作る
-5.  作ったEntityにModificationがつかないこと
-
-### Relation
-
-1.  Relationを作る
-2.  作ったRelationにModificationをつける
-3.  作ったRelationを消す
-4.  Relationを作る
-5.  作ったRelationにModificationがつかないこと
-
-### RelationをEntityから消す
-
-1.  Relationを作る
-2.  作ったRelationにModificationをつける
-3.  作ったRelationを親Entityを選択して消す
-4.  Relationを作る
-5.  作ったRelationにModificationがつかないこと
-
-## パラグラフ
-
-### パラグラフをまたいでSpanを作成できない
-
-1.  パラグラフをまたいでテキストを選択する
-2.  Alertが表示されること
 
 ## Relationのラベルからテキストを選択してエラーが起きないこと
 
@@ -518,6 +331,39 @@
 6.  `pro`を入力
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
+## multi tracks
+
+### Viewモード
+
+#### 背景
+
+1.  4.1.13からViewモードでは、トーストを表示しません。
+2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
+2.  読み込んだ時にトーストが表示されないこと
+3.  `Upload`ボタンに星マークがつくこと
+
+### Editモード
+
+#### 背景
+
+1.  multi tracksでもjson上のannotation.textの位置は変わりません。
+2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+3.  4.1.10でalertからトーストに表示方法を変更しました
+4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  multi_tracks.jsonが読み込めること
+2.  読み込んだ時にトーストが表示されること
+3.  文面は`track annotations have been merged to root annotations.`
+4.  Relationにtrack idが表示されること
+5.  `Upload`ボタンに星マークがつくこと
+
 * * *
 
 ## 重たい操作にカーソルがぐるぐるになる
@@ -628,3 +474,72 @@
 7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 8.  編集ダイアログのinput要素をクリックする
 9.  候補がダイアログの手前に表示されつづけること
+
+## ショートカットキー
+
+### Editor未選択時にエラーが出ない
+
+#### 背景
+
+1.  5.0.0の開発時に、Editorの初期化前にEditorのDOM要素をフォーカスすると、ショートカットキー入力時にエラーが起きていました。
+2.  開発用のdevelopment.htmlに、Editorの初期化前にEditorのDOM要素をフォーカスするスクリプトを追加しました。
+
+#### -- 手段 --
+
+1.  <http://localhost:8000/dev/development.html> を開きます
+2.  Editorを選択する前にショートカットキーを押す
+3.  開発ツールのコンソールにエラーが表示されないこと
+
+### 全体的な動作確認
+
+#### 背景
+
+1.  ショートカットキーを見直したので動作確認
+
+#### -- 手段 --
+
+1.  図が正しくでること
+2.  図の通りに動作すること
+
+### New Entity
+
+#### 背景
+
+1.  EntityをEntryと間違えて書いた
+
+#### -- 手段 --
+
+1.  ショートカットキー図を表示する
+2.  `E`の説明が`New Entity`であること
+
+### Switch edit mode
+
+#### 背景
+
+1.  `Switch View mode` を `Switch edit mode` に変えた
+2.  4.1.16でアイコンを変更した
+
+#### -- 手段 --
+
+1.  ショートカットキー図を表示する
+2.  `F`と`M`の説明が`Switch edit mode`であること
+3.  `F`と`M`のアイコンが`T/R`アイコンであること
+
+### ショートカットキーFでのモード切り替え
+
+#### 背景
+
+-   モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+-   SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+-   Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+-   blurは不要な処理なので削除した
+-   4.5.6で対応
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `F`キーを押す
+4.  Relationモードになること
+5.  `F`キーを押す
+6.  Termモードになること
