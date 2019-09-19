@@ -1,5 +1,98 @@
 # たまにやるテスト
 
+## モデルからModificationを削除
+
+### 背景
+
+1.  Modificationの表示だけ消してモデルから消さないバグがありました
+2.  同じIDのEntityを作った時に最初からModificationがついて表示されていました
+3.  同じIDのRelationを作った時に最初からModificationがついて表示されていました
+4.  4.4.1でEntity => Relation => Modificationの連鎖削除時に、モデルから消さないバグを修正しました
+
+### Entity
+
+1.  Entityを作る
+2.  作ったEntityにModificationをつける
+3.  作ったEntityを消す
+4.  Entityを作る
+5.  作ったEntityにModificationがつかないこと
+
+### Relation
+
+1.  Relationを作る
+2.  作ったRelationにModificationをつける
+3.  作ったRelationを消す
+4.  Relationを作る
+5.  作ったRelationにModificationがつかないこと
+
+### RelationをEntityから消す
+
+1.  Relationを作る
+2.  作ったRelationにModificationをつける
+3.  作ったRelationを親Entityを選択して消す
+4.  Relationを作る
+5.  作ったRelationにModificationがつかないこと
+
+## パラグラフ
+
+### パラグラフをまたいでSpanを作成できない
+
+1.  パラグラフをまたいでテキストを選択する
+2.  Alertが表示されること
+
+## annotations validator
+
+### 不正データの表示
+
+#### 背景
+
+1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
+3.  元のデータを修正しているので、`Upload`ボタンを有効にします
+4.  4.1.12でクロスするSpanの検出機能を追加しました
+5.  4.1.15でダイアログタイトルのミススペルを修正しました
+6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読みこむ
+2.  不正なデータを検出してダイアログを表示すること
+3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
+4.  `Spans with boundary-cross.`に`T5`が表示されること
+
+### 表示内容の更新
+
+#### 背景
+
+1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
+2.  4.1.10で修正しました。
+
+#### -- 手段 --
+
+1.  invalid.jsonを読む
+2.  invalid_multi.jsonを読む
+3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
+
+## コントロールバーのアイコンのtooltip
+
+### 背景
+
+1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
+4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+5.  5.0.0で`Add Attributes [T]`を追加しました
+
+### -- 手段 --
+
+1.  Relation Edit Modeをホバーする
+2.  tooltipが`Relation Edit Mode`であること
+3.  Simple Viewをホバーする
+4.  tooltipが`Simple View`であること
+5.  リフレッシュアイコンをホバーする
+6.  tooltipが`Adjust LineHeight`であること
+7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
+
 ## attributesの編集
 
 ### 背景
@@ -3188,16 +3281,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  Relationを作る
 2.  Modificationを足す
 3.  z, z, y, yを10回なるべく高速に繰り返す
-
-## 最後のSpanを耳をひっぱて縮めて消す
-
-### 背景
-
-1.  4.4.1 の開発中
-2.  Spanを耳をひっぱて縮めたときに、右のSpanを選択する機能を追加
-3.  最後のSpanは右にSpanがいない。しかし選択しようとしてエラーを起こした
-
-### -- 手段 --
-
-1.  一番最後のSpanを耳をひっぱって縮めて消す
-2.  エラーが起きないこと
