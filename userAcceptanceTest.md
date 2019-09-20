@@ -8,269 +8,53 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 最後のSpanを耳をひっぱて縮めて消す
+## Relation描画は非同期
 
-### 背景
-
-1.  4.4.1 の開発中
-2.  Spanを耳をひっぱて縮めたときに、右のSpanを選択する機能を追加
-3.  最後のSpanは右にSpanがいない。しかし選択しようとしてエラーを起こした
-
-### -- 手段 --
-
-1.  一番最後のSpanを耳をひっぱって縮めて消す
-2.  エラーが起きないこと
-
-## ステータスバーの表示非表示
-
-### 背景
-
-1.  4.1.6でステータスバーのデフォルト非表示になりました
-2.  status_barオプションで切り替えます
-3.  値はonとoffの２つです
-
-### -- 手段 --
-
-1.  属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
-2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
-
-## 手動レプリケーション機能
-
-### Boundary Detection有効時の動作
-
-1.  Spanを選択する
-2.  `Replicate`ボタンを押下する
-3.  単語単位でレプリカが作られること
-
-### Boundary Detection無効時の動作
-
-1.  Spanを選択する
-2.  `Replicate`ボタンを押下する
-3.  文字単位でレプリカが作られること
-
-### 元SpanのTypeのAttributeをコピーすること
+### 高速にRelationのあるSpanを削除して戻す
 
 #### 背景
 
-1.  4.4.1でSpanをレプリケーションする際につけるTypeをdefaultから、元SpanについているTypeに変更しました
-2.  5.0.0でEntityのTypeにAttributeが追加されました
-3.  Attributeもレプリケーションできるようになりました
+1.  Relationの移動時にRelationのカーブの曲率を修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relationの移動が非同期です
+4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
+5.  RelationはModelからは削除されない（？）
+6.  removedフラグをチエックする必要があります
 
 #### -- 手段 --
 
-1.  Termモードにする
-2.  レプリケーション可能な文字列のSpanにTypeを二種類以上、いずれかのTypeに複数のEntity、1つ以上のAttributeを作る
-3.  上記Spanだけを選択する
-4.  `Replicate Span annotation [R]`ボタンを押下する
-5.  レプリカが作られること
-6.  レプリカに、選択していたSpanのType（1つのラベルとすべてのAttribute）のEntityが一つずつ作られること
+1.  RelationのあるSpanを削除する
+2.  `z`と`y`をできる限り高速に連打する
+3.  30回、Undo/Redoを繰り返しても、エラーがでないこと
 
-### AttributeのついたSpanをReplicateしてUndo/Redoできること
+### 高速にRelationを作ってRelationを作る
 
 #### 背景
 
-1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-2.  Attributeを作成するためには対象となるEntityのidが必要です。
-3.  コマンド実行時にEntityを作成してからAttributeを作成するコマンドを生成していました。
-4.  Redoでコマンドを実行するときに、前回実行時に作成したAttributeを作るコマンドを破棄せずに追加するバグがありました。
-5.  Redo後にUndoした際に、同じAttributeを2回消そうとしてエラーが起きていました。
-6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
+1.  Relation描画は非同期です
+2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
 
 #### -- 手段 --
 
-1.  Termモードにする
-2.  文字列`suppressor`のSpanにTypeを作る
-3.  Attributeを追加する
-4.  上記Spanだけを選択する
-5.  `Replicate Span annotation [R]`ボタンを押下する
-6.  レプリカが作られること
-7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
-8.  Undoする
-9.  Redoする
-10. もう一度Undoする
+1.  Relationを作る
+2.  Relationを作る
+3.  z, z, y, yを10回なるべく高速に繰り返す
 
-## 自動レプリケーション機能
-
-### Boundary Detection有効時の動作
-
-1.  `Auto Replicate`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  単語単位でレプリカが作られること
-
-### Boundary Detection無効時の動作
-
-1.  `Auto Replicate`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  文字単位でレプリカが作られること
-
-## ローカルファイルからアノテーション読み込み
-
-### ファイルが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### ローカルファイルからはテキストファイルが読み込める
+### 高速にRelationを作ってModificationを作る
 
 #### 背景
 
-1.  5.0.0 で機能を追加
-
-#### 手段
-
-1.  `target.txt`をファイルから読み込む
-2.  アノテーションが読み込めること
-
-### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-## URLからアノテーション読み込み
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  URL欄が空の時は`Open`ボタンは無効
-3.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### 読み込み失敗メッセージ
-
-#### 背景
-
-1.  読み込み失敗時のメッセージが素っ気なかった
-2.  4.1.12から優しくなりました
+1.  Modificationの描画はRelation描画後に行います
+2.  Relation描画は非同期です
+3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
 
 #### -- 手段 --
 
-1.  存在しないファイルを読み込む
-2.  赤いトーストが表示されること
-3.  `Could not load the target.`が表示されること
-
-### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
-
-#### 背景
-
-1.  コンソールにエラーを表示して、ぐるぐるが出たままでした。
-2.  継続して使うことができませんでした。
-3.  4.4.3で導入
-4.  5.0.0でエラーメッセージを`This is not a json file of annotations.`から詳細化しました。
-
-#### -- 手段 --
-
-1.  読込みダイアログを表示
-2.  URL欄に`development.html`を入力
-3.  `Open`ボタンをクリック
-4.  赤いトーストが表示されること
-5.  `http://localhost:8000/dist/demo/development.html is not a annotation file or its format is invalid.`が表示されること
-
-### URLからはテキストファイルは読み込めない
-
-#### 背景
-
-1.  5.0.0 でローカルファイルからのテストファイル読み込み機能を追加しました。
-
-#### 手段
-
-1.  読込みダイアログを表示
-2.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
-3.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-## Relationのラベルからテキストを選択してエラーが起きないこと
-
-### 背景
-
-1.  4.4.0の開発中
-2.  同一パラグラフ内にしかSpanを作成できません
-3.  Span作成、編集時に同一パラグラフ内の操作かチェックします
-4.  Relationのラベルから選択した場合、Relationのラベルは`textae-editor__body__annotation-box`の子孫です
-5.  `textae-editor__body__text-box__パラグラフ`の子孫ではないため、パラグラフが取得できません
-6.  パラグラフの比較を`id`で行っていたので、パラグラフが取得できなかった時に、`id`が取得できずエラーが起きていました
-7.  取得した要素は直接比較可能なので、`id`での比較をやめました
-
-### -- 手段 --
-
-1.  Relationのラベル上でマウスダウン
-2.  text上でマウスアップ
-3.  `It is ambiguous for which Span you want to adjust the boundary. Select the Span, and try again.`がアラート表示されること
-4.  エラーが起きないこと
-
-## shiftを押してSpanを選択
-
-1.  Spanを1つ選ぶ
-2.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
-3.  shiftを押しながら２つ以上離れたSpanを選ぶ
-4.  両端を含む、間のSpanが選択される
-5.  Spanの他にEntityを選択していても選ばれる
-6.  パラグラフが違っても選ばれる
-
-## Relationモード
-
-### 背景色
-
-1.  背景が薄ピンク色になること
-
-### コピーボタンが有効にならない
-
-1.  Entityを選択する
-2.  コピーボタンが有効にならないこと
-
-## 最後から2番目のEntityと最後のEntityを消したときに削除ボタンが有効にならない
-
-### 背景
-
--   Entity削除時の自動選択で選択モデル内にゴミデータが入っていました
--   最後のEntityを消しても、選択モデルないのゴミがあるため、ボタンの有効無効がEntity選択時と同じになっていました
--   4.4.0でゴミデータが入らないよう修正しました
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  最後から2番目のEntityを選択する
-3.  削除ボタンを押す
-4.  最後のEntityが選択されること
-5.  削除ボタンを押す
-6.  削除ボタンが無効になること
-
-## ファイル読み込み時のGridを再配置
-
-### 背景
-
-ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
-
-1.  前：TypeGapを-1以外に設定した時
-2.  今：annotationDataが`all.change`イベントを出した時
-
-### -- 手段 --
-
-1.  読込みダイアログを表示
-2.  URLからannotationを読み込む
-3.  Gridが正しい位置に表示されること
-4.  ローカルファイルからannotationを読み込む
-5.  Gridが正しい位置に表示されること
-
-## 行の高さを変更してannotationを読み直すと行が再計算されること
-
-### 背景
-
-1.  ファイルを読み直したときに行の高さを再計算していませんでした
-2.  4.4.3で再計算することにしました
-
-### -- 手段 --
-
-1.  Settingダイアログで行の高さを変更する
-2.  行の高さが変わること
-3.  Gridの位置が変わること
-4.  読込みダイアログを表示
-5.  URLからannotationを読み込む
-6.  行の高さが再計算されること
+1.  Relationを作る
+2.  Modificationを足す
+3.  z, z, y, yを10回なるべく高速に繰り返す
 
 ## config指定
 
@@ -291,6 +75,21 @@
 3.  Termモードにする
 4.  Spanを作る
 5.  annotation内のconfigが使用され、Proteinがピンクであること
+
+## Relationモード
+
+### 背景色
+
+1.  背景が薄ピンク色になること
+
+## shiftを押してSpanを範囲選択
+
+1.  Spanを1つ選ぶ
+2.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
+3.  shiftを押しながら２つ以上離れたSpanを選ぶ
+4.  両端を含む、間のSpanが選択される
+5.  Spanの他にEntityを選択していても選ばれる
+6.  パラグラフが違っても選ばれる
 
 ## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
 
