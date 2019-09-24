@@ -8,55 +8,253 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Relation描画は非同期
+## TypeGap
 
-### 高速にRelationのあるSpanを削除して戻す
+### TypeGapのデフォルト値
 
-#### 背景
+1.  Settingダイアログを開く
+2.  Simpleモードが0（変更不可）
+3.  Termモードが2
+4.  Relationモードが2
 
-1.  Relationの移動時にRelationのカーブの曲率を修正しています
-2.  RelationのカーブはEntityの位置から決めます
-3.  Relationの移動が非同期です
-4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
-5.  RelationはModelからは削除されない（？）
-6.  removedフラグをチエックする必要があります
+### TypeGapを変更したらLineHeightを自動計算する
 
-#### -- 手段 --
+1.  TypeGapを変更したらLineHeightを自動計算する
+2.  Setting DialogのLineHeightの値が更新されること
+3.  Gridが正しい位置に表示されること
 
-1.  RelationのあるSpanを削除する
-2.  `z`と`y`をできる限り高速に連打する
-3.  30回、Undo/Redoを繰り返しても、エラーがでないこと
-
-### 高速にRelationを作ってRelationを作る
+### TypeGapの値が保存されている
 
 #### 背景
 
-1.  Relation描画は非同期です
-2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+1.  TypeGapの値を保存しなくなっていた。
+2.  4.1.8で修正
 
 #### -- 手段 --
 
-1.  Relationを作る
-2.  Relationを作る
-3.  z, z, y, yを10回なるべく高速に繰り返す
+1.  Relationモードにする
+2.  TypeGapを3にする
+3.  Simpleモードにする
+4.  TypeGapが0になること
+5.  Relationモードにする
+6.  TypeGapが3になること
 
-### 高速にRelationを作ってModificationを作る
+## 選択中に削除すると右の要素を選択する
+
+### Span
+
+1.  Spanを選択する
+2.  Spanを削除する
+3.  右のSpanが選択されること
+
+### Entity label
+
+1.  Entity labelを選択する
+2.  Entity labelを削除する
+3.  右のEntity labelが選択されること
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityを削除する
+3.  右のEntityが選択されること
+
+### Spanを縮めて消した時に、次のSpanを選択
 
 #### 背景
 
-1.  Modificationの描画はRelation描画後に行います
-2.  Relation描画は非同期です
-3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+1.  4.4.1で対応
+2.  ボタンか`d`キーでSpanを削除した時は、右のSpanを選択していたが、Spanを縮めて削除した時は選択していなかった
+
+#### Boundary Detection有効時
+
+##### Spanの耳をひっぱてちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押下状態にする
+3.  Spanを選択せずに右から縮めてSpanを消す
+4.  右のSpanが選択されること
+5.  Spanを選択せずに左から縮めてSpanを消す
+6.  右のSpanが選択されること
+7.  Spanを選択して右から縮めてSpanを消す
+8.  右のSpanが選択されること
+9.  Spanを選択して左から縮めてSpanを消す
+10. 右のSpanが選択されること
+
+#### Boundary Detection無効時
+
+##### Spanの耳をひっぱてちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押上状態にする
+3.  Spanを選択せずに右から縮めてSpanを消す
+4.  右のSpanが選択されること
+5.  Spanを選択せずに左から縮めてSpanを消す
+6.  右のSpanが選択されること
+7.  Spanを選択して右から縮めてSpanを消す
+8.  右のSpanが選択されること
+9.  Spanを選択して左から縮めてSpanを消す
+10. 右のSpanが選択されること
+
+### Relationは選択解除
+
+1.  Relationを選択する
+2.  Relationを削除する
+3.  選択解除されること
+
+## 対象Denotationの削除に連動してModificationが消えること
+
+### Modificationを持つSpanを消したら、Modificationも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
 
 #### -- 手段 --
 
-1.  Relationを作る
-2.  Modificationを足す
-3.  z, z, y, yを10回なるべく高速に繰り返す
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを作る
+4.  Modificationを追加する
+5.  Spanを削除する
+6.  Modificationが削除されること。保存したデータからModificationが消えていること
+
+## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
+
+### Attributeを持つSpanを消して戻したら、Attributeが表示されること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消して戻したときに、元あったAttributeが表示されないことがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Spanを削除する
+5.  戻す
+6.  Attributeが表示されること
+
+### Attributeを持つEntityを消して戻したら、Attributeが表示されること
+
+#### 背景
+
+1.  5.0.0の開発中に、Entityを消して戻したときに、元あったAttributeが表示されないことがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeの異なるEntityを追加する
+4.  どちらかのEntityにAttributeを追加する
+5.  Attributeを持つEntityを削除する
+6.  戻す
+7.  Attributeが表示されること
+
+## multi tracks
+
+### Editモード
+
+#### 背景
+
+1.  multi tracksでもjson上のannotation.textの位置は変わりません。
+2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+3.  4.1.10でalertからトーストに表示方法を変更しました
+4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  multi_tracks.jsonが読み込めること
+2.  読み込んだ時にトーストが表示されること
+3.  文面は`track annotations have been merged to root annotations.`
+4.  Relationにtrack idが表示されること
+5.  `Upload`ボタンに星マークがつくこと
+
+### Viewモード
+
+#### 背景
+
+1.  4.1.13からViewモードでは、トーストを表示しません。
+2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
+2.  読み込んだ時にトーストが表示されないこと
+3.  `Upload`ボタンに星マークがつくこと
+
+## autocompletion_ws属性
+
+### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  一つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `Lig`を入力
+7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
+
+### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  HTMLのautocompletion_ws属性でURLを指定してあるEditorを選択する（1つめのEditor）
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  Entityのラベルが`productionCompany`になること
+9.  autocompletion_ws属性を指定していないエディタを選択する（二つ目のEditor）
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
+
+## shiftを押してSpanを範囲選択
+
+1.  Termモードにする
+2.  Spanを1つ選ぶ
+3.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
+4.  shiftを押しながら２つ以上離れたSpanを選ぶ
+5.  両端を含む、間のSpanが選択される
+6.  Spanの他にEntityを選択していても選ばれる
+7.  パラグラフが違っても選ばれる
+
+## Relationモード
+
+### 背景色
+
+1.  Relationモードにする
+2.  背景が薄ピンク色になること
 
 ## config指定
+
+### configのないannotationを読み込んだらconfigをアンロードすること
+
+1.  空のEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2.  configありのannotationを開く(1_annotation.json)
+3.  configなしのannotationを開く(2_annotation.json)
+4.  Termモードにする
+5.  Spanを作る
+6.  Typeが`something`であること
+7.  パレットを開く
+8.  Typeが`something`だけであること
 
 ### configなし
 
@@ -75,93 +273,6 @@
 3.  Termモードにする
 4.  Spanを作る
 5.  annotation内のconfigが使用され、Proteinがピンクであること
-
-## Relationモード
-
-### 背景色
-
-1.  背景が薄ピンク色になること
-
-## shiftを押してSpanを範囲選択
-
-1.  Spanを1つ選ぶ
-2.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
-3.  shiftを押しながら２つ以上離れたSpanを選ぶ
-4.  両端を含む、間のSpanが選択される
-5.  Spanの他にEntityを選択していても選ばれる
-6.  パラグラフが違っても選ばれる
-
-## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  Editor1を選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  Entityのラベルが`productionCompany`になること
-9.  二つ目のEditorを選択する
-10. 1_annotations.jsonを読み込む
-11. Entityを選択する
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueを消す
-14. `pro`を入力
-15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
-16. Entityのラベルが`production coompany`になること
-
-## autocompletion_ws属性で指定したサーバからオートコンプリートの候補を取得
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  一つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `Lig`を入力
-7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
-
-## configからオートコンプリートの候補を取得
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-## multi tracks
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは、トーストを表示しません。
-2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません。
-3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  Editor4で`i`キーを押して、`multi_tracks.json`を開く
-2.  読み込んだ時にトーストが表示されないこと
-3.  `Upload`ボタンに星マークがつくこと
-
-### Editモード
-
-#### 背景
-
-1.  multi tracksでもjson上のannotation.textの位置は変わりません。
-2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3.  4.1.10でalertからトーストに表示方法を変更しました
-4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  multi_tracks.jsonが読み込めること
-2.  読み込んだ時にトーストが表示されること
-3.  文面は`track annotations have been merged to root annotations.`
-4.  Relationにtrack idが表示されること
-5.  `Upload`ボタンに星マークがつくこと
 
 * * *
 
