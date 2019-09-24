@@ -1,5 +1,53 @@
 # たまにやるテスト
 
+## Relation描画は非同期
+
+### 高速にRelationのあるSpanを削除して戻す
+
+#### 背景
+
+1.  Relationの移動時にRelationのカーブの曲率を修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relationの移動が非同期です
+4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
+5.  RelationはModelからは削除されない（？）
+6.  removedフラグをチエックする必要があります
+
+#### -- 手段 --
+
+1.  RelationのあるSpanを削除する
+2.  `z`と`y`をできる限り高速に連打する
+3.  30回、Undo/Redoを繰り返しても、エラーがでないこと
+
+### 高速にRelationを作ってRelationを作る
+
+#### 背景
+
+1.  Relation描画は非同期です
+2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
+3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Relationを作る
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+### 高速にRelationを作ってModificationを作る
+
+#### 背景
+
+1.  Modificationの描画はRelation描画後に行います
+2.  Relation描画は非同期です
+3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+
+#### -- 手段 --
+
+1.  Relationを作る
+2.  Modificationを足す
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
 ## 行の高さを変更してannotationを読み直すと行が再計算されること
 
 ### 背景
@@ -3297,147 +3345,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  1_annotations.jsonを開く
 2.  リサイズする
 3.  下側の隙間が狭いこと
-
-## TypeGap
-
-### TypeGapのデフォルト値
-
-1.  Settingダイアログを開く
-2.  Simpleモードが0（変更不可）
-3.  Termモードが2
-4.  Relationモードが2
-
-### TypeGapを変更したらLineHeightを自動計算する
-
-1.  TypeGapを変更したらLineHeightを自動計算する
-2.  Setting DialogのLineHeightの値が更新されること
-3.  Gridが正しい位置に表示されること
-
-### TypeGapの値が保存されている
-
-#### 背景
-
-1.  TypeGapの値を保存しなくなっていた。
-2.  4.1.8で修正
-
-#### -- 手段 --
-
-1.  Relationモードにする
-2.  TypeGapを3にする
-3.  Simpleモードにする
-4.  TypeGapが0になること
-5.  Relationモードにする
-6.  TypeGapが3になること
-
-## 選択中に削除すると右の要素を選択する
-
-### Span
-
-1.  Spanを選択する
-2.  Spanを削除する
-3.  右のSpanが選択されること
-
-### Entity label
-
-1.  Entity labelを選択する
-2.  Entity labelを削除する
-3.  右のEntity labelが選択されること
-
-### Entity
-
-1.  Entityを選択する
-2.  Entityを削除する
-3.  右のEntityが選択されること
-
-### Spanを縮めて消した時に、次のSpanを選択
-
-#### 背景
-
-1.  4.4.1で対応
-2.  ボタンか`d`キーでSpanを削除した時は、右のSpanを選択していたが、Spanを縮めて削除した時は選択していなかった
-
-#### Boundary Detection有効時
-
-##### Spanの耳をひっぱてちぢめる
-
-1.  Termモードにする
-2.  `Boundary Detection`ボタンを押下状態にする
-3.  Spanを選択せずに右から縮めてSpanを消す
-4.  右のSpanが選択されること
-5.  Spanを選択せずに左から縮めてSpanを消す
-6.  右のSpanが選択されること
-7.  Spanを選択して右から縮めてSpanを消す
-8.  右のSpanが選択されること
-9.  Spanを選択して左から縮めてSpanを消す
-10. 右のSpanが選択されること
-
-#### Boundary Detection無効時
-
-##### Spanの耳をひっぱてちぢめる
-
-1.  Termモードにする
-2.  `Boundary Detection`ボタンを押上状態にする
-3.  Spanを選択せずに右から縮めてSpanを消す
-4.  右のSpanが選択されること
-5.  Spanを選択せずに左から縮めてSpanを消す
-6.  右のSpanが選択されること
-7.  Spanを選択して右から縮めてSpanを消す
-8.  右のSpanが選択されること
-9.  Spanを選択して左から縮めてSpanを消す
-10. 右のSpanが選択されること
-
-### Relationは選択解除
-
-1.  Relationを選択する
-2.  Relationを削除する
-3.  選択解除されること
-
-## 対象Denotationの削除に連動してModificationが消えること
-
-### Modificationを持つSpanを消したら、Modificationも消えること
-
-#### 背景
-
-1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Entityを作る
-4.  Modificationを追加する
-5.  Spanを削除する
-6.  Modificationが削除されること。保存したデータからModificationが消えていること
-
-## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
-
-### Attributeを持つSpanを消して戻したら、Attributeが表示されること
-
-#### 背景
-
-1.  5.0.0の開発中に、Spanを消して戻したときに、元あったAttributeが表示されないことがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Spanを削除する
-5.  戻す
-6.  Attributeが表示されること
-
-### Attributeを持つEntityを消して戻したら、Attributeが表示されること
-
-#### 背景
-
-1.  5.0.0の開発中に、Entityを消して戻したときに、元あったAttributeが表示されないことがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Typeの異なるEntityを追加する
-4.  どちらかのEntityにAttributeを追加する
-5.  Attributeを持つEntityを削除する
-6.  戻す
-7.  Attributeが表示されること
