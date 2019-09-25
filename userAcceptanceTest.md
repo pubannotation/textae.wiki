@@ -8,6 +8,20 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## inlineで連続した空白を含むannotationを開けること
+
+### 背景
+
+1.  inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
+2.  annotationのtexteに、連続した空白が含まれていた場合、Editor上に表示する文字列ので、１つの空白にまとめられていた
+3.  `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
+4.  v4.5.7で対応
+
+### -- 手段 --
+
+1.  editor8を開く
+2.  `stomach`のSpanがズレていないこと
+
 ## attributesの追加
 
 ### 背景
@@ -852,20 +866,6 @@
 3.  annotationデータ<http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>読込み時
 4.  リサイズ時
 5.  Simpleモードとその他のモード切り替え時
-
-## inlineで連続した空白を含むannotationを開けること
-
-### 背景
-
-1.  inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
-2.  annotationのtexteに、連続した空白が含まれていた場合、Editor上に表示する文字列ので、１つの空白にまとめられていた
-3.  `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
-4.  v4.5.7で対応
-
-### -- 手段 --
-
-1.  editor8を開く
-2.  `stomach`のSpanがズレていないこと
 
 ## 意図しないスクロールが起きないこと
 
