@@ -8,6 +8,49 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## アノテーション保存
+
+### Relationのフォーマット
+
+#### 背景
+
+1.  5.0.0で、Attributeを扱う様になった時に内部的に型の名前とAttributeをあわせて管理するTypeModelを導入しました
+2.  Relationの保存時にフォーマットを修正する処理が抜けていました
+3.  5.0.1で対応
+
+#### -- 手段 --
+
+1.  アノテーション保存ダイアログを開く(editor0)
+2.  `Click to see the json source in a new window`をクリックする
+3.  Relationのフォーマットが `"relations":[{"id":"R1","pred":"associated_with","subj":"T0","obj":"T1"},{"id":"R2","pred":"associated_with","subj":"T2","obj":"T3"},{"id":"R3","pred":"associated_with","subj":"T4","obj":"T5"},{"id":"R4","pred":"associated_with","subj":"T6","obj":"T7"}]`であること
+
+### URL
+
+1.  アノテーション保存ダイアログを開く(editor1)
+2.  URLに保存する
+3.  指定したファイル名`.dev_data.json`のファイルができていること
+4.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+
+### Local
+
+1.  アノテーション保存ダイアログを開く
+2.  Localに保存する
+3.  指定したファイル名のファイルがダウンロードできること
+4.  ダウンロードしたファイルに変更内容が反映されていること
+
+### Clipboard
+
+1.  アノテーション保存ダイアログを開く
+2.  `Click to see the json source in a new window`をクリックする
+3.  新しいタブが開いてannotation.jsonが表示されること（Google ChromeでuBlock Origin拡張を入れていると開きません、テスト時に無効化してください）
+4.  表示したjsonに変更内容が反映されていること
+
+### URLが指定されていなければsaveボタンを押せない
+
+1.  アノテーション保存ダイアログを開く
+2.  URL欄を空にする
+3.  保存ダイアログ上のSaveボタンが無効になること
+
 ## 作ってUndoしてもキーボードショートカットが有効
 
 ### 背景
