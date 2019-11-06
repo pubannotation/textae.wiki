@@ -1,5 +1,97 @@
 # たまにやるテスト
 
+## アノテーション保存
+
+### Relationのフォーマット
+
+#### 背景
+
+1.  5.0.0で、Attributeを扱う様になった時に内部的に型の名前とAttributeをあわせて管理するTypeModelを導入しました
+2.  Relationの保存時にフォーマットを修正する処理が抜けていました
+3.  5.0.1で対応
+
+#### -- 手段 --
+
+1.  アノテーション保存ダイアログを開く(editor0)
+2.  `Click to see the json source in a new window`をクリックする
+3.  Relationのフォーマットが `"relations":[{"id":"R1","pred":"associated_with","subj":"T0","obj":"T1"},{"id":"R2","pred":"associated_with","subj":"T2","obj":"T3"},{"id":"R3","pred":"associated_with","subj":"T4","obj":"T5"},{"id":"R4","pred":"associated_with","subj":"T6","obj":"T7"}]`であること
+
+### URL
+
+1.  アノテーション保存ダイアログを開く(editor1)
+2.  URLに保存する
+3.  指定したファイル名`.dev_data.json`のファイルができていること
+4.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+
+### Local
+
+1.  アノテーション保存ダイアログを開く
+2.  Localに保存する
+3.  指定したファイル名のファイルがダウンロードできること
+4.  ダウンロードしたファイルに変更内容が反映されていること
+
+### Clipboard
+
+1.  アノテーション保存ダイアログを開く
+2.  `Click to see the json source in a new window`をクリックする
+3.  新しいタブが開いてannotation.jsonが表示されること（Google ChromeでuBlock Origin拡張を入れていると開きません、テスト時に無効化してください）
+4.  表示したjsonに変更内容が反映されていること
+
+### URLが指定されていなければsaveボタンを押せない
+
+1.  アノテーション保存ダイアログを開く
+2.  URL欄を空にする
+3.  保存ダイアログ上のSaveボタンが無効になること
+
+## 作ってUndoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
+2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
+3.  通常の削除時は右要素を自動選択する
+4.  作成のUndo時は、削除を実行するが、自動選択しない
+5.  Focus対象がなくなった時に自動でeditorを選択するようにした
+
+### -- 手段 --
+
+#### Termモード
+
+1.  Termモードにする
+2.  Spanを作成する
+3.  Spanが選択されること
+4.  Undoする
+5.  Spanが削除されること
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
+#### Relationモード
+
+1.  Relationモードにする
+2.  Relationを作成する
+3.  Undoする
+4.  Relationが削除されること
+5.  `Hキー`を押してキーボードヘルプが表示されること
+
+## Span作成、Relation作成をRedoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  Span作成時、Spanを選択してSpanをfocusする
+2.  Relation作成時は、Spanを選択解除して、Spanをblurする
+3.  手動でRelationを作る時はeditorをfocusしていた
+4.  RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
+5.  キーボードイベントが取得できなくなった
+6.  4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
+
+### -- 手段 --
+
+1.  Spanを２つ作る
+2.  Relationモードにする
+3.  Relationを作る
+4.  `z`キーを3回押して、1-3の操作をUndoする
+5.  `y`キーを3回押して、1−3の操作をRedoする
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
 ## Entity/RelationのTypeを変更
 
 ### 背景
@@ -3467,17 +3559,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 7.  一番上のinputをクリックする
 8.  Editorが選択解除されること（背景色が白）
 9.  パレットが閉じること
-
-## editorを選択して、Entityをクリックすると、Entityが選択される
-
-### 背景
-
-1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
-2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Editorをクリックする
-3.  Entityをクリックする
-4.  Entityの真ん中が赤くなること
