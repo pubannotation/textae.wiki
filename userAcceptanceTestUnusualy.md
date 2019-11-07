@@ -1,5 +1,119 @@
 # たまにやるテスト
 
+## editorを選択して、Entityをクリックすると、Entityが選択される
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Editorをクリックする
+3.  Entityをクリックする
+4.  Entityの真ん中が赤くなること
+
+## ブラウザをリサイズして、カーソルがぐるぐる中にEditorをクリックした
+
+### 背景
+
+1.  4.3.4開発中のできごと
+2.  ぐるぐる表示中は、操作禁止にするためEditorのbefore擬似要素をz−index最大で表示しています
+3.  before擬似要素の表示位置はwindowサイズ100%です
+4.  before擬似要素のfocusイベントも親要素のfocusイベントとして発火します
+5.  z−indexが同じ要素html上後の要素の方が上に描画されます
+6.  ぐるぐる表示中はどのEditorをクリックしても、一番したのEditorのfocusイベントが発火します
+7.  ぐるぐる表示をbefore擬似要素から、divに変更します。また、divはtoolが管理して一つだけ持ちます。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  ブラウザをリサイズする
+3.  ぐるぐるが出ている間にEditorをクリックする
+4.  一番下のEditorが選択されずに、クリックしたEditorが選択されること
+
+## config指定
+
+### 属性よりannotationファイル内を優先
+
+#### 背景
+
+1.  config属性が指定されている場合、初期化時にconfigを読み込みます
+2.  config読み込みの完了がアノテーションよりあとになることがあるため、初期表示ではconfigが優先されることがあります
+3.  手動でアノテーションを読み込んだ際は、属性よりannotationファイル内をを優先します
+
+#### -- 手段 --
+
+1.  Editor1を開く
+2.  config属性のconfigが使用され、Proteinが青であること
+3.  config入りannotationを指定してEditorをひらく(1_annotations.json)
+4.  annotation内のconfigが使用され、Proteinがピンクであること
+
+### configのないannotationを読み込んだらdefaultタイプをリセットする
+
+#### 背景
+
+1.  5.0.0 の開発中に、configのないannotationを読み込んでもdefaultタイプをリセットしないバグが起きました
+
+#### -- 手段 --
+
+1.  空のEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2.  configありのannotationを開く(1_annotation.json)
+3.  configなしのannotationを開く(2_annotation.json)
+4.  Termモードにする
+5.  Spanを作る
+6.  Typeが`something`であること
+7.  パレットを開く
+8.  Typeが`something`だけであること
+
+### configなし
+
+1.  空のEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+2.  configなしのannotationを開く(2_annotation.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  Typeが`something`であること
+6.  パレットを開く
+7.  Typeが`something`だけであること
+
+## multi tracks
+
+### Editモード
+
+#### 背景
+
+1.  multi tracksでもjson上のannotation.textの位置は変わりません。
+2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
+3.  4.1.10でalertからトーストに表示方法を変更しました
+4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  multi_tracks.jsonが読み込めること
+2.  読み込んだ時にトーストが表示されること
+3.  文面は`track annotations have been merged to root annotations.`
+4.  Relationにtrack idが表示されること
+5.  `Upload`ボタンに星マークがつくこと
+
+### Viewモード
+
+#### 背景
+
+1.  4.1.13からViewモードでは、トーストを表示しません
+2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません
+3.  4.5.6から？Viewモードでは、トーストを表示します
+4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  Editor2を開く
+2.  Viewモードにする（View-SimpleモードでないとTermモードに自動遷移します）
+3.  `multi_tracks.json`を開く
+4.  読み込んだ時にトーストが表示されること
+5.  文面は`track annotations have been merged to root annotations.`
+6.  `Upload`ボタンに星マークがつくこと
+
 ## アノテーション保存
 
 ### Relationのフォーマット
@@ -3547,15 +3661,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  Editorが選択されていること（背景色がベージュ）
 3.  一番上のinputの横の`Wellcome!`をクリックする
 4.  Editorが選択解除されること（背景色が白）
-
-## パレットを開いて、Editorを選択解除するとパレットが閉じる
-
-1.  Editorをクリックする
-2.  Editorが選択されていること（背景色がベージュ）
-3.  Termモードにする
-4.  Entityを選択する
-5.  `Select Label [Q]`ボタンをクリックする
-6.  パレットがボタンの近くに開くこと
-7.  一番上のinputをクリックする
-8.  Editorが選択解除されること（背景色が白）
-9.  パレットが閉じること
