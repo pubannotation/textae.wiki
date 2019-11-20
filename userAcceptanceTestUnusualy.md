@@ -1,5 +1,207 @@
 # たまにやるテスト
 
+## Type定義の編集
+
+### 背景
+
+1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
+
+### config上にType定義がないTypeの編集
+
+#### 背景
+
+1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
+2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
+3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
+
+#### -- 手段 ---
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `http://exapmle.com/first-directory/last-directory/`を編集する
+5.  `OK`ボタンを押下した時にエラーが起きないこと
+
+### EntityのType定義を追加
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくSpanを作る
+14. Entityのラベルが`Label`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
+
+### EntityのType定義を変更
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. Entityのラベルが`Label`欄の文字列になること
+12. 新しくSpanを作る
+13. Entityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### EntityのType定義を削除
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Remove this type`ボタンをクリックする
+4.  Typeが行ごと消えること
+5.  パレットの`Upload`ボタンに星マークがつくこと
+6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
+7.  すべてもどす
+8.  変更したTypeがもとにもどること
+9.  パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのType定義を追加
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくRelationを作る
+14. RelationのラベルがRelation IDと`Id`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
+
+### RelationのType定義を変更
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのType定義を削除
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  追加したTypeの`Remove this type`ボタンをクリックする
+10. Typeが行ごと消えること
+11. すべてもどす
+
+## Attributeの削除
+
+### 背景
+
+1.  5.0.0でAttributeを導入した際に、Attributeの削除ができませんでした。
+2.  編集後のAttributeと同じAttributeを編集前のAttributeから探してきて、すべて見つかったときには変更なしとしてモデルの更新をスキップしていました。
+3.  Attributeを減らしたときに変更があることを検知できませんでした。
+4.  5.0.2で修正
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  AttributeのあるEntityを選択する
+3.  Wキーを押す
+4.  `Remove`ボタンを押す
+5.  OKボタンが押す
+6.  選択したEntityからAttributeが削除されること
+
+## Attributeの追加
+
+### 背景
+
+1.  5.0.0でAttitudeを追加しました
+
+### -- 手段 --
+
+#### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Add Attributes [T]`ボタンを押す
+4.  Attributeが追加されること
+
+#### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+
+#### 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+##### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+5.  Tキーを押す
+6.  Attributeが追加されないこと
+
+##### 編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `add an attribute`ボタンを押す
+7.  Predicate欄に`some_predicate`を入力する
+8.  OKボタンが押せなくなること
+9.  赤字で`An entity cannot have more than one attribute with the same predicate`が表示されること
+
+#### 1つのattributeを複数回レンダリングしないこと
+
+##### 背景
+
+1.  5.0.0の開発中にattributesを二重表示するバグがありました
+
+##### -- 手段 --
+
+1.  Spanを作る
+2.  attributesを追加する
+3.  包含Spanを作る
+4.  最初に作ったSpanのAttributeが2個表示されないこと
+
 ## ワイルドカードありのtypeを追加したときに、既存のEntityに設定が反映されること
 
 ### 背景
