@@ -8,22 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Ctrl/Cmdを押して複数選択した要素を編集できる
-
-1.  Spanを複数選択してEntityをコピー
-2.  Spanを複数選択して貼付け
-3.  Spanを複数選択して削除
-4.  Entityを複数選択してコピーして、Spanに貼りけ
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択してModification追加・削除
-10. Entityを複数選択して削除
-11. Relationを複数選択してType変更
-12. Relationを複数選択してModification追加・削除
-13. Relationを複数選択して削除
-
 ## config指定
 
 ### 属性よりannotationファイル内を優先
@@ -50,7 +34,7 @@
 
 #### -- 手段 --
 
-1.  空のEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+1.  Editor0を開く
 2.  configありのannotationを開く(1_annotation.json)
 3.  configなしのannotationを開く(2_annotation.json)
 4.  Termモードにする
@@ -61,7 +45,7 @@
 
 ### configなし
 
-1.  空のEditorを開く(<http://localhost:8000/dist/demo/bionlp-st-ge/demo-empty.html>)
+1.  Editor0を開く
 2.  configなしのannotationを開く(2_annotation.json)
 3.  Termモードにする
 4.  Spanを作る
