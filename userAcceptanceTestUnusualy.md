@@ -1,5 +1,61 @@
 # たまにやるテスト
 
+## 左右キーで選択Entityを変更するときBlock Span（のDOM上に表示されていないEntity）を飛ばす
+
+### 背景
+
+1.  データモデル上ではBlockSpanもEntityを持っています
+2.  データモデル上でEntityを探すと、DOM上に存在しないEntityも検出していまいます。
+3.  左右の要素はDOM要素上で検索しています。
+
+### -- 手段 --
+
+1.  Block Spanの右隣のSpanのEntityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  Block Spanの左隣のSpanのEntityを選択する
+5.  `右キー`を押す
+6.  右隣のEntityが選択されること
+
+### Block Spanの左に作ったEntityに左右キーで移動できる
+
+#### 背景
+
+1.  4.2.1から発生
+2.  左右キーで移動するEntityの順序をDOMの順序から取得します
+3.  Gridを作るときは右のSpanのGridの前に挿入します
+4.  Block SpanはGridが無いので、新規Gridの挿入に失敗し最後に追加していました
+5.  4.4.2で修正
+6.  すぐ右のSpanにGridがなかったときは次のSpanのGridを辿ります。
+
+#### -- 手段 --
+
+1.  Block Spanを作る
+2.  Block Spanのすぐ左に新しいSpanを作る
+3.  新しく作ったSpanのEntityを選択する
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+6.  `左キー`を押す
+7.  左隣のEntityが選択されること
+
+## Block Spanを選択して、上下キーを押しても選択が切り替わらない
+
+### 背景
+
+1.  4.2.1の開発中
+2.  selectionModel中では、Type編集等の対象とするために、Block SpanのEntityも選択する
+3.  選択EntityをselectionModelから取得したら、選択できていることになった
+4.  選択EntityをDOMから取得することにした
+
+### -- 手段 --
+
+1.  Block Spanを選択する
+2.  `上キー`を押す
+3.  Block Spanが選択されたままであること
+4.  Block Spanを選択する
+5.  `下キー`を押す
+6.  Block Spanが選択されたままであること
+
 ## config指定
 
 ### 属性よりannotationファイル内を優先
