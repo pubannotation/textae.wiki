@@ -25,30 +25,13 @@
 
 1.  Termモードにする
 2.  Entityを選択する
-3.  コントロールバーの`label入力`アイコンが有効になること
-4.  コントロールバーの`negation`アイコンが有効になること
-5.  コントロールバーの`speculation`アイコンが有効になること
-6.  コントロールバーの`Add attributes`アイコンが有効になること
-7.  コントロールバーの`delete`アイコンが有効になること
-8.  コントロールバーの`copy`アイコンが有効になること
-
-## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
-
-### 背景
-
-1.  selectionModelはidだけを保持しています
-2.  idは外部（anntation.js）から指定されることがあります
-3.  idだけでは何を選択しているかわかりません
-4.  selectionModelはEntityとRelationに分かれています
-5.  編集モードに応じて参照するselectionModelを切り替えます
-
-### -- 手段 --
-
-1.  Relationモードにする
-2.  Entityを選択する
-3.  Ctrlを押しながらRelationを選択する
-4.  Labelを編集する
-5.  Relationの元の文字列が表示されること
+3.  コントロールバーの`Show label list editor [Q]`アイコンが有効になること
+4.  コントロールバーの`Change label [W]`アイコンが有効になること
+5.  コントロールバーの`Negation [X]`アイコンが有効になること
+6.  コントロールバーの`Speculation [S]`アイコンが有効になること
+7.  コントロールバーの`Add attributes [T]`アイコンが有効になること
+8.  コントロールバーの`Delete [D]`アイコンが有効になること
+9.  コントロールバーの`Copy [C]`アイコンが有効になること
 
 ## 左右キーで選択Entityを変更
 
