@@ -1,5 +1,23 @@
 # たまにやるテスト
 
+## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
+
+### 背景
+
+1.  selectionModelはidだけを保持しています
+2.  idは外部（anntation.js）から指定されることがあります
+3.  idだけでは何を選択しているかわかりません
+4.  selectionModelはEntityとRelationに分かれています
+5.  編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+
+1.  Relationモードにする
+2.  Entityを選択する
+3.  Ctrlを押しながらRelationを選択する
+4.  Labelを編集する
+5.  Relationの元の文字列が表示されること
+
 ## 左右キーで選択Entityを変更するときBlock Span（のDOM上に表示されていないEntity）を飛ばす
 
 ### 背景
