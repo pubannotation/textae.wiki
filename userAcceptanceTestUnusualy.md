@@ -1,5 +1,78 @@
 # たまにやるテスト
 
+## 選択時の見た目の変化
+
+### 背景
+
+1.  5.0.0になるときに、labelの編集機能を追加しました。
+2.  `Show label list editor [Q]`ボタンをクリックするとパレットで、labelを編集します。
+3.  変更対象を選んでいるかどうかによらず、`Show label list editor [Q]`は常に有効です。
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityの真ん中が赤色になること
+
+### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  コントロールバーの`Show label list editor [Q]`アイコンが有効になること
+4.  コントロールバーの`Change label [W]`アイコンが有効になること
+5.  コントロールバーの`Negation [X]`アイコンが有効になること
+6.  コントロールバーの`Speculation [S]`アイコンが有効になること
+7.  コントロールバーの`Add attributes [T]`アイコンが有効になること
+8.  コントロールバーの`Delete [D]`アイコンが有効になること
+9.  コントロールバーの`Copy [C]`アイコンが有効になること
+
+## 左右キーで選択Entityを変更
+
+### -- 手段 --
+
+1.  Entityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+
+### 左右キーで端っこより先に選択を変更できない
+
+#### Termモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Simpleモード
+
+1.  先頭のEntity labelを選択する
+2.  `左キー`を押す
+3.  選択するEntity labelが変わらないこと
+4.  最後のEntity labelを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Relationモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+## Ctrl/Cmdを押して複数選択
+
+1.  要素を複数選択する
+    1.  Span
+    2.  Entity
+    3.  Relation
+2.  SpanとEntityは同時に選択できる
+3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
 ## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
 
 ### 背景
