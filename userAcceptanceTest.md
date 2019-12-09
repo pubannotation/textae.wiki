@@ -8,134 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Modificationのあるオブジェクトを削除
-
-### 背景
-
-1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
-2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
-3.  4.1.8の開発中に発生して修正しました
-
-### -- 手段 --
-
-1.  1_annotations.jsonを開く
-2.  Modificationを持つEntityを削除します
-3.  Modificationを持つRelationを削除します
-
-## 左右キーに連動してスクロールすること
-
-### 背景
-
-1.  5.0.0 でAttributeを追加した際に、TypeのDOM構造を変更しました
-2.  DOMの取得にpreviousElementSibling, nextElementSiblingを使っているところをElement.closestまたはElement.querySelectorにおきかえました。
-3.  機能が壊れていないか確認します。
-
-### TermモードのEntity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `左キー`を何回も押して、表示領域外のEntityを選択する
-4.  選択したEntityが表示される位置に表示されること
-5.  `右キー`を何回も押して、表示領域外のEntityを選択する
-6.  選択したEntityが表示される位置に表示されること
-
-### SimpleモードのEntity
-
-#### 背景
-
-1.  SimpleモードではEntityが非表示のためfocusが当たらない
-2.  Entityを選んだ時はlabelをfocusを当てて対応した
-
-#### -- 手段 --
-
-1.  Simpleモードにする
-2.  Entityを選択する
-3.  `左キー`を何回も押して、表示領域外のEntityを選択する
-4.  選択したEntityが表示される位置に表示されること
-5.  `右キー`を何回も押して、表示領域外のEntityを選択する
-6.  選択したEntityが表示される位置に表示されること
-
-### Span
-
-1.  Spanを選択する
-2.  `左キー`を何回も押して、表示領域外のSpanを選択する
-3.  選択したSpanが表示される位置に表示されること
-4.  `右キー`を何回も押して、表示領域外のSpanを選択する
-5.  選択したSpanが表示される位置に表示されること
-
-## Block Span
-
-### 作る
-
-1.  Termモードにする
-2.  通常のSpanを作る
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-
-### 表示
-
-1.  Block Spanがピンク色のSpanで表示されること
-2.  Block Spanが改行されること（一語は改行しない）
-
-### 編集
-
-1.  のびる
-2.  ちぢむ
-3.  コピーできる
-4.  貼付けできる
-5.  削除できる
-6.  Typeを変えられる
-
-### 選択
-
-1.  ctrl（Macの場合はCmd）を押してSpanを複数選択できる
-2.  shiftを押してSpanを範囲選択できる
-
-### Block Spanを通常のSpanに戻したら、Entityが表示されること
-
-#### 背景
-
-1.  4.2.1から発生
-2.  上キーの移動可能チェックにGridのDOMの有無を使うことにした
-3.  EntityがなくなったpaneとGridを消す
-4.  EntityのTypeを変更時に、新しいEntityを作って、古いEntityを消す順に変更
-5.  Entityの削除で、同じtitleのDOMの一つ目だけが取れていたため、通常Spanでは上手く動いた
-6.  Block Spanは古いEntityがないため、新しいEntityを削除した
-7.  処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
-
-#### 手段
-
-1.  Termモードにする
-2.  通常のSpanを作る
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-5.  TypeをProteinに変える
-6.  SpanにTypeとEntityが表示されること
-
-### Block Spanに他のTypeをつけたら折り返しをやめる
-
-#### 背景
-
-Block SpanにSentence以外のTypeを作ると上手く表示できない。
-
-1.  Gridはdivなので折り返せない。位置がズレる
-2.  Block Spanでなくなった時にGrid位置が再計算しないとズレたままになる
-3.  Block SpanにSentence以外のTypeをつけたら、通常Spanになって正しい位置に表示されることを確認
-
-#### -- 手段 --
-
-1.  行を越えるSpanを作る
-2.  折り返さないこと
-3.  TypeをSentenceに変える
-4.  Block Spanに変わる
-5.  折り返すこと
-6.  他のTypeを追加する
-7.  折り返しをやめること
-8.  追加したTypeの高さがBlock Spanの真上であること
-9.  追加したTypeの幅がBlock Spanと同じであること
-10. 追加したTypeの左端がBlock Spanと同じであること
-11. 色はピンクのままであること
-
 ## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
 
 ### 背景
@@ -150,10 +22,9 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 ### -- 手段 --
 
-1.  Relationがあるannotationを読み込む
-2.  （devではeditor1、distでは1_annotations.jsonを読み込む）
-3.  `T1.a.b`のTypeを変更
-4.  表示されていること
+1.  Editor1を選択する
+2.  `T1.a.b`のTypeを変更
+3.  表示されていること
 
 ## Spanのばす/縮める処理のロジック変更
 
