@@ -8,6 +8,23 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
+
+### 背景
+
+1.  4.4.3で発見
+2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+3.  リサイズ時のGridの移動を二回行うことで解消
+4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+5.  5.0.0の開発中に3の処理が不要になっていることを確認して削除した
+
+### -- 手段 --
+
+1.  development.htmlを編集してeditorを一つにする
+2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
+3.  最大化ボタンを何度か押す
+4.  GridとSpanの位置がずれないこと
+
 ## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示される
 
 #### 背景
@@ -29,23 +46,6 @@
 7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
 8.  編集ダイアログのinput要素をクリックする
 9.  候補がダイアログの後ろ表示さること
-
-## WindowsのChromeまたはEdgeで最大化ボタンを押した時にGridの位置がズレる
-
-### 背景
-
-1.  4.4.3で発見
-2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
-3.  リサイズ時のGridの移動を二回行うことで解消
-4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
-5.  5.0.0の開発中に不要な処理であることを確認して削除した
-
-### -- 手段 --
-
-1.  development.htmlを編集してeditorを一つにする
-2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
-3.  最大化ボタンを何度か押す
-4.  GridとSpanの位置がずれないこと
 
 ## コントロールバー
 
