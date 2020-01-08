@@ -1656,38 +1656,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  通常のSpanに戻す
 6.  Spanが改行されること
 
-## `F`と`M`キーでの切り替え
-
-### 背景
-
--   v4.5.6でSimpleモードからRelationモードに遷移するように変更
-
-### -- 手段 --
-
-#### Fキー
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-2.  Fキーを押す
-3.  Relationモードになること
-4.  Fキーを押す
-5.  simpleモードになること
-6.  Fキーを押す
-7.  Relationモードになること
-8.  Fキーを押す
-9.  simpleモードになること
-
-#### Mキー
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（devではeditor2、distでは2_annotations.jsonを読み込む）
-2.  Mキーを押す
-3.  Relationモードになること
-4.  Mキーを押す
-5.  simpleモードになること
-6.  Mキーを押す
-7.  Relationモードになること
-8.  Mキーを押す
-9.  simpleモードになること
-
 ## SpanのEntityにAttributeがある時、EntityのTypeを変えてもAttributeが消えない
 
 ### 背景
