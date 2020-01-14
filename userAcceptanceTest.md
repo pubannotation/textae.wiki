@@ -8,92 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Relationの編集
-
-### 作る、変える、消す
-
-1.  Spanを２つ作る
-2.  Relationモードにする
-3.  Relationを作る
-4.  作ったRelationが選択される
-5.  RelationのValueを変更する
-6.  Relationの線が細くならないこと
-7.  Modificationを追加する
-8.  作ったRelationを消す
-9.  Entityを片方消す
-10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
-11. 全て戻す
-
-## ホバー
-
-### 連動
-
-1.  EntityをホバーするとRelationも強調する
-2.  RelationのラベルをホバーするとRelationも強調する
-
-### 見た目の変化
-
-1.  ホバーするとModificationにシャドウ
-
-2.  Entity自身にもシャドウ
-3.  Relationはラベルのテキストにもシャドウ
-
-## Relationの作成
-
-### ctrl
-
-1.  Relationモードにする
-2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
-3.  選んでいたEntityと作ったRelationが選択される
-
-### shift
-
-1.  Relationモードにする
-2.  shiftを押しながらRelationを作る
-3.  あとに選んだEntityと作ったRelationが選択される
-
-## オートコンプリート
-
-### 背景
-
-1.  4.3.0でオートコンプリートを導入
-2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
-3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
-4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
-5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
-
-### -- 手段 --
-
-#### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Entityのラベルが`parent`になること
-
-#### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
-
 ## オートコンプリートからType定義を追加更新したときのUndo
 
 ### 背景
@@ -1121,3 +1035,46 @@
 8.  編集ダイアログのinput要素をクリックする
 9.  `par`を入力しなおす
 10. 候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+
+## オートコンプリート
+
+### 背景
+
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+6.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました。
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
