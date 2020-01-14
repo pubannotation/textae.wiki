@@ -1,5 +1,49 @@
 # たまにやるテスト
 
+## Relationの編集
+
+### 作る、変える、消す
+
+1.  Spanを２つ作る
+2.  Relationモードにする
+3.  Relationを作る
+4.  作ったRelationが選択される
+5.  RelationのValueを変更する
+6.  Relationの線が細くならないこと
+7.  Modificationを追加する
+8.  作ったRelationを消す
+9.  Entityを片方消す
+10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
+11. 全て戻す
+
+## ホバー
+
+### 連動
+
+1.  EntityをホバーするとRelationも強調する
+2.  RelationのラベルをホバーするとRelationも強調する
+
+### 見た目の変化
+
+1.  ホバーするとModificationにシャドウ
+
+2.  Entity自身にもシャドウ
+3.  Relationはラベルのテキストにもシャドウ
+
+## Relationの作成
+
+### ctrl
+
+1.  Relationモードにする
+2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
+3.  選んでいたEntityと作ったRelationが選択される
+
+### shift
+
+1.  Relationモードにする
+2.  shiftを押しながらRelationを作る
+3.  あとに選んだEntityと作ったRelationが選択される
+
 ## `F`と`M`キーでの切り替え
 
 ### 背景
