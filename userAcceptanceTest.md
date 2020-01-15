@@ -8,116 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## オートコンプリートからType定義を追加更新したときのUndo
-
-### 背景
-
-1.  オートコンプリートで選択したTypeをconfigに保存します
-2.  Undo/Redoが可能です
-
-### EntityのTypeを追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`があること
-5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
-6.  Entityを選択する
-7.  `Change Label[W]`ボタンを押す
-8.  `par`を入力
-9.  `parent@http://dbpedia.org/ontology/parent`を選択する
-10. `OK`ボタンを押す
-11. `Select Label [Q]`ボタンをクリックする
-12. パレットに`http://dbpedia.org/ontology/parent`があること
-13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-14. パレットの`Upload`ボタンに星マークがつくこと
-15. `Undo [Z]`ボタンをクリックする
-16. Entityのラベルが変更前に戻ること
-17. `Select Label [Q]`ボタンをクリックする
-18. パレットに`http://dbpedia.org/ontology/parent`があること
-19. `http://dbpedia.org/ontology/parent`のラベルが空であること
-20. `Upload`ボタンの星マークが消えること
-
-### RelationのTypeを追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
-5.  Relationを選択する
-6.  `Change Label[W]`ボタンを押す
-7.  `par`を入力
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  `OK`ボタンを押す
-10. `Select Label [Q]`ボタンをクリックする
-11. パレットに`http://dbpedia.org/ontology/parent`があること
-12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-13. パレットの`Upload`ボタンに星マークがつくこと
-14. `Undo [Z]`ボタンをクリックする
-15. Relationのラベルが変更前に戻ること
-16. `Select Label [Q]`ボタンをクリックする
-17. パレットに`http://dbpedia.org/ontology/parent`がないこと
-18. `Upload`ボタンの星マークが消えること
-
-## 外部JavaScriptでEditorを初期フォーカスできること
-
-1.  <http://localhost:8000/dist/editor.html> を開く
-2.  Editor1が選択されていること（背景色がベージュ）
-
-## Viewモード
-
-### 背景
-
-1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました
-2.  4.5.0でurlパラメーターを廃止し、必要な場合は外部のJavaScriptで属性に設定することにしました
-3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-4.  5.0.0の開発中にTypeDomのDOM要素の構成を変更したときに、TypeValuesへのイベントハンドラー無効化処理をいれわすれたため、Typeラベルのリンクがクリックできないバグがありました
-
-### 期待する振る舞い
-
-#### -- 手段 --
-
-1.  Viewモードにする
-2.  Viewボタンが押下状態であること
-3.  要素を選択できないこと
-    1.  Span
-    2.  Type
-    3.  Entity
-    4.  Relation
-4.  Typeラベルがリンクになる
-5.  saveできる
-6.  loadできる
-7.  TypeGapを変更できる
-8.  LineHeightを変更できる
-9.  EntityをホバーするとRelationも強調される
-10. Termモードに変更できる
-11. Relationモードに変更できる
-
-### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
-
-#### -- 手段 --
-
-1.  Viewモードで開く
-2.  invalid.jsonを読み込む
-3.  `Upload`ボタンに星マークがつくこと
-4.  Termモードに変更する
-5.  `Upload`ボタンに星マークがついたままであること
-
-## 新しく作ったRelationをラベルを使って複数選択
-
-1.  新規にRelationを作る
-2.  他のRelationを選択
-3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
-4.  両方のRelationが選択されること
-
-## Relationのラベル
-
-1.  Relationモードにする
-2.  Relationのラベルをクリックする
-3.  Relationが選択されること
-4.  Relationのラベルをホバーする
-5.  Relationがホバーされること
-
 ## 既存の要素を消す
 
 ### メイン
@@ -1078,3 +968,11 @@
 10. Valueの値が`http://dbpedia.org/ontology/parent`になること
 11. `OK`ボタンを押す
 12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+## Relationのラベル
+
+1.  Relationモードにする
+2.  Relationのラベルをホバーする
+3.  Relationがホバーされること
+4.  Relationのラベルをクリックする
+5.  Relationが選択されること
