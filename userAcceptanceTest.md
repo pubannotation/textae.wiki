@@ -8,46 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 重複してコピーしない
-
-1.  SpanとそのEntityを選択してコピーする
-2.  貼付けたときに重複しないこと
-
-## Termモード
-
-### 背景
-
-1.  4.1.18でtextをRelationより前に表示するようにしました。
-
-### -- 手段 --
-
-1.  編集モードで開く
-2.  Termボタンをおして(Simpleボタンは押し下げない)、Termモードに切り替える
-3.  textがRelationとRelationのラベルの手前に表示されること
-
-## Modification
-
-### 見た目
-
-1.  Entityにnegationだけならx
-2.  Entityにspeculationだけなら?
-3.  Entityにnegationてspeculationがついたらxの上に?
-
-### ボタン
-
-1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-
-1.  Entity/Relationを選択し
-2.  negation/speculationボタンを押下状態にするとx/?がつく
-3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### Undo/Redo
-
-1.  RelationモードでEntityのModification編集を戻す、やりなおす
-2.  RelationモードでRelationのModification編集を戻す、やりなおす
-
 ## Type編集をannotationファイルに保存
 
 ### Entity
@@ -807,3 +767,37 @@
 1.  shiftで複数のSpanをえらぶ
 2.  削除する
 3.  選択してるSpanが全て削除されること
+
+## Termモード
+
+### 背景
+
+1.  4.1.18でtextをRelationより前に表示するようにしました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  textがRelationとRelationのラベルの手前に表示されること
+
+## Modification
+
+### 見た目
+
+1.  Entityにnegationだけなら、Entityの上にxを表示
+2.  Entityにspeculationだけなら、Entityの上に?を表示
+3.  Entityにnegationとspeculationがついたら、xの上に?を表示
+
+### ボタン
+
+1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+
+1.  Entity/Relationを選択し
+2.  negation/speculationボタンを押下状態にするとx/?がつく
+3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### Undo/Redo
+
+1.  RelationモードでEntityのModification編集を戻す、やりなおす
+2.  RelationモードでRelationのModification編集を戻す、やりなおす
