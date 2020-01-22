@@ -8,92 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Type編集をannotationファイルに保存
-
-### Entity
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `pro`を入力
-6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7.  `Upload [U]`ボタンを押す
-8.  `Click to see the json source in a new window.`をクリック
-9.  `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-### Relation
-
-1.  Relationモードにする
-2.  Relationを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のValueを消す
-5.  `pro`を入力
-6.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-7.  `Upload [U]`ボタンを押す
-8.  `Click to see the json source in a new window.`をクリック
-9.  `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-## Editorの下の要素をクリックできる
-
-### 背景
-
-1.  テキストの余白が上に大きく、下は少ないように見せています
-2.  実際のテキストはパラグラフの中央にあります
-3.  Editorの下に透明のパラグラフがはみ出しています
-4.  はみ出たパラグラフの下の要素がクリックできません
-5.  4.4.0でEditorの`over-flow`スタイルに`hidden`属性を設定。はみ出たパラグラフを非表示にしました
-6.  5.0.0でコンテキストメニューを追加したときに、コンテキストメニューをEditorからはみ出させたくなりました
-7.  `over-flow`スタイルを設定する要素を、`.textae-editor`から、パラグラフのすぐ親の要素`.textae-editor__body__text-box`に変更しました
-
-### -- 手段 --
-
-1.  Editor1の下のinputをクリックする
-2.  inputにフォーカスがうつること
-3.  inputに文字が入力できること
-
-## 特殊なType文字列
-
-### ドメインな文字列
-
-#### 背景
-
-1.  TypeのValueにurlを指定した場合は短縮してラベルに表示します
-2.  Typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
-3.  ラベルが空だと正しくレンダリングできません
-4.  4.1.8で対応しました
-
-#### -- 手段 --
-
-1.  Typeが`http://pubmed.org/`を含むannotation.jsonを開く(1_annotations.json)
-2.  Typeの表示が`pubmed.org`になること
-
-### ドメインがlocalhost
-
-1.  既存のEntityを選択する
-2.  TypeのValueを`http://localhost:8000/abc`に変更する
-3.  Typeの表示がabcになること
-
-### httpで始まるURLではない文字列
-
-1.  既存のEntityを選択する
-2.  TypeのValueを`http://hoge`に変更する
-3.  Typeの表示が`http://hoge`になること
-
-## SpanのEntityを同じものに変更してもEntityが消えない
-
-### 背景
-
-1.  4.2.2でSpanのEntityを同じものに変えると消えました
-2.  Typeを同じものに変更した場合は、実行しません
-
-### -- 手段 --
-
-1.  Entityを一つ選択する
-2.  `w`キーを押す
-3.  変更せずに`OK`ボタンを押す
-4.  Entityが消えないこと
-
 ## アノテーション保存時にメッセージをtoastrで表示
 
 ### 背景
@@ -801,3 +715,109 @@
 
 1.  RelationモードでEntityのModification編集を戻す、やりなおす
 2.  RelationモードでRelationのModification編集を戻す、やりなおす
+
+## Type定義編集をannotationファイルに保存
+
+### Entity
+
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  OKボタンを押す
+9.  `Upload [U]`ボタンを押す
+10. `Click to see the json source in a new window.`をクリック
+11. `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+### Relation
+
+1.  Editor1を選択する
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  OKボタンを押す
+9.  `Upload [U]`ボタンを押す
+10. `Click to see the json source in a new window.`をクリック
+11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
+## Attributeの削除
+
+### 背景
+
+1.  5.0.0でAttributeを導入した際に、Attributeの削除ができませんでした。
+2.  編集後のAttributeと同じAttributeを編集前のAttributeから探してきて、すべて見つかったときには変更なしとしてモデルの更新をスキップしていました。
+3.  Attributeを減らしたときに変更があることを検知できませんでした。
+4.  5.0.2で修正
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  AttributeのあるEntityを選択する
+3.  Wキーを押す
+4.  `Remove`ボタンを押す
+5.  OKボタンが押す
+6.  選択したEntityからAttributeが削除されること
+
+## Attributeの追加
+
+### 背景
+
+1.  5.0.0でAttitudeを追加しました
+
+### -- 手段 --
+
+#### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Add Attributes [T]`ボタンを押す
+4.  Attributeが追加されること
+
+#### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+
+#### 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+##### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+5.  Tキーを押す
+6.  Attributeが追加されないこと
+
+##### 編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `add an attribute`ボタンを押す
+7.  Predicate欄に`some_predicate`を入力する
+8.  OKボタンが押せなくなること
+9.  赤字で`An entity cannot have more than one attribute with the same predicate`が表示されること
+
+#### 1つのattributeを複数回レンダリングしないこと
+
+##### 背景
+
+1.  5.0.0の開発中にattributesを二重表示するバグがありました
+
+##### -- 手段 --
+
+1.  Spanを作る
+2.  attributesを追加する
+3.  包含Spanを作る
+4.  最初に作ったSpanのAttributeが2個表示されないこと
