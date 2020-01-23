@@ -1,5 +1,41 @@
 # たまにやるテスト
 
+## Relationの曲率設定にEntityの位置が必要
+
+### 背景
+
+1.  Relationの移動時にRelationのカーブの曲率を修正しています
+2.  RelationのカーブはEntityの位置から決めます
+3.  Relation描画開始前にEntityを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
+5.  Entityの位置はキャッシュしたGridの位置から求めています
+6.  5.0.0の開発中、spanの移動時にGridの位置をキャッシュから削除したら、キャッシュ削除とリレーション移動が入れ違い、Gridの位置が取れずにエラーが発生しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  RelationのあるSpanを4回サイズ変更する
+3.  z4回,y４回を繰り返す
+
+## DOMのidから`:`または`.`を削除
+
+### 背景
+
+1.  annotation.jsonのidからEntityのDOMのidを生成している
+2.  idに`:`または`.`が含まれていると、擬似クラス、クラスセレクタと見なされidとして指定できなくなる
+3.  4.1.14で対応しました。
+4.  DOMのidからidの`:`または`.`を削除します。
+
+### -- 手段 --
+
+1.  Editor1で1_annotations.jsonを読みこむ
+2.  `null`のEntityをクリックできること
+3.  `null`のEntityのDOM要素の`id`属性が`editor0__EE1ab`であること
+4.  `null`のEntityのDOM要素の`title`属性が`E1:a:b`であること
+5.  `parent`のEntityをクリックできること
+6.  `parent`のEntityのDOM要素の`id`属性が`editor0__ET1ab`であること
+7.  `parent`のEntityのDOM要素の`title`属性が`T1.a.b`であること
+
 ## SpanのEntityを同じものに変更してもEntityが消えない
 
 ### 背景
@@ -2029,60 +2065,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  editor9を開く
 2.  `stomach`のSpanがズレていないこと
 
-## コンフィグレーション保存
-
-### 背景
-
-1.  5.0.0 でコンフィグレーションの保存機能を追加しました
-
-### URL
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URLに保存する
-5.  指定したファイル名`.dev_data.json`のファイルができていること
-6.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  Localに保存する
-5.  指定したファイル名のファイルがダウンロードできること
-6.  ダウンロードしたファイルに変更内容が反映されていること
-
-### Diff
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  Type定義を編集する
-4.  コンフィグレーション保存ダイアログを開く
-5.  `Configuration differences`にdiffが表示されること
-
-### URLが指定されていなければsaveボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URL欄を空にする
-5.  保存ダイアログ上のSaveボタンが無効になること
-
-### コンフィグレーション保存時にメッセージをtoastrで表示
-
-#### 背景
-
-1.  5.0.0 開発中にサーバーに保存するときの、トーストメッセージが間違っていました
-
-#### -- 手段 --
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  `Save`ボタンをクリックする
-5.  右上に`configuration saved`と緑色のトースト表示がされること
-
 ## Type定義編集パレットの表示
 
 ### パレットの表示項目
@@ -2557,36 +2539,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
 3.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
 
-## ローカルファイルからアノテーション読み込み
-
-### ファイルが指定されていなければOpenボタンを押せない
-
-1.  アノテーション読み込みダイアログを開く
-2.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### ローカルファイルからはテキストファイルが読み込める
-
-#### 背景
-
-1.  5.0.0 で機能を追加
-
-#### 手段
-
-1.  `target.txt`をファイルから読み込む
-2.  アノテーションが読み込めること
-
-### JSONでもテキストでもないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  エラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
 ## 自動レプリケーション機能
 
 ### Boundary Detection有効時の動作
@@ -2849,50 +2801,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  アノテーションのないEditorを表示する(devの場合はeditor8)
 2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
 3.  エディタを選択してもコントロールバーが表示されないこと
-
-## コンフィグレーション読み込み
-
-### 背景
-
-1.  5.0.0 でEntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URLが空の時は`Open`ボタンは無効
-5.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### JSONでないファイルをサーバーから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  5.0.0の開発中にエラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
-5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### JSONでないファイルをファイルから読み込んだらエラーをtoastrで表示
-
-#### 背景
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  エラーが起きていました
-5.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
 
 ## 選択
 
