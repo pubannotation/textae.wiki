@@ -1,5 +1,97 @@
 # たまにやるテスト
 
+## line-height変更
+
+### 背景
+
+1.  4.1.8でtext−boxの下の隙間を小さくした
+2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+
+1.  Setingダイアログを開く
+2.  line-heightを変更する
+3.  高さが再計算されること
+4.  下側の隙間が狭いこと
+
+## 別のannotatianを開いて高さが再計算されること
+
+### 背景
+
+1.  annotationによって行数が変わるので高さを再計算しなくてはいけません。
+
+### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  multi_tracks.jsonを開く
+3.  高さが再計算されること
+4.  下側の隙間が狭いこと
+
+## パレットからのインスタンス選択
+
+### 背景
+
+1.  5.0.0でTypeの編集機能に、Typeのインスタンスを選択する機能を追加しました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Select all the cases of this type`ボタンをクリックする
+5.  Typeを持つEntityがすべて選択されること
+6.  TypeにAttributeはあってもなくても選択されること
+7.  Relationモードにする
+8.  `Select Label [Q]`ボタンをクリックする
+9.  `Select all the cases of this type`ボタンをクリックする
+10. Typeを持つRelationがすべて選択されること
+
+## 非multi trackファイル読み込み
+
+### 背景
+
+1.  非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+### -- 手段 --
+
+1.  Editモードにする
+2.  通常のjsonを読み込む(1_annotations.json)
+3.  トーストが表示されないこと
+4.  Relationに`undefined`が表示されないこと(idとTypeを表示)
+
+## 対象Denotationの削除に連動してAttributeが消えること
+
+### Attributeを持つSpanを消したら、Attributeも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのAttributeがデータ上から消えずのこることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを2つ作る
+4.  Attributeを追加する
+5.  Spanを削除する
+6.  新しいSpanを作る。Attributeが勝手につかないこと
+
+### Attributeを持つEntityを消したら、Attributeも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Entityを消しても、そのAttributeが画面上から消えずのこることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを2つ作る
+4.  Attributeを追加する
+5.  先頭のEntityを選択する
+6.  削除する
+7.  Attributeが削除されること。EntityをホバーしてもAttributeが表示されないこと
+
 ## 未保存変更があるときに、別のアノテーションを読み込もうとすると確認ダイアログを表示
 
 ### 背景
