@@ -8,101 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## ファイル読み込み時の認証情報入力
-
-### 背景
-
-1.  4.1.19からBasic認証付きのanntation.jsonの読み込みに対応しました。
-
-### -- 手段 --
-
-1.  <http://127.0.0.1:8000/dev/private.json> を読み込む
-2.  認証ダイアログが開くこと
-3.  ユーザーに`Jin-Dong Kim`、パスワードに`passpass`を設定してログインボタンを押す
-4.  annotations.jsonを読み込めること
-5.  一度認証に成功するとブラウザがユーザーとパスワードを記憶します。もう一度試す場合はブラウザを再起動すること
-
-## Firefox用
-
-### パレットのアイコン
-
-#### 背景
-
-1.  5.0.0でType定義の編集機能を追加しました
-2.  編集機能用のアイコンのボタンのデフォルトスタイルが、Firefoxで異なるため、パレットのレイアウトが崩れていました。
-
-#### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットの操作アイコンが1行で表示されること
-
-### コンテキストメニュー
-
-#### 背景
-
-1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
-2.  Firefoxではマウスの右クリックでclickイベントが発火します。
-3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
-
-#### -- 手段 --
-
-1.  FirefoxでEditorを開く
-2.  マウスの右ボタンを押下する
-3.  コンテキストメニューが表示されること
-4.  マウスの右ボタンを放す
-5.  コンテキストメニューが表示されたままであること
-
-### Gridの位置
-
-#### 背景
-
-1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
-2.  代わりにgetBoundingClientRect()を使います
-
-#### -- 手段 --
-
-1.  Multi tracks
-2.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-3.  Gridの位置がずれないこと
-
-## Entityを作成すると自動選択
-
-### 背景
-
-1.  新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
-2.  TではじまるIDを生成したIDとして扱っていました
-3.  annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
-4.  Entityを何個作ってもTNaNが振られます
-5.  作成後IDでDOMを選択する際に、最初の一個が選択されます
-6.  4.1.14で対応しました
-7.  生成したIDをT数字のみに制限しました
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Entityを追加する
-4.  二つの作ったEntityが選択されること
-5.  Spanを作る
-6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
-
-### AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
-
-#### 背景
-
-1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
-
-#### -- 手動 --
-
-1.  AttributeがないEntityを選択
-2.  AttributeがあるEntityも選択
-3.  Attributeを編集する
-4.  エラーが発生せずに更新されること
-5.  Attributeを削除する
-6.  エラーが発生せずに削除されること
-
 ## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
 
 ### 背景
@@ -783,3 +688,62 @@
 
 1.  適当なjsonでもtextでもないファイルを読み込む
 2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+## Firefox用
+
+### Gridの位置
+
+#### 背景
+
+1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+2.  代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+
+1.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json> を開く
+2.  Gridの位置がずれないこと
+
+### パレットのアイコン
+
+#### 背景
+
+1.  5.0.0でType定義の編集機能を追加しました
+2.  編集機能用のアイコンのボタンのデフォルトスタイルが、Firefoxで異なるため、パレットのレイアウトが崩れていました。
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットの操作アイコンが1行で表示されること
+
+### コンテキストメニュー
+
+#### 背景
+
+1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
+2.  Firefoxではマウスの右クリックでclickイベントが発火します。
+3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
+
+#### -- 手段 --
+
+1.  FirefoxでEditorを開く
+2.  マウスの右ボタンを押下する
+3.  コンテキストメニューが表示されること
+4.  マウスの右ボタンを放す
+5.  コンテキストメニューが表示されたままであること
+
+## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
+
+### 背景
+
+1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
+
+### -- 手動 --
+
+1.  AttributeがないEntityを選択
+2.  AttributeがあるEntityも選択
+3.  Attributeを編集する
+4.  エラーが発生せずに更新されること
+5.  Attributeを削除する
+6.  エラーが発生せずに削除されること
