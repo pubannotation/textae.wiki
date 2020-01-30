@@ -8,79 +8,73 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
+## Viewモード
 
 ### 背景
 
-1.  4.5.0でURLパラメータを読むのをやめました
-2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
-3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
+1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました
+2.  4.5.0でurlパラメーターを廃止し、必要な場合は外部のJavaScriptで属性に設定することにしました
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+4.  5.0.0の開発中にTypeDomのDOM要素の構成を変更したときに、TypeValuesへのイベントハンドラー無効化処理をいれわすれたため、Typeラベルのリンクがクリックできないバグがありました
+5.  5.0.5から、Attributeのラベルも、URLだったらViewモードでリンクとして表示することにしました
+
+### 期待する振る舞い
+
+#### -- 手段 --
+
+1.  Viewモードにする
+2.  Viewボタンが押下状態であること
+3.  要素を選択できないこと
+    1.  Span
+    2.  Type
+    3.  Entity
+    4.  Relation
+4.  Typeラベルがリンクになる
+5.  Attributeラベルがリンクになる
+6.  saveできる
+7.  loadできる
+8.  TypeGapを変更できる
+9.  LineHeightを変更できる
+10. EntityをホバーするとRelationも強調される
+11. Termモードに変更できる
+12. Relationモードに変更できる
+
+### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
+
+#### -- 手段 --
+
+1.  Viewモードで開く
+2.  invalid.jsonを読み込む
+3.  `Upload`ボタンに星マークがつくこと
+4.  Termモードに変更する
+5.  `Upload`ボタンに星マークがついたままであること
+
+## namespace
+
+### 背景
+
+1.  4.1.11から`annotations.json`にnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+5.  5.0.5でselection attributeとstring attributeにもnamespaceを適用しました。
 
 ### -- 手段 --
 
-1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
-2.  1_annotationsが表示されること
-3.  Editor1を選択する
-4.  Editモードであること
+1.  Viewモードで`prefix.json`を開く
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  最初のSpanのAttributeがpubannotation.orgへのリンクになっていること
+4.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+5.  第二のSpanのAttributeが「googleでproteinを検索した結果画面」へのリンクになっていること
+6.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+7.  第三のSpanのAttributeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
 
-## 上下キーでSpanとEntityの選択を切り替える
+### namespaceを更新しない
 
-### 上キーでSpanとEntityの選択を切り替える
-
-1.  Termモードにする
-2.  Spanを選択する
-3.  `上キー`を押す
-4.  Spanの一番先頭のTypeのlabelが選択されること
-5.  複数EntityがあるTypeのlabelを選択する
-6.  `上キー`を押す
-7.  Typeの一番先頭のEntityが選択されること
-
-### 下キーでSpanとEntityの選択を切り替える
-
-1.  Termモードにする
-2.  複数EntityがあるTypeの一つのEntityを選択する
-3.  `下キー`を押す
-4.  Typeのlabelが選択されること
-5.  複数EntityがあるTypeのlabelを選択する
-6.  `下キー`を押す
-7.  TypeのSpanが選択されること
-
-## Term/Simple 自動切り替え
-
-### Termモードになるannotationの初期表示
-
-1.  編集モードで開く
-2.  Relationのあるannotationを読み込む
-3.  （editor1、distでは1_annotations.jsonを読み込む）
-4.  Termボタンが押下状態であること
-5.  Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （editor2、distでは2_annotations.jsonを読み込む）
-3.  Termボタンが押下状態であること
-4.  Simpleボタンが押下状態であること
-
-### RelationモードからTerm/Simpleへの自動切り替え
-
-#### Termモードになる場合
-
-1.  Relationがあるannotationを読み込む
-2.  （editor1、distでは1_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Termモードになること
-
-#### Simpleモードになる場合
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む
-2.  （editor2、distでは2_annotations.jsonを読み込む）
-3.  Relationボタンを押す
-4.  Relationモードになること
-5.  Termボタンを押す
-6.  Simpleモードになること
+1.  アノテーション保存ダイアログを開く
+2.  `prefix.json`を開く
+3.  ソースを表示する
+4.  namespace に id を追加していないこと
 
 ## 行の高さ調整アイコン
 
@@ -747,3 +741,35 @@
 4.  エラーが発生せずに更新されること
 5.  Attributeを削除する
 6.  エラーが発生せずに削除されること
+
+## Term/Simple 自動切り替え
+
+### Termモードになるannotationの初期表示
+
+1.  Editor1を選択
+2.  Termボタンが押下状態であること
+3.  Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+
+1.  Editor2を選択
+2.  Termボタンが押下状態であること
+3.  Simpleボタンが押下状態であること
+
+### RelationモードからTerm/Simpleへの自動切り替え
+
+#### Termモードになる場合
+
+1.  Editor1を選択
+2.  Relationボタンを押す
+3.  Relationモードになること
+4.  Termボタンを押す
+5.  Termモードになること
+
+#### Simpleモードになる場合
+
+1.  Editor2を選択
+2.  Relationボタンを押す
+3.  Relationモードになること
+4.  Termボタンを押す
+5.  Simpleモードになること
