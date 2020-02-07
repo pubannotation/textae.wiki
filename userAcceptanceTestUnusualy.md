@@ -1,5 +1,83 @@
 # たまにやるテスト
 
+## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
+
+### 背景
+
+1.  5.0.0からAttributeを追加しました
+2.  Simpleモードでは、Attributeが下のTypeに隠れてしまいました。
+3.  いままではTypeGapを含めた高さをTypeDomに固定値で設定していました。SimpleモードではLabelの高さの固定値でした。
+4.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
+5.  TypeDomの中に、TypeGapの高さを設定するためのTypeGap用のDOM要素を追加し、TypeGapに応じた高さの設定をTypeDomから分離しました。
+6.  LabelとAttributeを表示するDOM要素TypeValuesを追加しました。この高さをautoにしAttributeの数に応じて可変にしました。
+7.  Gridの位置は、TypeGap + EntityPane + Label + Attributeの高さの和を、Span座標から引いた位置に絶対指定で配置します。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを2つ以上作る
+4.  最下段以外のTypeにAttributeを追加する
+5.  Simpleモードでにする
+6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
+## 行の高さ調整アイコン
+
+### 背景
+
+1.  4.1.12で行の高さ調整アイコンを追加しました。
+2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
+
+### -- 手段 --
+
+1.  もっとも高いGridを削除する
+2.  `Adjust LineHeight`アイコンをクリックする
+3.  高さが調整されること
+4.  もっとも高いGridより高いGridを作る
+5.  `Adjust LineHeight`アイコンをクリックする
+6.  高さが調整されること
+
+## Viewモード
+
+### 背景
+
+1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました
+2.  4.5.0でurlパラメーターを廃止し、必要な場合は外部のJavaScriptで属性に設定することにしました
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+4.  5.0.0の開発中にTypeDomのDOM要素の構成を変更したときに、TypeValuesへのイベントハンドラー無効化処理をいれわすれたため、Typeラベルのリンクがクリックできないバグがありました
+5.  5.0.5から、Attributeのラベルも、URLだったらViewモードでリンクとして表示することにしました
+
+### 期待する振る舞い
+
+#### -- 手段 --
+
+1.  Viewモードにする
+2.  Viewボタンが押下状態であること
+3.  要素を選択できないこと
+    1.  Span
+    2.  Type
+    3.  Entity
+    4.  Relation
+4.  Typeラベルがリンクになる
+5.  Attributeラベルがリンクになる
+6.  saveできる
+7.  loadできる
+8.  TypeGapを変更できる
+9.  LineHeightを変更できる
+10. EntityをホバーするとRelationも強調される
+11. Termモードに変更できる
+12. Relationモードに変更できる
+
+### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
+
+#### -- 手段 --
+
+1.  Viewモードで開く
+2.  invalid.jsonを読み込む
+3.  `Upload`ボタンに星マークがつくこと
+4.  Termモードに変更する
+5.  `Upload`ボタンに星マークがついたままであること
+
 ## 上下キーでSpanとEntityの選択を切り替える
 
 ### 上キーでSpanとEntityの選択を切り替える
