@@ -25,209 +25,6 @@
 3.  最大化ボタンを何度か押す
 4.  GridとSpanの位置がずれないこと
 
-## コピー&ペースト
-
-### span
-
-1.  Spanを選択してコピーする
-2.  他のSpanを選択して貼り付ける
-3.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
-4.  Relation、Modificationはコピーされない
-
-### Type
-
-1.  Typeを選択してコピーする
-2.  他のSpanを選択して貼り付ける
-3.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
-4.  Relation、Modificationはコピーされない
-
-### Entity
-
-3.  Entityを選択してコピーする
-4.  他のSpanを選択して貼り付ける
-5.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
-6.  Relation、Modificationはコピーされない
-
-## configでEntityのTypeにlabel属性を定義
-
-### 背景
-
-1.  4.3.0からconfigにEntityのTypeにlabelを定義できるようになりました
-
-### -- 手段 --
-
-1.  labelが定義されたconfig入りannotationを指定してEditorをひらく（editor1）
-2.  Entityを選択する
-3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
-4.  Typeの表示が`Regulation`になること
-5.  Vアイコンを押してViewモードに切り替える
-6.  Typeのラベルがリンクになること
-7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## shiftを押してSpanを選択
-
-### 背景
-
-1.  Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-
-1.  idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2.  範囲内のSpanを全て選択できること
-
-### コピー
-
-1.  shiftで複数のSpanをえらぶ
-2.  コピーする
-3.  貼り付けする
-4.  選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-
-1.  shiftで複数のSpanをえらぶ
-2.  削除する
-3.  選択してるSpanが全て削除されること
-
-## Termモード
-
-### 背景
-
-1.  4.1.18でtextをRelationより前に表示するようにしました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  textがRelationとRelationのラベルの手前に表示されること
-
-## Modification
-
-### 見た目
-
-1.  Entityにnegationだけなら、Entityの上にxを表示
-2.  Entityにspeculationだけなら、Entityの上に?を表示
-3.  Entityにnegationとspeculationがついたら、xの上に?を表示
-
-### ボタン
-
-1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-
-1.  Entity/Relationを選択し
-2.  negation/speculationボタンを押下状態にするとx/?がつく
-3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### Undo/Redo
-
-1.  RelationモードでEntityのModification編集を戻す、やりなおす
-2.  RelationモードでRelationのModification編集を戻す、やりなおす
-
-## Type定義編集をannotationファイルに保存
-
-### Entity
-
-1.  Editor1を選択する
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  OKボタンを押す
-9.  `Upload [U]`ボタンを押す
-10. `Click to see the json source in a new window.`をクリック
-11. `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-### Relation
-
-1.  Editor1を選択する
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  OKボタンを押す
-9.  `Upload [U]`ボタンを押す
-10. `Click to see the json source in a new window.`をクリック
-11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
-## Attributeの削除
-
-### 背景
-
-1.  5.0.0でAttributeを導入した際に、Attributeの削除ができませんでした。
-2.  編集後のAttributeと同じAttributeを編集前のAttributeから探してきて、すべて見つかったときには変更なしとしてモデルの更新をスキップしていました。
-3.  Attributeを減らしたときに変更があることを検知できませんでした。
-4.  5.0.2で修正
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  AttributeのあるEntityを選択する
-3.  Wキーを押す
-4.  `Remove`ボタンを押す
-5.  OKボタンが押す
-6.  選択したEntityからAttributeが削除されること
-
-## Attributeの追加
-
-### 背景
-
-1.  5.0.0でAttitudeを追加しました
-
-### -- 手段 --
-
-#### コントロールバー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Add Attributes [T]`ボタンを押す
-4.  Attributeが追加されること
-
-#### ショートカットキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  Tキーを押す
-4.  Attributeが追加されること
-
-#### 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
-
-##### ショートカットキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  Tキーを押す
-4.  Attributeが追加されること
-5.  Tキーを押す
-6.  Attributeが追加されないこと
-
-##### 編集ダイアログ
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  Tキーを押す
-4.  Attributeが追加されること
-5.  Wキーを押す
-6.  `add an attribute`ボタンを押す
-7.  Predicate欄に`some_predicate`を入力する
-8.  OKボタンが押せなくなること
-9.  赤字で`An entity cannot have more than one attribute with the same predicate`が表示されること
-
-#### 1つのattributeを複数回レンダリングしないこと
-
-##### 背景
-
-1.  5.0.0の開発中にattributesを二重表示するバグがありました
-
-##### -- 手段 --
-
-1.  Spanを作る
-2.  attributesを追加する
-3.  包含Spanを作る
-4.  最初に作ったSpanのAttributeが2個表示されないこと
-
 ## アノテーション保存時にメッセージをalertify.jsで表示
 
 ### 背景
@@ -243,22 +40,6 @@
 3.  サーバを落とす
 4.  サーバにannotationを保存する
 5.  右上に`could not save`と赤色のトースト表示がされること
-
-## SimpleモードでのEntity追加したらメッセージをalertify.jsで表示
-
-### 背景
-
-1.  SimpleモードではEntityを追加しても反応がありません
-2.  4.1.8で追加時にトースト表示することにしました
-
-### -- 手段 --
-
-1.  Simpleモードにする
-2.  既存のSpanを選択する
-3.  `E`キーを連打する
-4.  トーストメッセージが表示されること
-5.  戻してやり直す
-6.  トーストメッセージが表示されないこと
 
 ## save_to パラメーター
 
@@ -1833,3 +1614,61 @@
 2.  後ろから前に縮める
 3.  無限ループになって固まらないこと
 4.  Spanが削除されること
+
+## Attributeの追加
+
+### 背景
+
+1.  5.0.0でAttitudeを追加しました
+
+### -- 手段 --
+
+#### コントロールバー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Add Attributes [T]`ボタンを押す
+4.  Attributeが追加されること
+
+#### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+
+#### 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+##### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+5.  Tキーを押す
+6.  Attributeが追加されないこと
+
+##### 編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  Tキーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `add an attribute`ボタンを押す
+7.  Predicate欄に`some_predicate`を入力する
+8.  OKボタンが押せなくなること
+9.  赤字で`An entity cannot have more than one attribute with the same predicate`が表示されること
+
+#### 1つのattributeを複数回レンダリングしないこと
+
+##### 背景
+
+1.  5.0.0の開発中にattributesを二重表示するバグがありました
+
+##### -- 手段 --
+
+1.  Spanを作る
+2.  attributesを追加する
+3.  包含Spanを作る
+4.  最初に作ったSpanのAttributeが2個表示されないこと
