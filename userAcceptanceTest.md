@@ -25,45 +25,6 @@
 3.  最大化ボタンを何度か押す
 4.  GridとSpanの位置がずれないこと
 
-## アノテーション保存時にメッセージをalertify.jsで表示
-
-### 背景
-
-1.  ステータスバーにメッセージを表示していました。
-2.  Editorが大きいと隠れていた
-3.  トーストを使って表示します
-
-### -- 手段 --
-
-1.  annotationを保存する
-2.  右上に`annotation saved`と緑色のトースト表示がされること
-3.  サーバを落とす
-4.  サーバにannotationを保存する
-5.  右上に`could not save`と赤色のトースト表示がされること
-
-## save_to パラメーター
-
-### 背景
-
-1.  5.0.0 から`save_to`パラメーターを導入
-2.  現状では、保存ダイアログのURL欄に、`source`パラメーターで指定したannotation.jsonのURLを初期表示します。
-3.  `save_to`パラメーターが指定されている場合は、`save_to`パラメーターのURLを表示します。
-
-### -- 手段 --
-
-1.  editor6を選択
-2.  アノテーション読込みダイアログを表示する
-3.  URL欄に`3_annotations.json`が表示されること
-4.  アノテーション保存ダイアログを表示する
-5.  URL欄に`http://pubannotation.org/projects/penguin-fly/docs/sourcedb/PubMed/sourceid/10089213/annotations.json`が表示されること
-
-### コンフィグレーション保存ダイアログには影響を与えない
-
-1.  editor6を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URL欄が空であること
-
 ## コンフィグレーション保存
 
 ### 背景
@@ -1672,3 +1633,26 @@
 2.  attributesを追加する
 3.  包含Spanを作る
 4.  最初に作ったSpanのAttributeが2個表示されないこと
+
+## save_to パラメーター
+
+### 背景
+
+1.  5.0.0 から`save_to`パラメーターを導入
+2.  現状では、保存ダイアログのURL欄に、`source`パラメーターで指定したannotation.jsonのURLを初期表示します。
+3.  `save_to`パラメーターが指定されている場合は、`save_to`パラメーターのURLを表示します。
+
+### -- 手段 --
+
+1.  editor6を選択
+2.  アノテーション読込みダイアログを表示する
+3.  URL欄に`../../dev/3_annotations.json`が表示されること
+4.  アノテーション保存ダイアログを表示する
+5.  URL欄に`http://pubannotation.org/projects/penguin-fly/docs/sourcedb/PubMed/sourceid/10089213/annotations.json`が表示されること
+
+### コンフィグレーション保存ダイアログには影響を与えない
+
+1.  editor6を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション保存ダイアログを開く
+4.  URL欄が空であること
