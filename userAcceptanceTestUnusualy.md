@@ -1,5 +1,181 @@
 # たまにやるテスト
 
+## ワイルドカードありのtypeを追加したときに、既存のEntityに設定が反映されること
+
+### 背景
+
+1.  5.0.0からtype定義にはワイルドカード`*`を導入しました。
+2.  idがワイルドカード`*`で終わるTypeのcolorとlabelは、idが前方一致するtypeに反映されます。
+3.  一致したtype定義がcolorとlabelを持つ場合は、それが優先されます。
+4.  Type定義を更新しても、Spanを移動するなどして再レンダリングされるまで、既存のEntityの色に反映されませんでした。
+5.  5.0.2で修正
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄に`http*`を入力する
+5.  `Color`欄を変更する
+6.  `OK`ボタンを押す
+7.  既存のEntityの色が変わること
+
+## Relationを選択する
+
+### 背景
+
+1.  5.0.0の開発中に初期表示されているGoogle Chromeでは初期表示しRelationを選択しても太くならないことに気が付きました。
+
+### 初期表示されているRelation
+
+1.  Relationモードにする
+2.  初期表示されているRelationを選択する
+3.  Modificationが太字になること
+4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること（Google Chromeでは線が太くならない）
+5.  Relationを選択したときに、speculationが隠れないこと
+6.  コントロールバーの`label入力`アイコンが有効になること
+7.  コントロールバーの`negation`アイコンが有効になること
+8.  コントロールバーの`speculation`アイコンが有効になること
+9.  コントロールバーの`delete`アイコンが有効になること
+
+### 作成したRelation
+
+1.  Relationモードにする
+2.  Relationを作成する
+3.  作成したRelationを選択する
+4.  Modificationが太字になること
+5.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
+6.  Relationを選択したときに、speculationが隠れないこと
+7.  コントロールバーの`label入力`アイコンが有効になること
+8.  コントロールバーの`negation`アイコンが有効になること
+9.  コントロールバーの`speculation`アイコンが有効になること
+10. コントロールバーの`delete`アイコンが有効になること
+
+## Relationをホバーする
+
+1.  Relationモードにする
+2.  Relationのラベルをホバーする
+3.  Relationのラベルが濃くなること
+4.  Relationの線が太くなること
+5.  Relationの矢印が大きくなること
+
+## namespace
+
+### 背景
+
+1.  4.1.11から`annotations.json`にnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+5.  5.0.5でselection attributeとstring attributeにもnamespaceを適用しました。
+
+### -- 手段 --
+
+1.  Viewモードで`prefix.json`を開く
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  最初のSpanのAttributeがpubannotation.orgへのリンクになっていること
+4.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+5.  第二のSpanのAttributeが「googleでproteinを検索した結果画面」へのリンクになっていること
+6.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+7.  第三のSpanのAttributeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  アノテーション保存ダイアログを開く
+2.  ソースを表示する
+3.  namespace に id を追加していないこと
+
+## Term/Simple 自動切り替え
+
+### Termモードになるannotationの初期表示
+
+1.  Editor1を選択
+2.  Termボタンが押下状態であること
+3.  Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+
+1.  Editor2を選択
+2.  Termボタンが押下状態であること
+3.  Simpleボタンが押下状態であること
+
+### RelationモードからTerm/Simpleへの自動切り替え
+
+#### Termモードになる場合
+
+1.  Editor1を選択
+2.  Relationボタンを押す
+3.  Relationモードになること
+4.  Termボタンを押す
+5.  Termモードになること
+
+#### Simpleモードになる場合
+
+1.  Editor2を選択
+2.  Relationボタンを押す
+3.  Relationモードになること
+4.  Termボタンを押す
+5.  Simpleモードになること
+
+## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
+
+### 背景
+
+1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
+
+### -- 手動 --
+
+1.  AttributeがないEntityを選択
+2.  AttributeがあるEntityも選択
+3.  Attributeを編集する
+4.  エラーが発生せずに更新されること
+5.  Attributeを削除する
+6.  エラーが発生せずに削除されること
+
+## Firefox用
+
+### Gridの位置
+
+#### 背景
+
+1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+2.  代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+
+1.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json> を開く
+2.  Gridの位置がずれないこと
+
+### パレットのアイコン
+
+#### 背景
+
+1.  5.0.0でType定義の編集機能を追加しました
+2.  編集機能用のアイコンのボタンのデフォルトスタイルが、Firefoxで異なるため、パレットのレイアウトが崩れていました。
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットの操作アイコンが1行で表示されること
+
+### コンテキストメニュー
+
+#### 背景
+
+1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
+2.  Firefoxではマウスの右クリックでclickイベントが発火します。
+3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
+
+#### -- 手段 --
+
+1.  FirefoxでEditorを開く
+2.  マウスの右ボタンを押下する
+3.  コンテキストメニューが表示されること
+4.  マウスの右ボタンを放す
+5.  コンテキストメニューが表示されたままであること
+
 ## コンフィグレーション読み込み
 
 ### 背景
