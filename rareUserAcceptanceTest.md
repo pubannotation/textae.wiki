@@ -1,5 +1,19 @@
 # 極めて稀にやるテスト
 
+## editorを選択して、Entityをクリックすると、Entityが選択される
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Editorをクリックする
+3.  Entityをクリックする
+4.  Entityの真ん中が赤くなること
+
 ## ダイアログがjQuery UI ダイアログで統一されていること
 
 1.  Load ダイアログ
