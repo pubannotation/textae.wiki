@@ -1,5 +1,21 @@
 # 極めて稀にやるテスト
 
+## ステータスバーの表示
+
+### URLをデコードして表示する
+
+#### 背景
+
+1.  URLが長い場合に、 `Source:` の後ろで改行され、URLがフッターの範囲外に出てしまい表示されていませんでした
+2.  日本語URLは長いため、上記の現象がおきやすかったです
+3.  5.0.0 からステータスバーに表示するURLをURLデコードします
+4.  テストに使える日本語URLがなくなりました
+
+#### -- 手段 --
+
+1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込みます
+2.  `http://pubannotation.org/projects/新着論文レビュー/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json` と表示されること
+
 ## ブラウザをリサイズして、カーソルがぐるぐる中にEditorをクリックした
 
 ### 背景
