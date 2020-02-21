@@ -8,86 +8,7 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
-
-### 背景
-
-1.  4.4.3で発見
-2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
-3.  リサイズ時のGridの移動を二回行うことで解消
-4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
-5.  5.0.0の開発中に3の処理が不要になっていることを確認して削除した
-
-### -- 手段 --
-
-1.  development.htmlを編集してeditorを一つにする
-2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
-3.  最大化ボタンを何度か押す
-4.  GridとSpanの位置がずれないこと
-
-## 作ってUndoしてもキーボードショートカットが有効
-
-### 背景
-
-1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
-2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
-3.  通常の削除時は右要素を自動選択する
-4.  作成のUndo時は、削除を実行するが、自動選択しない
-5.  Focus対象がなくなった時に自動でeditorを選択するようにした
-
-### -- 手段 --
-
-#### Termモード
-
-1.  Termモードにする
-2.  Spanを作成する
-3.  Spanが選択されること
-4.  Undoする
-5.  Spanが削除されること
-6.  `Hキー`を押してキーボードヘルプが表示されること
-
-#### Relationモード
-
-1.  Relationモードにする
-2.  Relationを作成する
-3.  Undoする
-4.  Relationが削除されること
-5.  `Hキー`を押してキーボードヘルプが表示されること
-
-## Span作成、Relation作成をRedoしてもキーボードショートカットが有効
-
-### 背景
-
-1.  Span作成時、Spanを選択してSpanをfocusする
-2.  Relation作成時は、Spanを選択解除して、Spanをblurする
-3.  手動でRelationを作る時はeditorをfocusしていた
-4.  RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
-5.  キーボードイベントが取得できなくなった
-6.  4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
-
-### -- 手段 --
-
-1.  Spanを２つ作る
-2.  Relationモードにする
-3.  Relationを作る
-4.  `z`キーを3回押して、1-3の操作をUndoする
-5.  `y`キーを3回押して、1−3の操作をRedoする
-6.  `Hキー`を押してキーボードヘルプが表示されること
-
 ## ステータスバーの表示
-
-### URLをデコードして表示する
-
-#### 背景
-
-1.  URLが長い場合に、 `Source:` の後ろで改行され、URLがフッターの範囲外に出てしまい表示されていませんでした
-2.  日本語URLは長いため、上記の現象がおきやすかったです
-3.  5.0.0 からステータスバーに表示するURLをURLデコードします
-
-#### -- 手段 --
-
-1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込みます
-2.  `http://pubannotation.org/projects/新着論文レビュー/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json` と表示されること
 
 ### URLが長いときは...を表示する
 
@@ -1319,3 +1240,20 @@
 1.  アノテーション保存ダイアログを開く
 2.  URL欄を空にする
 3.  保存ダイアログ上のSaveボタンが無効になること
+
+## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
+
+### 背景
+
+1.  4.4.3で発見
+2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+3.  リサイズ時のGridの移動を二回行うことで解消
+4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+5.  5.0.0の開発中に3の処理が不要になっていることを確認して削除した
+
+### -- 手段 --
+
+1.  development.htmlを編集してeditorを一つにする
+2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
+3.  最大化ボタンを何度か押す
+4.  GridとSpanの位置がずれないこと
