@@ -8,6 +8,218 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## configのautocompletion_ws属性
+
+### 背景
+
+1.  5.2.0でconfigでオートコンプリートのURLを指定できるようになりました
+
+### -- 手段 --
+
+#### configのautocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+##### Typeのラベル変更
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Spanを作成する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `SPA`を入力
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の追加
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の変更
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+##### RelationのType定義の追加
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### RelationのType定義の変更
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+#### htmlのautocompletion_ws属性はconfigのautocompletion_ws属性にまさる
+
+1.  htmlのautocompletion_ws属性が指定されたエディタを選択（Editor1）
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+
+## Type定義の編集
+
+### 背景
+
+1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
+
+### config上にType定義がないTypeの編集
+
+#### 背景
+
+1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
+2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
+3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
+
+#### -- 手段 ---
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `http://exapmle.com/first-directory/last-directory/`を編集する
+5.  `OK`ボタンを押下した時にエラーが起きないこと
+
+### EntityのType定義を追加
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくSpanを作る
+14. Entityのラベルが`Label`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
+
+### EntityのType定義を変更
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. Entityのラベルが`Label`欄の文字列になること
+12. 新しくSpanを作る
+13. Entityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### EntityのType定義を削除
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Remove this type`ボタンをクリックする
+4.  Typeが行ごと消えること
+5.  パレットの`Upload`ボタンに星マークがつくこと
+6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
+7.  すべてもどす
+8.  変更したTypeがもとにもどること
+9.  パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのType定義を追加
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくRelationを作る
+14. RelationのラベルがRelation IDと`Id`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
+
+### RelationのType定義を変更
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのType定義を削除
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  追加したTypeの`Remove this type`ボタンをクリックする
+10. Typeが行ごと消えること
+11. すべてもどす
+
+## autocompletion_ws属性
+
+### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  一つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `Lig`を入力
+7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
+
+### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
 ## オートコンプリート
 
 ### 背景
@@ -17,7 +229,7 @@
 3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
 4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
 5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
-6.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました。
+6.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました
 
 ### -- 手段 --
 
@@ -69,28 +281,6 @@
 14. `pro`を入力
 15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
 16. Entityのラベルが`production coompany`になること
-
-## autocompletion_ws属性
-
-### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  一つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `Lig`を入力
-7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
-
-### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 ## ショートカットキー
 
