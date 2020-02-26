@@ -8,6 +8,90 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## オートコンプリート
+
+### 背景
+
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+6.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました。
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
+
+## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  HTMLのautocompletion_ws属性でURLを指定してあるEditorを選択する（1つめのEditor）
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  Entityのラベルが`productionCompany`になること
+9.  autocompletion_ws属性を指定していないエディタを選択する（二つ目のEditor）
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
+
+## autocompletion_ws属性
+
+### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  一つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `Lig`を入力
+7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
+
+### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
 ## ショートカットキー
 
 ### 全体的な動作確認
@@ -288,47 +372,6 @@
 5.  両端を含む、間のSpanが選択される
 6.  Spanの他にEntityを選択していても選ばれる
 7.  パラグラフが違っても選ばれる
-
-## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる＠distribute
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  HTMLのautocompletion_ws属性でURLを指定してあるEditorを選択する（1つめのEditor）
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  Entityのラベルが`productionCompany`になること
-9.  autocompletion_ws属性を指定していないエディタを選択する（二つ目のEditor）
-10. 1_annotations.jsonを読み込む
-11. Entityを選択する
-12. `Change Label[W]`ボタンを押す
-13. 既存のValueを消す
-14. `pro`を入力
-15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
-16. Entityのラベルが`production coompany`になること
-
-## autocompletion_ws属性
-
-### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  一つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `Lig`を入力
-7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
-
-### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
-
-1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
-2.  二つ目のEditorを選択する
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
 ## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
 
