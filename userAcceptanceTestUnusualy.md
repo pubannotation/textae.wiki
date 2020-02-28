@@ -1,5 +1,91 @@
 # たまにやるテスト
 
+## autocompletion_ws属性
+
+### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  一つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `Lig`を入力
+7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
+
+### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
+## configのautocompletion_ws属性
+
+### 背景
+
+1.  5.2.0でconfigでオートコンプリートのURLを指定できるようになりました
+
+### -- 手段 --
+
+#### configのautocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+##### Typeのラベル変更
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Spanを作成する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `SPA`を入力
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の追加
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の変更
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+##### RelationのType定義の追加
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### RelationのType定義の変更
+
+1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+#### htmlのautocompletion_ws属性はconfigのautocompletion_ws属性にまさる
+
+1.  htmlのautocompletion_ws属性が指定されたエディタを選択（Editor1）
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+
 ## ステータスバーの表示
 
 ### URLが長いときは...を表示する
