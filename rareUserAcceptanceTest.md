@@ -1,5 +1,24 @@
 # 極めて稀にやるテスト
 
+## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  HTMLのautocompletion_ws属性でURLを指定してあるEditorを選択する（1つめのEditor）
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  Entityのラベルが`productionCompany`になること
+9.  autocompletion_ws属性を指定していないエディタを選択する（二つ目のEditor）
+10. 1_annotations.jsonを読み込む
+11. Entityを選択する
+12. `Change Label[W]`ボタンを押す
+13. 既存のValueを消す
+14. `pro`を入力
+15. `production coompany@http://dbpedia.org/ontology/productionCompany`を選択
+16. Entityのラベルが`production coompany`になること
+
 ## text-boxの下側の空白が狭い
 
 ### 背景
