@@ -1,5 +1,131 @@
 # たまにやるテスト
 
+## Type定義の編集
+
+### 背景
+
+1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
+
+### config上にType定義がないTypeの編集
+
+#### 背景
+
+1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
+2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
+3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
+
+#### -- 手段 ---
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `http://exapmle.com/first-directory/last-directory/`を編集する
+5.  `OK`ボタンを押下した時にエラーが起きないこと
+
+### EntityのType定義を追加
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくSpanを作る
+14. Entityのラベルが`Label`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
+
+### EntityのType定義を変更
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. Entityのラベルが`Label`欄の文字列になること
+12. 新しくSpanを作る
+13. Entityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### EntityのType定義を削除
+
+1.  Termモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Remove this type`ボタンをクリックする
+4.  Typeが行ごと消えること
+5.  パレットの`Upload`ボタンに星マークがつくこと
+6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
+7.  すべてもどす
+8.  変更したTypeがもとにもどること
+9.  パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのType定義を追加
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくRelationを作る
+14. RelationのラベルがRelation IDと`Id`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
+
+### RelationのType定義を変更
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
+
+### RelationのType定義を削除
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  追加したTypeの`Remove this type`ボタンをクリックする
+10. Typeが行ごと消えること
+11. すべてもどす
+
 ## autocompletion_ws属性
 
 ### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
