@@ -14,7 +14,7 @@
 
 1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
 
-### Selection AttributeのValueの追加
+### Selection AttributeのValueの追加、編集、削除
 
 1.  Editor1を選択
 2.  Termモードにする
@@ -24,7 +24,7 @@
 6.  `id`欄を入力する
 7.  `default`欄にチェックを入れる
 8.  `label`欄を入力する
-9.  `color`欄を変更する
+9.  `color`欄を入力する
 10. `OK`ボタンを押す
 11. パレットに追加したValueが表示されること
 12. 削除ボタンが有効であること
@@ -32,134 +32,19 @@
 14. Valueが入力した値であること
 15. ラベルが入力した値であること
 16. 背景色が入力した値であること
-17. すべてもどす
-18. 追加したValueが消えること
-
-## Type定義の編集
-
-### 背景
-
-1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
-
-### config上にType定義がないTypeの編集
-
-#### 背景
-
-1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
-2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
-3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
-
-#### -- 手段 ---
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `http://exapmle.com/first-directory/last-directory/`を編集する
-5.  `OK`ボタンを押下した時にエラーが起きないこと
-
-### EntityのType定義を追加
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくSpanを作る
-14. Entityのラベルが`Label`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
-
-### EntityのType定義を変更
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. Entityのラベルが`Label`欄の文字列になること
-12. 新しくSpanを作る
-13. Entityのラベルが`Label`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
-
-### EntityのType定義を削除
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Remove this type`ボタンをクリックする
-4.  Typeが行ごと消えること
-5.  パレットの`Upload`ボタンに星マークがつくこと
-6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
-7.  すべてもどす
-8.  変更したTypeがもとにもどること
-9.  パレットの`Upload`ボタンの星マークが消えること
-
-### RelationのType定義を追加
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくRelationを作る
-14. RelationのラベルがRelation IDと`Id`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
-
-### RelationのType定義を変更
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. 新しくRelationを作る
-13. RelationのラベルがRelation IDと`Id`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
-
-### RelationのType定義を削除
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  追加したTypeの`Remove this type`ボタンをクリックする
-10. Typeが行ごと消えること
-11. すべてもどす
+17. 追加したValueの`Edit this value`ボタンをクリックする
+18. `label`欄を変更する
+19. `color`欄を変更する
+20. `OK`ボタンを押す
+21. パレットのValueの値が更新されるここと
+22. denote attributeのラベルと色が更新されるここと
+23. 追加したValueの`Remove this value.`ボタンが無効であること
+24. denote attributeをもつEntityを削除する
+25. 追加したValueの`Remove this value.`ボタンが有効になること
+26. 追加したValueの`Remove this value.`ボタンがクリックする
+27. 追加したValueが削除されること
+28. すべてもどす
+29. 追加したValueが消えること
 
 ## オートコンプリート
 
