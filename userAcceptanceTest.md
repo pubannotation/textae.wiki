@@ -32,62 +32,18 @@
 14. Valueが入力した値であること
 15. ラベルが入力した値であること
 16. 背景色が入力した値であること
-17. 追加したValueの`Edit this value`ボタンをクリックする
-18. `label`欄を変更する
-19. `color`欄を変更する
-20. `OK`ボタンを押す
-21. パレットのValueの値が更新されるここと
-22. denote attributeのラベルと色が更新されるここと
-23. 追加したValueの`Remove this value.`ボタンが無効であること
+17. 追加したValueの`Remove this value.`ボタンが無効になること
+18. 追加したValueの`Edit this value`ボタンをクリックする
+19. `label`欄を変更する
+20. `color`欄を変更する
+21. `OK`ボタンを押す
+22. パレットのValueの値が更新されるここと
+23. denote attributeのラベルと色が更新されるここと
 24. denote attributeをもつEntityを削除する
 25. 追加したValueの`Remove this value.`ボタンが有効になること
 26. 追加したValueの`Remove this value.`ボタンがクリックする
 27. 追加したValueが削除されること
 28. すべてもどす
-29. 追加したValueが消えること
-
-## オートコンプリート
-
-### 背景
-
-1.  4.3.0でオートコンプリートを導入
-2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
-3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
-4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
-5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
-6.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました
-
-### -- 手段 --
-
-#### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Entityのラベルが`parent`になること
-
-#### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. RelationのラベルがRelation IDと`http://dbpedia.org/ontology/parent`になること
 
 ## ショートカットキー
 
@@ -1246,3 +1202,47 @@
 2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
 3.  最大化ボタンを何度か押す
 4.  GridとSpanの位置がずれないこと
+
+## オートコンプリート
+
+### 背景
+
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+5.  5.0.0でRelationのラベルもEntityと同様の短縮表示しました
+6.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Entityのラベルが`parent`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Relationのラベルが`parent`になること
