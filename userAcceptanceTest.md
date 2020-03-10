@@ -8,6 +8,39 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## String AttributeのValueの編集
+
+### 背景
+
+1.  5.2.0 からEntityパレットでString AttributeのValueが編集出来るようになりました。
+
+### String AttributeのValueの追加、編集、削除
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `free_text_predicate`タブを選択
+5.  `Add new value`ボタンをクリックする
+6.  `pattern`欄に`abc`を入力する
+7.  `label`欄を入力する
+8.  `color`欄を入力する
+9.  `OK`ボタンを押す
+10. パレットに追加したValueが表示されること
+11. 削除ボタンが有効であること
+12. 新しくfree_text_predicate attributeを作る
+13. ラベルがDown the Rabbit Holeであること
+14. 背景色が水色であること
+15. 追加したValueの`Edit this value`ボタンをクリックする
+16. `pattern`欄に`a`を入力する
+17. パレットのValueの値が更新されるここと
+18. free_text_predicate attributeのラベルと色が更新されるここと
+19. 追加したValueの`Remove this value.`ボタンがクリックする
+20. 追加したValueが削除されること
+21. free_text_predicate attributeのラベルがDown the Rabbit Holeになること
+22. free_text_predicate attributeの背景色が水色になること
+23. すべてもどす
+24. すべてやり直す
+
 ## Numeric AttributeのValueの編集
 
 ### 背景
