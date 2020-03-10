@@ -1,5 +1,43 @@
 # たまにやるテスト
 
+## Selection AttributeのValueの編集
+
+### 背景
+
+1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
+
+### Selection AttributeのValueの追加、編集、削除
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `denote`タブを選択
+5.  `Add new value`ボタンをクリックする
+6.  `id`欄を入力する
+7.  `default`欄にチェックを入れる
+8.  `label`欄を入力する
+9.  `color`欄を入力する
+10. `OK`ボタンを押す
+11. パレットに追加したValueが表示されること
+12. 削除ボタンが有効であること
+13. 新しくdenote attributeを作る
+14. Valueが入力した値であること
+15. ラベルが入力した値であること
+16. 背景色が入力した値であること
+17. 追加したValueの`Remove this value.`ボタンが無効になること
+18. 追加したValueの`Edit this value`ボタンをクリックする
+19. `label`欄を変更する
+20. `color`欄を変更する
+21. `OK`ボタンを押す
+22. パレットのValueの値が更新されるここと
+23. denote attributeのラベルと色が更新されるここと
+24. denote attributeをもつEntityを削除する
+25. 追加したValueの`Remove this value.`ボタンが有効になること
+26. 追加したValueの`Remove this value.`ボタンがクリックする
+27. 追加したValueが削除されること
+28. すべてもどす
+29. すべてやり直す
+
 ## ショートカットキー
 
 ### 全体的な動作確認
