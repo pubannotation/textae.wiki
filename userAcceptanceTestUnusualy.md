@@ -1,5 +1,38 @@
 # たまにやるテスト
 
+## String AttributeのValueの編集
+
+### 背景
+
+1.  5.2.0 からEntityパレットでString AttributeのValueが編集出来るようになりました。
+
+### String AttributeのValueの追加、編集、削除
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `free_text_predicate`タブを選択
+5.  `Add new value`ボタンをクリックする
+6.  `pattern`欄に`abc`を入力する
+7.  `label`欄を入力する
+8.  `color`欄を入力する
+9.  `OK`ボタンを押す
+10. パレットに追加したValueが表示されること
+11. 削除ボタンが有効であること
+12. 新しくfree_text_predicate attributeを作る
+13. ラベルがDown the Rabbit Holeであること
+14. 背景色が水色であること
+15. 追加したValueの`Edit this value`ボタンをクリックする
+16. `pattern`欄に`a`を入力する
+17. パレットのValueの値が更新されるここと
+18. free_text_predicate attributeのラベルと色が更新されるここと
+19. 追加したValueの`Remove this value.`ボタンがクリックする
+20. 追加したValueが削除されること
+21. free_text_predicate attributeのラベルがDown the Rabbit Holeになること
+22. free_text_predicate attributeの背景色が水色になること
+23. すべてもどす
+24. すべてやり直す
+
 ## Selection AttributeのValueの編集
 
 ### 背景
@@ -1961,102 +1994,6 @@
 1.  Editor1を選択する
 2.  `T1.a.b`のTypeを変更
 3.  表示されていること
-
-## Spanのばす/縮める処理のロジック変更
-
-### 背景
-
-1.  5.0.0の開発中に、Attributeの描画に対応するために、Spanを伸ばす/縮めるロジックを変えました。
-2.  それまで、モデル上でSpan,Entity,Modificationを消して作り直していました。
-3.  モデル上のSpanのみを削除して追加しなおし、EntityはSpanへの参照を新しいSpanに変更するロジックに変更しました。
-4.  DOM上では、Spanの削除に連動してSpanとGridを削除し、Spanの追加に連動してSpanとGridを追加するロジックに変更しました。
-
-### Block Spanをのばす/縮めたときに通常Spanにならないこと
-
-#### 背景
-
-5.  SpanのDOMをレンダリングする時に、SpanがBlock Spanかどうかはモデル上のentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
-6.  モデル上のEntityのSpan ID更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました。
-7.  モデル上のEntityのSpan ID更新をSpanのレンダリングの前に行って対応しました。
-
-#### -- 手段 --
-
-1.  Block Spanをのばす
-2.  ピンク色のままであること
-
-### Spanをのばす/縮めたときにGridのDOM要素が重複しない
-
-#### 背景
-
-5.  モデル上のSpan追加時に、SpanがEntityを持っていて、Type DOMがレンダリングされていない場合に、EntityのDOMをレンダリングします。
-6.  Spanのレンダリングの前に、モデル上のEntityのSpan ID更新を行うと、DOM上のGridは古いSpan IDを持つため、GridのDOMが既にあるかの判定に失敗し、Spanに対するGridのDOM要素を追加して作成していました。
-7.  `span.move`イベントのタイミングで、GridとTypeのDOMのidを旧Span IDから、新Span IDに書き換えて、Gridの幅をSpan
-    に合わせて調整する処理をしていたため、重複した両方のGridが更新されて、正しく動いているように見えていました。
-8.  Spanの削除に連動したGridを削除処理を追加して、旧GridのDOMを削除、GridのDOMが重複しないようにしました。
-
-### -- 手段 --
-
-1.  Spanを作る
-2.  のばす
-3.  戻す
-4.  戻す
-5.  Redo
-6.  Redo
-7.  戻す
-8.  Gridが2つ表示されないこと
-
-## 親子Span編集
-
-### 親子Spanを作る
-
-#### 背景
-
-1.  5.0.0の開発中にAttributeを含めたGridの位置計算が上手く行かず、Gridが重なりあうことがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  親Spanを作る
-4.  Gridが重なりあわないこと
-5.  Simpleモードにする
-6.  Gridが重なりあわないこと
-
-### Typeを２つ持つSpanに親を作る
-
-#### 背景
-
-1.  Gridの高さを子のSpanのTypeにかぶらないように上にずらしています
-
-#### -- 手段 --
-
-1.  Typeを二つ持つSpanに親を作る
-2.  親のTypeが二つのTypeの上に表示されること
-
-### 入れ子Spanを編集
-
-1.  子のSpanを親の範囲内でのばす
-2.  親のSpanを子にかぶらないようにちぢめる
-3.  戻す
-
-### 同じサイズに
-
-1.  親を子と同じサイズに縮める
-2.  消える
-
-### 選択したSpanをのばす、ちぢめる
-
-1.  親のSpanを選択
-2.  子の上からのばす
-3.  子のSpanを選択
-4.  親の範囲外からちぢめる
-5.  戻す
-
-### 親子Spanを入れ替える
-
-1.  親Spanと子Spanの片側をあわせる
-2.  親Spanの合っていない側を子Spanの内側に寄せる
-3.  親と子のTypeの位置が入れ替わること
 
 ## Relation付きのSpanを伸ばす/縮める
 
