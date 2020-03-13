@@ -32,59 +32,18 @@
 1.  Termモードにする
 2.  Spanを作る
 3.  兄弟になるSpanを作る
-4.  片方のSpanをもう片方のSpanの反対側の端と同じ範囲まで広げる（span上でmouse upすること）
-5.  親子Spanになること
+4.  片方のSpanを選択する
+5.  選択したSpanをもう片方のSpanの反対側の端と同じ範囲まで広げる（span上でmouse upすること）
+6.  親子Spanになること
 
 ##### 兄弟Spanを端を共有する親Spanにする（行間上でmouse up）
 
 1.  Termモードにする
 2.  Spanを作る
 3.  兄弟になるSpanを作る
-4.  片方のSpanをもう片方のSpanの反対側の端と同じ範囲まで広げる（テキストとテキストの行間の空白領域でmouse upすること）
-5.  親子Spanになること
-
-## Spanのばす/縮める処理のロジック変更
-
-### 背景
-
-1.  5.0.0の開発中に、Attributeの描画に対応するために、Spanを伸ばす/縮めるロジックを変えました。
-2.  それまで、モデル上でSpan,Entity,Modificationを消して作り直していました。
-3.  モデル上のSpanのみを削除して追加しなおし、EntityはSpanへの参照を新しいSpanに変更するロジックに変更しました。
-4.  DOM上では、Spanの削除に連動してSpanとGridを削除し、Spanの追加に連動してSpanとGridを追加するロジックに変更しました。
-
-### Block Spanをのばす/縮めたときに通常Spanにならないこと
-
-#### 背景
-
-5.  SpanのDOMをレンダリングする時に、SpanがBlock Spanかどうかはモデル上のentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
-6.  モデル上のEntityのSpan ID更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました。
-7.  モデル上のEntityのSpan ID更新をSpanのレンダリングの前に行って対応しました。
-
-#### -- 手段 --
-
-1.  Block Spanをのばす
-2.  ピンク色のままであること
-
-### Spanをのばす/縮めたときにGridのDOM要素が重複しない
-
-#### 背景
-
-5.  モデル上のSpan追加時に、SpanがEntityを持っていて、Type DOMがレンダリングされていない場合に、EntityのDOMをレンダリングします。
-6.  Spanのレンダリングの前に、モデル上のEntityのSpan ID更新を行うと、DOM上のGridは古いSpan IDを持つため、GridのDOMが既にあるかの判定に失敗し、Spanに対するGridのDOM要素を追加して作成していました。
-7.  `span.move`イベントのタイミングで、GridとTypeのDOMのidを旧Span IDから、新Span IDに書き換えて、Gridの幅をSpan
-    に合わせて調整する処理をしていたため、重複した両方のGridが更新されて、正しく動いているように見えていました。
-8.  Spanの削除に連動したGridを削除処理を追加して、旧GridのDOMを削除、GridのDOMが重複しないようにしました。
-
-### -- 手段 --
-
-1.  Spanを作る
-2.  のばす
-3.  戻す
-4.  戻す
-5.  Redo
-6.  Redo
-7.  戻す
-8.  Gridが2つ表示されないこと
+4.  片方のSpanを選択する
+5.  選択したSpanをもう片方のSpanの反対側の端と同じ範囲まで広げる（テキストとテキストの行間の空白領域でmouse upすること）
+6.  親子Spanになること
 
 ## Spanの編集制限
 
