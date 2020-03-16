@@ -1,5 +1,20 @@
 # 極めて稀にやるテスト
 
+## SpanのEntityにAttributeがある時、EntityのTypeを変えてもAttributeが消えない
+
+### 背景
+
+1.  5.0.0 の開発中に、AttributeのあるEntityのTypeを変えると、Attributeが消えました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを作る
+4.  Attributeを作る
+5.  Typeを変更
+6.  Attributeが表示されていること
+
 ## 複数Editorを切り替えた時に、オートコンプリートのsourceが切り替わる
 
 1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
