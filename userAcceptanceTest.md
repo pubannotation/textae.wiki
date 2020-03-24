@@ -18,6 +18,8 @@
 
 1.  Editor2を選択する
 2.  `.textae-editor__body__text-box`のline-heightが`14px`であること
+3.  Setting ダイアログを開く
+4.  Line Heightの値が14であること
 
 ## アノテーションが無いときに行の高さが41pxになること
 
