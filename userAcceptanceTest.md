@@ -21,70 +21,6 @@
 2.  Setting ダイアログを開く
 3.  Line Heightの値が41であること
 
-## コンフィグレーションをUNDO/REDOしたときにトーストを表示
-
-### 背景
-
-1.  5.2.0 からコンフィグレーションのUNDO/REDO実行時にトーストを表示します
-
-### -- 手段 --
-
-1.  Type定義を変更する
-2.  UNDOする
-3.  緑色のトーストが表示されること
-4.  REDOする
-5.  緑色のトーストが表示されること
-
-## Relationモード
-
-### 背景色
-
-1.  Relationモードにする
-2.  背景が薄ピンク色になること
-
-## shiftを押してSpanを範囲選択
-
-1.  Termモードにする
-2.  Spanを1つ選ぶ
-3.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
-4.  shiftを押しながら２つ以上離れたSpanを選ぶ
-5.  両端を含む、間のSpanが選択される
-6.  Spanの他にEntityを選択していても選ばれる
-7.  パラグラフが違っても選ばれる
-
-## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
-
-### Attributeを持つSpanを消して戻したら、Attributeが表示されること
-
-#### 背景
-
-1.  5.0.0の開発中に、Spanを消して戻したときに、元あったAttributeが表示されないことがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Attributeを追加する
-4.  Spanを削除する
-5.  戻す
-6.  Attributeが表示されること
-
-### Attributeを持つEntityを消して戻したら、Attributeが表示されること
-
-#### 背景
-
-1.  5.0.0の開発中に、Entityを消して戻したときに、元あったAttributeが表示されないことがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Typeの異なるEntityを追加する
-4.  どちらかのEntityにAttributeを追加する
-5.  Attributeを持つEntityを削除する
-6.  戻す
-7.  Attributeが表示されること
-
 ## 対象Denotationの削除に連動してModificationが消えること
 
 ### Modificationを持つSpanを消したら、Modificationも消えること
@@ -972,3 +908,14 @@
 10. Valueの値が`http://dbpedia.org/ontology/parent`になること
 11. `OK`ボタンを押す
 12. Relationのラベルが`parent`になること
+
+## shiftを押してSpanを範囲選択
+
+1.  Termモードにする
+2.  Spanを1つ選ぶ
+3.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
+4.  shiftを押しながら２つ以上離れたSpanを選ぶ
+5.  両端を含む、間のSpanが選択される
+6.  Spanの他にEntityを選択していても選ばれること
+7.  パラグラフが違っても選ばれること
+8.  Block Spanも選択されること
