@@ -1,5 +1,85 @@
 # たまにやるテスト
 
+## 選択中に削除すると右の要素を選択する
+
+### Span
+
+1.  Spanを選択する
+2.  Spanを削除する
+3.  右のSpanが選択されること
+
+### Entity label
+
+1.  Entity labelを選択する
+2.  Entity labelを削除する
+3.  右のEntity labelが選択されること
+
+### Entity
+
+1.  Entityを選択する
+2.  Entityを削除する
+3.  右のEntityが選択されること
+
+### Spanを縮めて消した時に、次のSpanを選択
+
+#### 背景
+
+1.  4.4.1で対応
+2.  ボタンか`d`キーでSpanを削除した時は、右のSpanを選択していたが、Spanを縮めて削除した時は選択していなかった
+
+#### Boundary Detection有効時
+
+##### Spanの耳をひっぱてちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押下状態にする
+3.  Spanを選択せずに右から縮めてSpanを消す
+4.  右のSpanが選択されること
+5.  Spanを選択せずに左から縮めてSpanを消す
+6.  右のSpanが選択されること
+7.  Spanを選択して右から縮めてSpanを消す
+8.  右のSpanが選択されること
+9.  Spanを選択して左から縮めてSpanを消す
+10. 右のSpanが選択されること
+
+#### Boundary Detection無効時
+
+##### Spanの耳をひっぱてちぢめる
+
+1.  Termモードにする
+2.  `Boundary Detection`ボタンを押上状態にする
+3.  Spanを選択せずに右から縮めてSpanを消す
+4.  右のSpanが選択されること
+5.  Spanを選択せずに左から縮めてSpanを消す
+6.  右のSpanが選択されること
+7.  Spanを選択して右から縮めてSpanを消す
+8.  右のSpanが選択されること
+9.  Spanを選択して左から縮めてSpanを消す
+10. 右のSpanが選択されること
+
+### Relationは選択解除
+
+1.  Relationを選択する
+2.  Relationを削除する
+3.  選択解除されること
+
+## 対象Denotationの削除に連動してModificationが消えること
+
+### Modificationを持つSpanを消したら、Modificationも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを作る
+4.  Modificationを追加する
+5.  Spanを削除する
+6.  Modificationが削除されること。保存したデータからModificationが消えていること
+
 ## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
 
 ### Attributeを持つSpanを消して戻したら、Attributeが表示されること
