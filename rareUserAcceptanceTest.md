@@ -1,5 +1,22 @@
 # 極めて稀にやるテスト
 
+## ファイル読み込み時のGridを再配置
+
+### 背景
+
+ファイル読み込み時のGridを再配置の契機が不自然だったので変更しました。
+
+1.  前：TypeGapを-1以外に設定した時
+2.  今：annotationDataが`all.change`イベントを出した時
+
+### -- 手段 --
+
+1.  読込みダイアログを表示
+2.  URLからannotationを読み込む
+3.  Gridが正しい位置に表示されること
+4.  ローカルファイルからannotationを読み込む
+5.  Gridが正しい位置に表示されること
+
 ## SpanのEntityにAttributeがある時、EntityのTypeを変えてもAttributeが消えない
 
 ### 背景
