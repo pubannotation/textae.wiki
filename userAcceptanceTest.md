@@ -8,6 +8,153 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## オートコンプリート
+
+### 背景
+
+1.  4.3.0でオートコンプリートを導入
+2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
+3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
+4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
+5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+6.  5.0.0でRelationのラベルもEntityと同様の短縮表示しました
+7.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、同時に、候補の末尾の文字が見切れない用に右寄せにしました
+8.  5.0.5でAttributeのないEntityを編集するときに、オートコンプリートの候補の2つ目以降が見切れていました。5.2.4でダイアログの高さに最小値を設定しました
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  AttributeのないEntityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production@http://dbpedia.org/ontology/production`が右寄せで表示されること
+8.  候補に`productionCompany@http://dbpedia.org/ontology/productionCompany`が右寄せで表示されること
+9.  2つ目以降の候補が隠れないこと
+10. `production@http://dbpedia.org/ontology/production`を選択する
+11. Valueの右に`production`が表示されること
+12. Valueの値が`http://dbpedia.org/ontology/production`になること
+13. `OK`ボタンを押す
+14. Entityのラベルが`production`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Relationのラベルが`parent`になること
+
+## ショートカットキー
+
+### 全体的な動作確認
+
+#### 背景
+
+1.  ショートカットキーを見直したので動作確認
+
+#### -- 手段 --
+
+1.  図が正しくでること
+2.  図の通りに動作すること
+
+### Attributeの追加・削除
+
+#### 背景
+
+1.  5.0.0でAttributeを追加するためにショートカットキーを追加しました
+2.  5.0.2から1~5のキーで選択中のEntityへのAttributeを追加、shiftと同時押しで削除するようになりました
+3.  5.0.5から1~9までAttributeのショートカットキーを増やしました
+4.  5.2.0でAttributeのショートカットキーTは廃止しました
+
+#### -- 手段 --
+
+1.  Attribute定義が含まれるAnnotationを読み込む（editor1）
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットのValueを押すと、選択中のEntityの該当predicateのAttributeのValueが変更できること
+7.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+8.  Tキーを押しても何も起きないこと
+
+### New Entity
+
+#### 背景
+
+1.  EntityをEntryと間違えて書いた
+
+#### -- 手段 --
+
+1.  ショートカットキー図を表示する
+2.  `E`の説明が`New Entity`であること
+
+### Switch edit mode
+
+#### 背景
+
+1.  `Switch View mode` を `Switch edit mode` に変えた
+2.  4.1.16でアイコンを変更した
+
+#### -- 手段 --
+
+1.  ショートカットキー図を表示する
+2.  `F`と`M`の説明が`Switch edit mode`であること
+3.  `F`と`M`のアイコンが`T/R`アイコンであること
+
+### ショートカットキーFでのモード切り替え
+
+#### 背景
+
+-   モード切り替え時にSpanかEntityが選択されていたら、選択解除する
+-   SpanとEntityは選択解除時に、対応するhtml要素をblurしていた
+-   Editor、Span、Entityの全てからフォーカスが外れるため、キーボードショートカットが効かなくなった
+-   blurは不要な処理なので削除した
+-   4.5.6で対応
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `F`キーを押す
+4.  Relationモードになること
+5.  `F`キーを押す
+6.  Termモードになること
+
+## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示される
+
+#### 背景
+
+1.  4.4.2で対応
+2.  ラベル編集時にオートコンプリートの候補を表示して、ダイアログをクリックしたとき
+3.  ダイアログのz-indexがインクリメントされ、オートコンプリートの候補のz-indexより大きくなります
+4.  以降、オートコンプリートの候補を表示した際にダイアログの裏に表示されます
+5.  5.0.0の開発中に、ことなる再現手順があることを発見しました
+6.  5.0.5で対応しました
+
+#### -- 手段 --
+
+1.  Editor1を選択する
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  編集ダイアログのinput要素をクリックする
+9.  `par`を入力しなおす
+10. 候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+
 ## URLからアノテーション読み込み
 
 ### URLが指定されていなければOpenボタンを押せない
@@ -659,50 +806,6 @@
 2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
 3.  最大化ボタンを何度か押す
 4.  GridとSpanの位置がずれないこと
-
-## オートコンプリート
-
-### 背景
-
-1.  4.3.0でオートコンプリートを導入
-2.  ラベルでconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)を検索します
-3.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました
-4.  jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた
-5.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
-6.  5.0.0でRelationのラベルもEntityと同様の短縮表示しました
-7.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、候補の末尾の文字が見きれない用に右寄せにしました
-
-### -- 手段 --
-
-#### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Entityのラベルが`parent`になること
-
-#### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Relationのラベルが`parent`になること
 
 ## shiftを押してSpanを範囲選択
 
