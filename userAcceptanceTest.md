@@ -8,6 +8,27 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## NumericAttribute定義の`default`, `min`, `max`, `step`がNumber型であること
+
+### 背景
+
+1.  5.1.0で、パレットから、NumericAttributeの定義を追加する機能を追加しました。
+2.  新規のNumericAttributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
+3.  5.2.7で、Number型への変換を追加して、対応しました。
+
+### -- 手順 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `Add new attribute`タブをクリックする
+5.  Attribute typeを`numeric`に変更
+6.  `Predicate`を入力する
+7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
+8.  `OK`ボタンをクリックする
+9.  パレットの`Upload`アイコンをクリック
+10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
+
 ## パラグラフ
 
 ### パラグラフをまたいでSpanを作成できない
