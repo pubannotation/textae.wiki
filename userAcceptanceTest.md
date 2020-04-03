@@ -8,12 +8,32 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## NumericAttribute定義の`default`, `min`, `max`, `step`がNumber型であること
+## Numeric AttributeのObjectを編集した後も、objの型がNumber型であること
 
 ### 背景
 
-1.  5.1.0で、パレットから、NumericAttributeの定義を追加する機能を追加しました。
-2.  新規のNumericAttributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
+1.  5.0.4 からNumeric AttributeのObjectを専用のダイアログで編集出来るようになりました。
+2.  Numeric AttributeをObjectを編集した際に、input要素の入力値をNumber型に変換せずに設定していたため、objの型が文字列型に変わっていました。
+3.  5.2.7で、Number型への変換を追加して、対応しました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  AttributeのないEntityを選択する
+4.  `4`キーを押してNumeric Attributeを追加する
+5.  `4`キーを押してNumeric Attributeの編集ダイアログを開く
+6.  Objectの値を変更して、OKボタンが押す
+7.  Save Annotationダイアログを開く
+8.  `Click to see the json source in a new window.`リンクをクリックする
+9.  表示されたAnnotation内のattributes配列の最後のattributeのobjがNumber型である(ダブルクォートされていない)こと
+
+## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
+
+### 背景
+
+1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
+2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
 3.  5.2.7で、Number型への変換を追加して、対応しました。
 
 ### -- 手順 --
