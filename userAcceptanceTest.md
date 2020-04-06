@@ -8,181 +8,12 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Numeric AttributeのObjectを編集した後も、objの型がNumber型であること
-
-### 背景
-
-1.  5.0.4 からNumeric AttributeのObjectを専用のダイアログで編集出来るようになりました。
-2.  Numeric AttributeをObjectを編集した際に、input要素の入力値をNumber型に変換せずに設定していたため、objの型が文字列型に変わっていました。
-3.  5.2.7で、Number型への変換を追加して、対応しました。
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  AttributeのないEntityを選択する
-4.  `4`キーを押してNumeric Attributeを追加する
-5.  `4`キーを押してNumeric Attributeの編集ダイアログを開く
-6.  Objectの値を変更して、OKボタンが押す
-7.  Save Annotationダイアログを開く
-8.  `Click to see the json source in a new window.`リンクをクリックする
-9.  表示されたAnnotation内のattributes配列の最後のattributeのobjがNumber型である(ダブルクォートされていない)こと
-
-## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
-
-### 背景
-
-1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
-2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
-3.  5.2.7で、Number型への変換を追加して、対応しました。
-
-### -- 手順 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Q`キーを押してパレットを開く
-4.  `Add new attribute`タブをクリックする
-5.  Attribute typeを`numeric`に変更
-6.  `Predicate`を入力する
-7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
-8.  `OK`ボタンをクリックする
-9.  パレットの`Upload`アイコンをクリック
-10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
-
 ## パラグラフ
 
 ### パラグラフをまたいでSpanを作成できない
 
 1.  パラグラフをまたいでテキストを選択する
 2.  Alertが表示されること
-
-## annotations validator
-
-### 不正データの表示
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でダイアログタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
-4.  `Spans with boundary-cross.`に`T5`が表示されること
-
-### 表示内容の更新
-
-#### 背景
-
-1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-2.  4.1.10で修正しました。
-
-#### -- 手段 --
-
-1.  invalid.jsonを読む
-2.  invalid_multi.jsonを読む
-3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
-## コントロールバーのアイコンのtooltip
-
-### 背景
-
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-5.  5.0.0で`Add Attributes [T]`を追加しました
-
-### -- 手段 --
-
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
-7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
-
-## 削除してUndoしてもキーボードショートカットが有効
-
-### 背景
-
-1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
-2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
-3.  通常の作成時は新要素を自動選択する
-4.  削除のUndo時は、作成を実行するが、自動選択しない
-5.  Undoの時は自動でeditorを選択するようにした
-
-### -- 手段 --
-
-#### Termモード
-
-1.  Termモードにする
-2.  Spanを削除する
-3.  右のSpanが選択されること
-4.  Undoする
-5.  Spanが作成されること
-6.  `Hキー`を押してキーボードヘルプが表示されること
-
-#### Relationモード
-
-1.  Relationモードにする
-2.  Relationを削除する
-3.  Undoする
-4.  Relationが作成されること
-5.  `Hキー`を押してキーボードヘルプが表示されること
-
-## ダイアログを閉じたときにEditorが選択されている
-
-### 背景
-
-1.  jQueryダイアログの閉じるボタンをクリックしたときに、Editor外をクリックしたと判定してEditorの選択を解除していました
-2.  4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
-
-### -- 手段 --
-
-1.  Editor1を選択する
-2.  `Hキー`を押す
-3.  キーボードヘルプが表示されること
-4.  右上のXボタンをクリックする
-5.  Editor1を選択されたままであること（背景色がベージュ）
-
-## inline annotationのコントロールバーが初期化されること
-
-1.  Editor5を選択する
-2.  コントロールバーのアイコンが有効になる
-    1.  View Mode
-    2.  Term Edit Mode
-    3.  Relation Edit Mode
-    4.  Simple View
-    5.  Setting
-    6.  Adjust LineHeight
-
-## annotationなし
-
-### 背景
-
-1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
-2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
-
-### Editモード
-
-1.  アノテーションのないEditorを表示する(devの場合はeditor7)
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択するとコントロールバーが表示されること
-
-### Viewモード
-
-1.  アノテーションのないEditorを表示する(devの場合はeditor8)
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択してもコントロールバーが表示されないこと
 
 ## 選択
 
@@ -664,3 +495,23 @@
 8.  編集ダイアログのinput要素をクリックする
 9.  `par`を入力しなおす
 10. 候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+
+## annotationなし
+
+### 背景
+
+1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
+2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
+3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
+
+### Editモード
+
+1.  Editor7を選択する
+2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3.  エディタを選択するとコントロールバーが表示されること
+
+### Viewモード
+
+1.  Editor8を選択する
+2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
+3.  エディタを選択してもコントロールバーが表示されないこと
