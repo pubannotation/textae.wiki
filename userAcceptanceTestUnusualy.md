@@ -1,5 +1,88 @@
 # たまにやるテスト
 
+## Attributeの追加
+
+### 背景
+
+1.  5.0.0でAttitudeを追加しました
+2.  5.2.0 でショートカットキーTを廃止しました
+3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+
+### -- 手段 --
+
+#### コントロールバー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+
+#### 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+##### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  1キーを押す
+6.  Attributeが追加されないこと
+
+##### 編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Edit`ボタンを押す
+7.  パレットが開くこと
+8.  denoteタブが選ばれていること
+
+#### 1つのattributeを複数回レンダリングしないこと
+
+##### 背景
+
+1.  5.0.0の開発中にattributesを二重表示するバグがありました
+
+##### -- 手段 --
+
+1.  Spanを作る
+2.  attributesを追加する
+3.  包含Spanを作る
+4.  最初に作ったSpanのAttributeが2個表示されないこと
+
+## Configurationの自動更新
+
+### 背景
+
+1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  パレットを開く
+3.  自動生成されたAttribute定義successがあること
+4.  successがflag attributeであること
+5.  自動生成されたAttribute定義precisionがあること
+6.  precisionがnumeric attributeであること
+7.  precisionのminが1.1であること
+8.  precisionのmaxが100.002であること
+9.  precisionのstepが0.001であること
+10. precisionのdefaultが10であること
+11. remarkがstring attributeであること
+12. precisionのdefaultがsuspiciousであること
+
 ## 境界検出
 
 ### 動作確認
