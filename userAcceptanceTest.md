@@ -8,197 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## save_to パラメーター
-
-### 背景
-
-1.  5.0.0 から`save_to`パラメーターを導入
-2.  現状では、保存ダイアログのURL欄に、`source`パラメーターで指定したannotation.jsonのURLを初期表示します。
-3.  `save_to`パラメーターが指定されている場合は、`save_to`パラメーターのURLを表示します。
-
-### -- 手段 --
-
-1.  editor6を選択
-2.  アノテーション読込みダイアログを表示する
-3.  URL欄に`../../dev/3_annotations.json`が表示されること
-4.  アノテーション保存ダイアログを表示する
-5.  URL欄に`http://pubannotation.org/projects/penguin-fly/docs/sourcedb/PubMed/sourceid/10089213/annotations.json`が表示されること
-
-### コンフィグレーション保存ダイアログには影響を与えない
-
-1.  editor6を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URL欄が空であること
-
-## multi tracks
-
-### Editモード
-
-#### 背景
-
-1.  multi tracksでもjson上のannotation.textの位置は変わりません。
-2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3.  4.1.10でalertからトーストに表示方法を変更しました
-4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  multi_tracks.jsonが読み込めること
-2.  読み込んだ時にトーストが表示されること
-3.  文面は`track annotations have been merged to root annotations.`
-4.  Relationにtrack idが表示されること
-5.  `Upload`ボタンに星マークがつくこと
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは、トーストを表示しません
-2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません
-3.  4.5.6からViewモードでも、トーストを表示します
-4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  Editor2を開く
-2.  Viewモードにする（View-SimpleモードでないとTermモードに自動遷移します）
-3.  `multi_tracks.json`を開く
-4.  読み込んだ時にトーストが表示されること
-5.  文面は`track annotations have been merged to root annotations.`
-6.  `Upload`ボタンに星マークがつくこと
-
-## アノテーション保存
-
-### Relationのフォーマット
-
-#### 背景
-
-1.  5.0.0で、Attributeを扱う様になった時に内部的に型の名前とAttributeをあわせて管理するTypeModelを導入しました
-2.  Relationの保存時にフォーマットを修正する処理が抜けていました
-3.  5.0.1で対応
-
-#### -- 手段 --
-
-1.  アノテーション保存ダイアログを開く(editor0)
-2.  `Click to see the json source in a new window`をクリックする
-3.  Relationのフォーマットのpredが`"pred":{"_name":"associated_with","_entity":null}`の形式にならずに、 `"relations":[{"id":"R1","pred":"associated_with","subj":"T0","obj":"T1"},{"id":"R2","pred":"associated_with","subj":"T2","obj":"T3"},{"id":"R3","pred":"associated_with","subj":"T4","obj":"T5"},{"id":"R4","pred":"associated_with","subj":"T6","obj":"T7"}]`であること
-
-### URL
-
-1.  アノテーション保存ダイアログを開く(editor1)
-2.  URLに保存する
-3.  指定したファイル名`.dev_data.json`のファイルができていること
-4.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  アノテーション保存ダイアログを開く
-2.  Localに保存する
-3.  指定したファイル名のファイルがダウンロードできること
-4.  ダウンロードしたファイルに変更内容が反映されていること
-
-### Clipboard
-
-1.  アノテーション保存ダイアログを開く
-2.  `Click to see the json source in a new window`をクリックする
-3.  新しいタブが開いてannotation.jsonが表示されること（Google ChromeでuBlock Origin拡張を入れていると開きません、テスト時に無効化してください）
-4.  表示したjsonに変更内容が反映されていること
-
-### URLが指定されていなければsaveボタンを押せない
-
-1.  アノテーション保存ダイアログを開く
-2.  URL欄を空にする
-3.  保存ダイアログ上のSaveボタンが無効になること
-
-## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
-
-### 背景
-
-1.  4.4.3で発見
-2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
-3.  リサイズ時のGridの移動を二回行うことで解消
-4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
-5.  5.0.0の開発中に3の処理が不要になっていることを確認して削除した
-
-### -- 手段 --
-
-1.  development.htmlを編集してeditorを一つにする
-2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
-3.  最大化ボタンを何度か押す
-4.  GridとSpanの位置がずれないこと
-
-## shiftを押してSpanを範囲選択
-
-1.  Termモードにする
-2.  Spanを1つ選ぶ
-3.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
-4.  shiftを押しながら２つ以上離れたSpanを選ぶ
-5.  両端を含む、間のSpanが選択される
-6.  Spanの他にEntityを選択していても選ばれること
-7.  パラグラフが違っても選ばれること
-8.  Block Spanも選択されること
-
-## スタイルで行の高さを指定できること
-
-### 背景
-
-1.  4.1.14 で行の高さをスタイルで上書きできるようになりました
-
-### -- 手段 --
-
-1.  Editor2を選択する
-2.  `.textae-editor__body__text-box`のline-heightが`14px`であること
-3.  `.textae-editor__body__text-box`のpadding-topが`7px`であること
-4.  Setting ダイアログを開く
-5.  Line Heightの値が14であること
-
-## アノテーションが無いときに行の高さが41pxになること
-
-### 背景
-
-1.  5.0.0 でアノテーションが無いときに行の高さがなくなっていました
-2.  5.2.4 で対応しました
-
-### -- 手段 --
-
-1.  Editor7を選択する
-2.  `.textae-editor__body__text-box`のline-heightが`41px`であること
-3.  `.textae-editor__body__text-box`のpadding-topが`20.5px`であること
-4.  Setting ダイアログを開く
-5.  Line Heightの値が41であること
-
-## TypeGap
-
-### TypeGapのデフォルト値
-
-1.  Settingダイアログを開く
-2.  Simpleモードが0（変更不可）
-3.  Termモードが2
-4.  Relationモードが2
-
-### TypeGapを変更したらLineHeightを自動計算する
-
-1.  TypeGapを変更したらLineHeightを自動計算する
-2.  Setting DialogのLineHeightの値が更新されること
-3.  Gridが正しい位置に表示されること
-
-### 一回Simpleモードにしてから元のモードに戻したときにTypeGapの値が保存されている
-
-#### 背景
-
-1.  TypeGapの値を保存しなくなっていた。
-2.  4.1.8で修正
-
-#### -- 手段 --
-
-1.  Relationモードにする
-2.  TypeGapを3にする
-3.  Simpleモードにする
-4.  TypeGapが0になること
-5.  Relationモードにする
-6.  TypeGapが3になること
-
 ## ショートカットキー
 
 ### 全体的な動作確認
@@ -1262,3 +1071,20 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  Typeを選択する
 3.  Typeを編集する
 4.  Type編集後もラベルが選択されていること
+
+## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
+
+### 背景
+
+1.  4.4.3で発見
+2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
+3.  リサイズ時のGridの移動を二回行うことで解消
+4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
+5.  5.0.0の開発中に3の処理が不要になっていることを確認して削除した
+
+### -- 手段 --
+
+1.  development.htmlを編集してeditorを一つにする
+2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
+3.  最大化ボタンを何度か押す
+4.  GridとSpanの位置がずれないこと
