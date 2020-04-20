@@ -577,39 +577,6 @@
 6.  tooltipが`Adjust LineHeight`であること
 7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
 
-## annotations validator
-
-### 不正データの表示
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でダイアログタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
-4.  `Spans with boundary-cross.`に`T5`が表示されること
-
-### 表示内容の更新
-
-#### 背景
-
-1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-2.  4.1.10で修正しました。
-
-#### -- 手段 --
-
-1.  invalid.jsonを読む
-2.  invalid_multi.jsonを読む
-3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
 ## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
 
 ### 背景
@@ -2527,7 +2494,8 @@
 #### -- 手段 --
 
 1.  Viewモードで開く
-2.  invalid.jsonを読み込む
+2.  invalid
+.jsonを読み込む
 3.  `Upload`ボタンに星マークがつくこと
 4.  Termモードに変更する
 5.  `Upload`ボタンに星マークがついたままであること
