@@ -8,147 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## annotationファイル内のbegin, endを整数に自動変換する
-
-### 背景
-
-1.  annotationファイル内のbegin, endが文字列の場合、クロススパンの検出時にエラーが出ます
-2.  annotationファイル内のbegin, endが小数点を含む場合、生成するspanのDOMのIDに`.`が含まれ、DOMのIDとして不正な形式になります
-3.  5.3.1から、begin, endの値を自動的に整数に変換します
-
-### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  トーストが表示されること
-3.  一番最初のSpanをクロススパンにする
-4.  alertが表示されること
-
-## annotations validator
-
-### 不正データの表示
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でダイアログタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
-4.  `Spans with boundary-cross.`に`T5`が表示されること
-
-### 表示内容の更新
-
-#### 背景
-
-1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
-2.  4.1.10で修正しました。
-
-#### -- 手段 --
-
-1.  invalid.jsonを読む
-2.  invalid_multi.jsonを読む
-3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
-## Relationの作成
-
-### ctrl
-
-1.  Relationモードにする
-2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
-3.  選んでいたEntityと作ったRelationが選択される
-
-### shift
-
-1.  Relationモードにする
-2.  shiftを押しながらRelationを作る
-3.  あとに選んだEntityと作ったRelationが選択される
-
-## `F`と`M`キーでの切り替え
-
-### 背景
-
--   v4.5.6でSimpleモードからRelationモードに遷移するように変更
-
-### -- 手段 --
-
-#### Fキー
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（editor2）
-2.  Fキーを押す
-3.  Relationモードになること
-4.  Fキーを押す
-5.  simpleモードになること
-6.  Fキーを押す
-7.  Relationモードになること
-8.  Fキーを押す
-9.  simpleモードになること
-
-#### Mキー
-
-1.  Relationがなく同一TypeのEntityを複数もつSpanがないannotationを読み込む（editor2）
-2.  Mキーを押す
-3.  Relationモードになること
-4.  Mキーを押す
-5.  simpleモードになること
-6.  Mキーを押す
-7.  Relationモードになること
-8.  Mキーを押す
-9.  simpleモードになること
-
-## 複数Entityをまとめて消したときにSpanも削除する
-
-### 背景
-
-1.  EntityのないSpanを削除する機能があります
-2.  Entityを一つずつ消して行く場合は正常に動いていました
-3.  Entityを複数選択してまとめて消してSpanのEntityがなくなったときに、Spanが残るバグがありました
-4.  4.1.8で対応しました
-5.  4.2.1の開発中に、Span削除時にunfocusするためのDOM要素が取得できずにエラーが起きました
-
-### -- 手段 --
-
-1.  Spanに複数のEntityを作る
-2.  Spanを選択解除する
-3.  すべてのEntityを選択し、削除
-4.  Spanが削除されること
-
-## Spanを選択して削除
-
-### 背景
-
-1.  4.2.1の開発中に、Span削除時にunfocusするためのDOM要素が取得できずにエラーが起きました
-
-### -- 手段 --
-
-1.  Spanを選択する
-2.  `Dキー`を押す
-3.  選択したSpanが削除されること
-4.  Spanを選択する
-5.  `Deleteボタン`（ゴミ箱アイコン）を押す
-6.  選択したSpanが削除されること
-
-## Spanを作成して戻す
-
-### 背景
-
-1.  Undo時のrevert処理をfactory（モジュール外に公開する参照用オブジェクト）から取得していました
-2.  削除処理を変更するとrevert処理にまで影響が出ていました
-3.  revert処理は個々のcommandの情報だけで作れる
-4.  4.1.8でfactoryを参照せずにロジカルに生成するようにしました
-5.  4.2.1の開発中に、Span削除時にunfocusするためのDOM要素が取得できずにエラーが起きました
-
-### -- 手段 --
-
-1.  Spanを作る
-2.  戻す
-
 ## Editorを選択解除してもSpanとEntityとRelationは選択解除しない
 
 ### 背景
@@ -1031,3 +890,21 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
 3.  最大化ボタンを何度か押す
 4.  GridとSpanの位置がずれないこと
+
+## annotationファイル内のbegin, endを整数に自動変換する
+
+### 背景
+
+1.  annotationファイル内のbegin, endが文字列の場合、クロススパンの検出時にエラーが出ます
+2.  annotationファイル内のbegin, endが小数点を含む場合、生成するspanのDOMのIDに`.`が含まれ、DOMのIDとして不正な形式になります
+3.  5.3.1から、begin, endの値を自動的に整数に変換します
+
+### -- 手段 --
+
+1.  invalid.jsonを読みこむ
+2.  トーストが表示されること
+3.  一番最初のSpanをクロススパンにする
+4.  alertが表示されること
+5.  annotationをソース表示する
+6.  `E21`のbeginが、ダブルクォートされた文字列ではなく、数値であること
+7.  `E21`のendが、少数ではなく、整であること
