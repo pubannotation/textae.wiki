@@ -8,6 +8,89 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  アノテーション読み込みダイアログを開く
+2.  `duplicated_attributes.json`を読み込む
+3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
+
+### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  1キーを押す
+6.  Attributeが追加されないこと
+
+### 編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Edit`ボタンを押す
+7.  パレットが開くこと
+8.  denoteタブが選ばれていること
+
+## URLからアノテーション読み込み
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  アノテーション読み込みダイアログを開く
+2.  URL欄が空の時は`Open`ボタンは無効
+3.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### 読み込み失敗メッセージ
+
+#### 背景
+
+1.  読み込み失敗時のメッセージが素っ気なかった
+2.  4.1.12から優しくなりました
+
+#### -- 手段 --
+
+1.  存在しないファイルを読み込む
+2.  赤いトーストが表示されること
+3.  `Could not load the target.`が表示されること
+
+### annotation.json以外のファイルを読み込んだらエラーメッセージを表示する
+
+#### 背景
+
+1.  コンソールにエラーを表示して、ぐるぐるが出たままでした。
+2.  継続して使うことができませんでした。
+3.  4.4.3で導入
+4.  5.0.0でエラーメッセージを`This is not a json file of annotations.`から詳細化しました。
+
+#### -- 手段 --
+
+1.  読込みダイアログを表示
+2.  URL欄に`development.html`を入力
+3.  `Open`ボタンをクリック
+4.  赤いトーストが表示されること
+5.  `http://localhost:8000/dist/demo/development.html is not a annotation file or its format is invalid.`が表示されること
+
+### URLからはテキストファイルは読み込めない
+
+#### 背景
+
+1.  5.0.0 でローカルファイルからのテストファイル読み込み機能を追加しました。
+
+#### 手段
+
+1.  読込みダイアログを表示
+2.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
+3.  右上に`http://localhost:8000/dev/target.txt is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
+
 ## RelationモードからTermモードに切り替えたときにRelationがつくれないこと
 
 ### 背景
