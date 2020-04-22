@@ -1,5 +1,49 @@
 # たまにやるテスト
 
+## Setting Dialog
+
+### タイトル
+
+#### 背景
+
+1.  タイトルを変更しました。
+
+#### -- 手段 --
+
+1.  Setting Dialogを開く
+2.  Setting Dialogのタイトルが`Setting`であること
+
+### 設定項目
+
+#### 背景
+
+1.  4.1.16で、instance/Simpleモードの切り替えチェックボックスを消しました
+2.  5.3.2で、バージョン番号の表示を追加しました
+
+#### -- 手段 --
+
+1.  Setting Dialogを開く
+2.  Type Gapがあること
+3.  Line Heightがあること
+4.  Versionがあること
+
+### Line Heightをpxで指定
+
+#### 背景
+
+1.  4.1.12でLine Heightの単位をpxに変えました
+2.  4.1.11までは指定値x16pxを行の高さに設定していました
+3.  4.2.1で、LineHeightを変更してもGridが移動しなくなっていました
+
+#### -- 手段 --
+
+1.  Setting Dialogを開く
+2.  Line Heightを増やす
+3.  行の高さがpx単位で変更できること
+4.  最大500pxまで選べること
+5.  設定した値に応じて行の高さが変わること
+6.  行の高さに合わせてGridが移動すること
+
 ## Spanを作成して戻す
 
 ### 背景
@@ -2337,17 +2381,6 @@
 
 1.  RelationモードでEntityのModification編集を戻す、やりなおす
 2.  RelationモードでRelationのModification編集を戻す、やりなおす
-
-## Termモード
-
-### 背景
-
-1.  4.1.18でtextをRelationより前に表示するようにしました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  textがRelationとRelationのラベルの手前に表示されること
 
 ## shiftを押してSpanを選択
 
