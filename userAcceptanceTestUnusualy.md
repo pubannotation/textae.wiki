@@ -212,7 +212,7 @@
 
 #### -- 手段 --
 
-1.  Editor1を選択する
+1.  Editor1を選択
 2.  Termモードにする
 3.  Entityを選択する
 4.  `Change Label[W]`ボタンを押す
@@ -235,26 +235,6 @@
 
 1.  図が正しくでること
 2.  図の通りに動作すること
-
-### Attributeの追加・削除
-
-#### 背景
-
-1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
-2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
-3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
-4.  5.2.0で、AttributeのショートカットキーTを廃止しました
-
-#### -- 手段 --
-
-1.  Attribute定義が含まれるAnnotationを読み込む（editor1）
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-6.  パレットのValueを押すと、選択中のEntityの該当predicateのAttributeのValueが変更できること
-7.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
-8.  Tキーを押しても何も起きないこと
 
 ### ショートカットキーFでのモード切り替え
 
@@ -448,46 +428,6 @@
 3.  コンフィグレーション保存ダイアログを開く
 4.  URL欄が空であること
 
-## Attributeの追加
-
-### 背景
-
-1.  5.0.0でAttitudeを追加しました
-2.  5.2.0 でショートカットキーTを廃止しました
-3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-
-### -- 手段 --
-
-#### コントロールバー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  denoteタブを選択する
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-
-#### ショートカットキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-
-#### 1つのattributeを複数回レンダリングしないこと
-
-##### 背景
-
-1.  5.0.0の開発中にattributesを二重表示するバグがありました
-
-##### -- 手段 --
-
-1.  Spanを作る
-2.  attributesを追加する
-3.  包含Spanを作る
-4.  最初に作ったSpanのAttributeが2個表示されないこと
-
 ## Configurationの自動更新
 
 ### 背景
@@ -627,7 +567,7 @@
 
 ### -- 手段 --
 
-1.  Editor1を選択する
+1.  Editor1を選択
 2.  `Hキー`を押す
 3.  キーボードヘルプが表示されること
 4.  右上のXボタンをクリックする
@@ -2261,7 +2201,7 @@
 
 ### Entity
 
-1.  Editor1を選択する
+1.  Editor1を選択
 2.  Termモードにする
 3.  Entityを選択する
 4.  `Change Label[W]`ボタンを押す
@@ -2275,7 +2215,7 @@
 
 ### Relation
 
-1.  Editor1を選択する
+1.  Editor1を選択
 2.  Relationモードにする
 3.  Relationを選択する
 4.  `Change Label[W]`ボタンを押す
@@ -2578,7 +2518,7 @@
 
 1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
 2.  1_annotationsが表示されること
-3.  Editor1を選択する
+3.  Editor1を選択
 4.  Editモードであること
 
 ## Entityを作成すると自動選択
