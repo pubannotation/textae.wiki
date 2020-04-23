@@ -70,17 +70,16 @@
 7.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
 8.  Tキーを押しても何も起きないこと
 
-#### パレット
+### 編集ダイアログ
 
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-7.  `Add to selected entity`ボタンが表示されないこと
-8.  Entityの選択を解除する
-9.  `Add to selected entity`ボタンが表示されること
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Edit`ボタンを押す
+7.  パレットが開くこと
+8.  denoteタブが選ばれていること
 
 ## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
 
@@ -104,16 +103,17 @@
 5.  1キーを押す
 6.  Attributeが追加されないこと
 
-### 編集ダイアログ
+#### パレット
 
-1.  Termモードにする
-2.  Entityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-5.  Wキーを押す
-6.  `Edit`ボタンを押す
-7.  パレットが開くこと
-8.  denoteタブが選ばれていること
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+7.  `Add to selected entity`ボタンが表示されないこと
+8.  Entityの選択を解除する
+9.  `Add to selected entity`ボタンが表示されること
 
 ## URLからアノテーション読み込み
 
