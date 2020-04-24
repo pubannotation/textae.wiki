@@ -8,48 +8,7 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Attributeの追加
-
-### 背景
-
-1.  5.0.0でAttitudeを追加しました
-2.  5.2.0 でショートカットキーTを廃止しました
-3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-
-### -- 手段 --
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  denoteタブを選択する
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-
-#### ショートカットキー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-
-#### 1つのattributeを複数回レンダリングしないこと
-
-##### 背景
-
-1.  5.0.0の開発中にattributesを二重表示するバグがありました
-
-##### -- 手段 --
-
-1.  Spanを作る
-2.  attributesを追加する
-3.  包含Spanを作る
-4.  最初に作ったSpanのAttributeが2個表示されないこと
-
-## Attributeの編集・削除
+## Attributeの編集
 
 ### 背景
 
@@ -61,14 +20,12 @@
 
 ### ショートカット
 
-1.  Attribute定義が含まれるAnnotationを読み込む（editor1）
+1.  Editor1を選択
 2.  Termモードにする
 3.  Entityを選択する
 4.  1キーを押す、Attributeを追加させること
 5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
 6.  パレットのValueを押すと、選択中のEntityの該当predicateのAttributeのValueが変更できること
-7.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
-8.  Tキーを押しても何も起きないこと
 
 ### 編集ダイアログ
 
@@ -81,39 +38,43 @@
 7.  パレットが開くこと
 8.  denoteタブが選ばれていること
 
-## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+## Attributeの削除
 
 ### 背景
 
-1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
-2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
+2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
+3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
+4.  5.2.0で、AttributeのショートカットキーTを廃止しました
+5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
 
-### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+### ショートカット
 
-1.  アノテーション読み込みダイアログを開く
-2.  `duplicated_attributes.json`を読み込む
-3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+6.  Tキーを押しても何も起きないこと
 
-### ショートカットキー
+### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+
+### 編集ダイアログ
 
 1.  Termモードにする
 2.  Entityを選択する
 3.  1キーを押す
 4.  Attributeが追加されること
-5.  1キーを押す
-6.  Attributeが追加されないこと
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-7.  `Add to selected entity`ボタンが表示されないこと
-8.  Entityの選択を解除する
-9.  `Add to selected entity`ボタンが表示されること
+5.  Wキーを押す
+6.  `Remove`ボタンを押す
+7.  選択中のEntityの該当predicateのAttributeが削除されること
 
 ## URLからアノテーション読み込み
 
@@ -1091,3 +1052,37 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  annotationをソース表示する
 6.  `E21`のbeginが、ダブルクォートされた文字列ではなく、数値であること
 7.  `E21`のendが、少数ではなく、整であること
+
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  アノテーション読み込みダイアログを開く
+2.  `duplicated_attributes.json`を読み込む
+3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
+
+### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  1キーを押す
+6.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+7.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+8.  Entityの選択を解除する
+9.  `Add to selected entity`ボタンが表示されること
