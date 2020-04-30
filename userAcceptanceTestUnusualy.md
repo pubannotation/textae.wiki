@@ -41,7 +41,7 @@
 6.  Block Spanは古いEntityがないため、新しいEntityを削除した
 7.  処理順を、古いEntityを削除、新しいEntityを作成、EntityがなくなったpaneとGridを消すの3段階に変更して、対応
 
-#### 手段
+#### -- 手段 --
 
 1.  Termモードにする
 2.  通常のSpanを作る
@@ -459,7 +459,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  5.0.0 でローカルファイルからのテストファイル読み込み機能を追加しました。
 
-#### 手段
+#### -- 手段 --
 
 1.  読込みダイアログを表示
 2.  URL欄に`http://localhost:8000/dev/target.txt`を入力し、`Open`ボタンを押して、サーバーから読み込む
@@ -1646,7 +1646,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  5.0.0 でコンフィグレーションの保存機能を追加しました
 
-### 手段
+### -- 手段 --
 
 1.  editor0を選択
 2.  Settingダイアログで`Lock Edit Config`のチェックを外す
@@ -2593,50 +2593,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  マウスの右ボタンを放す
 5.  コンテキストメニューが表示されたままであること
 
-## コンフィグレーション読み込み
-
-### 背景
-
-1.  5.0.0 でEntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
-
-### URLが指定されていなければOpenボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URLが空の時は`Open`ボタンは無効
-5.  Localのファイルが選択されていない時は`Open`ボタンは無効
-
-### JSONでないファイルをサーバーから読み込んだらエラーをalertify.jsで表示
-
-#### 背景
-
-1.  5.0.0の開発中にエラーが起きていました
-2.  5.0.0 で対応
-
-#### 手段
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
-5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
-### JSONでないファイルをファイルから読み込んだらエラーをalertify.jsで表示
-
-#### 背景
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション読み込みダイアログを開く
-4.  エラーが起きていました
-5.  5.0.0 で対応
-
-#### 手段
-
-1.  適当なjsonでもtextでもないファイルを読み込む
-2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
-
 ## ローカルファイルからアノテーション読み込み
 
 ### ファイルが指定されていなければOpenボタンを押せない
@@ -2650,7 +2606,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 
 1.  5.0.0 で機能を追加
 
-#### 手段
+#### -- 手段 --
 
 1.  `target.txt`をファイルから読み込む
 2.  アノテーションが読み込めること
@@ -2662,7 +2618,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  エラーが起きていました
 2.  5.0.0 で対応
 
-#### 手段
+#### -- 手段 --
 
 1.  適当なjsonでもtextでもないファイルを読み込む
 2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
@@ -3394,7 +3350,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  長過ぎるURLを省略して表示するで統一してもいいのですが、人間が見たいのはデコードしたURLなので、ステータスバーに表示する
     URLをデコードします
 
-### 手段
+### -- 手段 --
 
 1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込む
 2.  ステータスバーに表示されるURLがデコードされていて、日本語になっていること
