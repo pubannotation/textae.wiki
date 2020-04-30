@@ -8,6 +8,109 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## 必須プロパティのないAttributes定義をふくむAnnotationファイルを読み込んだらエラーをalertify.jsで表示
+
+### 背景
+
+1.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
+
+### -- 手段 --
+
+1.  読込みダイアログを表示
+2.  URL欄に`invalid_attributes_annotation.json`を入力
+3.  `Open`ボタンをクリック
+4.  赤いトーストが表示されること
+4.  右上に`Invalid configuration: The attribute type whose predicate is 'rate' misses a mandatory property, 'default'.`と赤色のトースト表示がされること
+
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  アノテーション読み込みダイアログを開く
+2.  `duplicated_attributes.json`を読み込む
+3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
+
+### ショートカットキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  1キーを押す
+6.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+7.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+8.  Entityの選択を解除する
+9.  `Add to selected entity`ボタンが表示されること
+
+## コンフィグレーション読み込み
+
+### 背景
+
+1.  5.0.0 で、EntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
+2.  5.0.2 で、configのJSON schemeを使ったバリデーションを追加しました。
+3.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
+
+### 必須プロパティのないAttributes定義を読み込んだらエラーをalertify.jsで表示
+
+#### -- 手段 --
+
+1.  `Select Label [Q]`ボタンをクリックする
+2.  コンフィグレーション読み込みダイアログを開く
+3.  `invalid_attributes_config.json`を読み込む
+4.  右上に`Invalid configuration: The attribute type whose predicate is 'category' misses a mandatory property, 'values'.`と赤色のトースト表示がされること
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### JSONでないファイルをサーバーから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  5.0.0の開発中にエラーが起きていました
+2.  5.0.0 で対応
+
+#### -- 手段 --
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+
+#### -- 手段 --
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
 ## 左右キーで選択Spanを変更
 
 ### -- 手段 --
@@ -535,37 +638,3 @@
 5.  annotationをソース表示する
 6.  `E21`のbeginが、ダブルクォートされた文字列ではなく、数値であること
 7.  `E21`のendが、少数ではなく、整であること
-
-## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
-
-### 背景
-
-1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
-2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
-
-### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
-
-1.  アノテーション読み込みダイアログを開く
-2.  `duplicated_attributes.json`を読み込む
-3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
-
-### ショートカットキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-5.  1キーを押す
-6.  Attributeが追加されないこと
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-7.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
-8.  Entityの選択を解除する
-9.  `Add to selected entity`ボタンが表示されること
