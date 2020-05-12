@@ -1,5 +1,62 @@
 # たまにやるテスト
 
+## パレットを開いて、Editorを選択解除するとパレットが閉じる
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Entityを選択する
+5.  `Select Label [Q]`ボタンをクリックする
+6.  パレットがボタンの近くに開くこと
+7.  一番上のinputをクリックする
+8.  Editorが選択解除されること（背景色が白）
+9.  パレットが閉じること
+
+## config指定
+
+### 属性よりannotationファイル内を優先
+
+#### 背景
+
+1.  config属性が指定されている場合、初期化時にconfigを読み込みます
+2.  config読み込みの完了がアノテーションよりあとになることがあるため、初期表示ではconfigが優先されることがあります
+3.  手動でアノテーションを読み込んだ際は、属性よりannotationファイル内をを優先します
+4.  5.0.2でannotation属性とconfig属性を同時に指定した時は、annotationファイル内にcongfigがないときだけ、configを読み込むことにしました。
+
+#### -- 手段 --
+
+1.  Editor1を開く
+2.  annotation内のconfigが使用され、Proteinがピンクであること
+3.  configなしannotationを指定してEditorをひらく(2_annotations.json)
+4.  config属性のconfigが使用され、Proteinが青であること
+
+### configのないannotationを読み込んだらdefaultタイプをリセットする
+
+#### 背景
+
+1.  5.0.0 の開発中に、configのないannotationを読み込んでもdefaultタイプをリセットしないバグが起きました
+
+#### -- 手段 --
+
+1.  Editor0を開く
+2.  configありのannotationを開く(1_annotation.json)
+3.  configなしのannotationを開く(2_annotation.json)
+4.  Termモードにする
+5.  Spanを作る
+6.  Typeが`something`であること
+7.  パレットを開く
+8.  Typeが`something`だけであること
+
+### configなし
+
+1.  Editor0を開く
+2.  configなしのannotationを開く(2_annotation.json)
+3.  Termモードにする
+4.  Spanを作る
+5.  Typeが`something`であること
+6.  パレットを開く
+7.  Typeが`something`だけであること
+
 ## Block Spanを選択して、上下キーを押しても選択が切り替わらない
 
 ### 背景
