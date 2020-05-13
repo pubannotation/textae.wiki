@@ -8,6 +8,62 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  アノテーション読み込みダイアログを開く
+2.  `duplicated_attributes.json`を読み込む
+3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
+
+### ショートカットキー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーを押す
+7.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+7.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+8.  Entityの選択を解除する
+9.  `Add to selected entity`ボタンが表示されること
+
+## Configurationの自動更新
+
+### 背景
+
+1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  パレットを開く
+3.  自動生成されたAttribute定義successがあること
+4.  successがflag attributeであること
+5.  自動生成されたAttribute定義precisionがあること
+6.  precisionがnumeric attributeであること
+7.  precisionのminが1.1であること
+8.  precisionのmaxが100.002であること
+9.  precisionのstepが0.001であること
+10. precisionのdefaultが10であること
+11. remarkがstring attributeであること
+12. precisionのdefaultがsuspiciousであること
+
 ## Simpleモード
 
 ### 動作確認
