@@ -14,12 +14,13 @@
 
 1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
 2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+3.  5.3.5から、アラートをpred単位で分けました。
 
 ### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
 
 1.  アノテーション読み込みダイアログを開く
 2.  `duplicated_attributes.json`を読み込む
-3.  右上に`Duplicate subj and pred for attributes A1,A2 and A3,A4,A5.`と赤色のトースト表示がされること
+3.  右上に`Predicate "remark" of denotation "E2" has duplicated attributes "A3","A4","A5".`と`Predicate "precision" of denotation "E1" has duplicated attributes "A1","A2".`の2つの赤色のトースト表示がされること
 
 ### ショートカットキー
 
