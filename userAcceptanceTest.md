@@ -18,9 +18,10 @@
 
 ### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
 
-1.  アノテーション読み込みダイアログを開く
-2.  `duplicated_attributes.json`を読み込む
-3.  右上に`Predicate "remark" of denotation "E2" has duplicated attributes "A3","A4","A5".`と`Predicate "precision" of denotation "E1" has duplicated attributes "A1","A2".`の2つの赤色のトースト表示がされること
+1.  Editor1を選択
+2.  アノテーション読み込みダイアログを開く
+3.  `duplicated_attributes.json`を読み込む
+4.  右上に`Predicate "remark" of denotation "E2" has duplicated attributes "A3","A4","A5".`と`Predicate "precision" of denotation "E1" has duplicated attributes "A1","A2".`の2つの赤色のトースト表示がされること
 
 ### ショートカットキー
 
