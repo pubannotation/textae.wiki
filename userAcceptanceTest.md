@@ -8,43 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
-
-### 背景
-
-1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
-2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
-3.  5.3.5から、アラートをpred単位で分けました。
-
-### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
-
-1.  Editor1を選択
-2.  アノテーション読み込みダイアログを開く
-3.  `duplicated_attributes.json`を読み込む
-4.  右上に`Predicate "remark" of denotation "E2" has duplicated attributes "A3","A4","A5".`と`Predicate "precision" of denotation "E1" has duplicated attributes "A1","A2".`の2つの赤色のトースト表示がされること
-
-### ショートカットキー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーを押す
-7.  Attributeが追加されないこと
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-7.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
-8.  Entityの選択を解除する
-9.  `Add to selected entity`ボタンが表示されること
-
 ## Configurationの自動更新
 
 ### 背景
@@ -269,3 +232,42 @@
 5.  annotationをソース表示する
 6.  `E21`のbeginが、ダブルクォートされた文字列ではなく、数値であること
 7.  `E21`のendが、少数ではなく、整であること
+
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+3.  5.3.5から、アラートをpred単位で分けました。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  Editor1を選択
+2.  アノテーション読み込みダイアログを開く
+3.  `duplicated_attributes.json`を読み込む
+4.  右上に`Predicate "remark" of denotation "E2" has duplicated attributes "A3","A4","A5".`と`Predicate "precision" of denotation "E1" has duplicated attributes "A1","A2".`の2つの赤色のトースト表示がされること
+
+### ショートカットキー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーを押す
+7.  パレットが開いてdenoteタブが選択されていること
+8.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  denoteタブを選ぶ
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+9.  Entityの選択を解除する
+10. `Add to selected entity`ボタンが表示されること
