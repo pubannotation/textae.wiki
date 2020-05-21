@@ -18,16 +18,16 @@
 
 1.  Editor1を選択
 2.  パレットを開く
-3.  自動生成されたAttribute定義successがあること
-4.  successがflag attributeであること
-5.  自動生成されたAttribute定義precisionがあること
-6.  precisionがnumeric attributeであること
-7.  precisionのminが1.1であること
-8.  precisionのmaxが100.002であること
-9.  precisionのstepが0.001であること
-10. precisionのdefaultが10であること
-11. remarkがstring attributeであること
-12. precisionのdefaultがsuspiciousであること
+3.  自動生成されたAttribute定義`success`があること
+4.  `success`がflag attributeであること
+5.  自動生成されたAttribute定義`precision`があること
+6.  `precision`がnumeric attributeであること
+7.  `precision`のminが1.1であること
+8.  `precision`のmaxが100.002であること
+9.  `precision`のstepが0.001であること
+10. `precision`のdefaultが10であること
+11. `remark`がstring attributeであること
+12. `remark`のdefaultがsuspiciousであること
 
 ## Simpleモード
 
