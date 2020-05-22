@@ -8,16 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Configurationの自動更新# 受け入れテスト
-
-共通確認項目
-
-1.  `npm run dist`を実行します
-2.  `npm run watch`を実行します
-3.  <http://localhost:8000/dist/demo/development.html> を開きます
-4.  ブラウザの開発ツールを起動します。
-5.  以下のテストを実行して、エラーが出ないこと
-
 ## 必須プロパティのないAttributes定義をふくむAnnotationファイルを読み込んだらエラーをalertify.jsで表示
 
 ### 背景
