@@ -1,5 +1,124 @@
 # たまにやるテスト
 
+## Rockなannotationを開く
+
+### 一般的な
+
+1.  Multi tracks（レンダリングに時間がかかる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
+2.  行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
+3.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
+4.  Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
+
+## Simpleモード
+
+### 動作確認
+
+1.  Simpleモードにする
+2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
+3.  Editor上にInstanceが表示されないこと
+4.  Editor上にAttributeが表示されること
+5.  Editor上にRelationが表示されないこと
+
+## Configurationの自動更新
+
+### 背景
+
+1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
+2.  5.3.5 から、config中のSelecitonAttribute定義のvaluesプロパティにdefault値が無いときに、自動生成するようになりました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  パレットを開く
+3.  `denote`のデフォルト値が`Cell`（annotaion中で最も使われている値）であること
+4.  `selection with empty values`のデフォルト値が`default`であること
+5.  `selection with null values`のデフォルト値が`default`であること
+6.  `selection without values`のデフォルト値が`default`であること
+7.  自動生成されたAttribute定義`success`があること
+8.  `success`がflag attributeであること
+9.  自動生成されたAttribute定義`precision`があること
+10. `precision`がnumeric attributeであること
+11. `precision`のminが1.1であること
+12. `precision`のmaxが100.002であること
+13. `precision`のstepが0.001であること
+14. `precision`のdefaultが10であること
+15. `remark`がstring attributeであること
+16. `remark`のdefaultがsuspiciousであること
+
+## コンフィグレーション読み込み
+
+### 背景
+
+1.  5.0.0 で、EntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
+2.  5.0.2 で、configのJSON schemeを使ったバリデーションを追加しました。
+3.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
+4.  5.3.5 から、config中のSelecitonAttribute定義にvaluesプロパティが無いときに、自動生成するようになりました。
+
+### 必須プロパティのないAttributes定義を読み込んだらエラーをalertify.jsで表示
+
+#### -- 手段 --
+
+1.  `Select Label [Q]`ボタンをクリックする
+2.  コンフィグレーション読み込みダイアログを開く
+3.  `invalid_attributes_config.json`を読み込む
+4.  右上に`Invalid configuration: The attribute type whose predicate is 'category' misses a mandatory property, 'values'.`と赤色のトースト表示がされること
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### JSONでないファイルをサーバーから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  5.0.0の開発中にエラーが起きていました
+2.  5.0.0 で対応
+3.  5.3.0 で再びエラーになりました
+4.  5.3.4 で対応
+
+#### -- 手段 --
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+6.  5.3.0 でアラートを表示せずに、configを初期化するようになりました
+7.  5.3.4 で対応
+
+#### -- 手段 --
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+## 必須プロパティのないAttributes定義をふくむAnnotationファイルを読み込んだらエラーをalertify.jsで表示
+
+### 背景
+
+1.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
+
+### -- 手段 --
+
+1.  読込みダイアログを表示
+2.  URL欄に`invalid_attributes_annotation.json`を入力
+3.  `Open`ボタンをクリック
+4.  赤いトーストが表示されること
+5.  右上に`Invalid configuration: The attribute type whose predicate is 'rate' misses a mandatory property, 'default'.`と赤色のトースト表示がされること
+
 ## パレットを開いて、Editorを選択解除するとパレットが閉じる
 
 1.  Editorをクリックする
