@@ -227,41 +227,6 @@
 11. `remark`がstring attributeであること
 12. `remark`のdefaultがsuspiciousであること
 
-## Simpleモード
-
-### 動作確認
-
-1.  Simpleモードにする
-2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
-3.  Editor上にInstanceが表示されないこと
-4.  Editor上にAttributeが表示されること
-5.  Editor上にRelationが表示されないこと
-
-## Rockなannotationを開く
-
-### 一般的な
-
-1.  Multi tracks（レンダリングに時間がかかる） <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>
-2.  行がたくさん(不正データあり) <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/16/annotations.json>
-3.  cross Spanがたくさん <http://pubannotation.org/projects/BLAH2015_Annotations_test_5/docs/sourcedb/PMC/sourceid/4300004/divs/1/annotations.json>
-4.  Spanがたくさん <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## Ctrl/Cmdを押して複数選択した要素を編集できる
-
-1.  Spanを複数選択してEntityをコピー
-2.  Spanを複数選択して貼付け
-3.  Spanを複数選択して削除
-4.  Entityを複数選択してコピーして、Spanに貼りけ
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択してModification追加・削除
-10. Entityを複数選択して削除
-11. Relationを複数選択してType変更
-12. Relationを複数選択してModification追加・削除
-13. Relationを複数選択して削除
-
 ## 重たい操作にカーソルがぐるぐるになる
 
 1.  次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
