@@ -8,6 +8,44 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## Attribute定義の順序変更
+
+### 背景
+
+1.  5.3.6で、パレットのAttributeタブをドラッグアンドドロップして、Attribute定義の順序を変更する機能を追加しました。
+
+### -- 手順 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `denote`タブを選択する
+5.  `denote`タブをドラッグして、`warning`タブの前の矢印にドロップする
+6.  `denote`タブが、`warning`タブの前に移動すること
+7.  Zキーを押す
+8.  `denote`タブが先頭に戻ること
+
+## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
+
+### 背景
+
+1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
+2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
+3.  5.2.7で、Number型への変換を追加して、対応しました。
+
+### -- 手順 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `Add new attribute`タブをクリックする
+5.  Attribute typeを`numeric`に変更
+6.  `Predicate`を入力する
+7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
+8.  `OK`ボタンをクリックする
+9.  パレットの`Upload`アイコンをクリック
+10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
+
 ## Entity編集ダイアログ
 
 ### 背景
@@ -207,25 +245,6 @@
 8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
 9.  Entityの選択を解除する
 10. `Add to selected entity`ボタンが表示されること
-
-### 背景
-
-1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  パレットを開く
-3.  自動生成されたAttribute定義`success`があること
-4.  `success`がflag attributeであること
-5.  自動生成されたAttribute定義`precision`があること
-6.  `precision`がnumeric attributeであること
-7.  `precision`のminが1.1であること
-8.  `precision`のmaxが100.002であること
-9.  `precision`のstepが0.001であること
-10. `precision`のdefaultが10であること
-11. `remark`がstring attributeであること
-12. `remark`のdefaultがsuspiciousであること
 
 ## 重たい操作にカーソルがぐるぐるになる
 
