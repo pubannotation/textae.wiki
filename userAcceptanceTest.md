@@ -8,48 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Entity編集後も選択状態を保持
-
-1.  Simpleモードにする
-2.  Typeを選択する
-3.  Typeを編集する
-4.  Type編集後もラベルが選択されていること
-
-## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
-
-### 背景
-
-1.  4.4.3で発見
-2.  リサイズに合わせてGridが移動したあとにSpanが移動しているようにみえる
-3.  リサイズ時のGridの移動を二回行うことで解消
-4.  本当はキューとかで管理して、最後のGrid移動の後に一回だけ追加したい
-5.  5.0.0の開発中に3の処理が不要になっていることを確認して削除した
-
-### -- 手段 --
-
-1.  development.htmlを編集してeditorを一つにする
-2.  <http://pubannotation.org/projects/ICD10/docs/sourcedb/PubMed/sourceid/10024669/annotations.json> を開く
-3.  最大化ボタンを何度か押す
-4.  GridとSpanの位置がずれないこと
-
-## annotationファイル内のbegin, endを整数に自動変換する
-
-### 背景
-
-1.  annotationファイル内のbegin, endが文字列の場合、クロススパンの検出時にエラーが出ます
-2.  annotationファイル内のbegin, endが小数点を含む場合、生成するspanのDOMのIDに`.`が含まれ、DOMのIDとして不正な形式になります
-3.  5.3.1から、begin, endの値を自動的に整数に変換します
-
-### -- 手段 --
-
-1.  invalid.jsonを読みこむ
-2.  トーストが表示されること
-3.  一番最初のSpanをクロススパンにする
-4.  alertが表示されること
-5.  annotationをソース表示する
-6.  `E21`のbeginが、ダブルクォートされた文字列ではなく、数値であること
-7.  `E21`のendが、少数ではなく、整であること
-
 ## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
 
 ### 背景
