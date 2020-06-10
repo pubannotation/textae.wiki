@@ -183,22 +183,6 @@
 8.  Zキーを押す
 9.  `denote`タブが先頭に戻ること
 
-## Ctrl/Cmdを押して複数選択した要素を編集できる
-
-1.  Spanを複数選択してEntityをコピー
-2.  Spanを複数選択して貼付け
-3.  Spanを複数選択して削除
-4.  Entityを複数選択してコピーして、Spanに貼りけ
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択してModification追加・削除
-10. Entityを複数選択して削除
-11. Relationを複数選択してType変更
-12. Relationを複数選択してModification追加・削除
-13. Relationを複数選択して削除
-
 ## Rockなannotationを開く
 
 ### 一般的な
@@ -497,31 +481,6 @@
 5.  `右キー`を押す
 6.  選択するEntityが変わらないこと
 
-## 選択時の見た目の変化
-
-### 背景
-
-1.  5.0.0になるときに、labelの編集機能を追加しました。
-2.  `Show label list editor [Q]`ボタンをクリックするとパレットで、labelを編集します。
-3.  変更対象を選んでいるかどうかによらず、`Show label list editor [Q]`は常に有効です。
-
-### Entity
-
-1.  Entityを選択する
-2.  Entityの真ん中が赤色になること
-
-### コントロールバー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  コントロールバーの`Show label list editor [Q]`アイコンが有効になること
-4.  コントロールバーの`Change label [W]`アイコンが有効になること
-5.  コントロールバーの`Negation [X]`アイコンが有効になること
-6.  コントロールバーの`Speculation [S]`アイコンが有効になること
-7.  コントロールバーの`Add attributes [T]`アイコンが有効になること
-8.  コントロールバーの`Delete [D]`アイコンが有効になること
-9.  コントロールバーの`Copy [C]`アイコンが有効になること
-
 ## 左右キーで選択Spanを変更
 
 ### -- 手段 --
@@ -712,20 +671,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 3.  選択したSpanが表示される位置に表示されること
 4.  `右キー`を何回も押して、表示領域外のSpanを選択する
 5.  選択したSpanが表示される位置に表示されること
-
-## Modificationのあるオブジェクトを削除
-
-### 背景
-
-1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
-2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
-3.  4.1.8の開発中に発生して修正しました
-
-### -- 手段 --
-
-1.  1_annotations.jsonを開く
-2.  Modificationを持つEntityを削除します
-3.  Modificationを持つRelationを削除します
 
 ## Relation付きのSpanを伸ばす/縮める
 
@@ -919,22 +864,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 7.  Attribute付きのSpanを縮める
 8.  戻す
 9.  Attributeが消えないこと
-
-## Modification付きのSpanを伸ばす/縮める
-
-### 背景
-
-1.  5.0.0の開発中まで気づかなかった
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Modificationを追加する
-4.  Modification付きのSpanを伸ばす
-5.  Modificationが消えないこと
-6.  Modification付きのSpanを縮める
-7.  Modificationが消えないこと
 
 ## editorを選択して、editor外をクリックすると、editorが選択解除される
 
@@ -1341,19 +1270,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  invalid.jsonを読む
 2.  invalid_multi.jsonを読む
 3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
-
-## ホバー
-
-### 連動
-
-1.  EntityをホバーするとRelationも強調する
-2.  RelationのラベルをホバーするとRelationも強調する
-
-### 見た目の変化
-
-1.  ホバーするとModificationにシャドウ
-2.  Entity自身にもシャドウ
-3.  Relationはラベルのテキストにもシャドウ
 
 ## annotationなし
 
@@ -1793,39 +1709,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 8.  `Click to see the json source in a new window.`リンクをクリックする
 9.  表示されたAnnotation内のattributes配列の最後のattributeのobjがNumber型である(ダブルクォートされていない)こと
 
-## モデルからModificationを削除
-
-### 背景
-
-1.  Modificationの表示だけ消してモデルから消さないバグがありました
-2.  同じIDのEntityを作った時に最初からModificationがついて表示されていました
-3.  同じIDのRelationを作った時に最初からModificationがついて表示されていました
-4.  4.4.1でEntity => Relation => Modificationの連鎖削除時に、モデルから消さないバグを修正しました
-
-### Entity
-
-1.  Entityを作る
-2.  作ったEntityにModificationをつける
-3.  作ったEntityを消す
-4.  Entityを作る
-5.  作ったEntityにModificationがつかないこと
-
-### Relation
-
-1.  Relationを作る
-2.  作ったRelationにModificationをつける
-3.  作ったRelationを消す
-4.  Relationを作る
-5.  作ったRelationにModificationがつかないこと
-
-### RelationをEntityから消す
-
-1.  Relationを作る
-2.  作ったRelationにModificationをつける
-3.  作ったRelationを親Entityを選択して消す
-4.  Relationを作る
-5.  作ったRelationにModificationがつかないこと
-
 ## 最後のSpanを耳をひっぱて縮めて消す
 
 ### 背景
@@ -2000,54 +1883,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  URLからannotationを読み込む
 6.  行の高さが再計算されること
 
-## Relation描画は非同期
-
-### 高速にRelationのあるSpanを削除して戻す
-
-#### 背景
-
-1.  Relationの移動時にRelationのカーブの曲率を修正しています
-2.  RelationのカーブはEntityの位置から決めます
-3.  Relationの移動が非同期です
-4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
-5.  RelationはModelからは削除されない（？）
-6.  removedフラグをチエックする必要があります
-
-#### -- 手段 --
-
-1.  RelationのあるSpanを削除する
-2.  `z`と`y`をできる限り高速に連打する
-3.  30回、Undo/Redoを繰り返しても、エラーがでないこと
-
-### 高速にRelationを作ってRelationを作る
-
-#### 背景
-
-1.  Relation描画は非同期です
-2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationを作る
-2.  Relationを作る
-3.  z, z, y, yを10回なるべく高速に繰り返す
-
-### 高速にRelationを作ってModificationを作る
-
-#### 背景
-
-1.  Modificationの描画はRelation描画後に行います
-2.  Relation描画は非同期です
-3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
-4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationを作る
-2.  Modificationを足す
-3.  z, z, y, yを10回なるべく高速に繰り返す
-
 ## Editorの自動選択
 
 ### 背景
@@ -2124,23 +1959,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  Relationを選択する
 2.  Relationを削除する
 3.  選択解除されること
-
-## 対象Denotationの削除に連動してModificationが消えること
-
-### Modificationを持つSpanを消したら、Modificationも消えること
-
-#### 背景
-
-1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを作る
-3.  Entityを作る
-4.  Modificationを追加する
-5.  Spanを削除する
-6.  Modificationが削除されること。保存したデータからModificationが消えていること
 
 ## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
 
@@ -2396,49 +2214,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  片方のSpanを選択する
 5.  選択したSpanをもう片方のSpanの反対側の端と同じ範囲まで広げる（テキストとテキストの行間の空白領域でmouse upすること）
 6.  親子Spanになること
-
-## Spanのばす/縮める処理のロジック変更
-
-### 背景
-
-1.  5.0.0の開発中に、Attributeの描画に対応するために、Spanを伸ばす/縮めるロジックを変えました。
-2.  それまで、モデル上でSpan,Entity,Modificationを消して作り直していました。
-3.  モデル上のSpanのみを削除して追加しなおし、EntityはSpanへの参照を新しいSpanに変更するロジックに変更しました。
-4.  DOM上では、Spanの削除に連動してSpanとGridを削除し、Spanの追加に連動してSpanとGridを追加するロジックに変更しました。
-
-### Block Spanをのばす/縮めたときに通常Spanにならないこと
-
-#### 背景
-
-5.  SpanのDOMをレンダリングする時に、SpanがBlock Spanかどうかはモデル上のentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
-6.  モデル上のEntityのSpan ID更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました。
-7.  モデル上のEntityのSpan ID更新をSpanのレンダリングの前に行って対応しました。
-
-#### -- 手段 --
-
-1.  Block Spanをのばす
-2.  ピンク色のままであること
-
-### Spanをのばす/縮めたときにGridのDOM要素が重複しない
-
-#### 背景
-
-5.  モデル上のSpan追加時に、SpanがEntityを持っていて、Type DOMがレンダリングされていない場合に、EntityのDOMをレンダリングします。
-6.  Spanのレンダリングの前に、モデル上のEntityのSpan ID更新を行うと、DOM上のGridは古いSpan IDを持つため、GridのDOMが既にあるかの判定に失敗し、Spanに対するGridのDOM要素を追加して作成していました。
-7.  `span.move`イベントのタイミングで、GridとTypeのDOMのidを旧Span IDから、新Span IDに書き換えて、Gridの幅をSpan
-    に合わせて調整する処理をしていたため、重複した両方のGridが更新されて、正しく動いているように見えていました。
-8.  Spanの削除に連動したGridを削除処理を追加して、旧GridのDOMを削除、GridのDOMが重複しないようにしました。
-
-### -- 手段 --
-
-1.  Spanを作る
-2.  のばす
-3.  戻す
-4.  戻す
-5.  Redo
-6.  Redo
-7.  戻す
-8.  Gridが2つ表示されないこと
 
 ## 親子Span編集
 
@@ -2875,37 +2650,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 6.  `OK`ボタンを押す
 7.  既存のEntityの色が変わること
 
-## Relationを選択する
-
-### 背景
-
-1.  5.0.0の開発中に初期表示されているGoogle Chromeでは初期表示しRelationを選択しても太くならないことに気が付きました。
-
-### 初期表示されているRelation
-
-1.  Relationモードにする
-2.  初期表示されているRelationを選択する
-3.  Modificationが太字になること
-4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること（Google Chromeでは線が太くならない）
-5.  Relationを選択したときに、speculationが隠れないこと
-6.  コントロールバーの`label入力`アイコンが有効になること
-7.  コントロールバーの`negation`アイコンが有効になること
-8.  コントロールバーの`speculation`アイコンが有効になること
-9.  コントロールバーの`delete`アイコンが有効になること
-
-### 作成したRelation
-
-1.  Relationモードにする
-2.  Relationを作成する
-3.  作成したRelationを選択する
-4.  Modificationが太字になること
-5.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
-6.  Relationを選択したときに、speculationが隠れないこと
-7.  コントロールバーの`label入力`アイコンが有効になること
-8.  コントロールバーの`negation`アイコンが有効になること
-9.  コントロールバーの`speculation`アイコンが有効になること
-10. コントロールバーの`delete`アイコンが有効になること
-
 ## Relationをホバーする
 
 1.  Relationモードにする
@@ -3165,29 +2909,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 10. `Click to see the json source in a new window.`をクリック
 11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-## Modification
-
-### 見た目
-
-1.  Entityにnegationだけなら、Entityの上にxを表示
-2.  Entityにspeculationだけなら、Entityの上に?を表示
-3.  Entityにnegationとspeculationがついたら、xの上に?を表示
-
-### ボタン
-
-1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-
-1.  Entity/Relationを選択し
-2.  negation/speculationボタンを押下状態にするとx/?がつく
-3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### Undo/Redo
-
-1.  RelationモードでEntityのModification編集を戻す、やりなおす
-2.  RelationモードでRelationのModification編集を戻す、やりなおす
-
 ## shiftを押してSpanを選択
 
 ### 背景
@@ -3227,29 +2948,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 5.  Vアイコンを押してViewモードに切り替える
 6.  Typeのラベルがリンクになること
 7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## コピー&ペースト
-
-### span
-
-1.  Spanを選択してコピーする
-2.  他のSpanを選択して貼り付ける
-3.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
-4.  Relation、Modificationはコピーされない
-
-### Type
-
-1.  Typeを選択してコピーする
-2.  他のSpanを選択して貼り付ける
-3.  選択したTypeの全てのEntityとAttributeが、対象Spanに張り付く
-4.  Relation、Modificationはコピーされない
-
-### Entity
-
-3.  Entityを選択してコピーする
-4.  他のSpanを選択して貼り付ける
-5.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
-6.  Relation、Modificationはコピーされない
 
 ## Relationの選択状態
 
@@ -3941,19 +3639,3 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  他のRelationを選択
 3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
 4.  両方のRelationが選択されること
-
-## Relationの編集
-
-### 作る、変える、消す
-
-1.  Spanを２つ作る
-2.  Relationモードにする
-3.  Relationを作る
-4.  作ったRelationが選択される
-5.  RelationのValueを変更する
-6.  Relationの線が細くならないこと
-7.  Modificationを追加する
-8.  作ったRelationを消す
-9.  Entityを片方消す
-10. Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
-11. 全て戻す
