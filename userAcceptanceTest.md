@@ -16,14 +16,15 @@
 
 1.  annotation.jsonに記載するdenotationはidが必須でした
 2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
+3.  5.4.0でModificationを廃止しました。
 
 #### -- 手段 --
 
-1.  idがないdenotiationとTxxなidを持つdenotationをもつannotation.jsonを開く(1_annotations.json)
-2.  `no id`エンティティをホバーしたらTxxなidが表示されること
-3.  idがないRelationにidが表示されること（1_annotations.jsonの場合はR13）
+1.  Editor1を開く
+2.  `no id`エンティティをホバーしたらid `T18` が表示されること
+3.  id `R13` が表示されるRelationにidがあること
 4.  annotationをソース表示する
-5.  idがないModificationにidが設定されていること（1_annotations.jsonの場合はM12）
+5.  idがないModification `{\"pred\":\"Negation\",\"obj\":\"E21\"}` にidがないままであること
 
 ### idなしdenotation入りのmultitrack読み込み
 
