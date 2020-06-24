@@ -1,5 +1,24 @@
 # 極めて稀にやるテスト
 
+## Relationのラベルからテキストを選択してエラーが起きないこと
+
+### 背景
+
+1.  4.4.0の開発中
+2.  同一パラグラフ内にしかSpanを作成できません
+3.  Span作成、編集時に同一パラグラフ内の操作かチェックします
+4.  Relationのラベルから選択した場合、Relationのラベルは`textae-editor__body__annotation-box`の子孫です
+5.  `textae-editor__body__text-box__パラグラフ`の子孫ではないため、パラグラフが取得できません
+6.  パラグラフの比較を`id`で行っていたので、パラグラフが取得できなかった時に、`id`が取得できずエラーが起きていました
+7.  取得した要素は直接比較可能なので、`id`での比較をやめました
+
+### -- 手段 --
+
+1.  Relationのラベル上でマウスダウン
+2.  text上でマウスアップ
+3.  `It is ambiguous for which Span you want to adjust the boundary. Select the Span, and try again.`がアラート表示されること
+4.  エラーが起きないこと
+
 ## WindowsのChromeで最大化ボタンを押した時にGridの位置がズレる
 
 ### 背景
