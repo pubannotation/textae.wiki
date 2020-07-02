@@ -1,5 +1,39 @@
 # 極めて稀にやるテスト
 
+## 高速にRelationを作ってModificationを作る
+
+### 背景
+
+1.  Modificationの描画はRelation描画後に行います
+2.  Relation描画は非同期です
+3.  RelationにModificationを追加後、Modification描画開始前にデータを削除するとエラーが起きます
+4.  Undo/Redo時は一連の処理が終わるまでRelationのModificationのレンダリングをスキップしています
+5.  6.0.0でModificationを廃止しました。
+
+### -- 手段 --
+
+1.  Relationを作る
+2.  Modificationを足す
+3.  z, z, y, yを10回なるべく高速に繰り返す
+
+## 対象Denotationの削除に連動してModificationが消えること
+
+### Modificationを持つSpanを消したら、Modificationも消えること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのModificationがデータ上から消えずのこることがありました。
+2.  6.0.0でModificationを廃止しました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを作る
+4.  Modificationを追加する
+5.  Spanを削除する
+6.  Modificationが削除されること。保存したデータからModificationが消えていること
+
 ## Relationのラベルからテキストを選択してエラーが起きないこと
 
 ### 背景
