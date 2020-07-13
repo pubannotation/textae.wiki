@@ -1,5 +1,71 @@
 # 極めて稀にやるテスト
 
+## Modification付きのSpanを伸ばす/縮める
+
+### 背景
+
+1.  5.0.0の開発中まで気づかなかった
+2.  6.0.0でModificationを廃止しました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Modificationを追加する
+4.  Modification付きのSpanを伸ばす
+5.  Modificationが消えないこと
+6.  Modification付きのSpanを縮める
+7.  Modificationが消えないこと
+
+## Modificationのあるオブジェクトを削除
+
+### 背景
+
+1.  Modificationのあるオブジェクトを削除するとエラーが起きるバグがありました
+2.  renderModificationを抽出する際に、buttonStateHelperの渡し漏れです
+3.  4.1.8の開発中に発生して修正しました
+4.  6.0.0でModificationを廃止しました。
+
+### -- 手段 --
+
+1.  1_annotations.jsonを開く
+2.  Modificationを持つEntityを削除します
+3.  Modificationを持つRelationを削除します
+
+## モデルからModificationを削除
+
+### 背景
+
+1.  Modificationの表示だけ消してモデルから消さないバグがありました
+2.  同じIDのEntityを作った時に最初からModificationがついて表示されていました
+3.  同じIDのRelationを作った時に最初からModificationがついて表示されていました
+4.  4.4.1でEntity => Relation => Modificationの連鎖削除時に、モデルから消さないバグを修正しました
+5.  6.0.0でModificationを廃止しました。
+
+### Entity
+
+1.  Entityを作る
+2.  作ったEntityにModificationをつける
+3.  作ったEntityを消す
+4.  Entityを作る
+5.  作ったEntityにModificationがつかないこと
+
+### Relation
+
+1.  Relationを作る
+2.  作ったRelationにModificationをつける
+3.  作ったRelationを消す
+4.  Relationを作る
+5.  作ったRelationにModificationがつかないこと
+
+### RelationをEntityから消す
+
+1.  Relationを作る
+2.  作ったRelationにModificationをつける
+3.  作ったRelationを親Entityを選択して消す
+4.  Relationを作る
+5.  作ったRelationにModificationがつかないこと
+
 ## 高速にRelationを作ってModificationを作る
 
 ### 背景
