@@ -1,5 +1,21 @@
 # たまにやるテスト
 
+## ホバー
+
+### 背景
+
+1.  6.0.0でModificationを廃止しました。
+
+### 連動
+
+1.  EntityをホバーするとRelationも強調する
+2.  RelationのラベルをホバーするとRelationも強調する
+
+### 見た目の変化
+
+1.  Entity自身にもシャドウ
+2.  Relationはラベルのテキストにもシャドウ
+
 ## Relation描画は非同期
 
 ### 高速にRelationのあるSpanを削除して戻す
