@@ -1,5 +1,32 @@
 # 極めて稀にやるテスト
 
+## Modification
+
+### 背景
+
+1.  6.0.0でModificationを廃止しました。
+
+### 見た目
+
+1.  Entityにnegationだけなら、Entityの上にxを表示
+2.  Entityにspeculationだけなら、Entityの上に?を表示
+3.  Entityにnegationとspeculationがついたら、xの上に?を表示
+
+### ボタン
+
+1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
+
+### 編集
+
+1.  Entity/Relationを選択し
+2.  negation/speculationボタンを押下状態にするとx/?がつく
+3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
+
+### Undo/Redo
+
+1.  RelationモードでEntityのModification編集を戻す、やりなおす
+2.  RelationモードでRelationのModification編集を戻す、やりなおす
+
 ## Modification付きのSpanを伸ばす/縮める
 
 ### 背景
