@@ -8,49 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Ctrl/Cmdを押して複数選択した要素を編集できる
-
-### 背景
-
-1.  6.0.0でModificationを廃止しました。
-
-### -- 手段 --
-
-1.  Spanを複数選択してEntityをコピー
-2.  Spanを複数選択して貼付け
-3.  Spanを複数選択して削除
-4.  Entityを複数選択してコピーして、Spanに貼りけ
-5.  Entityを複数選択してType変更
-6.  Entityを複数選択してAttribute追加
-7.  Entityを複数選択してAttribute編集
-8.  Entityを複数選択してAttribute削除
-9.  Entityを複数選択して削除
-10. Relationを複数選択してType変更
-11. Relationを複数選択して削除
-
-## Modification
-
-### 見た目
-
-1.  Entityにnegationだけなら、Entityの上にxを表示
-2.  Entityにspeculationだけなら、Entityの上に?を表示
-3.  Entityにnegationとspeculationがついたら、xの上に?を表示
-
-### ボタン
-
-1.  選択したEntity/Relationが全てnegation/speculationを持つと押下状態になる
-
-### 編集
-
-1.  Entity/Relationを選択し
-2.  negation/speculationボタンを押下状態にするとx/?がつく
-3.  negation/speculationボタンを押下状態を解除するとx/?が外れる
-
-### Undo/Redo
-
-1.  RelationモードでEntityのModification編集を戻す、やりなおす
-2.  RelationモードでRelationのModification編集を戻す、やりなおす
-
 ## Relationを選択する
 
 ### 背景
