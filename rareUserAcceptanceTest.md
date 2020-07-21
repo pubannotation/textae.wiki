@@ -1,5 +1,13 @@
 # 極めて稀にやるテスト
 
+## 重たい操作にカーソルがぐるぐるになる
+
+1.  次のときリレーションの配置完了までカーソルがぐるぐるになり要素がクリック不能になること
+    1.  初回読み込み
+    2.  annotationデータ<http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json>読込み時
+    3.  リサイズ時
+    4.  Simpleモードとその他のモード切り替え時
+
 ## Modification
 
 ### 背景
