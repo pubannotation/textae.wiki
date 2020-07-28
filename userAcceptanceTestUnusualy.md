@@ -1894,26 +1894,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  Relationが作成されること
 5.  `Hキー`を押してキーボードヘルプが表示されること
 
-## コントロールバーのアイコンのtooltip
-
-### 背景
-
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-5.  5.0.0で`Add Attributes [T]`を追加しました
-
-### -- 手段 --
-
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
-7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
-
 ## Numeric AttributeのObjectを編集した後も、objの型がNumber型であること
 
 ### 背景
@@ -3250,22 +3230,6 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 4.  最下段以外のTypeにAttributeを追加する
 5.  Simpleモードでにする
 6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
-
-## 行の高さ調整アイコン
-
-### 背景
-
-1.  4.1.12で行の高さ調整アイコンを追加しました。
-2.  4.1.16の開発中にモジュール読み込み構文の修正漏れでエラーを起こしていました。
-
-### -- 手段 --
-
-1.  もっとも高いGridを削除する
-2.  `Adjust LineHeight`アイコンをクリックする
-3.  高さが調整されること
-4.  もっとも高いGridより高いGridを作る
-5.  `Adjust LineHeight`アイコンをクリックする
-6.  高さが調整されること
 
 ## Viewモード
 
