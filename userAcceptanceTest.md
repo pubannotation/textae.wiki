@@ -8,49 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## カット&ペースト
-
-### 背景
-
-1.  6.0.0でカット&ペースト機能を導入しました。
-2.  6.0.3でカットをキャンセルできるようにしました。
-
-### カット&ペースト
-
-1.  Spanを選択して`x`キーを押す
-2.  Entityとラベルが半透明になること
-3.  他のSpanを選択して貼り付ける
-4.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
-5.  Relationも張り付く
-6.  元々あったEntityとラベルはなくなる
-
-### カット&ペースト
-
-1.  Spanを選択して`x`キーを押す
-2.  Entityとラベルが半透明になること
-3.  Spanを選択して`x`キーを押す
-4.  Entityとラベルが半透明でなくなること
-
-## コントロールバーのアイコンのtooltip
-
-### 背景
-
-1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
-2.  4.1.12で高さ調整アイコンを追加しました
-3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
-4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
-5.  5.0.0で`Add Attributes [T]`を追加しました
-
-### -- 手段 --
-
-1.  Relation Edit Modeをホバーする
-2.  tooltipが`Relation Edit Mode`であること
-3.  Simple Viewをホバーする
-4.  tooltipが`Simple View`であること
-5.  リフレッシュアイコンをホバーする
-6.  tooltipが`Adjust LineHeight`であること
-7.  `Add Attributes [T]`アイコンをホバーするtooltipが`Add Attributes [T]`であること
-
 ## 行の高さ調整アイコン
 
 ### 背景
@@ -429,3 +386,24 @@
 4.  Relationは線が太くなる、矢印が大きくなる、ラベルが太字になること
 5.  コントロールバーの`label入力`アイコンが有効になること
 6.  コントロールバーの`delete`アイコンが有効になること
+
+## コントロールバーのアイコンのtooltip
+
+### 背景
+
+1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
+4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+5.  5.0.0で`Add Attributes [T]`を追加しました
+6.  5.3.0で`Add Attributes [T]`を廃止しました
+
+### -- 手段 --
+
+1.  Relation Edit Modeをホバーする
+2.  tooltipが`Relation Edit Mode`であること
+3.  Simple Viewをホバーする
+4.  tooltipが`Simple View`であること
+5.  リフレッシュアイコンをホバーする
+6.  tooltipが`Adjust LineHeight`であること
+
