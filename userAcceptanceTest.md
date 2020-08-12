@@ -8,6 +8,20 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## 長い文字列を含むアノテーションを開く
+
+### 背景
+
+1.  Google chromeとSafariは65536文字以上のテキストを複数のtext nodeに分割します。
+2.  spanからのoffsetがtext nodeの範囲を越えることがあります。
+3.  text nodeの中にspanをつくる場所が見つからずエラーになっていました。
+4.  6.0.3で対応しました。
+
+### 手段
+
+1.  <http://pubannotation.org/projects/Genomics_Informatics/docs/sourcedb/@ewha-bio/sourceid/365/annotations.json> を読み込む
+2.  エラーが起きないこと
+
 ## idなしdenotationへのid自動採番
 
 ### idなしdenotationの読み込み
