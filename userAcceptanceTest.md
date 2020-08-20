@@ -8,6 +8,23 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## Spanを伸ばす/縮めるたときに折り返さないこと
+
+### 背景
+
+1.  5.0.0の開発中に、Spanを伸ばす/縮めるロジックを変えました。
+2.  Entityを消して作り直すのをやめ、モデル上のSpanのみを作り直しEntityのSpanへの参照を新しいSpanに変更するロジックに変更しました。
+3.  画面上のSpan作成時に`textae-editor__span--wrap`（テキスト折り返し用のクラス）を一度追加し、Entityを作り直した際に、`textae-editor__span--wrap`を消していたロジックが露見しました。
+4.  `textae-editor__span--wrap`追加判定ロジックを、Block Spanのときのみ追加するように修正しました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  行を越えるSpanを作る
+3.  折り返さないこと
+4.  Spanを伸ばす
+5.  折り返さないこと
+
 ## 境界検出
 
 ### Boundary Detectionの境界検出
@@ -120,19 +137,6 @@
 2.  それまで、モデル上でSpan,Entity,Modificationを消して作り直していました。
 3.  モデル上のSpanのみを削除して追加しなおし、EntityはSpanへの参照を新しいSpanに変更するロジックに変更しました。
 4.  DOM上では、Spanの削除に連動してSpanとGridを削除し、Spanの追加に連動してSpanとGridを追加するロジックに変更しました。
-
-### Block Spanをのばす/縮めたときに通常Spanにならないこと
-
-#### 背景
-
-1.  SpanのDOMをレンダリングする時に、SpanがBlock Spanかどうかはモデル上のentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
-2.  モデル上のEntityのSpan ID更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました。
-3.  モデル上のEntityのSpan ID更新をSpanのレンダリングの前に行って対応しました。
-
-#### -- 手段 --
-
-1.  Block Spanをのばす
-2.  ピンク色のままであること
 
 ### Spanをのばす/縮めたときにGridのDOM要素が重複しない
 
