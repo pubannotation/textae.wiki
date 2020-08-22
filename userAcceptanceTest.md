@@ -8,6 +8,79 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## Relationの作成
+
+### ctrl
+
+1.  Relationモードにする
+2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
+3.  選んでいたEntityと作ったRelationが選択される
+
+### shift
+
+1.  Relationモードにする
+2.  shiftを押しながらRelationを作る
+3.  あとに選んだEntityと作ったRelationが選択される
+
+## Relationモードの背景色
+
+1.  Relationモードにする
+2.  背景が薄ピンク色になること
+
+## 上下キーでSpanとEntityの選択を切り替える
+
+1.  6.0.6で一つのdenotationを一つのエンティティに表示することしました。
+2.  TypeとEntityの選択状態が区別されなくなりました。
+
+### 上キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  Spanを選択する
+3.  `上キー`を押す
+4.  Spanの一番先頭のEntityが選択されること
+
+### 下キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `下キー`を押す
+4.  EntityのSpanが選択されること
+
+## Term/Simple 自動切り替え
+
+1.  6.0.6で一つのdenotationを一つのエンティティに表示することしました。
+2.  同時に複数のdennotationを一つのエンティティに表示しているときに初期モードをTermモードにする機能を削除しました。
+
+### Termモードになるannotationの初期表示
+
+1.  Editor1を選択
+2.  Termボタンが押下状態であること
+3.  Simpleボタンが押下状態でないこと
+
+### Simpleモードになるannotaionの初期表示
+
+1.  Editor2を選択
+2.  Termボタンが押下状態であること
+3.  Simpleボタンが押下状態であること
+
+### RelationモードからTerm/Simpleへの自動切り替え
+
+#### Termモードになる場合
+
+1.  Editor1を選択
+2.  Relationボタンを押す
+3.  Relationモードになること
+4.  Termボタンを押す
+5.  Termモードになること
+
+#### Simpleモードになる場合
+
+1.  Editor2を選択
+2.  Relationボタンを押す
+3.  Relationモードになること
+4.  Termボタンを押す
+5.  Simpleモードになること
+
 ## Spanを伸ばす/縮めるたときに折り返さないこと
 
 ### 背景
