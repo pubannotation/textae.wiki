@@ -1592,20 +1592,6 @@
 3.  すべてのEntityを選択し、削除
 4.  Spanが削除されること
 
-## Relationの作成
-
-### ctrl
-
-1.  Relationモードにする
-2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
-3.  選んでいたEntityと作ったRelationが選択される
-
-### shift
-
-1.  Relationモードにする
-2.  shiftを押しながらRelationを作る
-3.  あとに選んだEntityと作ったRelationが選択される
-
 ## annotations validator
 
 ### 不正データの表示
@@ -2263,13 +2249,6 @@
 6.  戻す
 7.  Attributeが表示されること
 
-## Relationモード
-
-### 背景色
-
-1.  Relationモードにする
-2.  背景が薄ピンク色になること
-
 ## コンフィグレーションをUNDO/REDOしたときにトーストを表示
 
 ### 背景
@@ -2900,38 +2879,6 @@
 2.  ソースを表示する
 3.  namespace に id を追加していないこと
 
-## Term/Simple 自動切り替え
-
-### Termモードになるannotationの初期表示
-
-1.  Editor1を選択
-2.  Termボタンが押下状態であること
-3.  Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-
-1.  Editor2を選択
-2.  Termボタンが押下状態であること
-3.  Simpleボタンが押下状態であること
-
-### RelationモードからTerm/Simpleへの自動切り替え
-
-#### Termモードになる場合
-
-1.  Editor1を選択
-2.  Relationボタンを押す
-3.  Relationモードになること
-4.  Termボタンを押す
-5.  Termモードになること
-
-#### Simpleモードになる場合
-
-1.  Editor2を選択
-2.  Relationボタンを押す
-3.  Relationモードになること
-4.  Termボタンを押す
-5.  Simpleモードになること
-
 ## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
 
 ### 背景
@@ -3319,28 +3266,6 @@
 3.  `Upload`ボタンに星マークがつくこと
 4.  Termモードに変更する
 5.  `Upload`ボタンに星マークがついたままであること
-
-## 上下キーでSpanとEntityの選択を切り替える
-
-### 上キーでSpanとEntityの選択を切り替える
-
-1.  Termモードにする
-2.  Spanを選択する
-3.  `上キー`を押す
-4.  Spanの一番先頭のTypeのlabelが選択されること
-5.  複数EntityがあるTypeのlabelを選択する
-6.  `上キー`を押す
-7.  Typeの一番先頭のEntityが選択されること
-
-### 下キーでSpanとEntityの選択を切り替える
-
-1.  Termモードにする
-2.  複数EntityがあるTypeの一つのEntityを選択する
-3.  `下キー`を押す
-4.  Typeのlabelが選択されること
-5.  複数EntityがあるTypeのlabelを選択する
-6.  `下キー`を押す
-7.  TypeのSpanが選択されること
 
 ## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
 
