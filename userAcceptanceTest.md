@@ -8,6 +8,23 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## Attribute定義の変更
+
+### 背景
+
+1.  5.2.0 でアトリビュート定義の編集機能を追加しました。
+2.  SelectionAttribute定義のvaluesプロパティのidを変更したときに、annotation上のAttributeのobjの値を更新していなかったため、Attribute定義とannotation上のAttributeの情報が乖離するバグがありました。
+3.  6.0.6 で対応しました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  パレットを開く
+3.  `denote`タブを選択
+4.  `Cell`のEdit Valueボタンをクリック
+5.  `id`を変更して`OK`をクリック
+6.  エンティティ`E1:a:b`のAttributeの値が変更されること
+
 ## Relationの作成
 
 ### ctrl
