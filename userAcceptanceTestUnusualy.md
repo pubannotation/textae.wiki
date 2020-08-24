@@ -754,7 +754,7 @@
 ### 背景
 
 1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
-2.  5.3.5 から、config中のSelecitonAttribute定義のvaluesプロパティにdefault値が無いときに、自動生成するようになりました。
+2.  5.3.5 から、config中のSelectionAttribute定義のvaluesプロパティにdefault値が無いときに、自動生成するようになりました。
 
 ### -- 手段 --
 
@@ -782,7 +782,7 @@
 1.  5.0.0 で、EntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
 2.  5.0.2 で、configのJSON schemeを使ったバリデーションを追加しました。
 3.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
-4.  5.3.5 から、config中のSelecitonAttribute定義にvaluesプロパティが無いときに、自動生成するようになりました。
+4.  5.3.5 から、config中のSelectionAttribute定義にvaluesプロパティが無いときに、自動生成するようになりました。
 
 ### 必須プロパティのないAttributes定義を読み込んだらエラーをalertify.jsで表示
 
