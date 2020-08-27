@@ -1,5 +1,24 @@
 # たまにやるテスト
 
+## Relationの作成
+
+### ctrl
+
+1.  Relationモードにする
+2.  ctrl（Macの場合はCmd）を押しながらRelationを作る
+3.  選んでいたEntityと作ったRelationが選択される
+
+### shift
+
+1.  Relationモードにする
+2.  shiftを押しながらRelationを作る
+3.  あとに選んだEntityと作ったRelationが選択される
+
+## Relationモードの背景色
+
+1.  Relationモードにする
+2.  背景が薄ピンク色になること
+
 ## shiftを押してSpanを範囲選択
 
 ### 背景
