@@ -1,5 +1,25 @@
 # 極めて稀にやるテスト
 
+## コントロールバーのアイコンのtooltip
+
+### 背景
+
+1.  4.1.8で`Edit Relation`を`Relation Edit Mode`に修正しました
+2.  4.1.12で高さ調整アイコンを追加しました
+3.  4.1.17で`Simple Mode`を`Simple View`に修正しました
+4.  4.1.17で`Auto Adjust LineHeight`を`Adjust LineHeight`に修正しました
+5.  5.0.0で`Add Attributes [T]`を追加しました
+6.  5.3.0で`Add Attributes [T]`を廃止しました
+
+### -- 手段 --
+
+1.  Relation Edit Modeをホバーする
+2.  tooltipが`Relation Edit Mode`であること
+3.  Simple Viewをホバーする
+4.  tooltipが`Simple View`であること
+5.  リフレッシュアイコンをホバーする
+6.  tooltipが`Adjust LineHeight`であること
+
 ## Block Spanを通常のSpanに戻したら、折り返しをやめる
 
 ### 背景
