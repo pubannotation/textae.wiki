@@ -28,7 +28,7 @@
 2.  `textae-editor__span--wrap`追加判定ロジックを、Block Spanのときのみ追加するように修正しました。
 3.  `textae-editor__span--wrap`削除判定ロジックも、Block Spanのときのみ実行していました。
 4.  Block Span出なかったときも、`textae-editor__span--wrap`削除します。
-5.  6.0.6で折返し可能なBlock Spanを廃止しました。
+5.  6.1.0で折返し可能なBlock Spanを廃止しました。
 
 ### -- 手段 --
 
@@ -43,7 +43,7 @@
 
 ### 背景
 
-1.  6.0.6で折返し可能なBlock Spanを廃止しました。
+1.  6.1.0で折返し可能なBlock Spanを廃止しました。
 
 ### 作る
 
@@ -124,7 +124,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  データモデル上ではBlockSpanもEntityを持っています
 2.  データモデル上でEntityを探すと、DOM上に存在しないEntityも検出していまいます。
 3.  左右の要素はDOM要素上で検索しています。
-4.  6.0.6で折返し可能なBlock Spanを廃止しました。
+4.  6.1.0で折返し可能なBlock Spanを廃止しました。
 
 ### -- 手段 --
 
@@ -164,7 +164,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 2.  selectionModel中では、Type編集等の対象とするために、Block SpanのEntityも選択する
 3.  選択EntityをselectionModelから取得したら、選択できていることになった
 4.  選択EntityをDOMから取得することにした
-5.  6.0.6で折返し可能なBlock Spanを廃止しました。
+5.  6.1.0で折返し可能なBlock Spanを廃止しました。
 
 ### -- 手段 --
 
@@ -182,7 +182,7 @@ Block SpanにSentence以外のTypeを作ると上手く表示できない。
 1.  SpanのDOMをレンダリングする時に、SpanがBlock Spanかどうかはモデル上のentityをなめて対象のspanを参照するBlock Entityがあるかどうかで判定しています。
 2.  モデル上のEntityのSpan ID更新をSpanのレンダリングのあとに行ったため、SpanがBlock Spanかどうかの判定に失敗しました。
 3.  モデル上のEntityのSpan ID更新をSpanのレンダリングの前に行って対応しました。
-4.  6.0.6で折返し可能なBlock Spanを廃止しました。
+4.  6.1.0で折返し可能なBlock Spanを廃止しました。
 
 ### -- 手段 --
 
