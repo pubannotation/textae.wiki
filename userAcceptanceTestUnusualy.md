@@ -1903,26 +1903,6 @@
 2.  invalid_multi.jsonを読む
 3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
 
-## annotationなし
-
-### 背景
-
-1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
-2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
-
-### Editモード
-
-1.  Editor7を選択する
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択するとコントロールバーが表示されること
-
-### Viewモード
-
-1.  Editor8を選択する
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択してもコントロールバーが表示されないこと
-
 ## ラベル編集時にオートコンプリートを表示して、ダイアログをクリックすると、次からオートコンプリートがダイアログの下に表示される
 
 #### 背景
@@ -2563,20 +2543,6 @@
 12. コンフィグレーション保存ボタンに星マークがついていること
 13. Localに保存する
 14. コンフィグレーション保存ボタンに星マークが消えること
-
-## inlineで連続した空白を含むannotationを開けること
-
-### 背景
-
-1.  inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
-2.  annotationのtexteに、連続した空白が含まれていた場合、Editor上に表示する文字列ので、１つの空白にまとめられていた
-3.  `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
-4.  v4.5.7で対応
-
-### -- 手段 --
-
-1.  editor9を開く
-2.  `stomach`のSpanがズレていないこと
 
 ## Numeric AttributeのValueの編集
 
