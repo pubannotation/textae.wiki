@@ -1,5 +1,90 @@
 # たまにやるテスト
 
+## ワイルドカードありのtypeを追加したときに、既存のEntityとRelationに設定が反映されること
+
+### 背景
+
+1.  5.0.0からtype定義にはワイルドカード`*`を導入しました。
+2.  idがワイルドカード`*`で終わるTypeのcolorとlabelは、idが前方一致するtypeに反映されます。
+3.  一致したtype定義がcolorとlabelを持つ場合は、それが優先されます。
+4.  Type定義を更新しても、Spanを移動するなどして再レンダリングされるまで、既存のEntityの色に反映されませんでした。
+5.  5.0.2で修正
+6.  5.2.0で動かなくなりました
+7.  6.1.0で修正。Relationにも対応
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`http*`を入力する
+6.  `Color`欄を変更する
+7.  `OK`ボタンを押す
+8.  既存のEntityの色が変わること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`http*`を入力する
+6.  `Color`欄を変更する
+7.  `OK`ボタンを押す
+8.  既存のRelationの色が変わること
+
+## Relationをホバーする
+
+1.  Relationモードにする
+2.  Relationのラベルをホバーする
+3.  Relationのラベルが濃くなること
+4.  Relationの線が太くなること
+5.  Relationの矢印が大きくなること
+
+## namespace
+
+### 背景
+
+1.  4.1.11から`annotations.json`にnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+5.  5.0.5でselection attributeとstring attributeにもnamespaceを適用しました。
+
+### -- 手段 --
+
+1.  Viewモードで`prefix.json`を開く
+2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  最初のSpanのAttributeがpubannotation.orgへのリンクになっていること
+4.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+5.  第二のSpanのAttributeが「googleでproteinを検索した結果画面」へのリンクになっていること
+6.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+7.  第三のSpanのAttributeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
+
+### namespaceを更新しない
+
+1.  アノテーション保存ダイアログを開く
+2.  ソースを表示する
+3.  namespace に id を追加していないこと
+
+## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
+
+### 背景
+
+1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
+
+### -- 手動 --
+
+1.  AttributeがないEntityを選択
+2.  AttributeがあるEntityも選択
+3.  Attributeを編集する
+4.  エラーが発生せずに更新されること
+5.  Attributeを削除する
+6.  エラーが発生せずに削除されること
+
 ## URLからアノテーション読み込み
 
 ### URLが指定されていなければOpenボタンを押せない
@@ -83,30 +168,6 @@
 
 1.  適当なjsonでもtextでもないファイルを読み込む
 2.  右上に`ファイル名(local file) is not a annotation file or its format is invalid.`と赤色のトースト表示がされること
-
-## Typeset
-
-### 背景
-
-1.  6.0.0でTypesetの表示に対応
-2.  6.0.5でアノテーションファイル上のTypesetのプロパティ名を`type stes`から`typesettings`に変更
-
-### -- 手段 --
-
-#### レンダリング
-
-1.  Editor1を選択
-2.  1行目の`Down-regulation`が斜体で表示されていること
-3.  1行目の`regulatory fact`が太字で表示されていること
-4.  2行目の`gene`が字下げして表示されていること
-5.  2行目の`euk`が地上げして表示されていること
-
-#### Span作成
-
-1.  Editor1を選択
-2.  Style Spanを子とする親Spanが作れること
-3.  Style Spanを親とする子Spanが作れること
-4.  Style SpanとクロスしたSpanが作れないこと
 
 ## 改行をまたいでSpanを作成できる
 
