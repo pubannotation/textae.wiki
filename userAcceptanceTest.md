@@ -38,62 +38,6 @@
 10. `Click to see the json source in a new window.`をクリック
 11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-## shiftを押してSpanを選択
-
-### 背景
-
-1.  Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-
-1.  idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2.  範囲内のSpanを全て選択できること
-
-### コピー
-
-1.  shiftで複数のSpanをえらぶ
-2.  コピーする
-3.  貼り付けする
-4.  選択してるSpanの全てのEntityがコピーされること
-
-### 削除
-
-1.  shiftで複数のSpanをえらぶ
-2.  削除する
-3.  選択してるSpanが全て削除されること
-
-## configでEntityのTypeにlabel属性を定義
-
-### 背景
-
-1.  4.3.0からconfigにEntityのTypeにlabelを定義できるようになりました
-
-### -- 手段 --
-
-1.  labelが定義されたconfig入りannotationを指定してEditorをひらく（editor1）
-2.  Entityを選択する
-3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
-4.  Typeの表示が`Regulation`になること
-5.  Vアイコンを押してViewモードに切り替える
-6.  Typeのラベルがリンクになること
-7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
-## Relationの選択状態
-
-### Relationを選択解除したときに矢印だけだ大きくなったままにならない
-
-1.  Relationモードにする
-2.  Relationをホーバーしながら選択
-3.  選択を解除
-4.  大きい矢印が残らないこと
-
-### Relationを選択してTermモードに切り替える
-
-1.  Relationを選択
-2.  Termモードにする
-3.  Relationモードにする
-4.  同じRelationを選択できること
-
 ## 既存の要素を消す
 
 ### メイン
@@ -793,7 +737,7 @@
 
 ## 上下キーでSpanとEntityの選択を切り替える
 
-1.  6.1.0で一つのdenotationを一つのエンティティに表示することしました。
+1.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
 2.  TypeとEntityの選択状態が区別されなくなりました。
 
 ### 上キーでSpanとEntityの選択を切り替える
@@ -833,7 +777,7 @@
 ### 背景
 
 1.  6.0.0でModificationを廃止しました。
-2.  6.1.0で一つのdenotationを一つのエンティティに表示することしました。
+2.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
 
 ### span
 
@@ -862,7 +806,7 @@
 7.  `span.move`イベントのタイミングで、GridとEntityのDOMのidを旧Span IDから、新Span IDに書き換えて、Gridの幅をSpan
     に合わせて調整する処理をしていたため、重複した両方のGridが更新されて、正しく動いているように見えていました。
 8.  Spanの削除に連動したGridを削除処理を追加して、旧GridのDOMを削除、GridのDOMが重複しないようにしました。
-9.  6.1.0で一つのdenotationを一つのエンティティに表示することしました。
+9.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
 
 ### -- 手段 --
 
