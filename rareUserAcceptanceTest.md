@@ -1,5 +1,26 @@
 # 極めて稀にやるテスト
 
+## Simpleモードで上のTypeにAttributeがあるときにAttributeが下のTypeの背後に隠れないこと
+
+### 背景
+
+1.  5.0.0からAttributeを追加しました
+2.  Simpleモードでは、Attributeが下のTypeに隠れてしまいました。
+3.  いままではTypeGapを含めた高さをTypeDomに固定値で設定していました。SimpleモードではLabelの高さの固定値でした。
+4.  Attributeの数に応じてTypeDomの高さを自動調整するために、TypeDom内のDomのレイアウトを修正しました。
+5.  TypeDomの中に、TypeGapの高さを設定するためのTypeGap用のDOM要素を追加し、TypeGapに応じた高さの設定をTypeDomから分離しました。
+6.  LabelとAttributeを表示するDOM要素TypeValuesを追加しました。この高さをautoにしAttributeの数に応じて可変にしました。
+7.  Gridの位置は、TypeGap + EntityPane + Label + Attributeの高さの和を、Span座標から引いた位置に絶対指定で配置します。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeを2つ以上作る
+4.  最下段以外のTypeにAttributeを追加する
+5.  Simpleモードでにする
+6.  最下段以外のTypeのAttributeが、その下のTypeの背後に隠れないこと
+
 ## Relationの選択状態
 
 ### Relationを選択解除したときに矢印だけだ大きくなったままにならない
