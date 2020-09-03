@@ -1,5 +1,111 @@
 # たまにやるテスト
 
+## 既存の要素を消す
+
+### メイン
+
+1.  Relationモードにする
+2.  Relationを消す
+3.  Entityを消す
+4.  Termモードにする
+5.  Spanを消す
+6.  RelationのあるSpanを消す
+7.  RelationのあるEntityを消す
+8.  全て戻す
+9.  選択されないこと
+10. やり直す
+11. 全て戻してからやり直すのを4回繰り返す
+
+## コントロールバー
+
+### control属性
+
+#### 背景
+
+1.  4.5.0からhtml上のcontrol属性でコントロールバーを表示・非表示を設定できるようになりました
+
+#### -- 手段 --
+
+1.  control属性が`visible`のEditorは選択しなくてもコントロールバーが表示されていること（editor2）
+2.  control属性が`hidden`のEditorを選択してもコントロールバーが表示されないこと（editor3）
+
+### Editor毎に表示
+
+#### 背景
+
+1.  4.4.3まで複数Editorがあってもコントロールバーを一つ表示していました
+2.  4.5.0からコントロールバーはEditor毎に表示します
+
+#### -- 手段 --
+
+1.  各Editorの最上部にコントロールバーが表示されないこと
+2.  編集可能なEditorを選択する（editor1）
+3.  Editorの上部にコントロールバーが表示されること
+4.  Viewモードにする
+5.  コントロールバーが表示されたままであること
+
+### スクロールしたときにEditorの表示領域上部に張り付く
+
+#### 背景
+
+1.  5.0.0のコンテキストメニュー追加時に、コントロールバーのみstickyして、コンテキストメニューはstickyしないことにしました。
+
+#### -- 手段 --
+
+1.  Editorを選択する
+2.  ブラウザをスクロールする
+3.  Editorがスクロールしても、コントロールバーがスクロールアウトせず、Editorの最上部にいつづけること
+4.  ブラウザをもっとスクロールする
+5.  Editorがスクロールアウトするときに、コントロールバーも一緒にスクロールアウトすること
+
+### Editorの幅に合わせて折り返し
+
+#### 背景
+
+1.  コントロールバーはEditorの幅に合わせて、折り返してアイコンを表示します
+2.  コントロールバーの高さが固定であったため、2段目以降はにアイコンだけが表示されていました
+3.  4.5.1からコンロトールバーの高さも調整します
+
+#### -- 手段 --
+
+1.  ウインドウの幅をコントロールバーより短くする
+2.  アイコンが2段以上に折り返されて表示されること
+3.  アイコンの高さに合わせて、コントロールバーの高さが伸びること
+
+### TextAE
+
+1.  TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
+
+## Type定義編集をannotationファイルに保存
+
+### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  OKボタンを押す
+9.  `Upload [U]`ボタンを押す
+10. `Click to see the json source in a new window.`をクリック
+11. `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"production company"}`が含まれていること
+
+### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
+8.  OKボタンを押す
+9.  `Upload [U]`ボタンを押す
+10. `Click to see the json source in a new window.`をクリック
+11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
+
 ## configでEntityのTypeにlabel属性を定義
 
 ### 背景
@@ -2200,49 +2306,6 @@
 3.  `.textae-editor__body__text-box`のpadding-topが`20.5px`であること
 4.  Setting ダイアログを開く
 5.  Line Heightの値が41であること
-
-## アノテーション保存
-
-### Relationのフォーマット
-
-#### 背景
-
-1.  5.0.0で、Attributeを扱う様になった時に内部的に型の名前とAttributeをあわせて管理するTypeModelを導入しました
-2.  Relationの保存時にフォーマットを修正する処理が抜けていました
-3.  5.0.1で対応
-
-#### -- 手段 --
-
-1.  アノテーション保存ダイアログを開く(editor0)
-2.  `Click to see the json source in a new window`をクリックする
-3.  Relationのフォーマットのpredが`"pred":{"_name":"associated_with","_entity":null}`の形式にならずに、 `"relations":[{"id":"R1","pred":"associated_with","subj":"T0","obj":"T1"},{"id":"R2","pred":"associated_with","subj":"T2","obj":"T3"},{"id":"R3","pred":"associated_with","subj":"T4","obj":"T5"},{"id":"R4","pred":"associated_with","subj":"T6","obj":"T7"}]`であること
-
-### URL
-
-1.  アノテーション保存ダイアログを開く(editor1)
-2.  URLに保存する
-3.  指定したファイル名`.dev_data.json`のファイルができていること
-4.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  アノテーション保存ダイアログを開く
-2.  Localに保存する
-3.  指定したファイル名のファイルがダウンロードできること
-4.  ダウンロードしたファイルに変更内容が反映されていること
-
-### Clipboard
-
-1.  アノテーション保存ダイアログを開く
-2.  `Click to see the json source in a new window`をクリックする
-3.  新しいタブが開いてannotation.jsonが表示されること（Google ChromeでuBlock Origin拡張を入れていると開きません、テスト時に無効化してください）
-4.  表示したjsonに変更内容が反映されていること
-
-### URLが指定されていなければsaveボタンを押せない
-
-1.  アノテーション保存ダイアログを開く
-2.  URL欄を空にする
-3.  保存ダイアログ上のSaveボタンが無効になること
 
 ## multi tracks
 
