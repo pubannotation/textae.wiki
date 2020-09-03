@@ -106,22 +106,6 @@
 10. `Click to see the json source in a new window.`をクリック
 11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
 
-## configでEntityのTypeにlabel属性を定義
-
-### 背景
-
-1.  4.3.0からconfigにEntityのTypeにlabelを定義できるようになりました
-
-### -- 手段 --
-
-1.  Edtor1を選択
-2.  Entityを選択する
-3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
-4.  Typeの表示が`Regulation`になること
-5.  Vアイコンを押してViewモードに切り替える
-6.  Typeのラベルがリンクになること
-7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
-
 ## shiftを押してSpanを選択
 
 ### 背景
@@ -586,31 +570,6 @@
 9.  Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
 10. 全て戻す
 
-## 境界検出
-
-### Boundary Detectionの境界検出
-
-#### 背景
-
-1.  前の文字が無い場合の境界判定に失敗して無限ループになるバグがありました。
-2.  4.1.8で対応しました。
-3.  6.0.0でテキスト中の改行のレンダリングをパラグラフから、cssの`white-space: pre-wrap;`に変更しました
-
-#### 端っこの単語のBoundary Detection
-
-1.  `Boundary Detection`ボタンを押下状態にする
-2.  最初の単語をSpanにする
-3.  最後の単語をSpanにする
-4.  最後の単語（ピリオドなどがあれば含む）をSpanにする
-5.  全て戻す
-
-#### Boundary Detection有効時に先頭の文字を含み区切り文字を含まないSpanを縮める
-
-1.  一番先頭の単語を区切り文字（空白やハイフン）を含めずにSpanにする
-2.  後ろから前に縮める
-3.  無限ループになって固まらないこと
-4.  Spanが削除されること
-
 ## Term/Simple 自動切り替え
 
 1.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
@@ -770,73 +729,6 @@
 3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
 4.  idがないRelationにid`R1`が表示されること
 5.  annotationをソース表示する
-
-## 境界検出
-
-### 動作確認
-
-#### 背景
-
-1.  テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
-2.  4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
-3.  ショートカットキーは`b`です
-4.  6.0.0でショートカットキー`b`が動作しなくなりました。6.0.3で対応しました。
-
-### ショートカットキー`b`
-
-1.  ショートカット`b`を押す
-2.  `Boundary Detection`ボタンを押上状態になること
-3.  単語の一部を選択する
-4.  単語の選択部分がSpanになること
-5.  ショートカット`b`を押す
-6.  `Boundary Detection`ボタンを押下状態にする
-7.  単語の一部を選択する
-8.  単語全体がSpanになること
-
-### `Boundary Detection`ボタン
-
-1.  `Boundary Detection`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  単語全体がSpanになること
-4.  `Boundary Detection`ボタンを押上状態にする
-5.  単語の一部を選択する
-6.  単語の選択部分がSpanになること
-
-### Spanをのばす縮める
-
-#### Boundary Detection有効時の動作
-
-1.  Spanをのばす
-2.  右に
-3.  左に
-4.  Spanを縮める
-5.  戻す
-6.  単語単位で変更されること
-
-#### Boundary Detection無効時の動作
-
-1.  Spanをのばす
-2.  右に
-3.  左に
-4.  Spanを縮める
-5.  戻す
-6.  文字単位で変更されること
-
-## 行の高さ自動調整
-
-### 背景
-
-1.  6.0.0から行の高さ自動調整機能を追加しました。
-2.  6.0.3から、エンティティをすべて消したときに、行の高さ指定を初期値にもどします。
-
-### -- 手段 --
-
-1.  Editor2を選択
-2.  `Auto Adjust LineHeight`アイコンを押下する
-3.  Entityを追加する
-4.  高さが調整されること
-5.  Entityを削除する
-6.  line-heightが14pxになること
 
 ## 行の高さ調整アイコン
 
@@ -1174,43 +1066,6 @@
 1.  エンティティを選択する
 2.  Shiftキーを押しながら、Spanをマウスクリック
 3.  エラーが起きないこと
-
-## 自動保存
-
-### 背景
-
-1.  6.0.0で自動保存機能を追加しました。
-
-### -- 手段 --
-
-#### サーバーからアノテーションファイルを読み込んだとき自動保存機能が有効になること
-
-1.  Editor5を選択
-2.  URLから`1_annotations.json`を読み込む
-3.  自動保存機能ボタンが有効になること
-
-#### 自動保存機能を有効にしてアノテーションを編集すると、一定時間後保存されること
-
-1.  Editor1を選択
-2.  自動保存機能ボタンを押下する
-3.  アノテーションを編集する
-4.  5秒後に`annotation saved`とトースト表示されること
-
-#### アノテーションファイルを読み込むと自動保存機能が停止になること
-
-1.  Editor1を選択
-2.  自動保存機能ボタンを押下する
-3.  アノテーションを読み込む
-4.  自動保存機能ボタンの押下が戻っていること
-
-#### 保存に失敗すると自動保存機能が停止になること
-
-1.  Editor0を選択
-2.  自動保存機能ボタンを押下する
-3.  アノテーションを編集する
-4.  5秒後に認証ダイアログが表示されたらキャンセルする
-5.  `could not save`とトースト表示されること
-6.  自動保存機能ボタンの押下が戻っていること
 
 ## annotationファイル内のbegin, endを整数に自動変換する
 
@@ -2412,7 +2267,7 @@
     2.  Termモード
     3.  Relationモード
 
-## inline annotationのコントロールバーが初期化されること
+## inline annotationのが初期化されること
 
 1.  Editor5を選択する
 2.  コントロールバーのアイコンが有効になる
@@ -3151,70 +3006,6 @@
 5.  既存のValueを消す
 6.  `pro`を入力
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
-
-## configのautocompletion_ws属性
-
-### 背景
-
-1.  5.2.0でconfigでオートコンプリートのURLを指定できるようになりました
-
-### -- 手段 --
-
-#### configのautocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
-
-##### Typeのラベル変更
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Spanを作成する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `SPA`を入力
-6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
-
-##### EntityのType定義の追加
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Add new type`ボタンをクリックする
-5.  `Id`欄に`SPA`を入力する
-6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
-
-##### EntityのType定義の変更
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Edit this type`ボタンをクリックする
-5.  `Id`欄に`Lig`を入力する
-6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
-
-##### RelationのType定義の追加
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Relationモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Add new type`ボタンをクリックする
-5.  `Id`欄に`SPA`を入力する
-6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
-
-##### RelationのType定義の変更
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Relationモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Edit this type`ボタンをクリックする
-5.  `Id`欄に`Lig`を入力する
-6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
-
-#### htmlのautocompletion_ws属性はconfigのautocompletion_ws属性にまさる
-
-1.  htmlのautocompletion_ws属性が指定されたエディタを選択（Editor1）
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
 
 ## ステータスバーの表示
 
