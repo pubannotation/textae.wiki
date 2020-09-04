@@ -8,94 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## configのPushButton設定
-
-### 背景
-
-1.  6.1.x からconfigで自動保存、境界検出、行の高さ自動調整のON/OFFを設定できるようになりした
-
-### 自動保存
-
-1.  Editor0の自動保存が無効であること
-2.  Editor1の自動保存が有効であること
-3.  Editor2の自動保存が無効であること
-
-### 境界検出
-
-1.  Editor0の境界検出が有効であること
-2.  Editor1の境界検出が有効であること
-3.  Editor2の境界検出が無効であること
-
-### 行の高さ自動調整
-
-1.  Editor0の行の高さ自動調整が無効であること
-2.  Editor1の行の高さ自動調整が有効であること
-3.  Editor2の行の高さ自動調整が無効であること
-
-## configのautocompletion_ws属性
-
-### 背景
-
-1.  5.2.0でconfigでオートコンプリートのURLを指定できるようになりました
-
-### -- 手段 --
-
-#### configのautocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
-
-##### Typeのラベル変更
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Spanを作成する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `SPA`を入力
-6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
-
-##### EntityのType定義の追加
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Add new type`ボタンをクリックする
-5.  `Id`欄に`SPA`を入力する
-6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
-
-##### EntityのType定義の変更
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Edit this type`ボタンをクリックする
-5.  `Id`欄に`Lig`を入力する
-6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
-
-##### RelationのType定義の追加
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Relationモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Add new type`ボタンをクリックする
-5.  `Id`欄に`SPA`を入力する
-6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
-
-##### RelationのType定義の変更
-
-1.  configのautocompletion_ws属性が指定されたエディタを選択（Editor3）
-2.  Relationモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Edit this type`ボタンをクリックする
-5.  `Id`欄に`Lig`を入力する
-6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
-
-#### htmlのautocompletion_ws属性はconfigのautocompletion_ws属性にまさる
-
-1.  htmlのautocompletion_ws属性が指定されたエディタを選択（Editor1）
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  既存のidを消す
-5.  `par`を入力
-6.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
-
 ## configでEntityのTypeにlabel属性を定義
 
 ### 背景
@@ -1035,3 +947,103 @@
 1.  アノテーション保存ダイアログを開く
 2.  URL欄を空にする
 3.  保存ダイアログ上のSaveボタンが無効になること
+
+## コンフィグレーション保存
+
+### 背景
+
+1.  5.0.0 でコンフィグレーションの保存機能を追加しました
+
+### 保存先URLは、読み込んだコンフィグレーションのURL
+
+#### 背景
+
+1.  コンフィグレーション保存ダイアログの保存先URLの初期値は、最後に読み込んだコンフィグレーションのURLです
+2.  読み込んだアノテーションファイルにコンフィグレーションが含まれず、textaeのHTML属性でコンフィグレーションのURLが指定されているときは、指定URLからコンフィグレーションを読み込みます。このときは読み込んだURLを保存していませんでした。
+3.  コンフィグレーション読込ダイアログから、不正なコンフィグレーションを読み込んだときに、コンフィグレーションを適用しません。そのURLを保存していました。
+4.  6.1.3 で対応しました
+
+#### -- 手段 --
+
+1.  editor1を選択
+2.  アノテーション読み込んだダイアログを開く
+3.  `/dev/2_annotations.json`を読み込む
+4.  `Select Label [Q]`ボタンをクリックする
+5.  コンフィグレーション保存ダイアログを開く
+6.  URL欄に`../../dev/1_config.json?aaa`が表示されていること
+7.  コンフィグレーション読込ダイアログを開く
+8.  URL欄に`/dev/invalid_attributes_config.json`を入力して`open`ボタンをクリック
+9.  コンフィグレーション保存ダイアログを開く
+10. URL欄に`../../dev/1_config.json?aaa`が表示されていること
+
+### URL
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション保存ダイアログを開く
+4.  URLに保存する
+5.  指定したファイル名`.dev_data.json`のファイルができていること
+6.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+
+### Local
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション保存ダイアログを開く
+4.  Localに保存する
+5.  指定したファイル名のファイルがダウンロードできること
+6.  ダウンロードしたファイルに変更内容が反映されていること
+
+### Diff
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  Type定義を編集する
+4.  コンフィグレーション保存ダイアログを開く
+5.  `Configuration differences`にdiffが表示されること
+
+### URLが指定されていなければsaveボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション保存ダイアログを開く
+4.  URL欄を空にする
+5.  保存ダイアログ上のSaveボタンが無効になること
+
+### コンフィグレーション保存時にメッセージをalertify.jsで表示
+
+#### 背景
+
+1.  5.0.0 開発中にサーバーに保存するときの、トーストメッセージが間違っていました
+
+#### -- 手段 --
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション保存ダイアログを開く
+4.  `Save`ボタンをクリックする
+5.  右上に`configuration saved`と緑色のトースト表示がされること
+
+## configのPushButton設定
+
+### 背景
+
+1.  6.1.x からconfigで自動保存、境界検出、行の高さ自動調整のON/OFFを設定できるようになりした
+
+### 自動保存
+
+1.  Editor0の自動保存が無効であること
+2.  Editor1の自動保存が有効であること
+3.  Editor2の自動保存が無効であること
+
+### 境界検出
+
+1.  Editor0の境界検出が有効であること
+2.  Editor1の境界検出が有効であること
+3.  Editor2の境界検出が無効であること
+
+### 行の高さ自動調整
+
+1.  Editor0の行の高さ自動調整が無効であること
+2.  Editor1の行の高さ自動調整が有効であること
+3.  Editor2の行の高さ自動調整が無効であること
