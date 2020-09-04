@@ -1,5 +1,69 @@
 # たまにやるテスト
 
+## configのautocompletion_ws属性
+
+### 背景
+
+1.  5.2.0でconfigでオートコンプリートのURLを指定できるようになりました
+
+### -- 手段 --
+
+#### configのautocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+##### Typeのラベル変更
+
+1.  Editor2を選択
+2.  Spanを作成する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `SPA`を入力
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の追加
+
+1.  Editor2を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の変更
+
+1.  Editor2を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+##### RelationのType定義の追加
+
+1.  Editor2を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### RelationのType定義の変更
+
+1.  Editor2を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+#### htmlのautocompletion_ws属性はconfigのautocompletion_ws属性にまさる
+
+1.  Editor1
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+
 ## 既存の要素を消す
 
 ### メイン
@@ -147,60 +211,6 @@
 4.  `Remove`ボタンを押す
 5.  OKボタンが押す
 6.  選択したEntityからAttributeが削除されること
-
-## コンフィグレーション保存
-
-### 背景
-
-1.  5.0.0 でコンフィグレーションの保存機能を追加しました
-
-### URL
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URLに保存する
-5.  指定したファイル名`.dev_data.json`のファイルができていること
-6.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  Localに保存する
-5.  指定したファイル名のファイルがダウンロードできること
-6.  ダウンロードしたファイルに変更内容が反映されていること
-
-### Diff
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  Type定義を編集する
-4.  コンフィグレーション保存ダイアログを開く
-5.  `Configuration differences`にdiffが表示されること
-
-### URLが指定されていなければsaveボタンを押せない
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URL欄を空にする
-5.  保存ダイアログ上のSaveボタンが無効になること
-
-### コンフィグレーション保存時にメッセージをalertify.jsで表示
-
-#### 背景
-
-1.  5.0.0 開発中にサーバーに保存するときの、トーストメッセージが間違っていました
-
-#### -- 手段 --
-
-1.  editor1を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  `Save`ボタンをクリックする
-5.  右上に`configuration saved`と緑色のトースト表示がされること
 
 ## アノテーション保存時にメッセージをalertify.jsで表示
 
