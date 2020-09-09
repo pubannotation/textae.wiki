@@ -1,5 +1,33 @@
 # 極めて稀にやるテスト
 
+## Attributeを持つSpanを消したら、Attributeも消えること
+
+### 背景
+
+1.  5.0.0の開発中に、Spanを消しても、そのEntityのAttributeがデータ上から消えずのこることがありました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを2つ作る
+4.  Attributeを追加する
+5.  Spanを削除する
+6.  新しいSpanを作る。Attributeが勝手につかないこと
+
+## 非multi trackファイル読み込み
+
+### 背景
+
+1.  非multi tracksでもtrack idを表示しようとして、取得できずundefinedを表示していました。
+
+### -- 手段 --
+
+1.  Editモードにする
+2.  通常のjsonを読み込む(1_annotations.json)
+3.  トーストが表示されないこと
+4.  Relationに`undefined`が表示されないこと(idとTypeを表示)
+
 ## 境界検出の無限ループ
 
 ### 背景
