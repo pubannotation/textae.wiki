@@ -1,5 +1,32 @@
 # 極めて稀にやるテスト
 
+## SpanのEntityを同じものに変更してもEntityが消えない
+
+### 背景
+
+1.  4.2.2でSpanのEntityを同じものに変えると消えました
+2.  Typeを同じものに変更した場合は、実行しません
+
+### -- 手段 --
+
+1.  Entityを一つ選択する
+2.  `w`キーを押す
+3.  変更せずに`OK`ボタンを押す
+4.  Entityが消えないこと
+
+## annotations validator 表示内容の更新
+
+### 背景
+
+1.  4.1.8に一度不正内容を表示すると、別の不正ファイルを読んでも内容が変わらないバグがありました。
+2.  4.1.10で修正しました。
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  invalid_multi.jsonを読む
+3.  invalid_multiの不正内容(Track 1 annotations.以下)が表示されること
+
 ## Attributeを持つSpanを消したら、Attributeも消えること
 
 ### 背景
