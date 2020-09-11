@@ -1,5 +1,136 @@
 # たまにやるテスト
 
+## コピーしたEntityを削除してから貼付ける
+
+1.  Entityを選択する
+2.  コピーする
+3.  削除する
+4.  別のSpanを選択する
+5.  貼付ける
+
+## 重複してコピーしない
+
+1.  SpanとそのEntityを選択してコピーする
+2.  貼付けたときに重複しないこと
+
+## Spanは必ずEntityを持つ
+
+### Entityを自動作成
+
+#### 背景
+
+1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作成する
+3.  defaultのTypeのEntityができること
+4.  Entityのidが`T`で始まること
+
+## 特殊なType文字列
+
+### ドメインな文字列
+
+#### 背景
+
+1.  TypeのValueにurlを指定した場合は短縮してラベルに表示します
+2.  Typeが`http://pubmed.org/`のときにディレクトリ名を取得しようとして空文字を取得していた
+3.  ラベルが空だと正しくレンダリングできません
+4.  4.1.8で対応しました
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Type `http://pubmed.org/`の表示が`pubmed.org`になること
+
+### ドメインがlocalhost
+
+1.  既存のEntityを選択する
+2.  TypeのValueを`http://localhost:8000/abc`に変更する
+3.  Typeの表示がabcになること
+
+### httpで始まるURLではない文字列
+
+1.  既存のEntityを選択する
+2.  TypeのValueを`http://hoge`に変更する
+3.  Typeの表示が`http://hoge`になること
+
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+3.  5.3.5から、アラートをpred単位で分けました。
+4.  6.1.8から、重複したAttributeを無視し、Validation Dialogに表示します。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  Editor1を選択
+2.  アノテーション読み込みダイアログを開く
+3.  `invlaid.json`を読み込む
+4.  Validation Dialogの`Dupulicated attributes.`に`A2`がされること
+
+### ショートカットキー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーを押す
+7.  パレットが開いてdenoteタブが選択されていること
+8.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  denoteタブを選ぶ
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+9.  Entityの選択を解除する
+10. `Add to selected entity`ボタンが表示されること
+
+## annotations validator
+
+### denotationsとtypesettingsの境界交差の検出
+
+#### 背景
+
+1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
+2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていましあt。
+3.  6.1.7で対応しました。
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
+4.  `Type settins or Spans with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
+5.  `Type settins or Spans with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
+
+### 不正データの表示
+
+#### 背景
+
+1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
+3.  元のデータを修正しているので、`Upload`ボタンを有効にします
+4.  4.1.12でクロスするSpanの検出機能を追加しました
+5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
+6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
+
 ## DOMのidから`:`または`.`を削除
 
 ### 背景
@@ -91,41 +222,6 @@
 5.  annotationをソース表示する
 6.  `T2`のbeginが、ダブルクォートされた文字列ではなく、数値であること
 7.  `T2`のendが、少数ではなく、整であること
-
-## annotations validator
-
-### denotationsとtypesettingsの境界交差の検出
-
-#### 背景
-
-1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
-2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていましあt。
-3.  6.1.7で対応しました。
-
-#### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
-4.  `Type settins or Spans with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
-5.  `Type settins or Spans with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
-
-### 不正データの表示
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でダイアログタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  不正なデータを検出してダイアログを表示すること
-3.  ダイアログのタイトルが`The following erroneous annotations ignored`であること
 
 ## パレットからのインスタンス選択
 
@@ -1436,45 +1532,6 @@
 2.  Entityを選択する
 3.  `Q`キーを押す
 4.  パレットがドラッグアンドドロップで移動できること
-
-## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
-
-### 背景
-
-1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
-2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
-3.  5.3.5から、アラートをpred単位で分けました。
-
-### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
-
-1.  Editor1を選択
-2.  アノテーション読み込みダイアログを開く
-3.  `duplicated_attributes.json`を読み込む
-4.  右上に`Predicate "remark" of denotation "E2" has duplicated attributes "A3","A4","A5".`と`Predicate "precision" of denotation "E1" has duplicated attributes "A1","A2".`の2つの赤色のトースト表示がされること
-
-### ショートカットキー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーを押す
-7.  パレットが開いてdenoteタブが選択されていること
-8.  Attributeが追加されないこと
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  denoteタブを選ぶ
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
-9.  Entityの選択を解除する
-10. `Add to selected entity`ボタンが表示されること
 
 ## 選択時の見た目の変化
 
