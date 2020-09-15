@@ -1,5 +1,119 @@
 # たまにやるテスト
 
+## 新しく作ったRelationをラベルを使って複数選択
+
+1.  新規にRelationを作る
+2.  他のRelationを選択
+3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
+4.  両方のRelationが選択されること
+
+## 外部JavaScriptでEditorを初期フォーカスできること
+
+1.  <http://localhost:8000/dist/editor.html> を開く
+2.  Editor1が選択されていること（背景色がベージュ）
+
+## オートコンプリートからType定義を追加更新したときのUndo
+
+### 背景
+
+1.  オートコンプリートで選択したTypeをconfigに保存します
+2.  Undo/Redoが可能です
+
+### EntityのTypeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`があること
+5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+6.  Entityを選択する
+7.  `Change Label[W]`ボタンを押す
+8.  `par`を入力
+9.  `parent@http://dbpedia.org/ontology/parent`を選択する
+10. `OK`ボタンを押す
+11. `Select Label [Q]`ボタンをクリックする
+12. パレットに`http://dbpedia.org/ontology/parent`があること
+13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. パレットの`Upload`ボタンに星マークがつくこと
+15. `Undo [Z]`ボタンをクリックする
+16. Entityのラベルが変更前に戻ること
+17. `Select Label [Q]`ボタンをクリックする
+18. パレットに`http://dbpedia.org/ontology/parent`があること
+19. `http://dbpedia.org/ontology/parent`のラベルが空であること
+20. `Upload`ボタンの星マークが消えること
+
+### RelationのTypeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  Relationを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+13. パレットの`Upload`ボタンに星マークがつくこと
+14. `Undo [Z]`ボタンをクリックする
+15. Relationのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+18. `Upload`ボタンの星マークが消えること
+
+## リサイズするとGridを移動する
+
+### 背景
+
+1.  4.1.10の修正中に、リサイズしても、二段目より上のTypeが横に移動するだけで縦に移動しなくなりました。
+2.  4.4.3の修正中に、Gridだけ移動して、Relationが移動しなくなりました
+
+### -- 手段 --
+
+1.  ウインドウをリサイズする
+2.  GridがSpanに追従して移動すること
+3.  RelationがGridに追従して移動すること
+
+### Relationを選択してリサイズする
+
+1.  Relationモードにする
+2.  Relationを選択
+3.  リサイズして選択したRelationを移動する
+4.  矢印が小さくならないこと
+5.  ホバーしても、線が細くならないこと
+
+## タイプ変更をUndoしたとき、変更対象を選択しない
+
+### Entity
+
+1.  Termモードにする
+2.  タイプを変更する
+3.  戻す
+4.  選択されないこと
+
+### Relation
+
+1.  Relationモードにする
+2.  タイプを変更する
+3.  戻す
+4.  選択されないこと
+
+## 起動直後
+
+### 背景
+
+1.  `4.4.0`からデフォルト文字列を表示します
+2.  annotationがない場合も、Editorはサイズがありクリックできます
+3.  起動時に一番上のEditorを選択する機能を消します
+
+### -- 手段 --
+
+1.  Editor7が選択されていないこと（背景色が白い）
+2.  Editor7をクリック
+3.  Editor7が選択されること（背景色がベージュ）
+
 ## モード切り替えボタン
 
 ### 背景
