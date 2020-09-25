@@ -1,5 +1,19 @@
 # 極めて稀にやるテスト
 
+## アノテーション保存時のRelationのフォーマット
+
+### 背景
+
+1.  5.0.0で、Attributeを扱う様になった時に内部的に型の名前とAttributeをあわせて管理するTypeModelを導入しました
+2.  Relationの保存時にフォーマットを修正する処理が抜けていました
+3.  5.0.1で対応
+
+### -- 手段 --
+
+1.  アノテーション保存ダイアログを開く(editor0)
+2.  `Click to see the json source in a new window`をクリックする
+3.  Relationのフォーマットのpredが`"pred":{"_name":"associated_with","_entity":null}`の形式にならずに、 `"relations":[{"id":"R1","pred":"associated_with","subj":"T0","obj":"T1"},{"id":"R2","pred":"associated_with","subj":"T2","obj":"T3"},{"id":"R3","pred":"associated_with","subj":"T4","obj":"T5"},{"id":"R4","pred":"associated_with","subj":"T6","obj":"T7"}]`であること
+
 ## Spanを伸ばす/縮めるたときに折り返さないこと
 
 ### 背景
