@@ -8,39 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Relation描画は非同期
-
-### 高速にRelationのあるSpanを削除して戻す
-
-#### 背景
-
-1.  Relationの移動時にRelationのカーブの曲率を修正しています
-2.  RelationのカーブはEntityの位置から決めます
-3.  Relationの移動が非同期です
-4.  Relationを作ってから移動するまでの間にEntityが削除されることがある
-5.  RelationはModelからは削除されない（？）
-6.  removedフラグをチエックする必要があります
-
-#### -- 手段 --
-
-1.  RelationのあるSpanを削除する
-2.  `z`と`y`をできる限り高速に連打する
-3.  30回、Undo/Redoを繰り返しても、エラーがでないこと
-
-### 高速にRelationを作ってRelationを作る
-
-#### 背景
-
-1.  Relation描画は非同期です
-2.  Relationを追加後、Relation描画開始前にデータを削除するとエラーが起きます
-3.  Undo/Redo時は一連の処理が終わるまでRelationのレンダリングをスキップしています
-
-#### -- 手段 --
-
-1.  Relationを作る
-2.  Relationを作る
-3.  z, z, y, yを10回なるべく高速に繰り返す
-
 ## 隣の単語と単語の一部がSpanになっているときに残りをSpanにする
 
 ### Boundary Detection有効時の動作
