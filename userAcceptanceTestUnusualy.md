@@ -1,5 +1,140 @@
 # たまにやるテスト
 
+## Attribute定義の順序変更
+
+### 背景
+
+1.  5.3.6で、パレットのAttributeタブをドラッグアンドドロップして、Attribute定義の順序を変更する機能を追加しました。
+
+### -- 手順 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `denote`タブを選択する
+5.  `denote`タブをドラッグして、`warning`タブの前の矢印の上に移動する、タブの左側に空間ができること
+6.  ドロップする
+7.  `denote`タブが、`warning`タブの前に移動すること
+8.  Zキーを押す
+9.  `denote`タブが先頭に戻ること
+
+## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
+
+### 背景
+
+1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
+2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
+3.  5.2.7で、Number型への変換を追加して、対応しました。
+
+### -- 手順 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `Add new attribute`タブをクリックする
+5.  Attribute typeを`numeric`に変更
+6.  `Predicate`を入力する
+7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
+8.  `OK`ボタンをクリックする
+9.  パレットの`Upload`アイコンをクリック
+10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
+
+## Entity編集ダイアログ
+
+### 背景
+
+1.  5.0.0 からAttributeが追加されました。
+2.  Typeは`Predicate`が`type`になりました。
+3.  Typeの`id`は`Value`に呼び方が変りました。
+
+#### Change Label[W]ボタン
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  編集ダイアログが開くこと
+5.  ダイアログのタイトルが`Please edit type and attributes`であること
+6.  `Predicate`欄に`type`が表示されること
+7.  `Value`欄に選択したEntityのTypeのidが表示されること
+8.  選択したEntityのAttributeのPredicateとValueが表示されること
+
+#### Wキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+
+#### コンテキストメニュー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  右クリックする
+4.  コンテキストメニューが開くこと
+5.  コンテキストメニューの
+6.  `Change Label[W]`ボタンを押す
+7.  編集ダイアログが開くこと
+
+### 複数Entity選択時は最初のTypeと最初のAttributeを表示すること
+
+#### 背景
+
+1.  どの要素のTypeを表示すればいいのかわからないので
+2.  5.0.0 でAttribute編集を追加した際に、全部消してしまうと再入力が大変すぎるので、なるべく残すようにしました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  複数Entityを選択する
+3.  Typeを編集する
+4.  Value欄に最初のTypeのValueが表示されること
+5.  すべてのAttributeのPredicateが表示されること
+6.  AttributeのPredicateが重複した際は、最初のValueが表示されること
+
+### 編集確定
+
+#### OKボタン
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `OK`ボタンを押す
+7.  Entityのidが変わること
+
+#### Enterキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Enter`キーを押す
+7.  Entityのidが変わること
+
+### 編集キャンセル
+
+#### 閉じるボタン
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `X`ボタンを押す
+7.  Entityのidが変わらないこと
+
+#### Escキー
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Esc`キーを押す
+7.  Entityのidが変わらないこと
+
 ## Relation編集ダイアログ
 
 ### Wキー
