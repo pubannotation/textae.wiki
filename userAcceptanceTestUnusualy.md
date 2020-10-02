@@ -1,5 +1,177 @@
 # たまにやるテスト
 
+## 左右キーに連動してスクロールすること
+
+### 背景
+
+1.  5.0.0 でAttributeを追加した際に、TypeのDOM構造を変更しました
+2.  DOMの取得にpreviousElementSibling, nextElementSiblingを使っているところをElement.closestまたはElement.querySelectorにおきかえました。
+3.  機能が壊れていないか確認します。
+
+### TermモードのEntity
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `左キー`を何回も押して、表示領域外のEntityを選択する
+4.  選択したEntityが表示される位置に表示されること
+5.  `右キー`を何回も押して、表示領域外のEntityを選択する
+6.  選択したEntityが表示される位置に表示されること
+
+### SimpleモードのEntity
+
+#### 背景
+
+1.  SimpleモードではEntityが非表示のためfocusが当たらない
+2.  Entityを選んだ時はlabelをfocusを当てて対応した
+
+#### -- 手段 --
+
+1.  Simpleモードにする
+2.  Entityを選択する
+3.  `左キー`を何回も押して、表示領域外のEntityを選択する
+4.  選択したEntityが表示される位置に表示されること
+5.  `右キー`を何回も押して、表示領域外のEntityを選択する
+6.  選択したEntityが表示される位置に表示されること
+
+### Span
+
+1.  Spanを選択する
+2.  `左キー`を何回も押して、表示領域外のSpanを選択する
+3.  選択したSpanが表示される位置に表示されること
+4.  `右キー`を何回も押して、表示領域外のSpanを選択する
+5.  選択したSpanが表示される位置に表示されること
+
+## 左右キーで選択Spanを変更
+
+### -- 手段 --
+
+1.  Spanを選択する
+2.  `左キー`を押す
+3.  左隣のSpanが選択されること
+4.  `右キー`を押す
+5.  右隣のSpanが選択されること
+
+### 左右キーで端っこより先に選択を変更できない
+
+#### Termモード
+
+1.  先頭のSpanを選択する
+2.  `左キー`を押す
+3.  選択するSpanが変わらないこと
+4.  最後のSpanを選択する
+5.  `右キー`を押す
+6.  選択するSpanが変わらないこと
+
+#### Simpleモード
+
+1.  先頭のSpanを選択する
+2.  `左キー`を押す
+3.  選択するSpanが変わらないこと
+4.  最後のSpanを選択する
+5.  `右キー`を押す
+6.  選択するSpanが変わらないこと
+
+## 左右キーで選択Entityを変更
+
+### -- 手段 --
+
+1.  Entityを選択する
+2.  `左キー`を押す
+3.  左隣のEntityが選択されること
+4.  `右キー`を押す
+5.  右隣のEntityが選択されること
+
+### 左右キーで端っこより先に選択を変更できない
+
+#### Termモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Simpleモード
+
+1.  先頭のEntity labelを選択する
+2.  `左キー`を押す
+3.  選択するEntity labelが変わらないこと
+4.  最後のEntity labelを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+#### Relationモード
+
+1.  先頭のEntityを選択する
+2.  `左キー`を押す
+3.  選択するEntityが変わらないこと
+4.  最後のEntityを選択する
+5.  `右キー`を押す
+6.  選択するEntityが変わらないこと
+
+## Ctrl/Cmdを押して複数選択
+
+1.  要素を複数選択する
+    1.  Span
+    2.  Entity
+    3.  Relation
+2.  SpanとEntityは同時に選択できる
+3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
+
+## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
+
+### 背景
+
+1.  selectionModelはidだけを保持しています
+2.  idは外部（anntation.js）から指定されることがあります
+3.  idだけでは何を選択しているかわかりません
+4.  selectionModelはEntityとRelationに分かれています
+5.  編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+
+1.  Relationモードにする
+2.  Entityを選択する
+3.  Ctrlを押しながらRelationを選択する
+4.  Labelを編集する
+5.  Relationの元の文字列が表示されること
+
+## config指定
+
+### 属性よりannotationファイル内を優先
+
+#### 背景
+
+1.  config属性が指定されている場合、初期化時にconfigを読み込みます
+2.  config読み込みの完了がアノテーションよりあとになることがあるため、初期表示ではconfigが優先されることがあります
+3.  手動でアノテーションを読み込んだ際は、属性よりannotationファイル内をを優先します
+4.  5.0.2でannotation属性とconfig属性を同時に指定した時は、annotationファイル内にcongfigがないときだけ、configを読み込むことにしました。
+
+#### -- 手段 --
+
+1.  Editor1を開く
+2.  annotation内のconfigが使用され、Proteinがピンクであること
+3.  configなしannotationを指定してEditorをひらく(2_annotations.json)
+4.  config属性のconfigが使用され、Proteinが青であること
+
+### configのないannotationを読み込んだらdefaultタイプをリセットする
+
+#### 背景
+
+1.  5.0.0 の開発中に、configのないannotationを読み込んでもdefaultタイプをリセットしないバグが起きました
+
+#### -- 手段 --
+
+1.  Editor0を開く
+2.  configありのannotationを開く(1_annotation.json)
+3.  configなしのannotationを開く(2_annotation.json)
+4.  Termモードにする
+5.  Spanを作る
+6.  Typeが`something`であること
+7.  パレットを開く
+8.  Typeが`something`だけであること
+
 ## パレットを開いて、Editorを選択解除するとパレットが閉じる
 
 1.  Editorをクリックする
