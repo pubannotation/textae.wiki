@@ -1,5 +1,94 @@
 # たまにやるテスト
 
+## Attributeの削除
+
+### 背景
+
+1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
+2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
+3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
+4.  5.2.0で、AttributeのショートカットキーTを廃止しました
+5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+
+### ショートカット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+6.  Tキーを押しても何も起きないこと
+
+### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+
+### 編集ダイアログ
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Remove`ボタンを押す
+7.  選択中のEntityの該当predicateのAttributeが削除されること
+
+## Editorを選択解除してもSpanとEntityとRelationは選択解除しない
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+
+### -- 手段 --
+
+#### Span
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Spanを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Spanが選択されたままであることこと
+
+#### Entity
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Entityを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+#### Relation
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Relationモードにする
+4.  Relationを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+## editorを選択して、editor外をクリックすると、editorが選択解除される
+
+1.  フォーカスされない要素をclickしても、Editorを選択解除していませんでした
+2.  4.4.2からEditor外をclick時に、Editorを選択解除します
+
+### -- 手段 --
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  一番上のinputの横の`Wellcome!`をクリックする
+4.  Editorが選択解除されること（背景色が白）
+
 ## Attribute付きのSpanを伸ばす/縮める
 
 ### 画面上のAttributeが増えないこと
