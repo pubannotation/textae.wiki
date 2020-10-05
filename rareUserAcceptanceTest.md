@@ -1,5 +1,29 @@
 # 極めて稀にやるテスト
 
+## SpanのEntityが一つの時、EntityのTypeを変えてもEntityが消えない
+
+### 背景
+
+1.  4.2.1で、SpanにEntityが一つの時、EntityのTypeを変えると消えました
+2.  Entity変更時の処理順が古いEntity削除、新しいEntity追加でした
+3.  Entityを削除して、Entityが0個になるとGridを削除します
+4.  （折返し可能なBlock Span選択時の上キー押下時に上レイヤーが選択可能か判定を簡単にするため）
+5.  新しいEntityを追加する時に、Gridを追加します。
+6.  Gridの位置を設定しないためGridが表示領域外にあり、Entityが消えたように見えます
+7.  処理順を新しいEntity追加、古いEntity削除に変え、Entity数が0にならないようにしました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  `T1.a.b`のTypeを変更
+3.  表示されていること
+
+## Relation付きのSpanを伸ばす/縮める
+
+1.  Termモードにする
+2.  Relation付きのSpanを伸ばす/縮める
+3.  Relationが選択されないこと
+
 ## Spanを削除して左右キー選択を変更
 
 ### 背景
