@@ -8,181 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## アノテーションが無いときに行の高さが41pxになること
-
-### 背景
-
-1.  5.0.0 でアノテーションが無いときに行の高さがなくなっていました
-2.  5.2.4 で対応しました
-
-### -- 手段 --
-
-1.  Editor7を選択する
-2.  `.textae-editor__body__text-box`のline-heightが`41px`であること
-3.  `.textae-editor__body__text-box`のpadding-topが`20.5px`であること
-4.  Setting ダイアログを開く
-5.  Line Heightの値が41であること
-
-## multi tracks
-
-### Editモード
-
-#### 背景
-
-1.  multi tracksでもjson上のannotation.textの位置は変わりません。
-2.  JSON validatorの導入時にannotation.textをtrack内から取ろうとするバグがありました。
-3.  4.1.10でalertからトーストに表示方法を変更しました
-4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  multi_tracks.jsonが読み込めること
-2.  読み込んだ時にトーストが表示されること
-3.  文面は`track annotations have been merged to root annotations.`
-4.  Relationにtrack idが表示されること
-5.  `Upload`ボタンに星マークがつくこと
-
-### Viewモード
-
-#### 背景
-
-1.  4.1.13からViewモードでは、トーストを表示しません
-2.  4.1.13からViewモードでは、`Upload`ボタンを有効にしません
-3.  4.5.6からViewモードでも、トーストを表示します
-4.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  Editor2を開く
-2.  Viewモードにする（View-SimpleモードでないとTermモードに自動遷移します）
-3.  `multi_tracks.json`を開く
-4.  読み込んだ時にトーストが表示されること
-5.  文面は`track annotations have been merged to root annotations.`
-6.  `Upload`ボタンに星マークがつくこと
-
-## save_to パラメーター
-
-### 背景
-
-1.  5.0.0 から`save_to`パラメーターを導入
-2.  現状では、保存ダイアログのURL欄に、`source`パラメーターで指定したannotation.jsonのURLを初期表示します。
-3.  `save_to`パラメーターが指定されている場合は、`save_to`パラメーターのURLを表示します。
-
-### -- 手段 --
-
-1.  editor6を選択
-2.  アノテーション読込みダイアログを表示する
-3.  URL欄に`../../dev/3_annotations.json`が表示されること
-4.  アノテーション保存ダイアログを表示する
-5.  URL欄に`http://pubannotation.org/projects/penguin-fly/docs/sourcedb/PubMed/sourceid/10089213/annotations.json`が表示されること
-
-### コンフィグレーション保存ダイアログには影響を与えない
-
-1.  editor6を選択
-2.  `Select Label [Q]`ボタンをクリックする
-3.  コンフィグレーション保存ダイアログを開く
-4.  URL欄が空であること
-
-## 選択
-
-### 連動
-
-#### 背景
-
-1.  5.0.0でラベルの下にAttributeを表示するようになりました。
-2.  Attributeをクリックした際もラベルをクリックしたのと同様に、すべてのEntityを選択します。
-
-#### -- 手段 --
-
-1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
-2.  ラベルをクリックすると全てのEntityが選択される
-3.  Attributeをクリックすると全てのEntityが選択される
-
-### モード変更時は選択を解除
-
-#### 背景
-
-1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Typeの全てのEntityを選択する
-3.  ラベルに赤いシャドウがつくこと
-4.  Relationモードにする
-5.  ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-
-#### 要素を選択する
-
-1.  Span
-2.  Entity
-3.  Relation
-
-#### Bodyをクリックする
-
-1.  選択が解除される
-2.  各ビューで実施（安定している時は1モードに省略する）
-    1.  Simpleモード
-    2.  Termモード
-    3.  Relationモード
-
-## inline annotationのが初期化されること
-
-1.  Editor5を選択する
-2.  コントロールバーのアイコンが有効になる
-    1.  View Mode
-    2.  Term Edit Mode
-    3.  Relation Edit Mode
-    4.  Simple View
-    5.  Setting
-    6.  Adjust LineHeight
-
-## ダイアログを閉じたときにEditorが選択されている
-
-### 背景
-
-1.  jQueryダイアログの閉じるボタンをクリックしたときに、Editor外をクリックしたと判定してEditorの選択を解除していました
-2.  4.5.0でjQueryダイアログ上のクリックイベントを無視するようにしました
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  `Hキー`を押す
-3.  キーボードヘルプが表示されること
-4.  右上のXボタンをクリックする
-5.  Editor1を選択されたままであること（背景色がベージュ）
-
-## 削除してUndoしてもキーボードショートカットが有効
-
-### 背景
-
-1.  4.3.4からキーボードイベントをbody全体からeditor単位でとるように変更
-2.  editorかその子要素（SpanかEntity Type）がフォーカスを持っていないとキーイベントが拾えない
-3.  通常の作成時は新要素を自動選択する
-4.  削除のUndo時は、作成を実行するが、自動選択しない
-5.  Undoの時は自動でeditorを選択するようにした
-
-### -- 手段 --
-
-#### Termモード
-
-1.  Termモードにする
-2.  Spanを削除する
-3.  右のSpanが選択されること
-4.  Undoする
-5.  Spanが作成されること
-6.  `Hキー`を押してキーボードヘルプが表示されること
-
-#### Relationモード
-
-1.  Relationモードにする
-2.  Relationを削除する
-3.  Undoする
-4.  Relationが作成されること
-5.  `Hキー`を押してキーボードヘルプが表示されること
-
 ## Numeric AttributeのObjectを編集した後も、objの型がNumber型であること
 
 ### 背景
@@ -1066,3 +891,18 @@
 7.  Termモードになること
 8.  Fキーを押す
 9.  Relationモードになること
+
+## アノテーションが無いときに行の高さが41pxになること
+
+### 背景
+
+1.  5.0.0 でアノテーションが無いときに行の高さがなくなっていました
+2.  5.2.4 で対応しました
+
+### -- 手段 --
+
+1.  Editor7を選択する
+2.  `.textae-editor__body__text-box`のline-heightが`41px`であること
+3.  `.textae-editor__body__text-box`のpadding-topが`20.5px`であること
+4.  Setting ダイアログを開く
+5.  Line Heightの値が41であること
