@@ -1,5 +1,38 @@
 # たまにやるテスト
 
+## ステータスバーの表示非表示
+
+### 背景
+
+1.  4.1.6でステータスバーのデフォルト非表示になりました
+2.  status_barオプションで切り替えます
+3.  値はonとoffの２つです
+
+### -- 手段 --
+
+1.  属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
+2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
+
+## Numeric AttributeのObjectを編集した後も、objの型がNumber型であること
+
+### 背景
+
+1.  5.0.4 からNumeric AttributeのObjectを専用のダイアログで編集出来るようになりました。
+2.  Numeric AttributeをObjectを編集した際に、input要素の入力値をNumber型に変換せずに設定していたため、objの型が文字列型に変わっていました。
+3.  5.2.7で、Number型への変換を追加して、対応しました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  AttributeのないEntityを選択する
+4.  `4`キーを押してNumeric Attributeを追加する
+5.  `4`キーを押してNumeric Attributeの編集ダイアログを開く
+6.  Objectの値を変更して、OKボタンが押す
+7.  Save Annotationダイアログを開く
+8.  `Click to see the json source in a new window.`リンクをクリックする
+9.  表示されたAnnotation内のattributes配列の最後のattributeのobjがNumber型である(ダブルクォートされていない)こと
+
 ## 削除してUndoしてもキーボードショートカットが有効
 
 ### 背景
