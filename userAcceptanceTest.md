@@ -8,138 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 手動レプリケーション機能
-
-### Boundary Detection有効時の動作
-
-1.  Spanを選択する
-2.  `Replicate`ボタンを押下する
-3.  単語単位でレプリカが作られること
-
-### Boundary Detection無効時の動作
-
-1.  Spanを選択する
-2.  `Replicate`ボタンを押下する
-3.  文字単位でレプリカが作られること
-
-### 元SpanのTypeのAttributeをコピーすること
-
-#### 背景
-
-1.  4.4.1でSpanをレプリケーションする際につけるTypeをdefaultから、元SpanについているTypeに変更しました
-2.  5.0.0でEntityのTypeにAttributeが追加されました
-3.  Attributeもレプリケーションできるようになりました
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  レプリケーション可能な文字列のSpanにTypeを二種類以上、いずれかのTypeに複数のEntity、1つ以上のAttributeを作る
-3.  上記Spanだけを選択する
-4.  `Replicate Span annotation [R]`ボタンを押下する
-5.  レプリカが作られること
-6.  レプリカに、選択していたSpanのType（1つのラベルとすべてのAttribute）のEntityが一つずつ作られること
-
-### AttributeのついたSpanをReplicateしてUndo/Redoできること
-
-#### 背景
-
-1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
-2.  Attributeを作成するためには対象となるEntityのidが必要です。
-3.  コマンド実行時にEntityを作成してからAttributeを作成するコマンドを生成していました。
-4.  Redoでコマンドを実行するときに、前回実行時に作成したAttributeを作るコマンドを破棄せずに追加するバグがありました。
-5.  Redo後にUndoした際に、同じAttributeを2回消そうとしてエラーが起きていました。
-6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  文字列`suppressor`のSpanにTypeを作る
-3.  Attributeを追加する
-4.  上記Spanだけを選択する
-5.  `Replicate Span annotation [R]`ボタンを押下する
-6.  レプリカが作られること
-7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
-8.  Undoする
-9.  Redoする
-10. もう一度Undoする
-
-## 自動レプリケーション機能
-
-### Boundary Detection有効時の動作
-
-1.  `Auto Replicate`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  単語単位でレプリカが作られること
-
-### Boundary Detection無効時の動作
-
-1.  `Auto Replicate`ボタンを押下状態にする
-2.  単語の一部を選択する
-3.  文字単位でレプリカが作られること
-
-## オートコンプリートの候補がダイアログの下に隠れないこと
-
-### 背景
-
-1.  4.3.0でオートコンプリート導入。候補をconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)から検索します
-2.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました。jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた。4.5.6で対応
-3.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
-4.  5.0.0でRelationのラベルもEntityと同様の短縮表示しました
-5.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、同時に、候補の末尾の文字が見切れない用に右寄せにしました
-6.  5.0.5でAttributeのないEntityを編集するときに、オートコンプリートの候補の2つ目以降が見切れていました。5.2.6でダイアログの高さに最小値を設定しました
-
-### -- 手段 --
-
-#### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  AttributeのないEntityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `pro`を入力
-7.  候補に`production@http://dbpedia.org/ontology/production`が右寄せで表示されること
-8.  候補に`productionCompany@http://dbpedia.org/ontology/productionCompany`が右寄せで表示されること
-9.  2つ目以降の候補が隠れないこと
-10. `production@http://dbpedia.org/ontology/production`を選択する
-11. Valueの右に`production`が表示されること
-12. Valueの値が`http://dbpedia.org/ontology/production`になること
-13. `OK`ボタンを押す
-14. Entityのラベルが`production`になること
-
-#### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
-8.  `parent@http://dbpedia.org/ontology/parent`を選択する
-9.  Valueの右に`parent`が表示されること
-10. Valueの値が`http://dbpedia.org/ontology/parent`になること
-11. `OK`ボタンを押す
-12. Relationのラベルが`parent`になること
-
-## オートコンプリートの候補を表示したときにEntityダイアログに横スクロールバーが表示されないこと
-
-### 背景
-
-1.  5.0.6でEntityダイアログのオートコンプリートの候補の幅を、なるべく値が省略されないように、広くしました。
-2.  Firefoxでは、Entityダイアログに横スクロールバーが表示されていました。5.2.7で候補の幅を5px短くして、対応しました。
-
-### --- 手段 ---
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  AttributeのないEntityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のidを消す
-6.  `par`を入力
-7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
-8.  ダイアログに横スクロールバー表示されないこと
-
 ## 行の高さを変更してannotationを読み直すと行が再計算されること
 
 ### 背景
@@ -860,3 +728,66 @@
 3.  `.textae-editor__body__text-box`のpadding-topが`20.5px`であること
 4.  Setting ダイアログを開く
 5.  Line Heightの値が41であること
+
+## オートコンプリートの候補がダイアログの下に隠れないこと
+
+### 背景
+
+1.  4.3.0でオートコンプリート導入。候補をconfigとsource server(オートコンプリートの問い合わせ先サーバー。HTML上のautocompletion_ws属性で設定します)から検索します
+2.  4.5.5でjQuery UIをtextae.jsに同梱した時、オートコンプリートの候補が選択できなくなりました。jQuery UIのcore部分とjQuery UIのオートコンプリート機能のバージョン不一致で、オートコンプリートの候補を選択したときにエラーが起きた。4.5.6で対応
+3.  5.0.0でtypeの編集機能を追加した際に、オートコンプリートで検索結果のラベルを`Value:`の右に、idをValue欄に表示するように変更しました
+4.  5.0.0でRelationのラベルもEntityと同様の短縮表示しました
+5.  5.0.5でオートコンプリートの候補がダイアログの裏に隠れるバグを修正した際に、同時に、候補の末尾の文字が見切れない用に右寄せにしました
+6.  5.0.5でAttributeのないEntityを編集するときに、オートコンプリートの候補の2つ目以降が見切れていました。5.2.6でダイアログの高さに最小値を設定しました
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  AttributeのないEntityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `pro`を入力
+7.  候補に`production@http://dbpedia.org/ontology/production`が右寄せで表示されること
+8.  候補に`productionCompany@http://dbpedia.org/ontology/productionCompany`が右寄せで表示されること
+9.  2つ目以降の候補が隠れないこと
+10. `production@http://dbpedia.org/ontology/production`を選択する
+11. Valueの右に`production`が表示されること
+12. Valueの値が`http://dbpedia.org/ontology/production`になること
+13. `OK`ボタンを押す
+14. Entityのラベルが`production`になること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  Relationを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  Valueの右に`parent`が表示されること
+10. Valueの値が`http://dbpedia.org/ontology/parent`になること
+11. `OK`ボタンを押す
+12. Relationのラベルが`parent`になること
+
+## オートコンプリートの候補を表示したときにEntityダイアログに横スクロールバーが表示されないこと
+
+### 背景
+
+1.  5.0.6でEntityダイアログのオートコンプリートの候補の幅を、なるべく値が省略されないように、広くしました。
+2.  Firefoxでは、Entityダイアログに横スクロールバーが表示されていました。5.2.7で候補の幅を5px短くして、対応しました。
+
+### --- 手段 ---
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  AttributeのないEntityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のidを消す
+6.  `par`を入力
+7.  候補に`parent@http://dbpedia.org/ontology/parent`が表示されること
+8.  ダイアログに横スクロールバー表示されないこと
