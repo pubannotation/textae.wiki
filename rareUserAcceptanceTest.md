@@ -1,5 +1,29 @@
 # 極めて稀にやるテスト
 
+## AttributeのついたSpanをReplicateしてUndo/Redoできること
+
+### 背景
+
+1.  5.0.0.でAttributeを追加しました。Replicateの対象にしました。
+2.  Attributeを作成するためには対象となるEntityのidが必要です。
+3.  コマンド実行時にEntityを作成してからAttributeを作成するコマンドを生成していました。
+4.  Redoでコマンドを実行するときに、前回実行時に作成したAttributeを作るコマンドを破棄せずに追加するバグがありました。
+5.  Redo後にUndoした際に、同じAttributeを2回消そうとしてエラーが起きていました。
+6.  subCommandsをオブジェクトのプロパティとして持つのをやめ、コマンド実行時に生成したコマンドだけを`revert`関数に埋め込むようにしました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  文字列`suppressor`のSpanにTypeを作る
+3.  Attributeを追加する
+4.  上記Spanだけを選択する
+5.  `Replicate Span annotation [R]`ボタンを押下する
+6.  レプリカが作られること
+7.  レプリカに、選択していたSpanのTypeのAttributeが作られること
+8.  Undoする
+9.  Redoする
+10. もう一度Undoする
+
 ## 最後のSpanを耳をひっぱて縮めて消す
 
 ### 背景
