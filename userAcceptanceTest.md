@@ -8,52 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Numeric AttributeのObjectを編集した後も、objの型がNumber型であること
-
-### 背景
-
-1.  5.0.4 からNumeric AttributeのObjectを専用のダイアログで編集出来るようになりました。
-2.  Numeric AttributeをObjectを編集した際に、input要素の入力値をNumber型に変換せずに設定していたため、objの型が文字列型に変わっていました。
-3.  5.2.7で、Number型への変換を追加して、対応しました。
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  AttributeのないEntityを選択する
-4.  `4`キーを押してNumeric Attributeを追加する
-5.  `4`キーを押してNumeric Attributeの編集ダイアログを開く
-6.  Objectの値を変更して、OKボタンが押す
-7.  Save Annotationダイアログを開く
-8.  `Click to see the json source in a new window.`リンクをクリックする
-9.  表示されたAnnotation内のattributes配列の最後のattributeのobjがNumber型である(ダブルクォートされていない)こと
-
-## 最後のSpanを耳をひっぱて縮めて消す
-
-### 背景
-
-1.  4.4.1 の開発中
-2.  Spanを耳をひっぱて縮めたときに、右のSpanを選択する機能を追加
-3.  最後のSpanは右にSpanがいない。しかし選択しようとしてエラーを起こした
-
-### -- 手段 --
-
-1.  一番最後のSpanを耳をひっぱって縮めて消す
-2.  エラーが起きないこと
-
-## ステータスバーの表示非表示
-
-### 背景
-
-1.  4.1.6でステータスバーのデフォルト非表示になりました
-2.  status_barオプションで切り替えます
-3.  値はonとoffの２つです
-
-### -- 手段 --
-
-1.  属性のstatus_barにonを指定するとステータスバーが表示されること（editor1）
-2.  属性のstatus_barを指定しないとステータスバーが表示されないこと（editor2）
-
 ## 手動レプリケーション機能
 
 ### Boundary Detection有効時の動作
