@@ -1,5 +1,50 @@
 # たまにやるテスト
 
+## 自動レプリケーション機能
+
+### Boundary Detection有効時の動作
+
+1.  `Auto Replicate`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  単語単位でレプリカが作られること
+
+### Boundary Detection無効時の動作
+
+1.  `Auto Replicate`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  文字単位でレプリカが作られること
+
+## 手動レプリケーション機能
+
+### Boundary Detection有効時の動作
+
+1.  Spanを選択する
+2.  `Replicate`ボタンを押下する
+3.  単語単位でレプリカが作られること
+
+### Boundary Detection無効時の動作
+
+1.  Spanを選択する
+2.  `Replicate`ボタンを押下する
+3.  文字単位でレプリカが作られること
+
+### 元SpanのTypeのAttributeをコピーすること
+
+#### 背景
+
+1.  4.4.1でSpanをレプリケーションする際につけるTypeをdefaultから、元SpanについているTypeに変更しました
+2.  5.0.0でEntityのTypeにAttributeが追加されました
+3.  Attributeもレプリケーションできるようになりました
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  レプリケーション可能な文字列のSpanにTypeを二種類以上、いずれかのTypeに複数のEntity、1つ以上のAttributeを作る
+3.  上記Spanだけを選択する
+4.  `Replicate Span annotation [R]`ボタンを押下する
+5.  レプリカが作られること
+6.  レプリカに、選択していたSpanのType（1つのラベルとすべてのAttribute）のEntityが一つずつ作られること
+
 ## ステータスバーの表示非表示
 
 ### 背景
