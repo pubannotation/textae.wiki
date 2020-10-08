@@ -1,5 +1,57 @@
 # たまにやるテスト
 
+## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
+
+### 背景
+
+1.  selectionModelはidだけを保持しています
+2.  idは外部（anntation.js）から指定されることがあります
+3.  idだけでは何を選択しているかわかりません
+4.  selectionModelはEntityとRelationに分かれています
+5.  編集モードに応じて参照するselectionModelを切り替えます
+
+### -- 手段 --
+
+1.  Relationモードにする
+2.  Entityを選択する
+3.  Ctrlを押しながらRelationを選択する
+4.  Labelを編集する
+5.  Relationの元の文字列が表示されること
+
+## 新しく作ったRelationをラベルを使って複数選択
+
+1.  新規にRelationを作る
+2.  他のRelationを選択
+3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
+4.  両方のRelationが選択されること
+
+## Ctrl/Cmdを押して複数選択 Termモード
+
+1.  Termモードにする
+2.  要素を複数選択する
+    1.  Span
+    2.  Entity
+    3.  Relation
+3.  SpanとEntityは同時に選択できる
+
+## Ctrl/Cmdを押して複数選択 Relationモード
+
+### 背景
+
+1.  5.0.5でEntity -> Relationの順で選択した際に、Ctrl/Cmdを押していなくても、両方選択されるバグが発生
+2.  6.1.28で対応
+
+### -- 手段 --
+
+1.  Relationモードにする
+2.  Entityを選択する
+3.  Relationをクリックする
+4.  Entityの選択が解除され、Relationが選択されること
+5.  Entityをクリックする
+6.  Relationの選択が解除され、Entityが選択されること
+7.  Ctrl/Cmdを押してRelationをクリックする
+8.  EntityとRelationが両方選択されること
+
 ## 自動レプリケーション機能
 
 ### Boundary Detection有効時の動作
@@ -132,51 +184,6 @@
     4.  Simple View
     5.  Setting
     6.  Adjust LineHeight
-
-## 選択
-
-### 連動
-
-#### 背景
-
-1.  5.0.0でラベルの下にAttributeを表示するようになりました。
-2.  Attributeをクリックした際もラベルをクリックしたのと同様に、すべてのEntityを選択します。
-
-#### -- 手段 --
-
-1.  全てのEntityを選択するとラベルも選択(赤い枠を表示)される
-2.  ラベルをクリックすると全てのEntityが選択される
-3.  Attributeをクリックすると全てのEntityが選択される
-
-### モード変更時は選択を解除
-
-#### 背景
-
-1.  4.1.16の開発中にRelationモードに切り替えた際にラベルのシャドウがクリアされなくなるバグが出ました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  Typeの全てのEntityを選択する
-3.  ラベルに赤いシャドウがつくこと
-4.  Relationモードにする
-5.  ラベルの赤いシャドウが消えること
-
-### Bodyクリックで選択解除
-
-#### 要素を選択する
-
-1.  Span
-2.  Entity
-3.  Relation
-
-#### Bodyをクリックする
-
-1.  選択が解除される
-2.  各ビューで実施（安定している時は1モードに省略する）
-    1.  Simpleモード
-    2.  Termモード
-    3.  Relationモード
 
 ## save_to パラメーター
 
@@ -786,33 +793,6 @@
 4.  最後のEntityを選択する
 5.  `右キー`を押す
 6.  選択するEntityが変わらないこと
-
-## Ctrl/Cmdを押して複数選択
-
-1.  要素を複数選択する
-    1.  Span
-    2.  Entity
-    3.  Relation
-2.  SpanとEntityは同時に選択できる
-3.  EntityとRelationは同時に選択できる(Entity -> Relationの順のみ)
-
-## EntityとRelationを同時に選択した時のLabel編集はRelationのLabelを表示
-
-### 背景
-
-1.  selectionModelはidだけを保持しています
-2.  idは外部（anntation.js）から指定されることがあります
-3.  idだけでは何を選択しているかわかりません
-4.  selectionModelはEntityとRelationに分かれています
-5.  編集モードに応じて参照するselectionModelを切り替えます
-
-### -- 手段 --
-
-1.  Relationモードにする
-2.  Entityを選択する
-3.  Ctrlを押しながらRelationを選択する
-4.  Labelを編集する
-5.  Relationの元の文字列が表示されること
 
 ## config指定
 
@@ -1584,13 +1564,6 @@
 10. エンティティ`E1:a:b`のAttributeのラベルと色が更新されるここと
 11. すべてもどす
 12. すべてやり直す
-
-## 新しく作ったRelationをラベルを使って複数選択
-
-1.  新規にRelationを作る
-2.  他のRelationを選択
-3.  Ctrlを押しながら新しく作ったRelationのラベルをクリック
-4.  両方のRelationが選択されること
 
 ## 外部JavaScriptでEditorを初期フォーカスできること
 
