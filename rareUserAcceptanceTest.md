@@ -1,5 +1,19 @@
 # 極めて稀にやるテスト
 
+## Firefox用
+
+### Gridの位置
+
+#### 背景
+
+1.  Firefoxでは大量のSpanからoffsetTop/offsetLeftを取得すると意図しない値が取れることがあります
+2.  代わりにgetBoundingClientRect()を使います
+
+#### -- 手段 --
+
+1.  <http://pubannotation.org/docs/sourcedb/PMC/sourceid/1315279/divs/10/annotations.json> を開く（いまはこのドキュメントがありません）
+2.  Gridの位置がずれないこと
+
 ## AttributeのついたSpanをReplicateしてUndo/Redoできること
 
 ### 背景
