@@ -1,5 +1,38 @@
 # 極めて稀にやるテスト
 
+## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
+
+### Attributeを持つSpanを消して戻したら、Attributeが表示されること
+
+#### 背景
+
+1.  5.0.0の開発中に、Spanを消して戻したときに、元あったAttributeが表示されないことがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Attributeを追加する
+4.  Spanを削除する
+5.  戻す
+6.  Attributeが表示されること
+
+### Attributeを持つEntityを消して戻したら、Attributeが表示されること
+
+#### 背景
+
+1.  5.0.0の開発中に、Entityを消して戻したときに、元あったAttributeが表示されないことがありました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Typeの異なるEntityを追加する
+4.  どちらかのEntityにAttributeを追加する
+5.  Attributeを持つEntityを削除する
+6.  戻す
+7.  Attributeが表示されること
+
 ## モード変更時に選択を解除
 
 ### 背景
