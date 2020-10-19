@@ -1,6 +1,47 @@
 # たまにやるテスト
 
-## 親Spanを選択してのばす
+## StyleSpan上でmouseupして、Spanを縮める
+
+### 背景
+
+1.  6.1.36からテキスト上でmousedownに対応
+2.  6.1.37からSpan上でmousedownに対応
+
+### テキスト上でmousedownして、StyleSpan上でmouseupして、Spanを縮める
+
+#### `Boundary Detection` 有効
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  Spanの外側のテキスト上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+4.  Spanが縮まること
+
+#### `Boundary Detection` 無効
+
+1.  `Boundary Detection`ボタンを押上状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  Spanの外側のテキスト上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+4.  アラートが表示され、Spanが縮まらないこと
+
+### Span上でmousedownして、StyleSpan上でmouseupして、Spanを縮める
+
+#### `Boundary Detection` 有効
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  上のSpanに親Spanを作る
+4.  親Span上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+5.  Spanが縮まること
+
+#### `Boundary Detection` 無効
+
+1.  `Boundary Detection`ボタンを押上状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  上のSpanに親Spanを作る
+4.  親Span上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+5.  アラートが表示され、Spanが縮まらないこと
+
+ß## 親Spanを選択してのばす
 
 ### 背景
 
