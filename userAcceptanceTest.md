@@ -8,23 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## テキスト上でmousedownして、StyleSpan上でmouseupして、Spanを縮める
-
-### 背景
-
-1.  6.1.36から追加
-
-### 手段
-
-1.  `Boundary Detection`ボタンを押下状態にする
-2.  StyleSpanを含むSpanを作成する
-3.  Spanの外側のテキスト上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
-4.  Spanが縮まること
-5.  `Boundary Detection`ボタンを押上状態にする
-6.  StyleSpanを含むSpanを作成する
-7.  Spanの外側のテキスト上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
-8.  アラートが表示され、Spanが縮まらないこと
-
 ## String AttributeのValueの編集
 
 ### 背景
