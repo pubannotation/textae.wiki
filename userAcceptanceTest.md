@@ -8,6 +8,71 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## StyleSpan上でmouseupして、Spanを伸ばす
+### Span上でmousedownして、StyleSpan上でmouseupして、Spanを伸ばす
+
+#### `Boundary Detection` 有効
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  StyleSpanの隣にSpanを作成する
+3.  上のStyleSpan上でとSpan両方を含む親Spanを作る
+4.  Span上でmousedownし、StyleSpan上でmouseupして、Spanを伸ばす
+5.  Spanが伸びること
+
+#### `Boundary Detection` 無効
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  StyleSpanの隣にSpanを作成する
+3.  上のStyleSpan上でとSpan両方を含む親Spanを作る
+4.  Span上でmousedownし、StyleSpan上でmouseupして、Spanを伸ばす
+5.  アラートが表示され、Spanが伸びないこと
+
+### 背景
+
+1.  6.1.38で親子Spanの子Spanでmousedownして、親Span内のStyleSpan上でmouseupすると、親spanがちぢむ現象に対応
+
+## StyleSpan上でmouseupして、Spanを縮める
+
+### 背景
+
+1.  6.1.36からテキスト上でmousedownに対応
+2.  6.1.37からSpan上でmousedownに対応
+3.  6.1.38で親子Spanの子Spanでmousedownして、親Span内のStyleSpan上でmouseupすると、親spanがちぢむ現象に対応
+
+### テキスト上でmousedownして、StyleSpan上でmouseupして、Spanを縮める
+
+#### `Boundary Detection` 有効
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  Spanの外側のテキスト上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+4.  Spanが縮まること
+
+#### `Boundary Detection` 無効
+
+1.  `Boundary Detection`ボタンを押上状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  Spanの外側のテキスト上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+4.  アラートが表示され、Spanが縮まらないこと
+
+### Span上でmousedownして、StyleSpan上でmouseupして、Spanを縮める
+
+#### `Boundary Detection` 有効
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  上のSpanに親Spanを作る
+4.  親Span上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+5.  Spanが縮まること
+
+#### `Boundary Detection` 無効
+
+1.  `Boundary Detection`ボタンを押上状態にする
+2.  StyleSpanを含むSpanを作成する
+3.  上のSpanに親Spanを作る
+4.  親Span上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
+5.  アラートが表示され、Spanが縮まらないこと
+
 ## String AttributeのValueの編集
 
 ### 背景
