@@ -1,5 +1,25 @@
 # 極めて稀にやるテスト
 
+## Span作成、Relation作成をRedoしてもキーボードショートカットが有効
+
+### 背景
+
+1.  Span作成時、Spanを選択してSpanをfocusする
+2.  Relation作成時は、Spanを選択解除して、Spanをblurする
+3.  手動でRelationを作る時はeditorをfocusしていた
+4.  RedoでRelationを作る時は、editorをfocusしておらず、focusがbodyに移った
+5.  キーボードイベントが取得できなくなった
+6.  4.5.6でRedoでRelationを作成時もeditorをfocusするようにした
+
+### -- 手段 --
+
+1.  Spanを２つ作る
+2.  Relationモードにする
+3.  Relationを作る
+4.  `z`キーを3回押して、1-3の操作をUndoする
+5.  `y`キーを3回押して、1−3の操作をRedoする
+6.  `Hキー`を押してキーボードヘルプが表示されること
+
 ## 対象Denotationの削除して戻すと、連動してAttributeも戻ること
 
 ### Attributeを持つSpanを消して戻したら、Attributeが表示されること
