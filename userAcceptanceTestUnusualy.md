@@ -1,5 +1,57 @@
 # たまにやるテスト
 
+## ステータスバーの表示
+
+### URLが長いときは...を表示する
+
+#### 背景
+
+1.  URLが長い場合に、 `Source:` の後ろで改行され、URLがフッターの範囲外に出てしまい表示されていませんでした
+2.  5.0.0 からステータスバーに表示するURLが長いときは省略して表示し、改行されないようにしました
+
+#### -- 手段 --
+
+1.  Editor0を選択
+2.  ブラウザの幅を縮める
+3.  URLの末尾が切れて`...`が表示されること
+
+### annotationsファイルをURLで読み込んだとき
+
+1.  絶対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor0）
+2.  絶対URLパスで読み込んだとき、リンクが開けること（editor0）
+3.  相対URLパスで読み込んだとき、ファイルの絶対パスが表示されること（editor1）
+4.  相対URLパスで読み込んだとき、リンクが開けること（editor1）
+
+### annotationsファイルをローカルファイルから読み込んだとき
+
+1.  annotationsファイルのファイル名と`(local file)`が表示されること
+
+### annotationsをinlineで指定したとき
+
+1.  inlineでannotationsファイルを読み込んだ場合は`inline`が表示されること（editor5）
+
+## autocompletion_ws属性
+
+### autocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  一つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `Lig`を入力
+7.  候補に`Light stuff@http://www.yahoo.co.jp`が表示されること
+
+### autocompletion_ws属性が指定されていなくても、configからオートコンプリートの候補を取得
+
+1.  <http://localhost:8000/dist/demo/bionlp-st-ge/demo-multi.html> を開く
+2.  二つ目のEditorを選択する
+3.  Entityを選択する
+4.  `Change Label[W]`ボタンを押す
+5.  既存のValueを消す
+6.  `pro`を入力
+7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
+
 ## String AttributeのValueの編集
 
 ### 背景
