@@ -1,5 +1,24 @@
 # たまにやるテスト
 
+## Termモード
+
+### 背景
+
+1.  4.1.18 でtextをRelationより前に表示するようにしました。
+2.  6.0.0 でtextがRelationのラベルの後ろに隠れていて、背後のテキストを選択してSpanがつくることができませんでした
+3.  6.1.46で対応しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  textがRelationとRelationのラベルの手前に表示されること
+3.  Relationを持つEntityをホバーする
+4.  RelationとRelationのラベルがtextの手前に表示されること
+5.  Relationモードにする
+6.  RelationとRelationのラベルがtextの手前に表示されること
+7.  Viewモードにする
+8.  RelationとRelationのラベルがtextの手前に表示されること
+
 ## スタイルで行の高さを指定できること
 
 ### 背景
