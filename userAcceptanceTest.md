@@ -8,20 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## スタイルで行の高さを指定できること
-
-### 背景
-
-1.  4.1.14 で行の高さをスタイルで上書きできるようになりました
-
-### -- 手段 --
-
-1.  Editor2を選択する
-2.  `.textae-editor__body__text-box`のline-heightが`14px`であること
-3.  `.textae-editor__body__text-box`のpadding-topが`7px`であること
-4.  Setting ダイアログを開く
-5.  Line Heightの値が14であること
-
 ## Termモード
 
 ### 背景
