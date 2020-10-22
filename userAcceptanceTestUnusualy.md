@@ -1,5 +1,22 @@
 # たまにやるテスト
 
+## スタイルで行の高さを指定できること
+
+### 背景
+
+1.  4.1.14 で行の高さをスタイルで上書きできるようになりました
+2.  6.0.0 でpadding-topとheightが設定されなくなりました
+3.  6.1.45 で対応
+
+### -- 手段 --
+
+1.  Editor2を選択する
+2.  `.textae-editor__body__text-box`のline-heightが`14px`であること
+3.  `.textae-editor__body__text-box`のpadding-topが`7px`であること
+3.  `.textae-editor__body__text-box`のheightが`48px`であること
+4.  Setting ダイアログを開く
+5.  Line Heightの値が14であること
+
 ## 2つ以上連続した空白を選択してもエラーにならないこと
 
 ### 背景
