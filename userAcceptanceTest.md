@@ -8,6 +8,24 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## ホバー
+
+### 背景
+
+1.  6.0.0 でModificationを廃止しました。
+2.  6.1.49 Entityのインスタンスだけでなく、ラベルをホバーしたときもRelationを強調するようにしました
+
+### 連動
+
+1.  EntityのインスタンスをホバーするとRelationも強調する
+2.  EntityのラベルをホバーするとRelationも強調する
+3.  RelationのラベルをホバーするとRelationも強調する
+
+### 見た目の変化
+
+1.  Entity自身にもシャドウ
+2.  Relationはラベルのテキストにもシャドウ
+
 ## RelationのType定義の編集
 
 ### RelationのType定義を追加
@@ -1100,19 +1118,3 @@
 9.  Entityを複数選択して削除
 10. Relationを複数選択してType変更
 11. Relationを複数選択して削除
-
-## ホバー
-
-### 背景
-
-1.  6.0.0でModificationを廃止しました。
-
-### 連動
-
-1.  EntityをホバーするとRelationも強調する
-2.  RelationのラベルをホバーするとRelationも強調する
-
-### 見た目の変化
-
-1.  Entity自身にもシャドウ
-2.  Relationはラベルのテキストにもシャドウ
