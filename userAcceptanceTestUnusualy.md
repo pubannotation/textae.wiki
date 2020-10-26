@@ -1,45 +1,65 @@
 # たまにやるテスト
 
-## ホバー
+## RelationのType定義の編集
 
-### 背景
+### RelationのType定義を追加
 
-1.  6.0.0 でModificationを廃止しました。
-2.  6.1.49 Entityのインスタンスだけでなく、ラベルをホバーしたときもRelationを強調するようにしました
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. パレットに追加したTypeが表示されること
+11. Typeの使用数が0であること
+12. 削除ボタンが有効であること
+13. 新しくRelationを作る
+14. RelationのラベルがRelation IDと`Id`欄の文字列になること
+15. すべてもどす
+16. 追加したTypeが消えること
+17. `Upload`ボタンの星マークが消えること
 
-### 連動
+### RelationのType定義を変更
 
-1.  EntityのインスタンスをホバーするとRelationも強調する
-2.  EntityのラベルをホバーするとRelationも強調する
-3.  RelationのラベルをホバーするとRelationも強調する
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットの`Upload`ボタンに星マークがつくこと
+10. コントロールバーの`Upload`ボタンに星マークがつくこと
+11. RelationのラベルがRelation IDと`Id`欄の文字列になること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 変更したTypeがもとにもどること
+16. パレットの`Upload`ボタンの星マークが消えること
 
-### ホバー時の見た目の変化
+### RelationのType定義を削除
 
-1.  Entityにシャドウ
-2.  Entityのラベルにシャドウ
-3.  Relationはラベルのテキストにシャドウ
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  追加したTypeの`Remove this type`ボタンをクリックする
+10. Typeが行ごと消えること
+11. すべてもどす
 
 ## EntityのType定義の編集
 
 ### 背景
 
 1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
-
-### config上にType定義がないTypeの編集
-
-#### 背景
-
-1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
-2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
-3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
-
-#### -- 手段 ---
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `http://exapmle.com/first-directory/last-directory/`を編集する
-5.  `OK`ボタンを押下した時にエラーが起きないこと
 
 ### EntityのType定義を追加
 
@@ -91,6 +111,62 @@
 7.  すべてもどす
 8.  変更したTypeがもとにもどること
 9.  パレットの`Upload`ボタンの星マークが消えること
+
+## Type定義の編集
+
+### パレットに表示している、インスタンスの情報から取得した型のIDを変更
+
+#### 背景
+
+1.  5.0.0でパレットにインスタンスの情報から取得した型を表示している
+2.  この種の型のIDを変更したときに、追加される型のIDが変更前の値であるバグがありました
+3.  同時にインスタンスのIDは変更しているため、パレット上には型が増えたように見えていました
+4.  6.1.51で対応
+
+#### -- 手段 --
+
+1.  Editor0を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄を変更する
+6.  `OK`ボタンを押す
+7.  既存の型定義のidが更新されれるだけで、新しい型定義が増えないこと
+
+### config上にType定義がないTypeの編集
+
+#### 背景
+
+1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
+2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
+3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
+
+#### -- 手段 ---
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `http://exapmle.com/first-directory/last-directory/`を編集する
+5.  `OK`ボタンを押下した時にエラーが起きないこと
+
+## ホバー
+
+### 背景
+
+1.  6.0.0 でModificationを廃止しました。
+2.  6.1.49 Entityのインスタンスだけでなく、ラベルをホバーしたときもRelationを強調するようにしました
+
+### 連動
+
+1.  EntityのインスタンスをホバーするとRelationも強調する
+2.  EntityのラベルをホバーするとRelationも強調する
+3.  RelationのラベルをホバーするとRelationも強調する
+
+### ホバー時の見た目の変化
+
+1.  Entityにシャドウ
+2.  Entityのラベルにシャドウ
+3.  Relationはラベルのテキストにシャドウ
 
 ## オートコンプリートの候補を表示したときにEntityダイアログに横スクロールバーが表示されないこと
 
