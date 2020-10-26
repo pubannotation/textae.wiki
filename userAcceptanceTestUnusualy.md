@@ -1,5 +1,41 @@
 # たまにやるテスト
 
+## 外部JavaScriptでURLパラメータから属性に設定した値が反映されること
+
+### 背景
+
+1.  4.5.0でURLパラメータを読むのをやめました
+2.  外部のJavaScriptでtextae-editorに設定した属性は読みます
+3.  外部のJavaScriptでtextae-editorにURLパラメータの値を設定するサンプルの動作確認をします
+
+### -- 手段 --
+
+1.  <http://localhost:8000/dist/editor.html?mode=edit&source=%2Fdev%2F1_annotations.json> を開く
+2.  1_annotationsが表示されること
+3.  Editor1を選択
+4.  Editモードであること
+
+## Entityを作成すると自動選択
+
+### 背景
+
+1.  新規EntityのIDをanntotian.jsonのdennotationのidから連番で降っています
+2.  TではじまるIDを生成したIDとして扱っていました
+3.  annotation.jsonにidがTではじまって数字以外を含むdennotation（たとえばT1.a.b）を入れると新規IDが常にTNaNになります
+4.  Entityを何個作ってもTNaNが振られます
+5.  作成後IDでDOMを選択する際に、最初の一個が選択されます
+6.  4.1.14で対応しました
+7.  生成したIDをT数字のみに制限しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを作る
+3.  Entityを追加する
+4.  二つの作ったEntityが選択されること
+5.  Spanを作る
+6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
+
 ## RelationのType定義の編集
 
 ### RelationのType定義を追加
