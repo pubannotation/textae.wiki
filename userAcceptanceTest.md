@@ -8,61 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## RelationのType定義の編集
-
-### RelationのType定義を追加
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくRelationを作る
-14. RelationのラベルがRelation IDと`Id`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
-
-### RelationのType定義を変更
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. 新しくRelationを作る
-13. RelationのラベルがRelation IDと`Id`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
-
-### RelationのType定義を削除
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  追加したTypeの`Remove this type`ボタンをクリックする
-10. Typeが行ごと消えること
-11. すべてもどす
-
 ## パスに日本語を含むURLからannotationsファイルを読み込んだときにステータスバーにデコードしたURLを表示する
 
 ### 背景
