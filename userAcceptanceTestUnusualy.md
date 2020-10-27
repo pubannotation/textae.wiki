@@ -1,5 +1,87 @@
 # たまにやるテスト
 
+## StyleSpan上でmousedownして、Span上でmouseupする
+
+### 背景
+
+1.  6.1.56で対応
+
+### StyyleSpanが親でSpanが子のとき、さらにその親Spanがあるとき
+
+#### 子Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを親に持つSpanを作る
+3.  さらに親Spanを作る
+4.  選択を解除する
+5.  StyleSpan上でmousedownして、子Span上でmouseupする
+6.  子Spanが縮む
+
+#### 親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを親に持つSpanを作る
+3.  さらに親Spanを作る
+4.  選択を解除する
+5.  StyleSpan上でmousedownして、親Span上でmouseupする
+6.  親Spanが縮む
+
+### Spanが親でStyyleSpanが子のとき、さらにその親Spanがあるとき
+
+#### 1つ上の親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを子に持つSpanを作る
+3.  さらに親Spanを作る
+4.  選択を解除する
+5.  StyleSpan上でmousedownして、1つ上の親Span上でmouseupする
+6.  1つ上の親Spanが縮む
+
+#### 2つ上の親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを子に持つSpanを作る
+3.  さらに親Spanを作る
+4.  選択を解除する
+5.  StyleSpan上でmousedownして、2つ上の親Span上でmouseupする
+6.  1つ上の親Spanが伸びる
+
+#### 1つ上の親Spanを選択して、1つ上の親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを子に持つSpanを作る
+3.  さらに親Spanを作る
+4.  1つ上の親を選択
+5.  StyleSpan上でmousedownして、1つ上の親Span上でmouseupする
+6.  1つ上の親Spanが縮む
+
+#### 2つ上の親Spanを選択して、1つ上の親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを子に持つSpanを作る
+3.  さらに親Spanを作る
+4.  2つ上の親を選択
+5.  StyleSpan上でmousedownして、1つ上の親Span上でmouseupする
+6.  2つ上の親Spanが縮む
+
+#### 1つ上の親Spanを選択して、2つ上の親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを子に持つSpanを作る
+3.  さらに親Spanを作る
+4.  1つ上の親を選択
+5.  StyleSpan上でmousedownして、2つ上の親Span上でmouseupする
+6.  1つ上の親Spanが伸びる
+
+#### 2つ上の親Spanを選択して、2つ上の親Spanでmouseupすると
+
+1.  Editor1を選択
+2.  StyleSpanを子に持つSpanを作る
+3.  さらに親Spanを作る
+4.  2つ上の親を選択
+5.  StyleSpan上でmousedownして、2つ上の親Span上でmouseupする
+6.  2つ上の親Spanが縮む
+
 ## configのautocompletion_ws属性
 
 ### 背景
