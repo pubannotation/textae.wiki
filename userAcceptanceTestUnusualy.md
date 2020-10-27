@@ -1,5 +1,176 @@
 # たまにやるテスト
 
+## configのautocompletion_ws属性
+
+### 背景
+
+1.  5.2.0でconfigでオートコンプリートのURLを指定できるようになりました
+
+### -- 手段 --
+
+#### configのautocompletion_ws属性でURLを指定すると、オートコンプリートの候補を指定URLから取得する
+
+##### Typeのラベル変更
+
+1.  Editor2を選択
+2.  Spanを作成する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `SPA`を入力
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の追加
+
+1.  Editor2を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### EntityのType定義の変更
+
+1.  Editor2を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+##### RelationのType定義の追加
+
+1.  Editor2を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`SPA`を入力する
+6.  候補に`http://www.amazon.com/Learning-SPARQL-Bob-DuCharme/dp/1449371434/ref=sr_1_1?ie=UTF8&qid=1452147643&sr=8-1&keywords=sparql`が右寄せで表示されること
+
+##### RelationのType定義の変更
+
+1.  Editor2を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Edit this type`ボタンをクリックする
+5.  `Id`欄に`Lig`を入力する
+6.  候補に`http://www.yahoo.co.jp`が右寄せで表示されること
+
+#### htmlのautocompletion_ws属性はconfigのautocompletion_ws属性にまさる
+
+1.  Editor1
+2.  Entityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  既存のidを消す
+5.  `par`を入力
+6.  候補に`parent@http://dbpedia.org/ontology/parent`が右寄せで表示されること
+
+## configでEntityのTypeにlabel属性を定義
+
+### 背景
+
+1.  4.3.0からconfigにEntityのTypeにlabelを定義できるようになりました
+
+### -- 手段 --
+
+1.  Edtor1を選択
+2.  Entityを選択する
+3.  `w`キーを押して、Typeを`http://www.yahoo.co.jp`に変更します
+4.  Typeの表示が`Regulation`になること
+5.  Vアイコンを押してViewモードに切り替える
+6.  Typeのラベルがリンクになること
+7.  リンクをクリックすると`http://www.yahoo.co.jp`が開くこと
+
+## 境界検出
+
+### 動作確認
+
+#### 背景
+
+1.  テキストをドラッグするとdelimiter characterまで自動的に調整してくれる機能があります
+2.  4.1.7で、この機能を`Boundary Detection`ボタンでOn/Offできるようになりました
+3.  ショートカットキーは`b`です
+4.  6.0.0でショートカットキー`b`が動作しなくなりました。6.0.3で対応しました。
+
+### ショートカットキー`b`
+
+1.  ショートカット`b`を押す
+2.  `Boundary Detection`ボタンを押上状態になること
+3.  単語の一部を選択する
+4.  単語の選択部分がSpanになること
+5.  ショートカット`b`を押す
+6.  `Boundary Detection`ボタンを押下状態にする
+7.  単語の一部を選択する
+8.  単語全体がSpanになること
+
+### `Boundary Detection`ボタン
+
+1.  `Boundary Detection`ボタンを押下状態にする
+2.  単語の一部を選択する
+3.  単語全体がSpanになること
+4.  `Boundary Detection`ボタンを押上状態にする
+5.  単語の一部を選択する
+6.  単語の選択部分がSpanになること
+
+### Spanをのばす縮める
+
+#### Boundary Detection有効時の動作
+
+1.  Spanをのばす
+2.  右に
+3.  左に
+4.  Spanを縮める
+5.  戻す
+6.  単語単位で変更されること
+
+#### Boundary Detection無効時の動作
+
+1.  Spanをのばす
+2.  右に
+3.  左に
+4.  Spanを縮める
+5.  戻す
+6.  文字単位で変更されること
+
+## configのPushButton設定
+
+### 背景
+
+1.  6.1.5 からconfigで自動保存、境界検出、行の高さ自動調整のON/OFFを設定できるようになりした
+
+### 自動保存
+
+1.  Editor0の自動保存が無効であること
+2.  Editor1の自動保存が有効であること
+3.  Editor2の自動保存が無効であること
+
+### 境界検出
+
+1.  Editor0の境界検出が有効であること
+2.  Editor1の境界検出が有効であること
+3.  Editor2の境界検出が無効であること
+
+### 行の高さ自動調整
+
+1.  Editor0の行の高さ自動調整が無効であること
+2.  Editor1の行の高さ自動調整が有効であること
+3.  Editor2の行の高さ自動調整が無効であること
+
+## 行の高さ自動調整
+
+### 背景
+
+1.  6.0.0から行の高さ自動調整機能を追加しました。
+2.  6.0.3から、エンティティをすべて消したときに、行の高さ指定を初期値にもどします。
+
+### -- 手段 --
+
+1.  Editor2を選択
+2.  `Auto Adjust LineHeight`アイコンを押下する
+3.  Entityを追加する
+4.  高さが調整されること
+5.  Entityを削除する
+6.  line-heightが14pxになること
+
 ## Viewモード
 
 ### 背景
