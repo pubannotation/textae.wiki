@@ -1,5 +1,32 @@
 # たまにやるテスト
 
+## StyleSpan上でmouseupして、StypleSpan上でmousedowする
+
+### 背景
+
+1.  6.1.58 でStyleSpan上でmouseupして、StypleSpan上でmousedowしたときにSpanを作れるようにしました。
+
+### テキスト上のStyleSpanとStyleSpan
+
+1.  Editor1を選択
+2.  既存のSpanを消してテキスト上に2つのStyleSpanを並べる
+3.  StyleSpan上でmouseupして、StypleSpan上でmousedowする
+4.  Spanが作成されること
+
+### Span上のStyleSpanとStyleSpan
+
+1.  Editor1を選択
+2.  既存のSpanをいい感じに編集して、一つのSpanの上に2つのStyleSpanを並べる
+3.  StyleSpan上でmouseupして、StypleSpan上でmousedowする
+4.  Spanが作成されること
+
+### 片方だけSpan上のStyleSpanとStyleSpan
+
+1.  Editor1を選択
+2.  既存のSpanをいい感じに編集して、一つをSpanの上StyleSpan、一つをテキスト上のStyleSpanにする
+3.  StyleSpan上でmouseupして、StypleSpan上でmousedowする
+4.  Spanが作成されないこと
+
 ## Selection AttributeのValueの編集
 
 ### Selection AttributeのValueが唯一のときは、削除不可
