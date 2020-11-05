@@ -8,64 +8,7 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## ブロック
-
-### 背景
-
-1.  6.2.0からブロック機能を追加
-
-### -- 手段 --
-
-1.  コントロールバーにBアイコンがあること
-2.  Bアイコンを押すとBlock編集モードになること
-3.  Blockの背景が紫色であること
-4.  Block編集モードでは新しくBlockが作れること
-5.  背景が半行上に表示されていること
-6.  Entityが右に表示されていること
-7.  Block編集モードではBlockが選択できること
-8.  Block編集モードではBlockが削除できること
-9.  戻せること
-
-## Type定義編集をannotationファイルに保存
-
-### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  OKボタンを押す
-9.  `Upload [U]`ボタンを押す
-10. `Click to see the json source in a new window.`をクリック
-11. `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"production company"}`が含まれていること
-
-### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  OKボタンを押す
-9.  `Upload [U]`ボタンを押す
-10. `Click to see the json source in a new window.`をクリック
-11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
 ## shiftを押してSpanを選択
-
-### 背景
-
-1.  Spanのidを文字列順ソートして、正しい並び順を取得できなかったことがあります
-
-### -- 手段 --
-
-1.  idが100を跨いぐSpanを含む範囲を、後ろから選択する
-2.  範囲内のSpanを全て選択できること
 
 ### コピー
 
