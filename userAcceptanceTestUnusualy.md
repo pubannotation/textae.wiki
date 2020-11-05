@@ -1,5 +1,49 @@
 # たまにやるテスト
 
+## ワイルドカードありのtypeを追加したときに、既存のEntityとRelationに設定が反映されること
+
+### 背景
+
+1.  5.0.0からtype定義にはワイルドカード`*`を導入しました。
+2.  idがワイルドカード`*`で終わるTypeのcolorとlabelは、idが前方一致するtypeに反映されます。
+3.  一致したtype定義がcolorとlabelを持つ場合は、それが優先されます。
+4.  Type定義を更新しても、Spanを移動するなどして再レンダリングされるまで、既存のEntityの色に反映されませんでした。
+5.  5.0.2で修正
+6.  5.2.0で動かなくなりました
+7.  6.1.0で修正。Relationにも対応
+
+### -- 手段 --
+
+#### Entity
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`http*`を入力する
+6.  `Color`欄を変更する
+7.  `OK`ボタンを押す
+8.  既存のEntityの色が変わること
+
+#### Relation
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Add new type`ボタンをクリックする
+5.  `Id`欄に`http*`を入力する
+6.  `Color`欄を変更する
+7.  `OK`ボタンを押す
+8.  既存のRelationの色が変わること
+
+## Relationをホバーする
+
+1.  Relationモードにする
+2.  Relationのラベルをホバーする
+3.  Relationのラベルが濃くなること
+4.  Relationの線が太くなること
+5.  Relationの矢印が大きくなること
+
 ## shiftを押してSpanを選択
 
 ### コピー
