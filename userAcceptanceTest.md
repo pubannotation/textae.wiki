@@ -8,32 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## namespace
-
-### 背景
-
-1.  4.1.11から`annotations.json`にnamespaceを書けるようになりました。
-2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
-3.  uriで指定した値とTypeが結合して、uriになります
-4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
-5.  5.0.5でselection attributeとstring attributeにもnamespaceを適用しました。
-
-### -- 手段 --
-
-1.  Viewモードで`prefix.json`を開く
-2.  最初のSpanのTypeがpubannotation.orgへのリンクになっていること
-3.  最初のSpanのAttributeがpubannotation.orgへのリンクになっていること
-4.  第二のSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
-5.  第二のSpanのAttributeが「googleでproteinを検索した結果画面」へのリンクになっていること
-6.  第三のSpanのTypeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-7.  第三のSpanのAttributeがabc.comへのリンクになっていること(abc.comを開くとabc.go.comへ自動的に遷移します)
-
-### namespaceを更新しない
-
-1.  アノテーション保存ダイアログを開く
-2.  ソースを表示する
-3.  namespace に id を追加していないこと
-
 ## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
 
 ### 背景
