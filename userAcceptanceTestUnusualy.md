@@ -1,5 +1,24 @@
 # たまにやるテスト
 
+## Relationの編集
+
+### 背景
+
+1.  6.0.0でModificationを廃止しました。
+
+### 作る、変える、消す
+
+1.  Spanを２つ作る
+2.  Relationモードにする
+3.  Relationを作る
+4.  作ったRelationが選択される
+5.  RelationのValueを変更する
+6.  Relationの線が細くならないこと
+7.  作ったRelationを消す
+8.  Entityを片方消す
+9.  Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
+10. 全て戻す
+
 ## Relationを選択する
 
 ### 背景
