@@ -8,41 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Term/Simple 自動切り替え
-
-1.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
-2.  同時に複数のdennotationを一つのエンティティに表示しているときに初期モードをTermモードにする機能を削除しました。
-
-### Termモードになるannotationの初期表示
-
-1.  Editor1を選択
-2.  Termボタンが押下状態であること
-3.  Simpleボタンが押下状態でないこと
-
-### Simpleモードになるannotaionの初期表示
-
-1.  Editor2を選択
-2.  Termボタンが押下状態であること
-3.  Simpleボタンが押下状態であること
-
-### RelationモードからTerm/Simpleへの自動切り替え
-
-#### Termモードになる場合
-
-1.  Editor1を選択
-2.  Relationボタンを押す
-3.  Relationモードになること
-4.  Termボタンを押す
-5.  Termモードになること
-
-#### Simpleモードになる場合
-
-1.  Editor2を選択
-2.  Relationボタンを押す
-3.  Relationモードになること
-4.  Termボタンを押す
-5.  Simpleモードになること
-
 ## Relationの作成
 
 ### ctrl
