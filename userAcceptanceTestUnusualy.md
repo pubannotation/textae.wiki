@@ -1,5 +1,58 @@
 # たまにやるテスト
 
+## idなしdenotationへのid自動採番
+
+### idなしdenotationの読み込み
+
+#### 背景
+
+1.  annotation.jsonに記載するdenotationはidが必須でした
+2.  idがない場合に、自動でidを振る機能を4.1.8で追加しました
+3.  6.0.0でModificationを廃止しました。
+
+#### -- 手段 --
+
+1.  Editor1を開く
+2.  `no id`エンティティをホバーしたらid `T18` が表示されること
+3.  id `R13` が表示されるRelationにidがあること
+4.  annotationをソース表示する
+
+### idなしdenotation入りのmultitrack読み込み
+
+#### 背景
+
+1.  multitrackのannotation.jsonでもidを自動採番します
+2.  multitrackでは読み込み時にIDの重複を避けるために`trackX_`なプレフィックスをつけて読み込みます
+3.  Entity追加時には`Txx`形式で、trackを無視した連番で自動採番します
+4.  idなしdenotationは後者と同じ方式で`Txx`形式で自動採番します
+
+#### -- 手段 --
+
+1.  idがないdenotiationを持つmultitrackなannotation.jsonを開く(multi_track.json)
+2.  `no id t2`エンティティをホバーしたら`T2`が表示されること
+3.  `no id t1`エンティティをホバーしたら`T1`が表示されること
+4.  idがないRelationにid`R1`が表示されること
+5.  annotationをソース表示する
+
+## Editorの下の要素をクリックできる
+
+### 背景
+
+1.  テキストの余白が上に大きく、下は少ないように見せています
+2.  実際のテキストはパラグラフの中央にあります
+3.  Editorの下に透明のパラグラフがはみ出しています
+4.  はみ出たパラグラフの下の要素がクリックできません
+5.  4.4.0でEditorの`over-flow`スタイルに`hidden`属性を設定。はみ出たパラグラフを非表示にしました
+6.  5.0.0でコンテキストメニューを追加したときに、コンテキストメニューをEditorからはみ出させたくなりました
+7.  `over-flow`スタイルを設定する要素を、`.textae-editor`から、パラグラフのすぐ親の要素`.textae-editor__body__text-box`に変更しました
+8.  6.0.0でテキスト中の改行のレンダリングをパラグラフから、cssの`white-space: pre-wrap;`に変更しました
+
+### -- 手段 --
+
+1.  Editor1の下のinputをクリックする
+2.  inputにフォーカスがうつること
+3.  inputに文字が入力できること
+
 ## Spanの耳をひっぱて縮める
 
 ### 背景
