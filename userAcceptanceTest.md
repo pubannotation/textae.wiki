@@ -8,6 +8,133 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## annotations validator
+
+### denotationsとtypesettingsの境界交差の検出
+
+#### 背景
+
+1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
+2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていましあt。
+3.  6.1.7で対応しました。
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+4.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
+5.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
+
+### 不正データの表示
+
+#### 背景
+
+1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
+3.  元のデータを修正しているので、`Upload`ボタンを有効にします
+4.  4.1.12でクロスするSpanの検出機能を追加しました
+5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
+6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
+
+## モード切り替えボタン
+
+### 背景
+
+1.  モード切り替えが分かりずらい
+2.  4.1.16でモード切り替え用のボタンを追加しました
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+### -- 手段 --
+
+#### モード切り替えシナリオ
+
+1.  Editor1を選択
+2.  Termモードであること
+3.  Termボタンを押す
+4.  Termモードに既になっていて、変わらないこと
+5.  Viewボタンを押す
+6.  Viewモードになること
+7.  Termボタンを押す
+8.  Termモードになること
+9.  Relationボタンを押す
+10. Relationモードになること
+11. Simpleボタンが無効になること
+12. Viewボタンを押す
+13. Viewモードになること
+14. Relationボタンを押す
+15. Relationモードになること
+16. Termボタンを押す
+17. Termモードになること
+18. Simpleボタンを押す
+19. Simpleモードになること
+20. Viewボタンを押す
+21. Viewモードになること
+22. Simpleボタンが押下されたままであること
+23. Termボタンを押す
+24. Simpleモードになること
+25. Relationボタンを押す
+26. Relationモードになること
+27. Viewボタンを押す
+28. Viewモードになること
+29. Simpleボタンを押す
+30. View-Simpleモードになること
+
+#### Viewモードにしても`Upload`ボタンに星マークがついたままである
+
+1.  編集モードで開く
+2.  `invalid.json`を読み込む
+3.  不正なデータを検出してダイアログを表示すること
+4.  `Upload`ボタンに星マークがつくこと
+5.  `View Mode`ボタンを押す
+6.  `Upload`ボタンに星マークがついたままであること
+
+## Viewモード
+
+### 背景
+
+1.  4.1.6開発中にurlにmodeパラメーターをつけるとViewモードにならなくなりました
+2.  4.5.0でurlパラメーターを廃止し、必要な場合は外部のJavaScriptで属性に設定することにしました
+3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+4.  5.0.0の開発中にTypeDomのDOM要素の構成を変更したときに、TypeValuesへのイベントハンドラー無効化処理をいれわすれたため、Typeラベルのリンクがクリックできないバグがありました
+5.  5.0.5から、Attributeのラベルも、URLだったらViewモードでリンクとして表示することにしました
+
+### 期待する振る舞い
+
+#### -- 手段 --
+
+1.  Viewモードにする
+2.  Viewボタンが押下状態であること
+3.  要素を選択できないこと
+    1.  Span
+    2.  Type
+    3.  Entity
+    4.  Relation
+4.  Typeラベルがリンクになる
+5.  Attributeラベルがリンクになる
+6.  saveできる
+7.  loadできる
+8.  TypeGapを変更できる
+9.  LineHeightを変更できる
+10. EntityをホバーするとRelationも強調される
+11. Termモードに変更できる
+12. Relationモードに変更できる
+
+### annotationファイルの自動修正時に`Upload`ボタンに星マークがつく
+
+#### -- 手段 --
+
+1.  Viewモードで開く
+2.  invalid.jsonを読み込む
+3.  `Upload`ボタンに星マークがつくこと
+4.  Termモードに変更する
+5.  `Upload`ボタンに星マークがついたままであること
+
 ## Type定義編集パレットの表示
 
 ### パレットの表示項目
