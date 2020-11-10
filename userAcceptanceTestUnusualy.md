@@ -1,5 +1,40 @@
 # たまにやるテスト
 
+## annotations validator
+
+### denotationsとtypesettingsの境界交差の検出
+
+#### 背景
+
+1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
+2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
+3.  6.1.7で対応しました。
+4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+4.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
+5.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
+
+### 不正データの表示
+
+#### 背景
+
+1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
+3.  元のデータを修正しているので、`Upload`ボタンを有効にします
+4.  4.1.12でクロスするSpanの検出機能を追加しました
+5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
+6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
+
 ## annotationファイル内のbegin, endを整数に自動変換する
 
 ### 背景
