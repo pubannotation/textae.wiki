@@ -8,64 +8,14 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## annotations validator
-
-### 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
-
-#### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  不正なデータを検出してValidation Dialogを表示すること
-3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
-
-### 不正な範囲のSpanの表示
-
-#### 背景
-
-1.  以前から不正な範囲の denotations 検出機能がありました
-2.  6.2.17 で不正な範囲の typesettings 検出機能を追加しました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Wrong range denotations.`に`T1`と`E2`が表示されること
-2.  `Wrong range typesettings.`に begin が 10 で end が 5 のtypesettingが表示されること
-
-### denotationsとtypesettingsの境界交差の検出
-
-#### 背景
-
-1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
-2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
-3.  6.1.7で対応しました。
-4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
-
-#### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
-3.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
-
-## モード切り替えボタン
+## モード切り替え
 
 ### 背景
 
 1.  モード切り替えが分かりずらい
 2.  4.1.16でモード切り替え用のボタンを追加しました
-3.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
 
 ### -- 手段 --
-
-#### モード切り替えシナリオ
 
 1.  Editor1を選択
 2.  Termモードであること
@@ -98,7 +48,13 @@
 29. Simpleボタンを押す
 30. View-Simpleモードになること
 
-#### Viewモードにしても`Upload`ボタンに星マークがついたままである
+## Viewモードにしても`Upload`ボタンに星マークがついたままである
+
+### 背景
+
+1.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+### -- 手段 --
 
 1.  編集モードで開く
 2.  `invalid.json`を読み込む
