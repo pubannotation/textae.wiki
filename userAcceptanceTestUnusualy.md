@@ -19,6 +19,30 @@
 2.  不正なデータを検出してValidation Dialogを表示すること
 3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
 
+### IDが重複したDenotationの表示
+
+#### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Dupulicated ID denotations.`に`T2`がふたつ表示されること
+
+### テキスト外のSpanの表示
+
+#### 背景
+
+1.  以前から不正な範囲の denotations 検出機能がありました
+2.  6.2.19 で不正な範囲の typesettings 検出機能を追加しました
+
+#### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
+3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
+
 ### 不正な範囲のSpanの表示
 
 #### 背景
