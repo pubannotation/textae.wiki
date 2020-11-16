@@ -1,5 +1,67 @@
 # たまにやるテスト
 
+## モード切り替え
+
+### 背景
+
+1.  モード切り替えが分かりずらい
+2.  4.1.16でモード切り替え用のボタンを追加しました
+3.  6.2.0でBlockモードを追加しました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードであること
+3.  Termボタンを押す
+4.  Termモードに既になっていて、変わらないこと
+5.  Viewボタンを押す
+6.  Viewモードになること
+7.  Termボタンを押す
+8.  Termモードになること
+9.  Relationボタンを押す
+10. Relationモードになること
+11. Simpleボタンが無効になること
+12. Viewボタンを押す
+13. Viewモードになること
+14. Relationボタンを押す
+15. Relationモードになること
+16. Termボタンを押す
+17. Termモードになること
+18. Simpleボタンを押す
+19. Simpleモードになること
+20. Viewボタンを押す
+21. Viewモードになること
+22. Simpleボタンが押下されたままであること
+23. Termボタンを押す
+24. Simpleモードになること
+25. Relationボタンを押す
+26. Relationモードになること
+27. Viewボタンを押す
+28. Viewモードになること
+29. Simpleボタンを押す
+30. View-Simpleモードになること
+31. Blockボタンを押す
+32. Block-Simpleモードになること
+33. Simpleボタンを押す
+34. Blockモードになること
+35. Termボタンを押す
+36. Termモードになること
+
+## 読み込んだアノテーションのdenotationsとtypesettingsの境界交差の検出
+
+### 背景
+
+1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
+2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
+3.  6.1.7で対応しました。
+4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
+3.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
+
 ## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
 
 ### 背景
