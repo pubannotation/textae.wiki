@@ -1,5 +1,25 @@
 # たまにやるテスト
 
+## Ctrl/Cmdを押して複数選択した要素を編集できる
+
+### 背景
+
+1.  6.0.0でModificationを廃止しました。
+
+### -- 手段 --
+
+1.  Spanを複数選択してEntityをコピー
+2.  Spanを複数選択して貼付け
+3.  Spanを複数選択して削除
+4.  Entityを複数選択してコピーして、Spanに貼りけ
+5.  Entityを複数選択してType変更
+6.  Entityを複数選択してAttribute追加
+7.  Entityを複数選択してAttribute編集
+8.  Entityを複数選択してAttribute削除
+9.  Entityを複数選択して削除
+10. Relationを複数選択してType変更
+11. Relationを複数選択して削除
+
 ## ブロック作成
 
 ### 背景
