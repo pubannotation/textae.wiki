@@ -1,5 +1,67 @@
 # たまにやるテスト
 
+## editorを選択して、editor外をクリックすると、editorが選択解除される
+
+1.  フォーカスされない要素をclickしても、Editorを選択解除していませんでした
+2.  4.4.2からEditor外をclick時に、Editorを選択解除します
+
+### -- 手段 --
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  一番上のinputの横の`Wellcome!`をクリックする
+4.  Editorが選択解除されること（背景色が白）
+
+## Editorを選択解除してもSpanとEntityとRelationは選択解除しない
+
+### 背景
+
+1.  4.4.0の開発中に、Editorのfocus out時に、要素の選択解除をしたら、Entityクリック時にEntityが選択できなくなりました
+2.  イベントの発生順序がmouse up, focus out, focus inのため、Entity選択後に、選択解除されます
+3.  6.2.0からブロック機能を追加
+
+### -- 手段 --
+
+#### Span
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Spanを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Spanが選択されたままであることこと
+
+#### BlockSpan
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Blockモードにする
+4.  BlockSpanを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  BlockSpanが選択されたままであることこと
+
+#### Entity
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Termモードにする
+4.  Entityを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
+#### Relation
+
+1.  Editorをクリックする
+2.  Editorが選択されていること（背景色がベージュ）
+3.  Relationモードにする
+4.  Relationを選択する
+5.  一番上のinputをクリックする
+6.  Editorが選択解除されること（背景色が白）
+7.  Entityが選択されたままであることこと
+
 ## Relationを複数個作った直後のマウスホバーアウト
 
 ### 背景
