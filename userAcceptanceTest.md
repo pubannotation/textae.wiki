@@ -8,24 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## RelationモードでSpanをクリックしたら選択解除する
-
-### 背景
-
-1.  6.2.33で対応
-
-### -- 手段 --
-
-1.  Relationを選択
-2.  denotation spanをクリック
-3.  Relationが選択解除されること
-4.  Relationを選択
-5.  style spanをクリック
-6.  Relationが選択解除されること
-7.  Entityを選択
-8.  block spanをクリック
-9.  Entityが選択解除されること
-
 ## Attribute付きのSpanを伸ばす/縮める
 
 ### 画面上のAttributeが増えないこと
