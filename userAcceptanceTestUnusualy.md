@@ -1,5 +1,18 @@
 # たまにやるテスト
 
+## BlockモードでDenotationSpanでマウスダウンして、StyleSpanでマウスアップしてBlockSpanを作る
+
+### 背景
+
+1.  6.2.47で対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  denotation spanでマウスダウン、style spanでマウスアップ
+4.  block spanができること
+
 ## BlockモードでDenotationSpanでマウスダウンして、DenotationSpanでマウスアップしてBlockSpanを作る
 
 ### 背景
