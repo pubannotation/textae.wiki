@@ -1,6 +1,18 @@
 # たまにやるテスト
 
-## BlockモードでDenotationSpanでマウスダウンして、テキストでマウスダウンアップしてBlockSpanを作る
+## BlockモードでDenotationSpanでマウスダウンして、DenotationSpanでマウスアップしてBlockSpanを作る
+
+### 背景
+
+1.  6.2.46で対応
+
+### -- 手段 --
+
+1.  Blockモードにする
+2.  denotation spanでマウスダウン、denotation spanでマウスアップ
+3.  block spanができること
+
+## BlockモードでDenotationSpanでマウスダウンして、テキストでマウスアップしてBlockSpanを作る
 
 ### 背景
 
@@ -9,10 +21,10 @@
 ### -- 手段 --
 
 1.  Blockモードにする
-3.  denotation spanでマウスダウン、テキストでマウスアップ
-4.  block spanができること
+2.  denotation spanでマウスダウン、テキストでマウスアップ
+3.  block spanができること
 
-## Blockモードでテキストでマウスダウンして、StyleSpanでマウスダウンアップしてBlockSpanを作る
+## Blockモードでテキストでマウスダウンして、StyleSpanでマウスアップしてBlockSpanを作る
 
 ### 背景
 
@@ -25,7 +37,7 @@
 3.  テキストでマウスダウン、style spanでマウスアップ
 4.  block spanができること
 
-## Blockモードでテキストでマウスダウンして、DenotationSpanでマウスダウンアップしてBlockSpanを作る
+## Blockモードでテキストでマウスダウンして、DenotationSpanでマウスアップしてBlockSpanを作る
 
 ### 背景
 
@@ -34,8 +46,8 @@
 ### -- 手段 --
 
 1.  Blockモードにする
-3.  テキストでマウスダウン、denotation spanでマウスアップ
-4.  block spanができること
+2.  テキストでマウスダウン、denotation spanでマウスアップ
+3.  block spanができること
 
 ## BlockをつくったときにTextBoxの高さを調整する
 
