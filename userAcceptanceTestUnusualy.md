@@ -1,5 +1,23 @@
 # たまにやるテスト
 
+## BlockEntityを選択する
+
+### 背景
+
+1.  6.2.0からブロック機能を追加
+2.  BlockEntityをTermモードで選択できていましたが、Blockモードでは選択できませんでした。
+3.  6.2.54で対応しました。
+
+### -- 手段 --
+
+1. Termモードにする
+1. BlockEntityのラベルをクリックする
+1. BlockEntityが選択されないこと
+1. Blockモードにする
+1. BlockEntityのラベルをクリックする
+1. BlockEntityが選択されること
+
+
 ## BlockEntityのTypeGap部分をクリックしたらエディタを選択する
 
 ### 背景
@@ -12,7 +30,7 @@
 
 1.  Blockモードにする
 2.  Editorの選択を解除する（背景色が白くなること）
-3.  block entityのTypeGap部分（ラベルの上の空間）をクリックする
+3.  BlockEntityのTypeGap部分（ラベルの上の空間）をクリックする
 4.  Editorが選択され、背景色が紫色になること
 
 ## BlockSpan選択時のコントロールバーの見た目の変化
