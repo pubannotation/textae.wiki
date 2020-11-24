@@ -1,5 +1,70 @@
 # たまにやるテスト
 
+## config指定
+
+### 属性よりannotationファイル内を優先
+
+#### 背景
+
+1.  config属性が指定されている場合、初期化時にconfigを読み込みます
+2.  config読み込みの完了がアノテーションよりあとになることがあるため、初期表示ではconfigが優先されることがあります
+3.  手動でアノテーションを読み込んだ際は、属性よりannotationファイル内をを優先します
+4.  5.0.2でannotation属性とconfig属性を同時に指定した時は、annotationファイル内にcongfigがないときだけ、configを読み込むことにしました。
+
+#### -- 手段 --
+
+1.  Editor1を開く
+2.  annotation内のconfigが使用され、Proteinがピンクであること
+3.  configなしannotationを指定してEditorをひらく(2_annotations.json)
+4.  config属性のconfigが使用され、Proteinが青であること
+
+### configのないannotationを読み込んだらdefaultタイプをリセットする
+
+#### 背景
+
+1.  5.0.0 の開発中に、configのないannotationを読み込んでもdefaultタイプをリセットしないバグが起きました
+
+#### -- 手段 --
+
+1.  Editor0を開く
+2.  configありのannotationを開く(1_annotation.json)
+3.  configなしのannotationを開く(2_annotation.json)
+4.  Termモードにする
+5.  Spanを作る
+6.  Typeが`something`であること
+7.  パレットを開く
+8.  Typeが`something`だけであること
+
+## 左右キーで選択Spanを変更
+
+### -- 手段 --
+
+1.  Spanを選択する
+2.  `左キー`を押す
+3.  左隣のSpanが選択されること
+4.  `右キー`を押す
+5.  右隣のSpanが選択されること
+
+### 左右キーで端っこより先に選択を変更できない
+
+#### Termモード
+
+1.  先頭のSpanを選択する
+2.  `左キー`を押す
+3.  選択するSpanが変わらないこと
+4.  最後のSpanを選択する
+5.  `右キー`を押す
+6.  選択するSpanが変わらないこと
+
+#### Simpleモード
+
+1.  先頭のSpanを選択する
+2.  `左キー`を押す
+3.  選択するSpanが変わらないこと
+4.  最後のSpanを選択する
+5.  `右キー`を押す
+6.  選択するSpanが変わらないこと
+
 ## BlockEntityを選択する
 
 ### 背景
