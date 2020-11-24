@@ -6,13 +6,13 @@
 
 1.  6.2.0からブロック機能を追加
 2.  6.2.51で、`Add new entity[E]`, `Copy [C]`, `Cut [X]`が有効にならないようにしました
+3.  6.2.52で、`Replicate span annotation [R]`が有効にならないようにしました
 
 ### −− 手段 --
 
 1.  Blockモードにする
 2.  block spanを選択する
-3.  コントロールバーの`Replicate span annotation [R]`アイコンが有効になること
-4.  コントロールバーの`Delete [D]`アイコンが有効になること
+3.  コントロールバーの`Delete [D]`アイコンが有効になること
 
 ## Entity選択時のコントロールバーの見た目の変化
 
