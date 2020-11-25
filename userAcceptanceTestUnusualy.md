@@ -1,5 +1,37 @@
 # たまにやるテスト
 
+## 作成して自動選択したSpanと他のSpanをshiftを押して範囲選択
+
+### 背景
+
+1.  作成して自動選択したSpanと他のSpanをshiftを押して範囲選択すると、Selection.typeが`None`になります
+2.  `Caret`のみ対応していたため、作成して自動選択したSpanと他のSpanをshiftを押して範囲選択できませんでした
+3.  作成して自動選択したSpanを一度選択解除して、選択しなおせば、他のSpanをshiftを押して範囲選択可能です
+4.  6.2.57でBlock Spanに対応しました。
+
+### -- 手段 --
+
+1.  Blockモードにする
+2.  BlockSpanを作成する
+3.  Shiftを押しながら他のBlockSpanを選択する
+4.  両端を含む、間のBlockSpanが選択されること
+
+## shiftを押してSpanを範囲選択
+
+### 背景
+
+1.  6.0.0でテキスト中の改行のレンダリングをパラグラフから、cssの`white-space: pre-wrap;`に変更しました
+2.  6.1.0で折返し可能なBlock Spanを廃止しました。
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  Spanを1つ選ぶ
+3.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
+4.  shiftを押しながら２つ以上離れたSpanを選ぶ
+5.  両端を含む、間のSpanが選択される
+6.  Spanの他にEntityを選択していても選ばれること
+
 ## コンフィグレーション読み込み
 
 ### URLが指定されていなければOpenボタンを押せない
@@ -149,13 +181,12 @@
 
 ### -- 手段 --
 
-1. Termモードにする
-1. BlockEntityのラベルをクリックする
-1. BlockEntityが選択されないこと
-1. Blockモードにする
-1. BlockEntityのラベルをクリックする
-1. BlockEntityが選択されること
-
+1.  Termモードにする
+2.  BlockEntityのラベルをクリックする
+3.  BlockEntityが選択されないこと
+4.  Blockモードにする
+5.  BlockEntityのラベルをクリックする
+6.  BlockEntityが選択されること
 
 ## BlockEntityのTypeGap部分をクリックしたらエディタを選択する
 
@@ -183,7 +214,7 @@
 ### −− 手段 --
 
 1.  Blockモードにする
-2.  block spanを選択する
+2.  BlockSpanを選択する
 3.  コントロールバーの`Delete [D]`アイコンが有効になること
 
 ## Entity選択時のコントロールバーの見た目の変化
@@ -246,13 +277,13 @@
 
 1.  Blockモードにする
 2.  テキストを選択する
-3.  Blockが作成できること
-4.  Blockの背景が紫色であること
-5.  Blockにボーダーがあること
-6.  Blockとテキストの間に隙間があること
-7.  Block Entityの右に隙間があること
+3.  BlockSpanが作成できること
+4.  BlockSpanの背景が紫色であること
+5.  BlockSpanにボーダーがあること
+6.  BlockSpanとテキストの間に隙間があること
+7.  BlockEntityの右に隙間があること
 
-## Blockをつくったときにドキュメントの最上部までスクロールしない
+## BlockSpanをつくったときにドキュメントの最上部までスクロールしない
 
 ### 背景
 
@@ -267,15 +298,15 @@
 
 1.  Editor4を選択
 2.  Blockモードにする
-3.  Blockを追加する
+3.  BlockSpanを追加する
 4.  ブラウザがドキュメントの最上部までスクロールしないこと
 
-## BlockをつくったときにTextBoxの高さを調整する
+## BlockSpanをつくったときにTextBoxの高さを調整する
 
 ### 背景
 
 1.  6.2.0からブロック機能を追加
-2.  Blockをつくるとテキストが折り返されるため、テキストの高さが変わります。
+2.  BlockSpanをつくるとテキストが折り返されるため、テキストの高さが変わります。
 3.  変わったテキストの高さに合わせてTextBoxの高さを調整する必要があります。
 4.  6.2.29で対応しました。
 
@@ -283,9 +314,9 @@
 
 1.  Editor4を選択
 2.  Blockモードにする
-3.  Blockを追加する
+3.  BlockSpanを追加する
 4.  テキストがエディタの下にはみ出ていかないこと
-5.  追加したBlockを削除する
+5.  追加したBlockSpanを削除する
 6.  テキストの下に余白ができないこと
 
 ## BlockモードでStypleSpanでマウスダウンして、BlockSpanを作る
@@ -298,50 +329,50 @@
 
 1.  Editor1を選択
 2.  Blockモードにする
-3.  style spanでマウスダウン、テキストでマウスアップ
-4.  block spanができること
-5.  style spanでマウスダウン、denotation spanでマウスアップ
-6.  block spanができること
-7.  style spanでマウスダウン、style spanでマウスアップ
-8.  block spanができること
+3.  StyleSpanでマウスダウン、テキストでマウスアップ
+4.  BlockSpanができること
+5.  StyleSpanでマウスダウン、DenotationSpanでマウスアップ
+6.  BlockSpanができること
+7.  StyleSpanでマウスダウン、StyleSpanでマウスアップ
+8.  BlockSpanができること
 
 ## BlockモードでDenotationSpanでマウスダウンして、BlockSpanを作る
 
 ### 背景
 
 1.  6.2.45で、テキストでのマウスアップに対応
-2.  6.2.46で、denotation spanでのマウスアップに対応
-3.  6.2.47で、style spanでのマウスアップに対応
+2.  6.2.46で、DenotationSpanでのマウスアップに対応
+3.  6.2.47で、StyleSpanでのマウスアップに対応
 
 ### -- 手段 --
 
 1.  Editor1を選択
 2.  Blockモードにする
-3.  denotation spanでマウスダウン、テキストでマウスアップ
-4.  block spanができること
-5.  denotation spanでマウスダウン、denotation spanでマウスアップ
-6.  block spanができること
-7.  denotation spanでマウスダウン、style spanでマウスアップ
-8.  block spanができること
+3.  DenotationSpanでマウスダウン、テキストでマウスアップ
+4.  BlockSpanができること
+5.  DenotationSpanでマウスダウン、DenotationSpanでマウスアップ
+6.  BlockSpanができること
+7.  DenotationSpanでマウスダウン、StyleSpanでマウスアップ
+8.  BlockSpanができること
 
 ## Blockモードでテキストでマウスダウンして、BlockSpanを作る
 
 ### 背景
 
 1.  6.2.0で、テキストでのマウスアップに対応
-2.  6.2.43で、style spanでのマウスアップに対応
-3.  6.2.44で、denotation spanでのマウスアップに対応
+2.  6.2.43で、StyleSpanでのマウスアップに対応
+3.  6.2.44で、DenotationSpanでのマウスアップに対応
 
 ### -- 手段 --
 
 1.  Editor1を選択
 2.  Blockモードにする
 3.  テキストでマウスダウン、テキストでマウスアップ
-4.  block spanができること
-5.  テキストでマウスダウン、denotation spanでマウスアップ
-6.  block spanができること
-7.  テキストでマウスダウン、style spanでマウスアップ
-8.  block spanができること
+4.  BlockSpanができること
+5.  テキストでマウスダウン、DenotationSpanでマウスアップ
+6.  BlockSpanができること
+7.  テキストでマウスダウン、StyleSpanでマウスアップ
+8.  BlockSpanができること
 
 ## BlockモードでStyleSpanをクリックしたら選択解除する
 
@@ -352,9 +383,9 @@
 ### -- 手段 --
 
 1.  Blockモードにする
-2.  Blockを選択
-3.  style spanをクリック
-4.  Blockが選択解除されること
+2.  BlockSpanを選択
+3.  StyleSpanをクリック
+4.  BlockSpanが選択解除されること
 
 ## BlockモードでDenotationSpanをクリックしたら選択解除する
 
@@ -365,16 +396,16 @@
 ### -- 手段 --
 
 1.  Blockモードにする
-2.  Blockを選択
-3.  denotation spanをクリック
-4.  Blockが選択解除されること
+2.  BlockSpanを選択
+3.  DenotationSpanをクリック
+4.  BlockSpanが選択解除されること
 
 ## RelationモードでSpanをクリックしたら選択解除する
 
 ### 背景
 
-1.  Relationモードでは、text-boxそのもののマウスクリックイベントのみをハンドリングし、text-box内のspanまたはblockのマウスクリックイベントをハンドリングしていませんでした
-2.  SpanまたはBlockをクリックしたときに選択解除をしていませんでした
+1.  Relationモードでは、text-boxそのもののマウスクリックイベントのみをハンドリングし、text-box内のSpanのマウスクリックイベントをハンドリングしていませんでした
+2.  Spanをクリックしたときに選択解除をしていませんでした
 3.  6.2.0でBlockを導入してこの動作が目立つようになりました
 4.  6.2.33で、text-boxの内の要素をマウスクリックイベントもハンドリングするようにしました
 
@@ -382,13 +413,13 @@
 
 1.  Relationモードにする
 2.  Relationを選択
-3.  denotation spanをクリック
+3.  DenotationSpanをクリック
 4.  Relationが選択解除されること
 5.  Relationを選択
-6.  style spanをクリック
+6.  StyleSpanをクリック
 7.  Relationが選択解除されること
 8.  Entityを選択
-9.  block spanをクリック
+9.  BlockSpanをクリック
 10. Entityが選択解除されること
 
 ## コンテキストメニュー
@@ -543,27 +574,27 @@
 8.  戻す
 9.  Attributeが消えないこと
 
-## Blockエンティティを表示する領域をクリックしたら選択解除する
+## BlockEntityを表示する領域をクリックしたら選択解除する
 
 ### 背景
 
-1.  6.2.0ではtext-boxの幅を縮小して、Blockエンティティを表示する領域を確保していました
-2.  annotation-boxには選択解除用のイベントハンドラーを入れていないため、Blockエンティティを表示する領域をクリックしても、選択解除されませんでした
-3.  6.2.36で、Blockエンティティを表示する領域をtext-boxのpadding-rightで確保するように修正しました。
+1.  6.2.0ではtext-boxの幅を縮小して、BlockEntityを表示する領域を確保していました
+2.  annotation-boxには選択解除用のイベントハンドラーを入れていないため、BlockEntityを表示する領域をクリックしても、選択解除されませんでした
+3.  6.2.36で、BlockEntityを表示する領域をtext-boxのpadding-rightで確保するように修正しました。
 
 ### -- 手段 --
 
 1.  Termモードにする
 2.  Spanを選択する
-3.  Blockエンティティを表示する領域をクリック
+3.  右端のBlockEntityを表示する領域をクリック
 4.  Spanが選択解除されること
 5.  Blockモードにする
-6.  Blockを選択する
-7.  Blockエンティティを表示する領域をクリック
-8.  Blockが選択解除されること
+6.  BlockSpanを選択する
+7.  右端のBlockEntityを表示する領域をクリック
+8.  BlockSpanが選択解除されること
 9.  Relationモードにする
 10. Relationを選択する
-11. Blockエンティティを表示する領域をクリック
+11. 右端のBlockEntityを表示する領域をクリック
 12. Relationが選択解除されること
 
 ## Block要素のdivをクリックしたら選択解除する
@@ -582,12 +613,12 @@
 3.  Blockのすぐ下をクリックする
 4.  Spanが選択解除されること
 5.  Blockモードにする
-6.  Blockを選択する
-7.  Blockのすぐ下をクリックする
-8.  Blockが選択解除されること
+6.  BlockSpanを選択する
+7.  BlockSpanのすぐ下をクリックする
+8.  BlockSpanが選択解除されること
 9.  Relationモードにする
 10. Relationを選択する
-11. Blockのすぐ下をクリックする
+11. BlockSpanのすぐ下をクリックする
 12. Relationが選択解除されること
 
 ## リサイズ後もリレーションのラベルクリックでリレーションを選択できる
@@ -606,7 +637,7 @@
 3.  リレーションのラベルをクリックする
 4.  リレーションが選択されること
 
-## 選択中のBlockでDenotationEntityを隠さない
+## 選択中のBlockSpanでDenotationEntityを隠さない
 
 ### 背景
 
@@ -618,7 +649,7 @@
 
 ### -- 手段 --
 
-1.  Spanの親になるBlockを作成する
+1.  DenotationSpanの親になるBlockSpanを作成する
 2.  DenotationEntityの色が変わらないこと
 
 ## Bodyクリックで選択解除
@@ -649,13 +680,13 @@
 
 1.  Editor1を選択
 2.  Blockモードにする
-3.  Blockを選択する
+3.  BlockSpanを選択する
 4.  行間をクリックする
-5.  Blockの選択が解除されること
-6.  Blockを選択する
+5.  BlockSpanの選択が解除されること
+6.  BlockSpanを選択する
 7.  Spanになっていないテキストをクリックする
-8.  Blockの選択が解除されること
-9.  Blockを選択する
+8.  BlockSpanの選択が解除されること
+9.  BlockSpanを選択する
 
 ### Relationモード
 
@@ -1030,13 +1061,13 @@
 ### -- 手段 --
 
 1.  コントロールバーにBアイコンがあること
-2.  Bアイコンを押すとBlock編集モードになること
+2.  Bアイコンを押すとBlockモードになること
 3.  エディタの背景が紫色であること
-4.  Block編集モードでは新しくBlockが作れること
+4.  Blockモードでは新しくBlockSpanが作れること
 5.  背景が半行上に表示されていること
 6.  Entityが右に表示されていること
-7.  Block編集モードではBlockが選択できること
-8.  Block編集モードではBlockが削除できること
+7.  BlockモードではBlockSpanが選択できること
+8.  BlockモードではBlockSpanが削除できること
 9.  戻せること
 
 ### ブロックを含むアノテーションを読み込んだあとに他のあとにを読み込めること
@@ -1335,22 +1366,6 @@
 2.  複数語をSpanにする
 3.  左端の単語をダブルクリックする
 4.  ダブルクリックした単語分、Spanが短くなること
-
-## shiftを押してSpanを範囲選択
-
-### 背景
-
-1.  6.0.0でテキスト中の改行のレンダリングをパラグラフから、cssの`white-space: pre-wrap;`に変更しました
-2.  6.1.0で折返し可能なBlock Spanを廃止しました。
-
-### -- 手段 --
-
-1.  Termモードにする
-2.  Spanを1つ選ぶ
-3.  2つ以上のSpanを選んでいると、最後に選んだSpanだけが選択される
-4.  shiftを押しながら２つ以上離れたSpanを選ぶ
-5.  両端を含む、間のSpanが選択される
-6.  Spanの他にEntityを選択していても選ばれること
 
 ## ホバー
 
