@@ -8,49 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 読み込んだアノテーションのtypesettingsに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.17 で不正な範囲の typesettings 検出機能を追加しました
-2.  6.2.19 でテキスト外の typesettings 検出機能を追加しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
-3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
-
-## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.20 IDが重複した denotations 検出機能を追加しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
-3.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
-4.  `Dupulicated ID denotations.`に`T2`がふたつ表示されること
-
-## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
-
-### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  不正なデータを検出してValidation Dialogを表示すること
-3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
-
 ## コンフィグレーション読み込み
 
 ### URLが指定されていなければOpenボタンを押せない
