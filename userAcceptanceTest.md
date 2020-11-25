@@ -8,6 +8,109 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## 読み込んだアノテーションのtypesettingsに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.17 で不正な範囲の typesettings 検出機能を追加しました
+2.  6.2.19 でテキスト外の typesettings 検出機能を追加しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
+3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
+
+## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
+3.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
+4.  `Dupulicated ID denotations.`に`T2`がふたつ表示されること
+
+## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
+
+### 背景
+
+1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
+3.  元のデータを修正しているので、`Upload`ボタンを有効にします
+4.  4.1.12でクロスするSpanの検出機能を追加しました
+5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
+6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
+
+## コンフィグレーション読み込み
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### 背景
+
+1.  5.0.0 で、EntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
+2.  5.0.2 で、configのJSON schemeを使ったバリデーションを追加しました。
+3.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
+4.  5.3.5 から、config中のSelectionAttribute定義にvaluesプロパティが無いときに、自動生成するようになりました。
+
+### 必須プロパティのないAttributes定義を読み込んだらエラーをalertify.jsで表示
+
+#### -- 手段 --
+
+1.  `Select Label [Q]`ボタンをクリックする
+2.  コンフィグレーション読み込みダイアログを開く
+3.  `invalid_attributes_config.json`を読み込む
+4.  右上に`Invalid configuration: The attribute type whose predicate is 'category' misses a mandatory property, 'values'.`と赤色のトースト表示がされること
+
+### JSONでないファイルをサーバーから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  5.0.0の開発中にエラーが起きていました
+2.  5.0.0 で対応
+3.  5.3.0 で再びエラーになりました
+4.  5.3.4 で対応
+
+#### -- 手段 --
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+6.  5.3.0 でアラートを表示せずに、configを初期化するようになりました
+7.  5.3.4 で対応
+
+#### -- 手段 --
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
 ## Configurationの自動更新
 
 ### 背景
