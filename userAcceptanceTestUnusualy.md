@@ -1,5 +1,35 @@
 # たまにやるテスト
 
+## BlockSpanを選択したときに自動的にBlockEntityを選択
+
+### 背景
+
+1.  6.2.0からブロック機能を追加
+2.  BlockSpanはBlockEntityをただひとつ持つので、別々に選択する必要がありません
+3.  6.2.59で導入
+
+### −− 手段 --
+
+1.  Blockモードにする
+2.  BlockSpanを選択する
+3.  BlockEntityが選択されること
+4.  BlockEntityを選択する
+5.  BlockSpanが選択されること
+
+## BlockSpan選択時のコントロールバーの見た目の変化
+
+### 背景
+
+1.  6.2.0からブロック機能を追加
+2.  6.2.51で、`Add new entity[E]`, `Copy [C]`, `Cut [X]`が有効にならないようにしました
+3.  6.2.52で、`Replicate span annotation [R]`が有効にならないようにしました
+
+### −− 手段 --
+
+1.  Blockモードにする
+2.  BlockSpanを選択する
+3.  コントロールバーの`Delete [D]`アイコンが有効になること
+
 ## 作成して自動選択したSpanと他のSpanをshiftを押して範囲選択
 
 ### 背景
@@ -207,20 +237,6 @@
 2.  Editorの選択を解除する（背景色が白くなること）
 3.  BlockEntityのTypeGap部分（ラベルの上の空間）をクリックする
 4.  Editorが選択され、背景色が紫色になること
-
-## BlockSpan選択時のコントロールバーの見た目の変化
-
-### 背景
-
-1.  6.2.0からブロック機能を追加
-2.  6.2.51で、`Add new entity[E]`, `Copy [C]`, `Cut [X]`が有効にならないようにしました
-3.  6.2.52で、`Replicate span annotation [R]`が有効にならないようにしました
-
-### −− 手段 --
-
-1.  Blockモードにする
-2.  BlockSpanを選択する
-3.  コントロールバーの`Delete [D]`アイコンが有効になること
 
 ## Entity選択時のコントロールバーの見た目の変化
 
