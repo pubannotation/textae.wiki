@@ -8,15 +8,20 @@
 2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
 3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
 4.  6.2.60で対応
+5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
+6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
+7.  6.2.61で対応
 
 ### -- 手段 --
 
-1.  invalid_blocks_only.jsonを読み込む
-2.  Validation Dialogを表示すること
-3.  `Wrong range blocks.`に`E1`が表示されること
-4.  `Out of text blokcs.`に`E2`が表示されること
-5.  `Dupulicated ID blocks.`に`E3`がふたつ表示されること
-6.  `Dupulicated range blocks.`に`E4`と`E5`が表示されること
+1.  Editor1を選択
+2.  Validation Dialogが表示されないこと
+3.  invalid_blocks_only.jsonを読み込む
+4.  Validation Dialogを表示すること
+5.  `Wrong range blocks.`に`E1`が表示されること
+6.  `Out of text blokcs.`に`E2`が表示されること
+7.  `Dupulicated ID blocks.`に`E3`がふたつ表示されること
+8.  `Dupulicated range blocks.`に`E4`と`E5`が表示されること
 
 ## BlockSpanを選択したときに自動的にBlockEntityを選択
 
