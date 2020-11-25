@@ -7,14 +7,19 @@
 1.  作成して自動選択したSpanと他のSpanをshiftを押して範囲選択すると、Selection.typeが`None`になります
 2.  `Caret`のみ対応していたため、作成して自動選択したSpanと他のSpanをshiftを押して範囲選択できませんでした
 3.  作成して自動選択したSpanを一度選択解除して、選択しなおせば、他のSpanをshiftを押して範囲選択可能です
-4.  6.2.57でBlock Spanに対応しました。
+4.  6.2.57でBlockSpanに対応しました
+5.  6.2.58でDenotationSpanに対応しました
 
 ### -- 手段 --
 
-1.  Blockモードにする
-2.  BlockSpanを作成する
-3.  Shiftを押しながら他のBlockSpanを選択する
-4.  両端を含む、間のBlockSpanが選択されること
+1.  Termモードにする
+2.  DenotationSpanを作成する
+3.  Shiftを押しながら他のDenotationSpanを選択する
+4.  両端を含む、間のDenotationSpanが選択されること
+5.  Blockモードにする
+6.  BlockSpanを作成する
+7.  Shiftを押しながら他のBlockSpanを選択する
+8.  両端を含む、間のBlockSpanが選択されること
 
 ## shiftを押してSpanを範囲選択
 
