@@ -8,6 +8,30 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## ビューモードでリレーションのラベルがURLだったときリンクになる
+
+### 背景
+
+1.  以前から対応していました
+2.  6.2.0でブロック機能を追加
+3.  6.2.65でブロックモードでリレーションのラベルがURLのときにクリックしてもリンク先を開かなくしました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Viewモードにする
+3.  `[R13] SPARQL`をクリック
+4.  新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開くこと
+5.  Termモードにする
+6.  `[R13] SPARQL`をクリック
+7.  新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開かないこと
+8.  Blockモードにする
+9.  `[R13] SPARQL`をクリック
+10. 新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開かないこと
+11. Relationモードにする
+12. `[R13] SPARQL`をクリック
+13. 新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開かないこと
+
 ## BlockEntity編集ダイアログ
 
 ### 背景
