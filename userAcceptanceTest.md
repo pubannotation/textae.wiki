@@ -8,59 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Simpleモード
-
-### 動作確認
-
-1.  Simpleモードにする
-2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
-3.  Editor上にEndPointが表示されないこと
-4.  Editor上にAttributeが表示されること
-5.  Editor上にRelationが表示されないこと
-
-## 実用的なannotationを開く
-
-1.  <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## Attribute定義の順序変更
-
-### 背景
-
-1.  5.3.6で、パレットのAttributeタブをドラッグアンドドロップして、Attribute定義の順序を変更する機能を追加しました。
-
-### -- 手順 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Q`キーを押してパレットを開く
-4.  `denote`タブを選択する
-5.  `denote`タブをドラッグして、`warning`タブの前の矢印の上に移動する、タブの左側に空間ができること
-6.  ドロップする
-7.  `denote`タブが、`warning`タブの前に移動すること
-8.  Zキーを押す
-9.  `denote`タブが先頭に戻ること
-
-## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
-
-### 背景
-
-1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
-2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
-3.  5.2.7で、Number型への変換を追加して、対応しました。
-
-### -- 手順 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Q`キーを押してパレットを開く
-4.  `Add new attribute`タブをクリックする
-5.  Attribute typeを`numeric`に変更
-6.  `Predicate`を入力する
-7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
-8.  `OK`ボタンをクリックする
-9.  パレットの`Upload`アイコンをクリック
-10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
-
 ## Relation編集ダイアログ
 
 ### Wキー
@@ -863,3 +810,13 @@
 
 1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込む（現在このファイルはありません。）
 2.  ステータスバーに表示されるURLがデコードされていて、日本語になっていること
+
+## Simpleモード
+
+### 動作確認
+
+1.  Simpleモードにする
+2.  SettingダイアログのTypeGapの背景色がグレーになり変更できないこと
+3.  Editor上にEndPointが表示されないこと
+4.  Editor上にAttributeが表示されること
+5.  Editor上にRelationが表示されないこと
