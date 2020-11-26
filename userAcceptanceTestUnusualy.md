@@ -1,73 +1,188 @@
 # たまにやるテスト
 
-## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
+## コンフィグレーションをUNDO/REDOしたときにトーストを表示
 
 ### 背景
 
-1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
-2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
-3.  5.2.7で、Number型への変換を追加して、対応しました。
+1.  5.2.0 からコンフィグレーションのUNDO/REDO実行時にトーストを表示します
 
-### -- 手順 --
+### -- 手段 --
 
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Q`キーを押してパレットを開く
-4.  `Add new attribute`タブをクリックする
-5.  Attribute typeを`numeric`に変更
-6.  `Predicate`を入力する
-7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
-8.  `OK`ボタンをクリックする
-9.  パレットの`Upload`アイコンをクリック
-10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
+1.  Type定義を変更する
+2.  UNDOする
+3.  緑色のトーストが表示されること
+4.  REDOする
+5.  緑色のトーストが表示されること
 
-## Attribute定義の順序変更
+## コンフィグレーションに変更があるときは保存ボタンに星マークを表示
 
 ### 背景
 
-1.  5.3.6で、パレットのAttributeタブをドラッグアンドドロップして、Attribute定義の順序を変更する機能を追加しました。
+1.  5.0.0 でコンフィグレーションの保存機能を追加しました
 
-### -- 手順 --
+### -- 手段 --
+
+1.  editor0を選択
+2.  Settingダイアログで`Lock Edit Config`のチェックを外す
+3.  `Select Label [Q]`ボタンをクリックする
+4.  コンフィグレーション保存ボタンに星マークがついていること
+5.  Localに保存する
+6.  コンフィグレーション保存ボタンに星マークが消えること
+7.  Type定義を変更する
+8.  コンフィグレーション保存ボタンに星マークがついていること
+9.  UNDOする
+10. コンフィグレーション保存ボタンに星マークが消えること
+11. REDOする
+12. コンフィグレーション保存ボタンに星マークがついていること
+13. Localに保存する
+14. コンフィグレーション保存ボタンに星マークが消えること
+
+## Attributeの削除
+
+### 背景
+
+1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
+2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
+3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
+4.  5.2.0で、AttributeのショートカットキーTを廃止しました
+5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+6.  6.2.69 でBlockモードでパレットが開けるようになりました
+
+### 編集ダイアログからBlockEntityのAttributeを削除する
+
+1.  Termモードにする
+2.  BlockEntityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Remove`ボタンを押す
+7.  `OK`ボタンを押す
+8.  選択中のBlockEntityの該当predicateのAttributeが削除されること
+
+### 編集ダイアログからDenotationEntityのAttributeを削除する
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Remove`ボタンを押す
+7.  `OK`ボタンを押す
+8.  選択中のDenotationEntityの該当predicateのAttributeが削除されること
+
+### パレットからBlockEntityのAttributeを削除する
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のBlockEntityの該当predicateのAttributeが削除されること
+
+### パレットからDenotationEntityのAttributeを削除する
 
 1.  Editor1を選択
 2.  Termモードにする
-3.  `Q`キーを押してパレットを開く
-4.  `denote`タブを選択する
-5.  `denote`タブをドラッグして、`warning`タブの前の矢印の上に移動する、タブの左側に空間ができること
-6.  ドロップする
-7.  `denote`タブが、`warning`タブの前に移動すること
-8.  Zキーを押す
-9.  `denote`タブが先頭に戻ること
+3.  DenotationEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のDenotationEntityの該当predicateのAttributeが削除されること
+
+### ショートカットでDenotationEntityのAttributeを削除する
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+6.  Tキーを押しても何も起きないこと
+
+## Attributeの編集
+
+### 背景
+
+1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
+2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
+3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
+4.  5.2.0で、AttributeのショートカットキーTを廃止しました
+5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+6.  6.2.69 でBlockモードでパレットが開けるようになりました
+
+### BlockEntityのAttributeを編集ダイアログから変更
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  Wキーを押す
+7.  `Edit`ボタンを押す
+8.  パレットが開くこと
+9.  denoteタブが選ばれていること
+
+### DenotationEntityのAttributeを編集ダイアログから変更
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  Wキーを押す
+7.  `Edit`ボタンを押す
+8.  パレットが開くこと
+9.  denoteタブが選ばれていること
+
+### DenotationEntityのAttributeをショートカットキー操作で変更
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す、Attributeを追加されること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットのValueを押すと、選択中のDenotationEntityの該当predicateのAttributeのValueが変更できること
+
+## Attributeの追加
+
+### 背景
+
+1.  5.0.0でAttitudeを追加しました
+2.  5.2.0 でショートカットキーTを廃止しました
+3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+4.  6.2.69 でBlockモードでパレットが開けるようになりました
+
+### -- 手段 --
+
+#### DenotationEntityにパレットからAttributeを追加
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### DenotationEntityにパレットからAttributeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### DenotationEntityにショートカットキーからAttributeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
 
 ## 実用的なannotationを開く
 
 1.  <http://pubannotation.org/projects/genia-medco-coref/docs/sourcedb/PubMed/sourceid/10022882/annotations.json>
-
-## Configurationの自動更新
-
-### 背景
-
-1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
-2.  5.3.5 から、config中のSelectionAttribute定義のvaluesプロパティにdefault値が無いときに、自動生成するようになりました。
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  パレットを開く
-3.  `denote`のデフォルト値が`Cell`（annotaion中で最も使われている値）であること
-4.  `selection with empty values`のデフォルト値が`default`であること
-5.  `selection with null values`のデフォルト値が`default`であること
-6.  `selection without values`のデフォルト値が`default`であること
-7.  自動生成されたAttribute定義`success`があること
-8.  `success`がflag attributeであること
-9.  自動生成されたAttribute定義`precision`があること
-10. `precision`がnumeric attributeであること
-11. `precision`のminが1.1であること
-12. `precision`のmaxが100.002であること
-13. `precision`のstepが0.001であること
-14. `precision`のdefaultが10であること
-15. `remark`がstring attributeであること
-16. `remark`のdefaultがsuspiciousであること
 
 ## DenotationEntity編集ダイアログ
 
@@ -479,41 +594,6 @@
 3.  `Open`ボタンをクリック
 4.  赤いトーストが表示されること
 5.  右上に`Invalid configuration: The attribute type whose predicate is 'rate' misses a mandatory property, 'default'.`と赤色のトースト表示がされること
-
-## config指定
-
-### 属性よりannotationファイル内を優先
-
-#### 背景
-
-1.  config属性が指定されている場合、初期化時にconfigを読み込みます
-2.  config読み込みの完了がアノテーションよりあとになることがあるため、初期表示ではconfigが優先されることがあります
-3.  手動でアノテーションを読み込んだ際は、属性よりannotationファイル内をを優先します
-4.  5.0.2でannotation属性とconfig属性を同時に指定した時は、annotationファイル内にcongfigがないときだけ、configを読み込むことにしました。
-
-#### -- 手段 --
-
-1.  Editor1を開く
-2.  annotation内のconfigが使用され、Proteinがピンクであること
-3.  configなしannotationを指定してEditorをひらく(2_annotations.json)
-4.  config属性のconfigが使用され、Proteinが青であること
-
-### configのないannotationを読み込んだらdefaultタイプをリセットする
-
-#### 背景
-
-1.  5.0.0 の開発中に、configのないannotationを読み込んでもdefaultタイプをリセットしないバグが起きました
-
-#### -- 手段 --
-
-1.  Editor0を開く
-2.  configありのannotationを開く(1_annotation.json)
-3.  configなしのannotationを開く(2_annotation.json)
-4.  Termモードにする
-5.  Spanを作る
-6.  Typeが`something`であること
-7.  パレットを開く
-8.  Typeが`something`だけであること
 
 ## 左右キーで選択Spanを変更
 
@@ -1219,132 +1299,6 @@
 10. Fキーを押す
 11. Relationモードになること
 
-## Type定義編集パレットの表示
-
-### パレットの表示項目
-
-#### 背景
-
-1.  5.1.0 からEntityのパレットにAttributeタブを表示します。
-2.  5.3.6 からAttributeタブにショートカットキーの番号を表示します。
-
-#### Termモード
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  パレットを開く
-4.  全行にTypeのidが表示されること
-5.  idが`http://wwww.yahoo.co.jp`のTypeのlabelに`Regulation`が表示されること
-6.  idがURLのTypeの右端にアイコンが表示される
-7.  Typeの使用数が表示されること
-8.  全選択ボタンが表示されること
-9.  編集ボタンが表示されること
-10. 削除ボタンが表示されること
-11. EntityがないTypeの削除ボタンが有効であること
-12. Attributeタブが表示されること
-13. 1〜9番目までのAttributeタブにショートカットキーが表示されること
-
-#### Relationモード
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  パレットを開く
-4.  全行にTypeのidが表示されること
-5.  idがURLのTypeの右端にアイコンが表示される
-6.  Typeの使用数が表示されること
-7.  全選択ボタンが表示されること
-8.  編集ボタンが表示されること
-9.  削除ボタンが表示されること
-
-#### Lock Edit Config
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  設定ダイアログをひらく`Lock Edit Config`にチェックを入れること
-4.  パレットを開く
-5.  全選択ボタンが表示されないこと
-6.  編集ボタンが表示されないこと
-7.  削除ボタンが表示されないこと
-8.  Attirbute追加タブが表示されないこと
-
-### モードに応じてパレットに表示するTypeを変更
-
-#### Termモード
-
-1.  Termモードにする
-2.  パレットを開く
-3.  EntityのTypeが表示されること
-
-#### Simpleモード
-
-1.  Simpleモードにする
-2.  パレットを開く
-3.  EntityのTypeが表示されること
-
-#### Relationモード
-
-1.  Relationモードにする
-2.  パレットを開く
-3.  RelationのTypeが表示されること
-
-#### Viewモード
-
-1.  Viewモードにする
-2.  パレットが開けないこと
-
-### パレットの表示位置
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットがボタンの近くに開くこと
-5.  `Q`キーを押す
-6.  パレットがマウスカーソルの近くに開くこと
-
-### パレットは画面サイズに合わせて縮小する
-
-#### 上下
-
-1.  ブラウザの上下のサイズをパレットより小さくする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Q`キーを押す
-5.  パレットが画面からはみ出ないこと
-6.  パレットの上下に1pxずつ隙間ができること
-7.  スクロールして、画面外のTypeを選択できること
-
-#### 左右
-
-1.  ブラウザの左右のサイズをパレットより小さくする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Q`キーを押す
-5.  パレットが画面からはみ出ないこと
-6.  パレットの左右に1pxずつ隙間ができること
-
-### パレットは画面からはみ出ない
-
-#### 下
-
-1.  Termモードにする
-2.  一番下の行のEntityを選択する
-3.  `Q`キーを押す
-4.  パレットが画面からはみ出ないこと
-
-#### 右
-
-1.  Termモードにする
-2.  右端ギリギリのEntityを選択する
-3.  `Q`キーを押す
-4.  パレットが画面からはみ出ないこと
-
-### パレットはドラッグできる
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Q`キーを押す
-4.  パレットがドラッグアンドドロップで移動できること
-
 ## 左右キーに連動してスクロールすること
 
 ### 背景
@@ -1873,48 +1827,6 @@
 5.  Attributeを削除する
 6.  エラーが発生せずに削除されること
 
-## Type定義の編集
-
-### パレットに表示している、インスタンスの情報から取得した型のラベルを変更
-
-#### 背景
-
-1.  パレットにはconfig上にType定義がなくても、インスタンスのTypeを表示します
-2.  ユーザーの操作としては、既存のType定義の編集にみえますが、TypeDefinition上は新しいType定義の追加操作です
-3.  これを勘違いして常に既存Type定義の編集として実装し、エラーが起きていました
-4.  6.1.51で、変更後のIDを変更前のID上書きしないために、IDのマージをなくす修正をしました。
-5.  ラベル変更時に、新しく追加する型情報にIDがないと、Mapのkeyがundefinedになりエラーが起きました。
-6.  6.2.5で、IDはマージするが上書きしない対応をしました。
-
-#### -- 手段 --
-
-1.  Editor0を選択
-2.  Relationモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Edit this type`ボタンをクリックする
-5.  `Label`欄を変更する
-6.  `OK`ボタンを押す
-7.  エラーがおきないこと
-
-### パレットに表示している、インスタンスの情報から取得した型のIDを変更
-
-#### 背景
-
-1.  5.0.0でパレットにインスタンスの情報から取得した型を表示している
-2.  この種の型のIDを変更したときに、追加される型のIDが変更前の値であるバグがありました
-3.  同時にインスタンスのIDは変更しているため、パレット上には型が増えたように見えていました
-4.  6.1.51で対応
-
-#### -- 手段 --
-
-1.  Editor0を選択
-2.  Relationモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Edit this type`ボタンをクリックする
-5.  `Id`欄を変更する
-6.  `OK`ボタンを押す
-7.  既存の型定義のidが更新されれるだけで、新しい型定義が増えないこと
-
 ## namespace
 
 ### 背景
@@ -2251,80 +2163,6 @@
 4.  親Span上でmousedownし、Span内のStyleSpan上でmouseupして、Spanを縮める
 5.  アラートが表示され、Spanが縮まらないこと
 
-## パレットを開きながらモードを変更したときに選択解除
-
-### 背景
-
-1.  Bodyクリック時は選択解除するときにパレットが開いていると選択解除しません。
-2.  モード変更時も、パレットが開いていると選択解除していませんでした。
-3.  モード変更時は、パレットを閉じるのと、選択解除を両方実行するようにしました。
-4.  6.1.61 で対応しました。
-
-### -- 手段 --
-
-1.  Entityを選択する
-2.  パレットを開く
-3.  モードを変更する
-4.  Entityが選択解除されること
-5.  パレットが閉じること
-
-## Bodyクリックでパレットが閉じる
-
-### 背景
-
-1.  6.1.30 でBodyクリックでtext-boxクリックイベントを分けたときに、text-boxクリックイベントをわけました。
-2.  Bodyクリックイベントは、コントロールバーの右の領域で発火し、その他の行間ではtext-boxクリックイベントが発火します。
-3.  text-boxクリックイベントにパレットを閉じる処理を移動しなかったため、パレットが閉じなくなりましt。
-4.  6.1.60 でBodyクリックイベントとtext-boxクリックイベントの両方でパレットを閉じるようにしました。
-
-### -- 手段 --
-
-### Termモード
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  パレットが開くこと
-4.  行間をクリックする
-5.  パレットが閉じること
-
-### Relationモード
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  パレットが開くこと
-4.  行間をクリックする
-5.  パレットが閉じること
-
-## パレットを開いて、Editorを選択解除するとパレットが閉じる
-
-1.  Editorをクリックする
-2.  Editorが選択されていること（背景色がベージュ）
-3.  Termモードにする
-4.  Entityを選択する
-5.  `Select Label [Q]`ボタンをクリックする
-6.  パレットがボタンの近くに開くこと
-7.  一番上のinputをクリックする
-8.  Editorが選択解除されること（背景色が白）
-9.  パレットが閉じること
-
-## ダイアログを開いているときにEditorをクリックしてもパレットを閉じない
-
-### 背景
-
-1.  jQueryUIダイアログを開いた時に表示されるベールをクリックすると、Editor外を選択したと判定してEditorの選択を解除していました
-2.  jQueryUIダイアログは閉じた時に、ダイアログを開いたときに選択していた要素を選択し直す機能があります。このため一見わかりません
-3.  パレットはエディタの選択が解除された時点で、閉じます。
-4.  ベールが表示されているのに、その下にあるものが操作できるように見えます。これに違和感があります
-5.  5.0.0で、jQueryUIダイアログのベールをクリックイベントを無視する対応しました
-
-### -- 手段 --
-
-1.  `Select Label [Q]`ボタンをクリックする
-2.  パレットが開くこと
-3.  アノテーション読込みダイアログを開く
-4.  ベールをクリックする
-5.  パレットが閉じないこと
-
 ## Spanの編集制限
 
 ### 背景
@@ -2415,103 +2253,6 @@
 3.  StyleSpan上でmouseupして、StypleSpan上でmousedowする
 4.  Spanが作成されないこと
 5.  テキストの選択が解除されること
-
-## Selection AttributeのValueの編集
-
-### Selection AttributeのValueが唯一のときは、削除不可
-
-#### 背景
-
-1.  Selection AttributeのValueをすべて消そうとするとエラーが起きます
-2.  6.1.57 で対応しました。
-
-### Selection AttributeのValueがannotation上で使われているときは、削除不可
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `selection`タブを選択
-5.  `default`の`Remove this value.`ボタンが無効なこと
-6.  `Add new value`ボタンをクリックする
-7.  `id`欄を入力する
-8.  `OK`ボタンを押す
-9.  `default`の`Remove this value.`ボタンが有効になること
-10. 追加したValueの`Remove this value.`ボタンがクリックする
-11. `default`の`Remove this value.`ボタンが無効になること
-
-#### 背景
-
-1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
-2.  Selection Attribute定義のvalueがannotation上で使われているときは、削除不可になります。
-3.  削除ボタンは見た目上無効になっているだけで、押せば動きました。
-4.  6.0.6 で対応しました。
-
-#### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `denote`タブを選択
-5.  `Add new value`ボタンをクリックする
-6.  `id`欄を入力する
-7.  `default`欄にチェックを入れる
-8.  `label`欄を入力する
-9.  `color`欄を入力する
-10. `OK`ボタンを押す
-11. パレットに追加したValueが表示されること
-12. 削除ボタンが有効であること
-13. Entityを選択肢、denote attributeを追加する
-14. Valueが入力した値であること
-15. ラベルが入力した値であること
-16. 背景色が入力した値であること
-17. 追加したValueの`Remove this value.`ボタンが無効になること
-18. 実際に`Remove this value.`ボタンを押しても無反応であること
-19. denote attributeをもつEntityを削除する
-20. 追加したValueの`Remove this value.`ボタンが有効になること
-21. 追加したValueの`Remove this value.`ボタンがクリックする
-22. 追加したValueが削除されること
-23. すべてもどす
-24. すべてやり直す
-
-### Selection AttributeのValueのid変更
-
-#### 背景
-
-1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
-2.  Selection Attribute定義のvalueのidを変更したときに、annotation上のAttributeのobjの値を更新していなかったため、Attribute定義とannotation上のAttributeの情報が乖離するバグがありました。
-3.  6.0.6 で対応しました。
-
-#### -- 手段 --
-
-1.  Editor1を選択
-2.  パレットを開く
-3.  `denote`タブを選択
-4.  `Cell`のEdit Valueボタンをクリック
-5.  `id`を変更して`OK`をクリック
-6.  エンティティ`E1:a:b`のAttributeの値が変更されること
-7.  すべてもどす
-8.  すべてやり直す
-
-### Selection AttributeのValueのlabel、color変更
-
-#### 背景
-
-1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
-
-#### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `denote`タブを選択
-5.  `Cell`の`Edit this value`ボタンをクリックする
-6.  `label`欄を変更する
-7.  `color`欄を変更する
-8.  `OK`ボタンを押す
-9.  パレットのValueの値が更新されるここと
-10. エンティティ`E1:a:b`のAttributeのラベルと色が更新されるここと
-11. すべてもどす
-12. すべてやり直す
 
 ## StyleSpan上でmousedownして、Span上でmouseupする
 
@@ -2802,118 +2543,6 @@
 5.  Spanを作る
 6.  後に作ったSpanのEntityだけが選択されること(前に作ったSpanのEntityが選択されないこと)
 
-## RelationのType定義の編集
-
-### RelationのType定義を追加
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくRelationを作る
-14. RelationのラベルがRelation IDと`Id`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
-
-### RelationのType定義を変更
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. 新しくRelationを作る
-13. RelationのラベルがRelation IDと`Id`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
-
-### RelationのType定義を削除
-
-1.  Relationモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  追加したTypeの`Remove this type`ボタンをクリックする
-10. Typeが行ごと消えること
-11. すべてもどす
-
-## EntityのType定義の編集
-
-### 背景
-
-1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
-
-### EntityのType定義を追加
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくSpanを作る
-14. Entityのラベルが`Label`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
-
-### EntityのType定義を変更
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Edit this type`ボタンをクリックする
-4.  `Id`欄を変更する
-5.  `Label`欄を変更する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. Entityのラベルが`Label`欄の文字列になること
-12. 新しくSpanを作る
-13. Entityのラベルが`Label`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
-
-### EntityのType定義を削除
-
-1.  Termモードにする
-2.  `Select Label [Q]`ボタンをクリックする
-3.  `Remove this type`ボタンをクリックする
-4.  Typeが行ごと消えること
-5.  パレットの`Upload`ボタンに星マークがつくこと
-6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
-7.  すべてもどす
-8.  変更したTypeがもとにもどること
-9.  パレットの`Upload`ボタンの星マークが消えること
-
 ## オートコンプリートの候補を表示したときにEntityダイアログに横スクロールバーが表示されないこと
 
 ### 背景
@@ -3124,39 +2753,6 @@
 6.  `pro`を入力
 7.  候補に`production company@http://dbpedia.org/ontology/productionCompany`が表示されること
 
-## String AttributeのValueの編集
-
-### 背景
-
-1.  5.2.0 からEntityパレットでString AttributeのValueが編集出来るようになりました。
-
-### String AttributeのValueの追加、編集、削除
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `free_text_predicate`タブを選択
-5.  `Add new value`ボタンをクリックする
-6.  `pattern`欄に`abc`を入力する
-7.  `label`欄を入力する
-8.  `color`欄を入力する
-9.  `OK`ボタンを押す
-10. パレットに追加したValueが表示されること
-11. 削除ボタンが有効であること
-12. 新しくfree_text_predicate attributeを作る
-13. ラベルがDown the Rabbit Holeであること
-14. 背景色が水色であること
-15. 追加したValueの`Edit this value.`ボタンをクリックする
-16. `pattern`欄に`a`を入力する
-17. パレットのValueの値が更新されるここと
-18. free_text_predicate attributeのラベルと色が更新されるここと
-19. 追加したValueの`Remove this value.`ボタンがクリックする
-20. 追加したValueが削除されること
-21. free_text_predicate attributeのラベルがDown the Rabbit Holeになること
-22. free_text_predicate attributeの背景色が水色になること
-23. すべてもどす
-24. すべてやり直す
-
 ## 親Spanを選択してのばす
 
 ### 背景
@@ -3257,78 +2853,6 @@
 4.  片方のSpanを選択する
 5.  選択したSpanをもう片方のSpanの反対側の端と同じ範囲まで広げる（テキストとテキストの行間の空白領域でmouse upすること）
 6.  親子Spanになること
-
-## Numeric AttributeのValueの編集
-
-### 背景
-
-1.  5.2.0 からEntityパレットでNumeric AttributeのValueが編集出来るようになりました。
-
-### Numeric AttributeのValueの追加、編集、削除
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `score`タブを選択
-5.  `Add new value`ボタンをクリックする
-6.  `range`欄に`[0.6`を入力する
-7.  `label`欄を入力する
-8.  `color`欄を入力する
-9.  `OK`ボタンを押す
-10. パレットに追加したValueが表示されること
-11. 削除ボタンが有効であること
-12. 新しくscore attributeを作る
-13. ラベルがMiddleであること
-14. 背景色が緑であること
-15. Objectを0.6にする
-16. ラベルが入力した値であること
-17. 背景色が入力した値であること
-18. 追加したValueの`Edit this value`ボタンをクリックする
-19. `range`欄に`[0.7`を入力する
-20. パレットのValueの値が更新されるここと
-21. score attributeのラベルがMiddleに更新されること
-22. score attributeの背景色が緑に更新されること
-23. 追加したValueの`Remove this value.`ボタンがクリックする
-24. 追加したValueが削除されること
-25. すべてもどす
-26. すべてやり直す
-
-## コンフィグレーションに変更があるときは保存ボタンに星マークを表示
-
-### 背景
-
-1.  5.0.0 でコンフィグレーションの保存機能を追加しました
-
-### -- 手段 --
-
-1.  editor0を選択
-2.  Settingダイアログで`Lock Edit Config`のチェックを外す
-3.  `Select Label [Q]`ボタンをクリックする
-4.  コンフィグレーション保存ボタンに星マークがついていること
-5.  Localに保存する
-6.  コンフィグレーション保存ボタンに星マークが消えること
-7.  Type定義を変更する
-8.  コンフィグレーション保存ボタンに星マークがついていること
-9.  UNDOする
-10. コンフィグレーション保存ボタンに星マークが消えること
-11. REDOする
-12. コンフィグレーション保存ボタンに星マークがついていること
-13. Localに保存する
-14. コンフィグレーション保存ボタンに星マークが消えること
-
-## コンフィグレーションをUNDO/REDOしたときにトーストを表示
-
-### 背景
-
-1.  5.2.0 からコンフィグレーションのUNDO/REDO実行時にトーストを表示します
-
-### -- 手段 --
-
-1.  Type定義を変更する
-2.  UNDOする
-3.  緑色のトーストが表示されること
-4.  REDOする
-5.  緑色のトーストが表示されること
 
 ## 選択中に削除すると右の要素を選択する
 
@@ -3435,56 +2959,6 @@
 2.  EntityをクリックするとEntityが選択される
 3.  ラベルをクリックするとEntityが選択される
 4.  AttributeをクリックするとEntityが選択される
-
-## Firefox用
-
-### Spanを縮めて消したときに右のSpanを選択
-
-#### 背景
-
-1.  spanのmouseupイベントで、Spanを縮める、Spanを消した際は右のSpanを選択しています。
-2.  Firefoxでは、spanのmouseupイベントの後で、text-boxのclickイベントを発火します。
-3.  パラグラフでspanのmouseupイベントに起因する、clickイベントを止めて、パラグラフマージンで、行間へのクリックを別々に拾っていまいさt。
-4.  6.0.0でパラグラフのレンダリングを消した際に、clickイベントをtext-boxだけで拾うことにしました。
-5.  これによって、テキスト上をクリックした際に、選択を解除できるようになりました。
-6.  一方でFilefoxでは、Spanを縮めて消したときに、選択した右のSpanを、選択解除するようになっていました。
-7.  6.1.30で、spanのmouseupイベント発生時に一瞬だけフラグを立てて、text-boxのclickイベントをフィルターして、対応しました。
-
-#### -- 手段 --
-
-1.  Editor0を選択
-2.  最初のSpanを縮めて消す
-3.  右のSpanが選択されること
-
-### パレットのアイコン
-
-#### 背景
-
-1.  5.0.0でType定義の編集機能を追加しました
-2.  編集機能用のアイコンのボタンのデフォルトスタイルが、Firefoxで異なるため、パレットのレイアウトが崩れていました。
-
-#### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットの操作アイコンが1行で表示されること
-
-### コンテキストメニュー
-
-#### 背景
-
-1.  5.0.0の開発中にFirefoxで、マウスの右ボタンを押下するとコンテキストメニューが開き、放すと閉じるバグがありました。
-2.  Firefoxではマウスの右クリックでclickイベントが発火します。
-3.  MouseEventのFirefoxの独自プロパティ`which`を使って、クリックしたボタンを判別し、右クリックの時はコンテキストメニューを閉じません。
-
-#### -- 手段 --
-
-1.  FirefoxでEditorを開く
-2.  マウスの右ボタンを押下する
-3.  コンテキストメニューが表示されること
-4.  マウスの右ボタンを放す
-5.  コンテキストメニューが表示されたままであること
 
 ## 左右キーで選択Entityを変更
 
@@ -3918,99 +3392,3 @@
 4.  最大500pxまで選べること
 5.  設定した値に応じて行の高さが変わること
 6.  行の高さに合わせてGridが移動すること
-
-## Attributeの追加
-
-### 背景
-
-1.  5.0.0でAttitudeを追加しました
-2.  5.2.0 でショートカットキーTを廃止しました
-3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-
-### -- 手段 --
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  denoteタブを選択する
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-
-#### ショートカットキー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-
-## Attributeの編集
-
-### 背景
-
-1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
-2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
-3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
-4.  5.2.0で、AttributeのショートカットキーTを廃止しました
-5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-
-### ショートカット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-6.  パレットのValueを押すと、選択中のEntityの該当predicateのAttributeのValueが変更できること
-
-### 編集ダイアログ
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-5.  Wキーを押す
-6.  `Edit`ボタンを押す
-7.  パレットが開くこと
-8.  denoteタブが選ばれていること
-
-## Attributeの削除
-
-### 背景
-
-1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
-2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
-3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
-4.  5.2.0で、AttributeのショートカットキーTを廃止しました
-5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-
-### ショートカット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
-6.  Tキーを押しても何も起きないこと
-
-### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のEntityの該当predicateのAttributeが削除されること
-
-### 編集ダイアログ
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-5.  Wキーを押す
-6.  `Remove`ボタンを押す
-7.  選択中のEntityの該当predicateのAttributeが削除されること
