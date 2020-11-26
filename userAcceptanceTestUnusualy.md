@@ -1,5 +1,113 @@
 # たまにやるテスト
 
+## BlockEntity編集ダイアログ
+
+### 背景
+
+1.  6.2.64で対応しました
+
+#### Change Label[W]ボタン
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  編集ダイアログが開くこと
+5.  ダイアログのタイトルが`Please edit type and attributes`であること
+6.  `Predicate`欄に`type`が表示されること
+7.  `Value`欄に選択したBlockEntityのTypeのidが表示されること
+
+#### Wキー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+
+#### コンテキストメニュー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  右クリックする
+4.  コンテキストメニューが開くこと
+5.  コンテキストメニューの
+6.  `Change Label[W]`ボタンを押す
+7.  編集ダイアログが開くこと
+
+### 複数BlockEntity選択時は最初のTypeを表示すること
+
+1.  Blockモードにする
+2.  複数BlockEntityを選択する
+3.  Typeを編集する
+4.  Value欄に最初のTypeのValueが表示されること
+
+### 編集確定
+
+#### OKボタン
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `OK`ボタンを押す
+7.  BlockEntityのidが変わること
+
+#### Enterキー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Enter`キーを押す
+7.  BlockEntityのidが変わること
+
+### 編集キャンセル
+
+#### 閉じるボタン
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `X`ボタンを押す
+7.  BlockEntityのidが変わらないこと
+
+#### Escキー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Esc`キーを押す
+7.  BlockEntityのidが変わらないこと
+
+## ビューモードでリレーションのラベルがURLだったときリンクになる
+
+### 背景
+
+1.  以前から対応していました
+2.  6.2.0でブロック機能を追加
+3.  6.2.65でブロックモードでリレーションのラベルがURLのときにクリックしてもリンク先を開かなくしました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Viewモードにする
+3.  `[R13] SPARQL`をクリック
+4.  新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開くこと
+5.  Termモードにする
+6.  `[R13] SPARQL`をクリック
+7.  新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開かないこと
+8.  Blockモードにする
+9.  `[R13] SPARQL`をクリック
+10. 新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開かないこと
+11. Relationモードにする
+12. `[R13] SPARQL`をクリック
+13. 新しいタブで <https://en.wikipedia.org/wiki/SPARQL> が開かないこと
+
 ## コンフィグレーション読み込み
 
 ### URLが指定されていなければOpenボタンを押せない
