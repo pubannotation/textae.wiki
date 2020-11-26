@@ -8,44 +8,16 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## String AttributeのValueの編集
+
+## BlockEntityのType定義の編集
 
 ### 背景
 
-1.  5.2.0 からEntityパレットでString AttributeのValueが編集出来るようになりました。
+1.  6.2.71 でBlockモードでパレットが開けるようになりました
 
-### String AttributeのValueの追加、編集、削除
+### BlockEntityのType定義を追加
 
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `free_text_predicate`タブを選択
-5.  `Add new value`ボタンをクリックする
-6.  `pattern`欄に`abc`を入力する
-7.  `label`欄を入力する
-8.  `color`欄を入力する
-9.  `OK`ボタンを押す
-10. パレットに追加したValueが表示されること
-11. 削除ボタンが有効であること
-12. 新しくfree_text_predicate attributeを作る
-13. ラベルがDown the Rabbit Holeであること
-14. 背景色が水色であること
-15. 追加したValueの`Edit this value.`ボタンをクリックする
-16. `pattern`欄に`a`を入力する
-17. パレットのValueの値が更新されるここと
-18. free_text_predicate attributeのラベルと色が更新されるここと
-19. 追加したValueの`Remove this value.`ボタンがクリックする
-20. 追加したValueが削除されること
-21. free_text_predicate attributeのラベルがDown the Rabbit Holeになること
-22. free_text_predicate attributeの背景色が水色になること
-23. すべてもどす
-24. すべてやり直す
-
-## RelationのType定義の編集
-
-### RelationのType定義を追加
-
-1.  Relationモードにする
+1.  Blockモードにする
 2.  `Select Label [Q]`ボタンをクリックする
 3.  `Add new type`ボタンをクリックする
 4.  `Id`欄を入力する
@@ -53,19 +25,17 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくRelationを作る
-14. RelationのラベルがRelation IDと`Id`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
+9.  パレットに追加したTypeが表示されること
+10. Typeの使用数が0であること
+11. 削除ボタンが有効であること
+12. 新しくSpanを作る
+13. BlockEntityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 追加したTypeが消えること
 
-### RelationのType定義を変更
+### BlockEntityのType定義を変更
 
-1.  Relationモードにする
+1.  Blockモードにする
 2.  `Select Label [Q]`ボタンをクリックする
 3.  `Edit this type`ボタンをクリックする
 4.  `Id`欄を変更する
@@ -73,36 +43,28 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
-11. RelationのラベルがRelation IDと`Id`欄の文字列になること
-12. 新しくRelationを作る
-13. RelationのラベルがRelation IDと`Id`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
+9.  BlockEntityのラベルが`Label`欄の文字列になること
+10. 新しくSpanを作る
+11. Entityのラベルが`Label`欄の文字列になること
+12. すべてもどす
+13. 変更したTypeがもとにもどること
 
-### RelationのType定義を削除
+### BlockEntityのType定義を削除
 
-1.  Relationモードにする
+1.  Blockモードにする
 2.  `Select Label [Q]`ボタンをクリックする
-3.  `Add new type`ボタンをクリックする
-4.  `Id`欄を入力する
-5.  `Label`欄を入力する
-6.  `Color`欄を変更する
-7.  `Default Type`を選択する
-8.  `OK`ボタンを押す
-9.  追加したTypeの`Remove this type`ボタンをクリックする
-10. Typeが行ごと消えること
-11. すべてもどす
+3.  `Remove this type`ボタンをクリックする
+4.  Typeが行ごと消えること
+5.  すべてもどす
+6.  変更したTypeがもとにもどること
 
-## EntityのType定義の編集
+## DenotationEntityのType定義の編集
 
 ### 背景
 
 1.  5.0.0でTypeの編集機能にラベル変更とカラー変更を追加しました
 
-### EntityのType定義を追加
+### DenotationEntityのType定義を追加
 
 1.  Termモードにする
 2.  `Select Label [Q]`ボタンをクリックする
@@ -112,17 +74,15 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. パレットに追加したTypeが表示されること
-11. Typeの使用数が0であること
-12. 削除ボタンが有効であること
-13. 新しくSpanを作る
-14. Entityのラベルが`Label`欄の文字列になること
-15. すべてもどす
-16. 追加したTypeが消えること
-17. `Upload`ボタンの星マークが消えること
+9.  パレットに追加したTypeが表示されること
+10. Typeの使用数が0であること
+11. 削除ボタンが有効であること
+12. 新しくSpanを作る
+13. DenotationEntityのラベルが`Label`欄の文字列になること
+14. すべてもどす
+15. 追加したTypeが消えること
 
-### EntityのType定義を変更
+### DenotationEntityのType定義を変更
 
 1.  Termモードにする
 2.  `Select Label [Q]`ボタンをクリックする
@@ -132,26 +92,20 @@
 6.  `Color`欄を変更する
 7.  `Default Type`を選択する
 8.  `OK`ボタンを押す
-9.  パレットの`Upload`ボタンに星マークがつくこと
-10. コントロールバーの`Upload`ボタンに星マークがつくこと
+9.  DenotationEntityのラベルが`Label`欄の文字列になること
+10. 新しくSpanを作る
 11. Entityのラベルが`Label`欄の文字列になること
-12. 新しくSpanを作る
-13. Entityのラベルが`Label`欄の文字列になること
-14. すべてもどす
-15. 変更したTypeがもとにもどること
-16. パレットの`Upload`ボタンの星マークが消えること
+12. すべてもどす
+13. 変更したTypeがもとにもどること
 
-### EntityのType定義を削除
+### DenotationEntityのType定義を削除
 
 1.  Termモードにする
 2.  `Select Label [Q]`ボタンをクリックする
 3.  `Remove this type`ボタンをクリックする
 4.  Typeが行ごと消えること
-5.  パレットの`Upload`ボタンに星マークがつくこと
-6.  コントロールバーの`Upload`ボタンに星マークがつかないこと
-7.  すべてもどす
-8.  変更したTypeがもとにもどること
-9.  パレットの`Upload`ボタンの星マークが消えること
+5.  すべてもどす
+6.  変更したTypeがもとにもどること
 
 ## Selection AttributeのValueの編集
 
