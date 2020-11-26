@@ -8,6 +8,186 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
+## BlockEntity編集ダイアログ
+
+### 背景
+
+1.  6.2.64で対応しました
+
+#### Change Label[W]ボタン
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  編集ダイアログが開くこと
+5.  ダイアログのタイトルが`Please edit type and attributes`であること
+6.  `Predicate`欄に`type`が表示されること
+7.  `Value`欄に選択したBlockEntityのTypeのidが表示されること
+
+#### Wキー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+
+#### コンテキストメニュー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  右クリックする
+4.  コンテキストメニューが開くこと
+5.  コンテキストメニューの
+6.  `Change Label[W]`ボタンを押す
+7.  編集ダイアログが開くこと
+
+### 複数BlockEntity選択時は最初のTypeと最初のAttributeを表示すること
+
+1.  Blockモードにする
+2.  複数BlockEntityを選択する
+3.  Typeを編集する
+4.  Value欄に最初のTypeのValueが表示されること
+
+### 編集確定
+
+#### OKボタン
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `OK`ボタンを押す
+7.  BlockEntityのidが変わること
+
+#### Enterキー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Enter`キーを押す
+7.  BlockEntityのidが変わること
+
+### 編集キャンセル
+
+#### 閉じるボタン
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `X`ボタンを押す
+7.  BlockEntityのidが変わらないこと
+
+#### Escキー
+
+1.  Blockモードにする
+2.  BlockEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Esc`キーを押す
+7.  BlockEntityのidが変わらないこと
+
+## DenotationEntity編集ダイアログ
+
+### 背景
+
+1.  5.0.0 からAttributeが追加されました。
+2.  Typeは`Predicate`が`type`になりました。
+3.  Typeの`id`は`Value`に呼び方が変りました。
+
+#### Change Label[W]ボタン
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  編集ダイアログが開くこと
+5.  ダイアログのタイトルが`Please edit type and attributes`であること
+6.  `Predicate`欄に`type`が表示されること
+7.  `Value`欄に選択したDenotationEntityのTypeのidが表示されること
+8.  選択したDenotationEntityのAttributeのPredicateとValueが表示されること
+
+#### Wキー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+
+#### コンテキストメニュー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  右クリックする
+4.  コンテキストメニューが開くこと
+5.  コンテキストメニューの
+6.  `Change Label[W]`ボタンを押す
+7.  編集ダイアログが開くこと
+
+### 複数DenotationEntity選択時は最初のTypeと最初のAttributeを表示すること
+
+#### 背景
+
+1.  どの要素のTypeを表示すればいいのかわからないので
+2.  5.0.0 でAttribute編集を追加した際に、全部消してしまうと再入力が大変すぎるので、なるべく残すようにしました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  複数DenotationEntityを選択する
+3.  Typeを編集する
+4.  Value欄に最初のTypeのValueが表示されること
+5.  すべてのAttributeのPredicateが表示されること
+6.  AttributeのPredicateが重複した際は、最初のValueが表示されること
+
+### 編集確定
+
+#### OKボタン
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `OK`ボタンを押す
+7.  DenotationEntityのidが変わること
+
+#### Enterキー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Enter`キーを押す
+7.  DenotationEntityのidが変わること
+
+### 編集キャンセル
+
+#### 閉じるボタン
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `X`ボタンを押す
+7.  DenotationEntityのidが変わらないこと
+
+#### Escキー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Esc`キーを押す
+7.  DenotationEntityのidが変わらないこと
+
 ## Configurationの自動更新
 
 ### 背景
@@ -86,102 +266,6 @@
 8.  `OK`ボタンをクリックする
 9.  パレットの`Upload`アイコンをクリック
 10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
-
-## Entity編集ダイアログ
-
-### 背景
-
-1.  5.0.0 からAttributeが追加されました。
-2.  Typeは`Predicate`が`type`になりました。
-3.  Typeの`id`は`Value`に呼び方が変りました。
-
-#### Change Label[W]ボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Change Label[W]`ボタンを押す
-4.  編集ダイアログが開くこと
-5.  ダイアログのタイトルが`Please edit type and attributes`であること
-6.  `Predicate`欄に`type`が表示されること
-7.  `Value`欄に選択したEntityのTypeのidが表示されること
-8.  選択したEntityのAttributeのPredicateとValueが表示されること
-
-#### Wキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-
-#### コンテキストメニュー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  右クリックする
-4.  コンテキストメニューが開くこと
-5.  コンテキストメニューの
-6.  `Change Label[W]`ボタンを押す
-7.  編集ダイアログが開くこと
-
-### 複数Entity選択時は最初のTypeと最初のAttributeを表示すること
-
-#### 背景
-
-1.  どの要素のTypeを表示すればいいのかわからないので
-2.  5.0.0 でAttribute編集を追加した際に、全部消してしまうと再入力が大変すぎるので、なるべく残すようにしました。
-
-#### -- 手段 --
-
-1.  Termモードにする
-2.  複数Entityを選択する
-3.  Typeを編集する
-4.  Value欄に最初のTypeのValueが表示されること
-5.  すべてのAttributeのPredicateが表示されること
-6.  AttributeのPredicateが重複した際は、最初のValueが表示されること
-
-### 編集確定
-
-#### OKボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `OK`ボタンを押す
-7.  Entityのidが変わること
-
-#### Enterキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `Enter`キーを押す
-7.  Entityのidが変わること
-
-### 編集キャンセル
-
-#### 閉じるボタン
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `X`ボタンを押す
-7.  Entityのidが変わらないこと
-
-#### Escキー
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `W`キーを押す
-4.  編集ダイアログが開くこと
-5.  文字を変更する
-6.  `Esc`キーを押す
-7.  Entityのidが変わらないこと
 
 ## Relation編集ダイアログ
 
