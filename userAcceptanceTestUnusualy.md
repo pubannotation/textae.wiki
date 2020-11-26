@@ -1,5 +1,197 @@
 # たまにやるテスト
 
+## Attributeの追加
+
+### 背景
+
+1.  5.0.0でAttitudeを追加しました
+2.  5.2.0 でショートカットキーTを廃止しました
+3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+4.  6.2.71 でBlockモードでパレットが開けるようになりました
+5.  6.2.79で でBlockモードで、ショートカットキー1~9でAttributeの追加ができるようになりました
+
+### -- 手段 --
+
+#### BlockEntityにパレットからAttributeを追加
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### BlockEntityにパレットからAttributeを追加
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### BlockEntityにショートカットキーからAttributeを追加
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+
+#### DenotationEntityにパレットからAttributeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### DenotationEntityにパレットからAttributeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  パレットを開く
+5.  denoteタブを選択する
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+
+#### DenotationEntityにショートカットキーからAttributeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+
+## Attributeの編集
+
+### 背景
+
+1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
+2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
+3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
+4.  5.2.0で、AttributeのショートカットキーTを廃止しました
+5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+6.  6.2.71 でBlockモードでパレットが開けるようになりました
+7.  6.2.79で でBlockモードで、ショートカットキー1~9でAttributeの追加ができるようになりました
+
+### BlockEntityのAttributeを編集ダイアログから変更
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  Wキーを押す
+7.  `Edit`ボタンを押す
+8.  パレットが開くこと
+9.  denoteタブが選ばれていること
+
+### DenotationEntityのAttributeを編集ダイアログから変更
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  Wキーを押す
+7.  `Edit`ボタンを押す
+8.  パレットが開くこと
+9.  denoteタブが選ばれていること
+
+### BlockEntityのAttributeをショートカットキー操作で変更
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す、Attributeを追加されること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットのValueを押すと、選択中のBlockEntityの該当predicateのAttributeのValueが変更できること
+
+### DenotationEntityのAttributeをショートカットキー操作で変更
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す、Attributeを追加されること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットのValueを押すと、選択中のDenotationEntityの該当predicateのAttributeのValueが変更できること
+
+## Attributeの削除
+
+### 背景
+
+1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
+2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
+3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
+4.  5.2.0で、AttributeのショートカットキーTを廃止しました
+5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
+6.  6.2.71 でBlockモードでパレットが開けるようになりました
+7.  6.2.79で でBlockモードで、ショートカットキー1~9でAttributeの追加ができるようになりました
+
+### 編集ダイアログからBlockEntityのAttributeを削除する
+
+1.  Termモードにする
+2.  BlockEntityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Remove`ボタンを押す
+7.  `OK`ボタンを押す
+8.  選択中のBlockEntityの該当predicateのAttributeが削除されること
+
+### 編集ダイアログからDenotationEntityのAttributeを削除する
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  1キーを押す
+4.  Attributeが追加されること
+5.  Wキーを押す
+6.  `Remove`ボタンを押す
+7.  `OK`ボタンを押す
+8.  選択中のDenotationEntityの該当predicateのAttributeが削除されること
+
+### パレットからBlockEntityのAttributeを削除する
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のBlockEntityの該当predicateのAttributeが削除されること
+
+### パレットからDenotationEntityのAttributeを削除する
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
+6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のDenotationEntityの該当predicateのAttributeが削除されること
+
+### ショートカットでBlockEntityのAttributeを削除する
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+6.  Tキーを押しても何も起きないこと
+
+### ショートカットでDenotationEntityのAttributeを削除する
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  DenotationEntityを選択する
+4.  1キーを押す、Attributeを追加させること
+5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
+6.  Tキーを押しても何も起きないこと
+
 ## BlockEntityの色とラベル
 
 ### 背景
@@ -173,13 +365,13 @@
 
 ### 背景
 
-1. 6.1.5で、Commanderをオブジェクトからクラスに変更したときに、メソッド呼び出しの修正もれで、メソッドにレシバーが渡せず、エラーが起きるようになりました
-2. 6.2.73 で対応しました
+1.  6.1.5で、Commanderをオブジェクトからクラスに変更したときに、メソッド呼び出しの修正もれで、メソッドにレシバーが渡せず、エラーが起きるようになりました
+2.  6.2.73 で対応しました
 
 ### -- 手段 --
 
-1. `A`キーを押す
-2. エラーが起きないこと
+1.  `A`キーを押す
+2.  エラーが起きないこと
 
 ## Selection AttributeのValueの編集
 
@@ -587,149 +779,6 @@
 12. コンフィグレーション保存ボタンに星マークがついていること
 13. Localに保存する
 14. コンフィグレーション保存ボタンに星マークが消えること
-
-## Attributeの削除
-
-### 背景
-
-1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
-2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
-3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
-4.  5.2.0で、AttributeのショートカットキーTを廃止しました
-5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-6.  6.2.71 でBlockモードでパレットが開けるようになりました
-
-### 編集ダイアログからBlockEntityのAttributeを削除する
-
-1.  Termモードにする
-2.  BlockEntityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-5.  Wキーを押す
-6.  `Remove`ボタンを押す
-7.  `OK`ボタンを押す
-8.  選択中のBlockEntityの該当predicateのAttributeが削除されること
-
-### 編集ダイアログからDenotationEntityのAttributeを削除する
-
-1.  Termモードにする
-2.  DenotationEntityを選択する
-3.  1キーを押す
-4.  Attributeが追加されること
-5.  Wキーを押す
-6.  `Remove`ボタンを押す
-7.  `OK`ボタンを押す
-8.  選択中のDenotationEntityの該当predicateのAttributeが削除されること
-
-### パレットからBlockEntityのAttributeを削除する
-
-1.  Editor1を選択
-2.  Blockモードにする
-3.  BlockEntityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のBlockEntityの該当predicateのAttributeが削除されること
-
-### パレットからDenotationEntityのAttributeを削除する
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  DenotationEntityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-6.  パレットの`Remove from selected entity`ボタンを押すと、選択中のDenotationEntityの該当predicateのAttributeが削除されること
-
-### ショートカットでDenotationEntityのAttributeを削除する
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  DenotationEntityを選択する
-4.  1キーを押す、Attributeを追加させること
-5.  Shiftを押しながら1キーを押すと、選択中のEntityの該当predicateのAttributeが削除されること
-6.  Tキーを押しても何も起きないこと
-
-## Attributeの編集
-
-### 背景
-
-1.  5.0.0で、Attributeを追加するためにのショートカットキーTを追加しました
-2.  5.0.2で、1~5のキーで選択中のEntityへ、Attributeを追加、shiftと同時押しで削除するようにしました
-3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
-4.  5.2.0で、AttributeのショートカットキーTを廃止しました
-5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-6.  6.2.71 でBlockモードでパレットが開けるようになりました
-
-### BlockEntityのAttributeを編集ダイアログから変更
-
-1.  Editor1を選択
-2.  Blockモードにする
-3.  BlockEntityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  Wキーを押す
-7.  `Edit`ボタンを押す
-8.  パレットが開くこと
-9.  denoteタブが選ばれていること
-
-### DenotationEntityのAttributeを編集ダイアログから変更
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  DenotationEntityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  Wキーを押す
-7.  `Edit`ボタンを押す
-8.  パレットが開くこと
-9.  denoteタブが選ばれていること
-
-### DenotationEntityのAttributeをショートカットキー操作で変更
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  DenotationEntityを選択する
-4.  1キーを押す、Attributeを追加されること
-5.  1キーをもう一度押すと、Value選択用のパレットが表示されること
-6.  パレットのValueを押すと、選択中のDenotationEntityの該当predicateのAttributeのValueが変更できること
-
-## Attributeの追加
-
-### 背景
-
-1.  5.0.0でAttitudeを追加しました
-2.  5.2.0 でショートカットキーTを廃止しました
-3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-4.  6.2.71 でBlockモードでパレットが開けるようになりました
-
-### -- 手段 --
-
-#### DenotationEntityにパレットからAttributeを追加
-
-1.  Editor1を選択
-2.  Blockモードにする
-3.  BlockEntityを選択する
-4.  パレットを開く
-5.  denoteタブを選択する
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-
-#### DenotationEntityにパレットからAttributeを追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  DenotationEntityを選択する
-4.  パレットを開く
-5.  denoteタブを選択する
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-
-#### DenotationEntityにショートカットキーからAttributeを追加
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  DenotationEntityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
 
 ## 実用的なannotationを開く
 
