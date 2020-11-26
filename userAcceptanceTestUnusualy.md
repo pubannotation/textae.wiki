@@ -1,5 +1,65 @@
 # たまにやるテスト
 
+## コンフィグレーション読み込み
+
+### URLが指定されていなければOpenボタンを押せない
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URLが空の時は`Open`ボタンは無効
+5.  Localのファイルが選択されていない時は`Open`ボタンは無効
+
+### 必須プロパティのないAttributes定義を読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  5.0.0 で、EntityとTypeの定義を書いたコンフィグレーションを動的に（htmlのconfig属性以外の方法で）読み込みできるようになりました。
+2.  5.0.2 で、configのJSON schemeを使ったバリデーションを追加しました。
+3.  5.3.3 から、config中のAttribute定義に必須プロパティが無いときに、アラートにpredとプロパティ名を表示します。
+4.  5.3.5 から、config中のSelectionAttribute定義にvaluesプロパティが無いときに、自動生成するようになりました。
+
+#### -- 手段 --
+
+1.  `Select Label [Q]`ボタンをクリックする
+2.  コンフィグレーション読み込みダイアログを開く
+3.  `invalid_attributes_config.json`を読み込む
+4.  右上に`Invalid configuration: The attribute type whose predicate is 'category' misses a mandatory property, 'default'.`と赤色のトースト表示がされること
+
+### JSONでないファイルをサーバーから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  5.0.0の開発中にエラーが起きていました
+2.  5.0.0 で対応
+3.  5.3.0 で再びエラーになりました
+4.  5.3.4 で対応
+
+#### -- 手段 --
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  URL欄に`development.html`を入力し、`Open`ボタンを押して、サーバーから読み込む
+5.  右上に`http://localhost:8000/dist/demo/development.html is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
+### JSONでないファイルをファイルから読み込んだらエラーをalertify.jsで表示
+
+#### 背景
+
+1.  editor1を選択
+2.  `Select Label [Q]`ボタンをクリックする
+3.  コンフィグレーション読み込みダイアログを開く
+4.  エラーが起きていました
+5.  5.0.0 で対応
+6.  5.3.0 でアラートを表示せずに、configを初期化するようになりました
+7.  5.3.4 で対応
+
+#### -- 手段 --
+
+1.  適当なjsonでもtextでもないファイルを読み込む
+2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
+
 ## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
 
 ### 背景
