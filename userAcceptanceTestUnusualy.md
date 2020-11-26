@@ -406,7 +406,7 @@
 5.  追加したBlockSpanを削除する
 6.  テキストの下に余白ができないこと
 
-## BlockモードでStypleSpanでマウスダウンして、BlockSpanを作る
+## BlockモードでStyleSpanでマウスダウンして、BlockSpanを作る
 
 ### 背景
 
