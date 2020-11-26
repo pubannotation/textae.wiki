@@ -1,5 +1,106 @@
 # たまにやるテスト
 
+## Selection AttributeのValueの編集
+
+### Selection AttributeのValueのid変更
+
+#### 背景
+
+1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
+2.  Selection Attribute定義のvalueのidを変更したときに、annotation上のAttributeのobjの値を更新していなかったため、Attribute定義とannotation上のAttributeの情報が乖離するバグがありました。
+3.  6.0.6 で対応しました。
+4.  6.2.66 でChangeAttributeCommandのプロパティ名を変更時の修正もれでエラーがおきました。
+5.  6.2.72 で対応しました
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  パレットを開く
+3.  `denote`タブを選択
+4.  `Cell`のEdit Valueボタンをクリック
+5.  `id`を変更して`OK`をクリック
+6.  エンティティ`E1:a:b`のAttributeの値が変更されること
+7.  すべてもどす
+8.  すべてやり直す
+
+### Selection AttributeのValueが唯一のときは、削除不可
+
+#### 背景
+
+1.  Selection AttributeのValueをすべて消そうとするとエラーが起きます
+2.  6.1.57 で対応しました。
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `selection`タブを選択
+5.  `default`の`Remove this value.`ボタンが無効なこと
+6.  `Add new value`ボタンをクリックする
+7.  `id`欄を入力する
+8.  `OK`ボタンを押す
+9.  `default`の`Remove this value.`ボタンが有効になること
+10. 追加したValueの`Remove this value.`ボタンがクリックする
+11. `default`の`Remove this value.`ボタンが無効になること
+
+### Selection AttributeのValueがannotation上で使われているときは、削除不可
+
+#### 背景
+
+1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
+2.  Selection Attribute定義のvalueがannotation上で使われているときは、削除不可になります。
+3.  削除ボタンは見た目上無効になっているだけで、押せば動きました。
+4.  6.0.6 で対応しました。
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `denote`タブを選択
+5.  `Add new value`ボタンをクリックする
+6.  `id`欄を入力する
+7.  `default`欄にチェックを入れる
+8.  `label`欄を入力する
+9.  `color`欄を入力する
+10. `OK`ボタンを押す
+11. パレットに追加したValueが表示されること
+12. 削除ボタンが有効であること
+13. Entityを選択肢、denote attributeを追加する
+14. Valueが入力した値であること
+15. ラベルが入力した値であること
+16. 背景色が入力した値であること
+17. 追加したValueの`Remove this value.`ボタンが無効になること
+18. 実際に`Remove this value.`ボタンを押しても無反応であること
+19. denote attributeをもつEntityを削除する
+20. 追加したValueの`Remove this value.`ボタンが有効になること
+21. 追加したValueの`Remove this value.`ボタンがクリックする
+22. 追加したValueが削除されること
+23. すべてもどす
+24. すべてやり直す
+
+### Selection AttributeのValueのlabel、color変更
+
+#### 背景
+
+1.  5.2.0 からEntityパレットでSelection AttributeのValueが編集出来るようになりました。
+
+#### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `denote`タブを選択
+5.  `Cell`の`Edit this value`ボタンをクリックする
+6.  `label`欄を変更する
+7.  `color`欄を変更する
+8.  `OK`ボタンを押す
+9.  パレットのValueの値が更新されるここと
+10. エンティティ`E1:a:b`のAttributeのラベルと色が更新されるここと
+11. すべてもどす
+12. すべてやり直す
+
 ## DenotationEntityのType定義の編集
 
 ### 背景
