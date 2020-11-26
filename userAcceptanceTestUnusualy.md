@@ -1,5 +1,127 @@
 # たまにやるテスト
 
+## Configurationの自動更新
+
+### 背景
+
+1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
+2.  5.3.5 から、config中のSelectionAttribute定義のvaluesプロパティにdefault値が無いときに、自動生成するようになりました。
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  パレットを開く
+3.  `denote`のデフォルト値が`Cell`（annotaion中で最も使われている値）であること
+4.  `selection with empty values`のデフォルト値が`default`であること
+5.  `selection with null values`のデフォルト値が`default`であること
+6.  `selection without values`のデフォルト値が`default`であること
+7.  自動生成されたAttribute定義`success`があること
+8.  `success`がflag attributeであること
+9.  自動生成されたAttribute定義`precision`があること
+10. `precision`がnumeric attributeであること
+11. `precision`のminが1.1であること
+12. `precision`のmaxが100.002であること
+13. `precision`のstepが0.001であること
+14. `precision`のdefaultが10であること
+15. `remark`がstring attributeであること
+16. `remark`のdefaultがsuspiciousであること
+
+## DenotationEntity編集ダイアログ
+
+### 背景
+
+1.  5.0.0 からAttributeが追加されました。
+2.  Typeは`Predicate`が`type`になりました。
+3.  Typeの`id`は`Value`に呼び方が変りました。
+
+#### Change Label[W]ボタン
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `Change Label[W]`ボタンを押す
+4.  編集ダイアログが開くこと
+5.  ダイアログのタイトルが`Please edit type and attributes`であること
+6.  `Predicate`欄に`type`が表示されること
+7.  `Value`欄に選択したDenotationEntityのTypeのidが表示されること
+8.  選択したDenotationEntityのAttributeのPredicateとValueが表示されること
+
+#### Wキー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+
+#### コンテキストメニュー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  右クリックする
+4.  コンテキストメニューが開くこと
+5.  コンテキストメニューの
+6.  `Change Label[W]`ボタンを押す
+7.  編集ダイアログが開くこと
+
+### 複数DenotationEntity選択時は最初のTypeと最初のAttributeを表示すること
+
+#### 背景
+
+1.  どの要素のTypeを表示すればいいのかわからないので
+2.  5.0.0 でAttribute編集を追加した際に、全部消してしまうと再入力が大変すぎるので、なるべく残すようにしました。
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  複数DenotationEntityを選択する
+3.  Typeを編集する
+4.  Value欄に最初のTypeのValueが表示されること
+5.  すべてのAttributeのPredicateが表示されること
+6.  AttributeのPredicateが重複した際は、最初のValueが表示されること
+
+### 編集確定
+
+#### OKボタン
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `OK`ボタンを押す
+7.  DenotationEntityのidが変わること
+
+#### Enterキー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Enter`キーを押す
+7.  DenotationEntityのidが変わること
+
+### 編集キャンセル
+
+#### 閉じるボタン
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `X`ボタンを押す
+7.  DenotationEntityのidが変わらないこと
+
+#### Escキー
+
+1.  Termモードにする
+2.  DenotationEntityを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  文字を変更する
+6.  `Esc`キーを押す
+7.  DenotationEntityのidが変わらないこと
+
 ## BlockEntity編集ダイアログ
 
 ### 背景
