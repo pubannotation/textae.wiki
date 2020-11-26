@@ -1,5 +1,89 @@
 # たまにやるテスト
 
+## RelationのType定義の編集
+
+### RelationのType定義を追加
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  パレットに追加したTypeが表示されること
+10. Typeの使用数が0であること
+11. 削除ボタンが有効であること
+12. 新しくRelationを作る
+13. RelationのラベルがRelation IDと`Id`欄の文字列になること
+14. すべてもどす
+15. 追加したTypeが消えること
+
+### RelationのType定義を変更
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Edit this type`ボタンをクリックする
+4.  `Id`欄を変更する
+5.  `Label`欄を変更する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  コントロールバーの`Upload`ボタンに星マークがつくこと
+10. RelationのラベルがRelation IDと`Id`欄の文字列になること
+11. 新しくRelationを作る
+12. RelationのラベルがRelation IDと`Id`欄の文字列になること
+13. すべてもどす
+14. 変更したTypeがもとにもどること
+
+### RelationのType定義を削除
+
+1.  Relationモードにする
+2.  `Select Label [Q]`ボタンをクリックする
+3.  `Add new type`ボタンをクリックする
+4.  `Id`欄を入力する
+5.  `Label`欄を入力する
+6.  `Color`欄を変更する
+7.  `Default Type`を選択する
+8.  `OK`ボタンを押す
+9.  追加したTypeの`Remove this type`ボタンをクリックする
+10. Typeが行ごと消えること
+11. すべてもどす
+
+## String AttributeのValueの編集
+
+### 背景
+
+1.  5.2.0 からEntityパレットでString AttributeのValueが編集出来るようになりました。
+
+### String AttributeのValueの追加、編集、削除
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `free_text_predicate`タブを選択
+5.  `Add new value`ボタンをクリックする
+6.  `pattern`欄に`abc`を入力する
+7.  `label`欄を入力する
+8.  `color`欄を入力する
+9.  `OK`ボタンを押す
+10. パレットに追加したValueが表示されること
+11. 削除ボタンが有効であること
+12. 新しくfree_text_predicate attributeを作る
+13. ラベルがDown the Rabbit Holeであること
+14. 背景色が水色であること
+15. 追加したValueの`Edit this value.`ボタンをクリックする
+16. `pattern`欄に`a`を入力する
+17. パレットのValueの値が更新されるここと
+18. free_text_predicate attributeのラベルと色が更新されるここと
+19. 追加したValueの`Remove this value.`ボタンがクリックする
+20. 追加したValueが削除されること
+21. free_text_predicate attributeのラベルがDown the Rabbit Holeになること
+22. free_text_predicate attributeの背景色が水色になること
+23. すべてもどす
+24. すべてやり直す
+
 ## エンティティパレットの左右キーでアトリビュートタブを切り替える
 
 ### 背景
@@ -148,7 +232,7 @@
 3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
 4.  5.2.0で、AttributeのショートカットキーTを廃止しました
 5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-6.  6.2.69 でBlockモードでパレットが開けるようになりました
+6.  6.2.71 でBlockモードでパレットが開けるようになりました
 
 ### 編集ダイアログからBlockEntityのAttributeを削除する
 
@@ -208,7 +292,7 @@
 3.  5.0.5で、Attributeのショートカットキーを1~9までに増やしました
 4.  5.2.0で、AttributeのショートカットキーTを廃止しました
 5.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-6.  6.2.69 でBlockモードでパレットが開けるようになりました
+6.  6.2.71 でBlockモードでパレットが開けるようになりました
 
 ### BlockEntityのAttributeを編集ダイアログから変更
 
@@ -250,7 +334,7 @@
 1.  5.0.0でAttitudeを追加しました
 2.  5.2.0 でショートカットキーTを廃止しました
 3.  5.2.3 で編集ダイアログの編集機能は廃止され、パレットを開くボタンに代わりました
-4.  6.2.69 でBlockモードでパレットが開けるようになりました
+4.  6.2.71 でBlockモードでパレットが開けるようになりました
 
 ### -- 手段 --
 
