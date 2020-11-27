@@ -1,93 +1,104 @@
 # たまにやるテスト
 
-## BlockSpanをつくったときにTextBoxの高さを調整する
+## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
 
 ### 背景
 
-1.  6.2.0からブロック機能を追加
-2.  BlockSpanをつくるとテキストが折り返されるため、テキストの高さが変わります。
-3.  変わったテキストの高さに合わせてTextBoxの高さを調整する必要があります。
-4.  6.2.29で対応しました。
+1.  5.1.0で、パレットから、Numeric Attributeの定義を追加する機能を追加しました。
+2.  新規のNumeric Attributeの定義を追加する際に、input要素の入力値をNumber型に変換せずに設定していたため、文字列型で作成していました。
+3.  5.2.7で、Number型への変換を追加して、対応しました。
 
-### -- 手段 --
+### -- 手順 --
 
-1.  Editor4を選択
-2.  Blockモードにする
-3.  BlockSpanを追加する
-4.  テキストがエディタの下にはみ出ていかないこと
-5.  追加したBlockSpanを削除する
-6.  テキストの下に余白ができないこと
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `Add new attribute`タブをクリックする
+5.  Attribute typeを`numeric`に変更
+6.  `Predicate`を入力する
+7.  ,`Default`, `Min`, `Max`, `Step`に数値を入力する
+8.  `OK`ボタンをクリックする
+9.  パレットの`Upload`アイコンをクリック
+10. Configuration differencesに表示される、追加したAttribute定義の`default`, `min`, `max`, `step`がNumber型である(ダブルクォートされていない)こと
 
-## BlockEntityはTypeGapを表示しない
+## Attribute定義の順序変更
 
 ### 背景
 
-1.  6.2.0からブロック機能を追加
-2.  BlockEntityは横に並ばないため、リレーションも横方向にのびません
-3.  リレーションの出元をBlockEntityの上にする必要がなく、見やすくするためにTypeGapをあける必要もありません
-4.  6.2.81で、BlockEntityのTypeGapをなくしました
+1.  5.3.6で、パレットのAttributeタブをドラッグアンドドロップして、Attribute定義の順序を変更する機能を追加しました。
+
+### -- 手順 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Q`キーを押してパレットを開く
+4.  `denote`タブを選択する
+5.  `denote`タブをドラッグして、`warning`タブの前の矢印の上に移動する、タブの左側に空間ができること
+6.  ドロップする
+7.  `denote`タブが、`warning`タブの前に移動すること
+8.  Zキーを押す
+9.  `denote`タブが先頭に戻ること
+
+## Configurationの自動更新
+
+### 背景
+
+1.  5.3.0で、ConfigurationにAttribute定義がないときにAttributeをふくむAnnotationファイルを開けるように、AnnotationファイルのAttributeの情報からAttribute定義を生成する機能を、導入しました
+2.  5.3.5 から、config中のSelectionAttribute定義のvaluesプロパティにdefault値が無いときに、自動生成するようになりました。
 
 ### -- 手段 --
 
 1.  Editor1を選択
-2.  `block1`にTypeGap（ラベルの上の空間）がないこと
-3.  `block1`にAttributeを追加する
-4.  `block1`にTypeGap（ラベルの上の空間）がないこと
+2.  パレットを開く
+3.  `denote`のデフォルト値が`Cell`（annotaion中で最も使われている値）であること
+4.  `selection with empty values`のデフォルト値が`default`であること
+5.  `selection with null values`のデフォルト値が`default`であること
+6.  `selection without values`のデフォルト値が`default`であること
+7.  自動生成されたAttribute定義`success`があること
+8.  `success`がflag attributeであること
+9.  自動生成されたAttribute定義`precision`があること
+10. `precision`がnumeric attributeであること
+11. `precision`のminが1.1であること
+12. `precision`のmaxが100.002であること
+13. `precision`のstepが0.001であること
+14. `precision`のdefaultが10であること
+15. `remark`がstring attributeであること
+16. `remark`のdefaultがsuspiciousであること
 
-## Type定義編集パレットの表示
+## config指定
 
-### パレットの表示位置
+### 属性よりannotationファイル内を優先
 
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Select Label [Q]`ボタンをクリックする
-4.  パレットがボタンの近くに開くこと
-5.  `Q`キーを押す
-6.  パレットがマウスカーソルの近くに開くこと
+#### 背景
 
-### パレットは画面サイズに合わせて縮小する
+1.  config属性が指定されている場合、初期化時にconfigを読み込みます
+2.  config読み込みの完了がアノテーションよりあとになることがあるため、初期表示ではconfigが優先されることがあります
+3.  手動でアノテーションを読み込んだ際は、属性よりannotationファイル内をを優先します
+4.  5.0.2でannotation属性とconfig属性を同時に指定した時は、annotationファイル内にcongfigがないときだけ、configを読み込むことにしました。
 
-#### 上下
+#### -- 手段 --
 
-1.  ブラウザの上下のサイズをパレットより小さくする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Q`キーを押す
-5.  パレットが画面からはみ出ないこと
-6.  パレットの上下に1pxずつ隙間ができること
-7.  スクロールして、画面外のTypeを選択できること
+1.  Editor1を開く
+2.  annotation内のconfigが使用され、Proteinがピンクであること
+3.  configなしannotationを指定してEditorをひらく(2_annotations.json)
+4.  config属性のconfigが使用され、Proteinが青であること
 
-#### 左右
+### configのないannotationを読み込んだらdefaultタイプをリセットする
 
-1.  ブラウザの左右のサイズをパレットより小さくする
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Q`キーを押す
-5.  パレットが画面からはみ出ないこと
-6.  パレットの左右に1pxずつ隙間ができること
+#### 背景
 
-### パレットは画面からはみ出ない
+1.  5.0.0 の開発中に、configのないannotationを読み込んでもdefaultタイプをリセットしないバグが起きました
 
-#### 下
+#### -- 手段 --
 
-1.  Termモードにする
-2.  一番下の行のEntityを選択する
-3.  `Q`キーを押す
-4.  パレットが画面からはみ出ないこと
-
-#### 右
-
-1.  Termモードにする
-2.  右端ギリギリのEntityを選択する
-3.  `Q`キーを押す
-4.  パレットが画面からはみ出ないこと
-
-### パレットはドラッグできる
-
-1.  Termモードにする
-2.  Entityを選択する
-3.  `Q`キーを押す
-4.  パレットがドラッグアンドドロップで移動できること
+1.  Editor0を開く
+2.  configありのannotationを開く(1_annotation.json)
+3.  configなしのannotationを開く(2_annotation.json)
+4.  Termモードにする
+5.  Spanを作る
+6.  Typeが`something`であること
+7.  パレットを開く
+8.  Typeが`something`だけであること
 
 ## パレットの表示項目
 
@@ -187,6 +198,95 @@
 
 1.  Viewモードにする
 2.  パレットが開けないこと
+
+## BlockSpanをつくったときにTextBoxの高さを調整する
+
+### 背景
+
+1.  6.2.0からブロック機能を追加
+2.  BlockSpanをつくるとテキストが折り返されるため、テキストの高さが変わります。
+3.  変わったテキストの高さに合わせてTextBoxの高さを調整する必要があります。
+4.  6.2.29で対応しました。
+
+### -- 手段 --
+
+1.  Editor4を選択
+2.  Blockモードにする
+3.  BlockSpanを追加する
+4.  テキストがエディタの下にはみ出ていかないこと
+5.  追加したBlockSpanを削除する
+6.  テキストの下に余白ができないこと
+
+## BlockEntityはTypeGapを表示しない
+
+### 背景
+
+1.  6.2.0からブロック機能を追加
+2.  BlockEntityは横に並ばないため、リレーションも横方向にのびません
+3.  リレーションの出元をBlockEntityの上にする必要がなく、見やすくするためにTypeGapをあける必要もありません
+4.  6.2.81で、BlockEntityのTypeGapをなくしました
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  `block1`にTypeGap（ラベルの上の空間）がないこと
+3.  `block1`にAttributeを追加する
+4.  `block1`にTypeGap（ラベルの上の空間）がないこと
+
+## Type定義編集パレットの表示
+
+### パレットの表示位置
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットがボタンの近くに開くこと
+5.  `Q`キーを押す
+6.  パレットがマウスカーソルの近くに開くこと
+
+### パレットは画面サイズに合わせて縮小する
+
+#### 上下
+
+1.  ブラウザの上下のサイズをパレットより小さくする
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Q`キーを押す
+5.  パレットが画面からはみ出ないこと
+6.  パレットの上下に1pxずつ隙間ができること
+7.  スクロールして、画面外のTypeを選択できること
+
+#### 左右
+
+1.  ブラウザの左右のサイズをパレットより小さくする
+2.  Termモードにする
+3.  Entityを選択する
+4.  `Q`キーを押す
+5.  パレットが画面からはみ出ないこと
+6.  パレットの左右に1pxずつ隙間ができること
+
+### パレットは画面からはみ出ない
+
+#### 下
+
+1.  Termモードにする
+2.  一番下の行のEntityを選択する
+3.  `Q`キーを押す
+4.  パレットが画面からはみ出ないこと
+
+#### 右
+
+1.  Termモードにする
+2.  右端ギリギリのEntityを選択する
+3.  `Q`キーを押す
+4.  パレットが画面からはみ出ないこと
+
+### パレットはドラッグできる
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `Q`キーを押す
+4.  パレットがドラッグアンドドロップで移動できること
 
 ## Attributeの追加
 
