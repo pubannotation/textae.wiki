@@ -8,46 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
-
-### 背景
-
-1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
-2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
-3.  5.3.5から、アラートをpred単位で分けました。
-4.  6.1.8から、重複したAttributeを無視し、Validation Dialogに表示します。
-
-### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
-
-1.  Editor1を選択
-2.  アノテーション読み込みダイアログを開く
-3.  `invlaid.json`を読み込む
-4.  Validation Dialogの`Dupulicated attributes.`に`A2`がされること
-
-### ショートカットキー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーを押す
-7.  パレットが開いてdenoteタブが選択されていること
-8.  Attributeが追加されないこと
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  denoteタブを選ぶ
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
-9.  Entityの選択を解除する
-10. `Add to selected entity`ボタンが表示されること
-
 ## オートコンプリートからType定義を追加更新したときのUndo
 
 ### 背景
@@ -820,3 +780,43 @@
 3.  Editor上にEndPointが表示されないこと
 4.  Editor上にAttributeが表示されること
 5.  Editor上にRelationが表示されないこと
+
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+3.  5.3.5から、アラートをpred単位で分けました。
+4.  6.1.8から、重複したAttributeを無視し、Validation Dialogに表示します。
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  Editor1を選択
+2.  アノテーション読み込みダイアログを開く
+3.  `invlaid.json`を読み込む
+4.  Validation Dialogの`Dupulicated attributes.`に`A2`がされること
+
+### ショートカットキー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーを押す
+7.  パレットが開いてdenoteタブが選択されていること
+8.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  denoteタブを選ぶ
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+9.  Entityの選択を解除する
+10. `Add to selected entity`ボタンが表示されること
