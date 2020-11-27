@@ -1,5 +1,71 @@
 # たまにやるテスト
 
+## オートコンプリートからType定義を追加更新したときのUndo
+
+### 背景
+
+1.  オートコンプリートで選択したTypeをconfigに保存します
+2.  Undo/Redoが可能です
+
+### DenotationEntityのTypeを追加
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`があること
+5.  `http://dbpedia.org/ontology/parent`のラベルが空であること
+6.  DenotationEntityを選択する
+7.  `Change Label[W]`ボタンを押す
+8.  `par`を入力
+9.  `parent@http://dbpedia.org/ontology/parent`を選択する
+10. `OK`ボタンを押す
+11. `Select Label [Q]`ボタンをクリックする
+12. パレットに`http://dbpedia.org/ontology/parent`があること
+13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+15. `Undo [Z]`ボタンをクリックする
+16. DenotationEntityのラベルが変更前に戻ること
+17. `Select Label [Q]`ボタンをクリックする
+18. パレットに`http://dbpedia.org/ontology/parent`があること
+19. `http://dbpedia.org/ontology/parent`のラベルが空であること
+
+### BlockEntityのTypeを追加
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  BlockEntityを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. `Undo [Z]`ボタンをクリックする
+15. BlockEntityのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+
+### RelationのTypeを追加
+
+1.  Editor1を選択
+2.  Relationモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  パレットに`http://dbpedia.org/ontology/parent`がないこと
+5.  Relationを選択する
+6.  `Change Label[W]`ボタンを押す
+7.  `par`を入力
+8.  `parent@http://dbpedia.org/ontology/parent`を選択する
+9.  `OK`ボタンを押す
+10. `Select Label [Q]`ボタンをクリックする
+11. パレットに`http://dbpedia.org/ontology/parent`があること
+12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
+14. `Undo [Z]`ボタンをクリックする
+15. Relationのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+
 ## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
 
 ### 背景
