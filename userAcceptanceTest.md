@@ -8,45 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## typesettings
-
-### 背景
-
-1.  6.0.0でTypesetの表示に対応
-2.  6.0.5でアノテーションファイル上のTypesetのプロパティ名を`type stes`から`typesettings`に変更
-3.  6.1.0で、アノテーションファイルを読み直したときに、typesettingsの情報をリセットしていないバグに対応
-4.  6.1.9で、ObjectSpanと完全一致するStyleSpanが表示されないバグがおきた
-5.  6.1.11で対応
-6.  6.1.16で、StyleSpanと完全一致するObjectSpanを作れないバグに対応
-
-### -- 手段 --
-
-#### StyleSpanと完全一致するObjectSpanを作成
-
-1.  Editor1を選択
-2.  太字で斜体の`CpG`をSpanにできること
-
-#### リセット
-
-1.  Editor1を選択
-2.  `1_annotations.json`以外のアノテーションファイルを読み込む
-3.  太字、字下げ、字上げが表示されないこと
-
-#### レンダリング
-
-1.  Editor1を選択
-2.  1行目の`Down-regulation`が斜体で表示されていること
-3.  1行目の`regulatory fact`が太字で表示されていること
-4.  2行目の`gene`が字下げして表示されていること
-5.  2行目の`euk`が字上げして表示されていること
-
-#### Span作成
-
-1.  Editor1を選択
-2.  Style Spanを子とする親Spanが作れること
-3.  Style Spanを親とする子Spanが作れること
-4.  Style SpanとクロスしたSpanが作れないこと
-
 ## Entity選択時のEntityの見た目の変化
 
 1.  Entityを選択する
