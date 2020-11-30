@@ -1,5 +1,48 @@
 # たまにやるテスト
 
+## エンティティを選択中かつShiftキーを押している間に、Spanをマウスクリックするとエラーが起きないこと
+
+### 背景
+
+1.  エンティティを選択中かつShiftキーを押している間に、Spanをマウスクリックするとエラーが起きます
+2.  6.0.0で対応しました。
+
+### -- 手段 --
+
+1.  エンティティを選択する
+2.  Shiftキーを押しながら、Spanをマウスクリック
+3.  エラーが起きないこと
+
+## DenotationEntity編集後も選択状態を保持
+
+1.  Term-Simpleモードにする
+2.  Typeを選択する
+3.  Typeを編集する
+4.  Type編集後もラベルが選択されていること
+
+## Relation編集ダイアログ
+
+### Wキー
+
+1.  Relationモードにする
+2.  Relationを選択する
+3.  `W`キーを押す
+4.  編集ダイアログが開くこと
+5.  選択したRelationのTypeのidが表示されること
+
+### 複数Relation選択時はは元の文字列は表示されない
+
+#### 背景
+
+1.  どの要素のTypeを表示すればいいのかわからないので
+
+#### -- 手段 --
+
+1.  Relationモードにする
+2.  複数Relationを選択する
+3.  Typeを編集する
+4.  空文字が表示されること
+
 ## オートコンプリートからType定義を追加更新したときのUndo
 
 ### 背景
@@ -22,11 +65,11 @@
 11. `Select Label [Q]`ボタンをクリックする
 12. パレットに`http://dbpedia.org/ontology/parent`があること
 13. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-15. `Undo [Z]`ボタンをクリックする
-16. DenotationEntityのラベルが変更前に戻ること
-17. `Select Label [Q]`ボタンをクリックする
-18. パレットに`http://dbpedia.org/ontology/parent`があること
-19. `http://dbpedia.org/ontology/parent`のラベルが空であること
+14. `Undo [Z]`ボタンをクリックする
+15. DenotationEntityのラベルが変更前に戻ること
+16. `Select Label [Q]`ボタンをクリックする
+17. パレットに`http://dbpedia.org/ontology/parent`があること
+18. `http://dbpedia.org/ontology/parent`のラベルが空であること
 
 ### BlockEntityのTypeを追加
 
@@ -42,10 +85,10 @@
 10. `Select Label [Q]`ボタンをクリックする
 11. パレットに`http://dbpedia.org/ontology/parent`があること
 12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-14. `Undo [Z]`ボタンをクリックする
-15. BlockEntityのラベルが変更前に戻ること
-16. `Select Label [Q]`ボタンをクリックする
-17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+13. `Undo [Z]`ボタンをクリックする
+14. BlockEntityのラベルが変更前に戻ること
+15. `Select Label [Q]`ボタンをクリックする
+16. パレットに`http://dbpedia.org/ontology/parent`がないこと
 
 ### RelationのTypeを追加
 
@@ -61,10 +104,10 @@
 10. `Select Label [Q]`ボタンをクリックする
 11. パレットに`http://dbpedia.org/ontology/parent`があること
 12. `http://dbpedia.org/ontology/parent`のラベルが`parent`であること
-14. `Undo [Z]`ボタンをクリックする
-15. Relationのラベルが変更前に戻ること
-16. `Select Label [Q]`ボタンをクリックする
-17. パレットに`http://dbpedia.org/ontology/parent`がないこと
+13. `Undo [Z]`ボタンをクリックする
+14. Relationのラベルが変更前に戻ること
+15. `Select Label [Q]`ボタンをクリックする
+16. パレットに`http://dbpedia.org/ontology/parent`がないこと
 
 ## Numeric Attribute定義の`default`, `min`, `max`, `step`がNumber型であること
 
