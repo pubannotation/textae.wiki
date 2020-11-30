@@ -8,11 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Entity選択時のEntityの見た目の変化
-
-1.  Entityを選択する
-2.  Entityの真ん中が赤色になること
-
 ## 隣の単語と単語の一部がSpanになっているときに残りをSpanにする
 
 ### Boundary Detection有効時の動作
@@ -687,7 +682,7 @@
 8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
 9.  Entityの選択を解除する
 10. `Add to selected entity`ボタンが表示されること
-# 受け入れテスト
+    # 受け入れテスト
 
 共通確認項目
 
