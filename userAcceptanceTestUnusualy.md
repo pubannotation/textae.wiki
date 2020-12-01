@@ -1,5 +1,91 @@
 # たまにやるテスト
 
+## 読み込んだアノテーションのtypesettingsに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.17 で不正な範囲の typesettings 検出機能を追加しました
+2.  6.2.19 でテキスト外の typesettings 検出機能を追加しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  Validation Dialogを表示すること
+2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
+3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
+
+## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.21 でblocksのバリデーションを追加しました。
+2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
+3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
+4.  6.2.60で対応
+5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
+6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
+7.  6.2.61で対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Validation Dialogが表示されないこと
+3.  invalid_blocks_only.jsonを読み込む
+4.  Validation Dialogを表示すること
+5.  `Wrong range blocks.`に`B1`が表示されること
+6.  `Out of text blokcs.`に`B2`が表示されること
+7.  `Dupulicated ID blocks.`に`B3`がふたつ表示されること
+8.  `Dupulicated range blocks.`に`B6`と`B7`が表示されること
+
+## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  Validation Dialogを表示すること
+2.  `Wrong range denotations.`に `T1`と`E2`が表示されること
+3.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
+4.  `Dupulicated ID denotations.`に`T2`がふたつ表示されること
+
+## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
+
+### 背景
+
+1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
+2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
+3.  元のデータを修正しているので、`Upload`ボタンを有効にします
+4.  4.1.12でクロスするSpanの検出機能を追加しました
+5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
+6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  不正なデータを検出してValidation Dialogを表示すること
+3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
+
+## 読み込んだアノテーションのdenotationsとblocksとtypesettingsの境界交差の検出
+
+### 背景
+
+1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
+2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
+3.  6.1.7で対応しました。
+4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
+5.  6.2.89で境界交差の検査対象にblocksを追加しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsが表示されること
+2.  `Denotations or Blocks or Typesettings with boundary-cross.`にdenotationsが表示されること
+2.  `Denotations or Blocks or Typesettings with boundary-cross.`にblocksが表示されること
+3.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
+
 ## ホバー
 
 ### 背景
@@ -1523,72 +1609,6 @@
 1.  適当なjsonでもtextでもないファイルを読み込む
 2.  右上に`ファイル名(local file) is not a configuration file or its format is invalid.`と赤色のトースト表示がされること
 
-## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
-
-### 背景
-
-1.  annotation.jsonに不正なデータが入っていた場合にエラーがおきていました
-2.  4.1.8でannotation.jsonのデータチェック機能を追加しました
-3.  元のデータを修正しているので、`Upload`ボタンを有効にします
-4.  4.1.12でクロスするSpanの検出機能を追加しました
-5.  4.1.15でValidation Dialogタイトルのミススペルを修正しました
-6.  5.0.0で`Upload`ボタンの制御を有効無効から、星マークの有無に変更しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  不正なデータを検出してValidation Dialogを表示すること
-3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
-
-## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.20 IDが重複した denotations 検出機能を追加しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Wrong range denotations.`に `begin` が `19` で `end` が `-2` のdenotationが表示されること
-3.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
-4.  `Dupulicated ID denotations.`に`T2`がふたつ表示されること
-
-## 読み込んだアノテーションのtypesettingsに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.17 で不正な範囲の typesettings 検出機能を追加しました
-2.  6.2.19 でテキスト外の typesettings 検出機能を追加しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
-3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
-
-## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.21 でblocksのバリデーションを追加しました。
-2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
-3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
-4.  6.2.60で対応
-5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
-6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
-7.  6.2.61で対応
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Validation Dialogが表示されないこと
-3.  invalid_blocks_only.jsonを読み込む
-4.  Validation Dialogを表示すること
-5.  `Wrong range blocks.`に`E1`が表示されること
-6.  `Out of text blokcs.`に`E2`が表示されること
-7.  `Dupulicated ID blocks.`に`E3`がふたつ表示されること
-8.  `Dupulicated range blocks.`に`E4`と`E5`が表示されること
-
 ## BlockSpanを選択したときに自動的にBlockEntityを選択
 
 ### 背景
@@ -2532,21 +2552,6 @@
 34. Blockモードになること
 35. Termボタンを押す
 36. Termモードになること
-
-## 読み込んだアノテーションのdenotationsとtypesettingsの境界交差の検出
-
-### 背景
-
-1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
-2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
-3.  6.1.7で対応しました。
-4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが両方表示されること
-3.  `Denotations or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
 
 ## annotationファイル内のbegin, endを整数に自動変換する
 
