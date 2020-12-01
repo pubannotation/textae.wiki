@@ -8,76 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## pubannotation認証
-
-### 背景
-
-1.  6.1.14 からPubAnnotationの認証に対応しました。
-2.  textaeはPubAnnotationのエディタとして利用可能です。
-3.  PubAnnotationでは、ログインしていないユーザからの保存リクエストにはログインを促します。
-4.  PubAnnotationでは、ダイジェスト認証とGoogle OAuth2認証を選択可能にするためにログインページを開きます。
-5.  PubAnnotationは、401レスポンスに独自のヘッダー（WWW-AuthenticateにServerPageを指定し、Locationヘッダーでログイン画面の場所を指示）を返却します。
-
-### 手段
-
-1.  保存ダイアログを開く
-2.  URLに`/dev/server_auth`を入力して、Saveボタンを押す
-3.  ポップアップウインドウが開き`This is a dummy atuth page!`と表示されること
-4.  ポップアップウインドウをとじる
-5.  右上に`could not save`と赤色のトースト表示がされること
-
-## アノテーション保存
-
-### 保存ファイル名は、読み込んだアノテーションのファイル名
-
-#### 背景
-
-1.  アノテーション保存ダイアログの保存ファイルの初期値は、最後に読み込んだアノテーションのファイル名です
-2.  6.1.4 で対応しました
-
-#### -- 手段 --
-
-1.  editor0を選択
-2.  アノテーション読込ダイアログを開く
-3.  ローカルファイルから`1_annotations.json`を読み込む
-4.  アノテーション保存ダイアログを開く
-5.  Local欄に`1_annotations.json`が表示されていること
-
-### Clipboard
-
-#### 背景
-
-1.  5.3.4で、JSONフォーマットを2回stringfyして壊れていまた
-2.  6.1.2で対応
-
-#### -- 手段 --
-
-1.  アノテーション保存ダイアログを開く
-2.  `Click to see the json source in a new window`をクリックする
-3.  新しいタブが開いてannotation.jsonが表示されること
-4.  `{\"target\"`の用にエスケープ用のバックスラッシュが入っていないこと
-5.  表示したjsonに変更内容が反映されていること
-
-### URL
-
-1.  アノテーション保存ダイアログを開く(editor1)
-2.  URLに保存する
-3.  指定したファイル名`.dev_data.json`のファイルができていること
-4.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
-
-### Local
-
-1.  アノテーション保存ダイアログを開く
-2.  Localに保存する
-3.  指定したファイル名のファイルがダウンロードできること
-4.  ダウンロードしたファイルに変更内容が反映されていること
-
-### URLが指定されていなければsaveボタンを押せない
-
-1.  アノテーション保存ダイアログを開く
-2.  URL欄を空にする
-3.  保存ダイアログ上のSaveボタンが無効になること
-
 ## Relation描画は非同期
 
 ### 高速にRelationのあるSpanを削除して戻す
@@ -1395,3 +1325,21 @@
 8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
 9.  Entityの選択を解除する
 10. `Add to selected entity`ボタンが表示されること
+
+## pubannotation認証
+
+### 背景
+
+1.  6.1.14 からPubAnnotationの認証に対応しました。
+2.  textaeはPubAnnotationのエディタとして利用可能です。
+3.  PubAnnotationでは、ログインしていないユーザからの保存リクエストにはログインを促します。
+4.  PubAnnotationでは、ダイジェスト認証とGoogle OAuth2認証を選択可能にするためにログインページを開きます。
+5.  PubAnnotationは、401レスポンスに独自のヘッダー（WWW-AuthenticateにServerPageを指定し、Locationヘッダーでログイン画面の場所を指示）を返却します。
+
+### 手段
+
+1.  保存ダイアログを開く
+2.  URLに`/dev/server_auth`を入力して、Saveボタンを押す
+3.  ポップアップウインドウが開き`This is a dummy atuth page!`と表示されること
+4.  ポップアップウインドウをとじる
+5.  右上に`could not save`と赤色のトースト表示がされること
