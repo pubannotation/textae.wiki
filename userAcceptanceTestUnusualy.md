@@ -1,5 +1,22 @@
 # たまにやるテスト
 
+## 隣の単語と単語の一部がSpanになっているときに残りをSpanにする
+
+### Boundary Detection有効時の動作
+
+1.  Editor1を選択
+2.  隣の単語と単語の一部までがSpanにする（例：`Promoter met`）
+1.  単語の残りの部分を選択する（例：`hylation`）
+3.  Spanができないこと
+4.  テキストの選択が解除されること
+
+### Boundary Detection無効時の動作
+
+1.  Editor5を選択
+2.  隣の単語と単語の一部までがSpanにする（例：`Ribonucleic a`）
+1.  単語の残りの部分を選択する（例：`cid`）
+3.  Spanができること
+
 ## 読み込んだアノテーションのtypesettingsに不正データが含まれていたらValidation Dialogに表示すること
 
 ### 背景
