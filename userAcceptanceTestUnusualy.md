@@ -1,5 +1,85 @@
 # たまにやるテスト
 
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+3.  5.3.5から、アラートをpred単位で分けました。
+4.  6.1.8から、重複したAttributeを無視し、Validation Dialogに表示します。
+5.  6.2.93で`Dupulicated`のtypoを修正
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  Editor1を選択
+2.  アノテーション読み込みダイアログを開く
+3.  `invlaid.json`を読み込む
+4.  Validation Dialogの`Duplicated attributes.`に`A2`がされること
+
+### ショートカットキー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーを押す
+7.  パレットが開いてdenoteタブが選択されていること
+8.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  denoteタブを選ぶ
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+9.  Entityの選択を解除する
+10. `Add to selected entity`ボタンが表示されること
+
+## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+2.  6.2.93で`Dupulicated`のtypoを修正
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  Validation Dialogを表示すること
+3.  `Wrong range denotations.`に `T1`と`E2`が表示されること
+4.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
+5.  `Duplicated ID denotations.`に`T2`がふたつ表示されること
+
+## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.21 でblocksのバリデーションを追加しました。
+2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
+3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
+4.  6.2.60で対応
+5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
+6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
+7.  6.2.61で対応
+8.  6.2.93で`Dupulicated`のtypoを修正
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Validation Dialogが表示されないこと
+3.  invalid_blocks_only.jsonを読み込む
+4.  Validation Dialogを表示すること
+5.  `Wrong range blocks.`に`B1`が表示されること
+6.  `Out of text blokcs.`に`B2`が表示されること
+7.  `Duplicated ID blocks.`に`B3`がふたつ表示されること
+8.  `Duplicated range blocks.`に`B6`と`B7`が表示されること
+
 ## ファイル読み込み時の認証情報入力
 
 ### 背景
@@ -130,43 +210,6 @@
 2.  Validation Dialogを表示すること
 2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
 3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
-
-## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.21 でblocksのバリデーションを追加しました。
-2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
-3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
-4.  6.2.60で対応
-5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
-6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
-7.  6.2.61で対応
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Validation Dialogが表示されないこと
-3.  invalid_blocks_only.jsonを読み込む
-4.  Validation Dialogを表示すること
-5.  `Wrong range blocks.`に`B1`が表示されること
-6.  `Out of text blokcs.`に`B2`が表示されること
-7.  `Dupulicated ID blocks.`に`B3`がふたつ表示されること
-8.  `Dupulicated range blocks.`に`B6`と`B7`が表示されること
-
-## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.20 IDが重複した denotations 検出機能を追加しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  Validation Dialogを表示すること
-2.  `Wrong range denotations.`に `T1`と`E2`が表示されること
-3.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
-4.  `Dupulicated ID denotations.`に`T2`がふたつ表示されること
 
 ## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
 
