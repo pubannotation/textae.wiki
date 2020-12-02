@@ -1,5 +1,50 @@
 # たまにやるテスト
 
+## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
+
+### 背景
+
+1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
+2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
+3.  5.3.5から、アラートをpred単位で分けました。
+4.  6.1.8から、重複したAttributeを無視し、Validation Dialogに表示します。
+5.  6.2.93で`Dupulicated`のtypoを修正
+6.  6.2.97で、参照先がないAttributeも、`Duplicated attributes.`テーブルに表示することにしました
+7.  6.2.100で、BlockEntityのAttributeの重複チェックを追加しました
+
+### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
+
+1.  Editor1を選択
+2.  アノテーション読み込みダイアログを開く
+3.  `invlaid.json`を読み込む
+4.  Validation Dialogの`Duplicated attributes.`に`A1`と`A2`が表示されること
+5.  Validation Dialogの`Duplicated attributes.`に`A4`と`A5`が表示されること
+6.  Validation Dialogの`Duplicated attributes.`に`B2`と`B3`が表示されること
+
+### ショートカットキー
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  1キーを押す
+5.  Attributeが追加されること
+6.  1キーを押す
+7.  パレットが開いてdenoteタブが選択されていること
+8.  Attributeが追加されないこと
+
+#### パレット
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  Entityを選択する
+4.  パレットを開く
+5.  denoteタブを選ぶ
+6.  `Add to selected entity`ボタンを押す
+7.  Attributeが追加されること
+8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
+9.  Entityの選択を解除する
+10. `Add to selected entity`ボタンが表示されること
+
 ## アノテーションファイル中のBlockEntity間のAttributeを読み込める
 
 ### 背景
@@ -153,47 +198,6 @@
 2.  Validation Dialogを表示すること
 3.  `Wrong range denotations.`に `T1`と`E2`が表示されること
 4.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
-
-## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
-
-### 背景
-
-1.  5.0.0で、エディタ上でのAttributeの追加・編集機能を追加しました。Annotationファイルの読み込み時はチェックしていませんでした。
-2.  5.3.2から、Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックします。
-3.  5.3.5から、アラートをpred単位で分けました。
-4.  6.1.8から、重複したAttributeを無視し、Validation Dialogに表示します。
-5.  6.2.93で`Dupulicated`のtypoを修正
-
-### Annotationファイルの読み込み時に1つのEntityにPredicateが等しいAttributeが複数ついているかチェックする
-
-1.  Editor1を選択
-2.  アノテーション読み込みダイアログを開く
-3.  `invlaid.json`を読み込む
-4.  Validation Dialogの`Duplicated attributes.`に`A2`がされること
-
-### ショートカットキー
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  1キーを押す
-5.  Attributeが追加されること
-6.  1キーを押す
-7.  パレットが開いてdenoteタブが選択されていること
-8.  Attributeが追加されないこと
-
-#### パレット
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  パレットを開く
-5.  denoteタブを選ぶ
-6.  `Add to selected entity`ボタンを押す
-7.  Attributeが追加されること
-8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
-9.  Entityの選択を解除する
-10. `Add to selected entity`ボタンが表示されること
 
 ## ファイル読み込み時の認証情報入力
 
