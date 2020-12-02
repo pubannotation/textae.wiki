@@ -1,5 +1,75 @@
 # たまにやるテスト
 
+## 読み込んだアノテーションのdenotationsとblocksとtypesettingsの境界交差の検出
+
+### 背景
+
+1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
+2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
+3.  6.1.7で対応しました。
+4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
+5.  6.2.89で境界交差の検査対象にblocksを追加しました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsが表示されること
+3.  `Denotations or Blocks or Typesettings with boundary-cross.`にdenotationsが表示されること
+4.  `Denotations or Blocks or Typesettings with boundary-cross.`にblocksが表示されること
+5.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
+
+## 読み込んだアノテーションのdenotationsとblocksのID重複の検出
+
+### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+2.  6.2.21 でblocksのバリデーションを追加しました。
+3.  6.2.93で`Dupulicated`のtypoを修正
+4.  6.2.94 ID重複用のテーブルをdenotationsとblocksで一つにまとめました
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Duplicated IDs in Denotations and Blocks.`に`T2`がふたつと`B3`がふたつ表示されること
+
+## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.21 でblocksのバリデーションを追加しました。
+2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
+3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
+4.  6.2.60で対応
+5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
+6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
+7.  6.2.61で対応
+8.  6.2.93で`Dupulicated`のtypoを修正
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Validation Dialogが表示されないこと
+3.  invalid_blocks_only.jsonを読み込む
+4.  Validation Dialogを表示すること
+5.  `Wrong range blocks.`に`E1`が表示されること
+6.  `Out of text blokcs.`に`E2`が表示されること
+7.  `Duplicated range blocks.`に`E4`と`E5`が表示されること
+2.  `Duplicated IDs in Denotations and Blocks.`に`E3`がふたつ表示されること
+
+## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
+
+### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+2.  6.2.93で`Dupulicated`のtypoを修正
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  Validation Dialogを表示すること
+3.  `Wrong range denotations.`に `T1`と`E2`が表示されること
+4.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
+
 ## 1つのEntityは同一のPredicateのAttributeをひとつまでしか持てない
 
 ### 背景
@@ -40,45 +110,6 @@
 8.  `Add to selected entity`ボタンが`Remove from selected entity`ボタンに変わること
 9.  Entityの選択を解除する
 10. `Add to selected entity`ボタンが表示されること
-
-## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.20 IDが重複した denotations 検出機能を追加しました
-2.  6.2.93で`Dupulicated`のtypoを修正
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  Validation Dialogを表示すること
-3.  `Wrong range denotations.`に `T1`と`E2`が表示されること
-4.  `Out of text denotations.`に`begin` が `-2` で `end` が `15` のdenotationと`E1`が表示されること
-5.  `Duplicated ID denotations.`に`T2`がふたつ表示されること
-
-## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
-
-### 背景
-
-1.  6.2.21 でblocksのバリデーションを追加しました。
-2.  blocksにバリデーションエラーがあるときにエラーにしていませんでした
-3.  このためblocksだけにバリデーションエラーがあるときにValidation Dialogを表示していませんでした
-4.  6.2.60で対応
-5.  Dupulicated range検出ロジックが常にtrueを返すバグがありました
-6.  6.2.20の対応で、bloksを含む1_annotation.jsonを読むと常にValidation Dialogを表示するようになりました。
-7.  6.2.61で対応
-8.  6.2.93で`Dupulicated`のtypoを修正
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Validation Dialogが表示されないこと
-3.  invalid_blocks_only.jsonを読み込む
-4.  Validation Dialogを表示すること
-5.  `Wrong range blocks.`に`B1`が表示されること
-6.  `Out of text blokcs.`に`B2`が表示されること
-7.  `Duplicated ID blocks.`に`B3`がふたつ表示されること
-8.  `Duplicated range blocks.`に`B6`と`B7`が表示されること
 
 ## ファイル読み込み時の認証情報入力
 
@@ -227,24 +258,6 @@
 1.  invalid.jsonを読み込む
 2.  不正なデータを検出してValidation Dialogを表示すること
 3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
-
-## 読み込んだアノテーションのdenotationsとblocksとtypesettingsの境界交差の検出
-
-### 背景
-
-1.  6.0.0 でtypesettingsを導入し、typesettingsの境界交差を検出していました
-2.  denotationsとtypesettingsが境界交差した場合にエラーが起きていました
-3.  6.1.7で対応しました。
-4.  6.2.16でテーブル名を`Denotations or Typesettings with boundary-cross.`に変えました
-5.  6.2.89で境界交差の検査対象にblocksを追加しました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsが表示されること
-2.  `Denotations or Blocks or Typesettings with boundary-cross.`にdenotationsが表示されること
-2.  `Denotations or Blocks or Typesettings with boundary-cross.`にblocksが表示されること
-3.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
 
 ## ホバー
 
