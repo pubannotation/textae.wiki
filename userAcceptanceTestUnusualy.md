@@ -1,5 +1,21 @@
 # たまにやるテスト
 
+## 読み込んだアノテーションのdenotationsとblocksのID重複の検出
+
+### 背景
+
+1.  6.2.20 IDが重複した denotations 検出機能を追加しました
+2.  6.2.21 でblocksのバリデーションを追加しました。
+3.  6.2.93で`Dupulicated`のtypoを修正
+4.  6.2.94 ID重複用のテーブルをdenotationsとblocksで一つにまとめました
+5.  6.2.95 でdenotationsとblocksのIDが重複している場合もチェックするようにしました。
+
+### -- 手段 --
+
+1.  invalid.jsonを読み込む
+2.  `Duplicated IDs in Denotations and Blocks.`に`T2`がふたつと`B3`がふたつ表示されること
+3.  `Duplicated IDs in Denotations and Blocks.`に`EB1`がふたつ表示されること
+
 ## 読み込んだアノテーションのdenotationsとblocksとtypesettingsの境界交差の検出
 
 ### 背景
@@ -17,20 +33,6 @@
 3.  `Denotations or Blocks or Typesettings with boundary-cross.`にdenotationsが表示されること
 4.  `Denotations or Blocks or Typesettings with boundary-cross.`にblocksが表示されること
 5.  `Denotations or Blocks or Typesettings with boundary-cross.`にtypesettingsとdenotationsが交差している`E21`が表示されること
-
-## 読み込んだアノテーションのdenotationsとblocksのID重複の検出
-
-### 背景
-
-1.  6.2.20 IDが重複した denotations 検出機能を追加しました
-2.  6.2.21 でblocksのバリデーションを追加しました。
-3.  6.2.93で`Dupulicated`のtypoを修正
-4.  6.2.94 ID重複用のテーブルをdenotationsとblocksで一つにまとめました
-
-### -- 手段 --
-
-1.  invalid.jsonを読み込む
-2.  `Duplicated IDs in Denotations and Blocks.`に`T2`がふたつと`B3`がふたつ表示されること
 
 ## 読み込んだアノテーションのblocksに不正データが含まれていたらValidation Dialogに表示すること
 
@@ -54,7 +56,7 @@
 5.  `Wrong range blocks.`に`E1`が表示されること
 6.  `Out of text blokcs.`に`E2`が表示されること
 7.  `Duplicated range blocks.`に`E4`と`E5`が表示されること
-2.  `Duplicated IDs in Denotations and Blocks.`に`E3`がふたつ表示されること
+8.  `Duplicated IDs in Denotations and Blocks.`に`E3`がふたつ表示されること
 
 ## 読み込んだアノテーションのdenotationsに不正データが含まれていたらValidation Dialogに表示すること
 
@@ -193,10 +195,10 @@
 ### URL
 
 1.  Editor1を選択
-1.  アノテーション保存ダイアログを開く
-2.  URLに保存する
-3.  指定したファイル名`.dev_data.json`のファイルができていること
-4.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
+2.  アノテーション保存ダイアログを開く
+3.  URLに保存する
+4.  指定したファイル名`.dev_data.json`のファイルができていること
+5.  指定したファイル名`.dev_data.json`のファイルに変更内容が反映されていること
 
 ### Local
 
@@ -217,16 +219,16 @@
 
 1.  Editor1を選択
 2.  隣の単語と単語の一部までがSpanにする（例：`Promoter met`）
-1.  単語の残りの部分を選択する（例：`hylation`）
-3.  Spanができないこと
-4.  テキストの選択が解除されること
+3.  単語の残りの部分を選択する（例：`hylation`）
+4.  Spanができないこと
+5.  テキストの選択が解除されること
 
 ### Boundary Detection無効時の動作
 
 1.  Editor5を選択
 2.  隣の単語と単語の一部までがSpanにする（例：`Ribonucleic a`）
-1.  単語の残りの部分を選択する（例：`cid`）
-3.  Spanができること
+3.  単語の残りの部分を選択する（例：`cid`）
+4.  Spanができること
 
 ## 読み込んだアノテーションのtypesettingsに不正データが含まれていたらValidation Dialogに表示すること
 
@@ -239,8 +241,8 @@
 
 1.  invalid.jsonを読み込む
 2.  Validation Dialogを表示すること
-2.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
-3.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
+3.  `Wrong range typesettings.`に `begin` が `10` で `end` が `5` のtypesettingが表示されること
+4.  `Out of text typesettings.`に `begin` が `0` で `end` が `1786` のtypesettingが表示されること
 
 ## 読み込んだアノテーションに不正データが含まれていたらValidation Dialogを表示すること
 
