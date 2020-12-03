@@ -1,5 +1,47 @@
 # たまにやるテスト
 
+## 上下キーでSpanとEntityの選択を切り替える
+
+### 背景
+
+1.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
+2.  TypeとEntityの選択状態が区別されなくなりました。
+
+### 上キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  Spanを選択する
+3.  `上キー`を押す
+4.  Spanの一番先頭のEntityが選択されること
+
+### 下キーでSpanとEntityの選択を切り替える
+
+1.  Termモードにする
+2.  Entityを選択する
+3.  `下キー`を押す
+4.  EntityのSpanが選択されること
+
+## コピー&ペースト
+
+### 背景
+
+1.  6.0.0でModificationを廃止しました。
+2.  6.1.1で一つのdenotationを一つのエンティティに表示することしました。
+
+### span
+
+1.  Spanを選択してコピーする
+2.  他のSpanを選択して貼り付ける
+3.  選択したSpanの全てのEntityとAttributeが、対象Spanに張り付く
+4.  Relationはコピーされない
+
+### Entity
+
+1.  Entityを選択してコピーする
+2.  他のSpanを選択して貼り付ける
+3.  選択した全てのEntityとそのAttribute、対象Spanに張り付く
+4.  Relationはコピーされない
+
 ## ホバー
 
 ### 背景
