@@ -1,5 +1,25 @@
 # たまにやるテスト
 
+## ホバー
+
+### 背景
+
+1.  6.0.0 でModificationを廃止しました
+2.  6.1.49 Entityのインスタンスだけでなく、ラベルをホバーしたときもRelationを強調するようにしました
+3.  6.2.28 でEntityのエンドポイントの表示をやめました
+4.  6.2.85 でTermモードで、Relationが強調されなくなっていました
+5.  6.2.101 で対応しました
+
+### 連動
+
+1.  EntityのラベルをホバーするとRelationも強調する
+2.  RelationのラベルをホバーするとRelationも強調する
+
+### ホバー時の見た目の変化
+
+1.  Entityのラベルのdivにシャドウ
+2.  Relationはラベルのテキストにシャドウ
+
 ## ブロックモード
 
 ### 背景
@@ -440,24 +460,6 @@
 1.  invalid.jsonを読み込む
 2.  不正なデータを検出してValidation Dialogを表示すること
 3.  Validation Dialogのタイトルが`The following erroneous annotations ignored`であること
-
-## ホバー
-
-### 背景
-
-1.  6.0.0 でModificationを廃止しました。
-2.  6.1.49 Entityのインスタンスだけでなく、ラベルをホバーしたときもRelationを強調するようにしました
-3.  6.2.28でEntityのエンドポイントの表示をやめました。
-
-### 連動
-
-1.  EntityのラベルをホバーするとRelationも強調する
-2.  RelationのラベルをホバーするとRelationも強調する
-
-### ホバー時の見た目の変化
-
-1.  Entityのラベルのdivにシャドウ
-2.  Relationはラベルのテキストにシャドウ
 
 ## Entityの見た目
 
