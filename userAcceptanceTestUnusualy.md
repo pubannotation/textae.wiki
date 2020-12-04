@@ -1,5 +1,25 @@
 # たまにやるテスト
 
+## Spanは必ずEntityを持つ
+
+### Entityを自動作成
+
+#### 背景
+
+1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました
+1.  6.2.0からブロック機能を追加
+
+#### -- 手段 --
+
+1.  Termモードにする
+2.  DenotationSpanを作成する
+3.  defaultのTypeのEntityができること
+4.  Entityのidが`T`で始まること
+1.  Blockモードにする
+2.  BlockSpanを作成する
+3.  defaultのTypeのEntityができること
+4.  Entityのidが`T`で始まること
+
 ## 重複してコピーしない
 
 1.  SpanとそのEntityを選択してコピーする
