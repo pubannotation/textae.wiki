@@ -1,18 +1,43 @@
 # たまにやるテスト
 
+## パレットからのインスタンス選択
+
+### 背景
+
+1.  5.0.0でTypeの編集機能に、Typeのインスタンスを選択する機能を追加しました
+2.  6.2.0からブロック機能を追加
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  `Select Label [Q]`ボタンをクリックする
+4.  `Select all the cases of this type`ボタンをクリックする
+5.  Typeを持つDenotationEntityがすべて選択されること
+6.  TypeにAttributeはあってもなくても選択されること
+7.  Blockモードにする
+8.  `Select Label [Q]`ボタンをクリックする
+9.  `Select all the cases of this type`ボタンをクリックする
+10. Typeを持つBlockEntityがすべて選択されること
+11. TypeにAttributeはあってもなくても選択されること
+12. Relationモードにする
+13. `Select Label [Q]`ボタンをクリックする
+14. `Select all the cases of this type`ボタンをクリックする
+15. Typeを持つRelationがすべて選択されること
+
 ## BlockSpanにはひとつのBlockEntityしか追加できない
 
 ### 背景
 
-1. 6.2.110で、BlockSpanにはひとつのBlockEntityしか追加できなくしました
+1.  6.2.110で、BlockSpanにはひとつのBlockEntityしか追加できなくしました
 
 ### -- 手順 --
 
-1. Editor1を選択
-2. Blockモードにする
-3. BlockSpanを選択
-4. `E`キーを押す
-5. BlockEntityが追加されないこと
+1.  Editor1を選択
+2.  Blockモードにする
+3.  BlockSpanを選択
+4.  `E`キーを押す
+5.  BlockEntityが追加されないこと
 
 ## 未保存変更があるときに、別のアノテーションを読み込もうとすると確認ダイアログを表示
 
@@ -105,7 +130,7 @@
 #### 背景
 
 1.  4.1.8でEntityにつけるidのprefixを`E`から`T`に変えました
-1.  6.2.0からブロック機能を追加
+2.  6.2.0からブロック機能を追加
 
 #### -- 手段 --
 
@@ -113,10 +138,10 @@
 2.  DenotationSpanを作成する
 3.  defaultのTypeのEntityができること
 4.  Entityのidが`T`で始まること
-1.  Blockモードにする
-2.  BlockSpanを作成する
-3.  defaultのTypeのEntityができること
-4.  Entityのidが`T`で始まること
+5.  Blockモードにする
+6.  BlockSpanを作成する
+7.  defaultのTypeのEntityができること
+8.  Entityのidが`T`で始まること
 
 ## 重複してコピーしない
 
@@ -208,8 +233,8 @@
 4.  6.1.12で、対応しました
 5.  6.1.15で、ペーストしたときにSpanだけが残っていました
 6.  6.2.104で、対応をしました
-5.  6.1.15で、カットしたSpanを自分自身にペーストできるようになっていました
-6.  6.2.105で、対応をしました
+7.  6.1.15で、カットしたSpanを自分自身にペーストできるようになっていました
+8.  6.2.105で、対応をしました
 
 ### 自分自身にペーストできない
 
