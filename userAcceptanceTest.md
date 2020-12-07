@@ -8,25 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## パレットからのインスタンス選択
-
-### 背景
-
-1.  5.0.0でTypeの編集機能に、Typeのインスタンスを選択する機能を追加しました
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  `Select Label [Q]`ボタンをクリックする
-4.  `Select all the cases of this type`ボタンをクリックする
-5.  Typeを持つEntityがすべて選択されること
-6.  TypeにAttributeはあってもなくても選択されること
-7.  Relationモードにする
-8.  `Select Label [Q]`ボタンをクリックする
-9.  `Select all the cases of this type`ボタンをクリックする
-10. Typeを持つRelationがすべて選択されること
-
 ## line-height変更
 
 ### 背景
