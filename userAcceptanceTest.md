@@ -8,58 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## パスに日本語を含むURLからannotationsファイルを読み込んだときにステータスバーにデコードしたURLを表示する
-
-### 背景
-
-1.  5.0.0の開発中にステータスバーにパスが表示されないURLを発見しました。
-2.  パスに日本語を含むURLをURLエンコードしたままステータスバーに表示すると、URLが長くなりすぎます
-3.  Firefoxでは一定長で切られ、ChromeとSafariでは改行されて、見えなくなります
-4.  長過ぎるURLを省略して表示するで統一してもいいのですが、人間が見たいのはデコードしたURLなので、ステータスバーに表示する
-    URLをデコードします
-
-### -- 手段 --
-
-1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込む（現在このファイルはありません。）
-2.  ステータスバーに表示されるURLがデコードされていて、日本語になっていること
-
-## pubannotation認証
-
-### 背景
-
-1.  6.1.14 からPubAnnotationの認証に対応しました。
-2.  textaeはPubAnnotationのエディタとして利用可能です。
-3.  PubAnnotationでは、ログインしていないユーザからの保存リクエストにはログインを促します。
-4.  PubAnnotationでは、ダイジェスト認証とGoogle OAuth2認証を選択可能にするためにログインページを開きます。
-5.  PubAnnotationは、401レスポンスに独自のヘッダー（WWW-AuthenticateにServerPageを指定し、Locationヘッダーでログイン画面の場所を指示）を返却します。
-
-### 手段
-
-1.  保存ダイアログを開く
-2.  URLに`/dev/server_auth`を入力して、Saveボタンを押す
-3.  ポップアップウインドウが開き`This is a dummy atuth page!`と表示されること
-4.  ポップアップウインドウをとじる
-5.  右上に`could not save`と赤色のトースト表示がされること
-
-## Relationの編集
-
-### 背景
-
-1.  6.0.0でModificationを廃止しました。
-
-### 作る、変える、消す
-
-1.  Spanを２つ作る
-2.  Relationモードにする
-3.  Relationを作る
-4.  作ったRelationが選択される
-5.  RelationのValueを変更する
-6.  Relationの線が細くならないこと
-7.  作ったRelationを消す
-8.  Entityを片方消す
-9.  Spanが残っていたらSpanを消す（SpanのEntityがゼロ個になると、Spanは自動的に削除されます）
-10. 全て戻す
-
 ## 長い文字列を含むアノテーションを開く
 
 ### 背景
@@ -1756,3 +1704,36 @@
 4.  最大500pxまで選べること
 5.  設定した値に応じて行の高さが変わること
 6.  行の高さに合わせてGridが移動すること
+
+## パスに日本語を含むURLからannotationsファイルを読み込んだときにステータスバーにデコードしたURLを表示する
+
+### 背景
+
+1.  5.0.0の開発中にステータスバーにパスが表示されないURLを発見しました。
+2.  パスに日本語を含むURLをURLエンコードしたままステータスバーに表示すると、URLが長くなりすぎます
+3.  Firefoxでは一定長で切られ、ChromeとSafariでは改行されて、見えなくなります
+4.  長過ぎるURLを省略して表示するで統一してもいいのですが、人間が見たいのはデコードしたURLなので、ステータスバーに表示する
+    URLをデコードします
+
+### -- 手段 --
+
+1.  <http://pubannotation.org/projects/%E6%96%B0%E7%9D%80%E8%AB%96%E6%96%87%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC/docs/sourcedb/FirstAuthor/sourceid/10005/divs/0/annotations.json> を読み込む（現在このファイルはありません。）
+2.  ステータスバーに表示されるURLがデコードされていて、日本語になっていること
+
+## pubannotation認証
+
+### 背景
+
+1.  6.1.14 からPubAnnotationの認証に対応しました。
+2.  textaeはPubAnnotationのエディタとして利用可能です。
+3.  PubAnnotationでは、ログインしていないユーザからの保存リクエストにはログインを促します。
+4.  PubAnnotationでは、ダイジェスト認証とGoogle OAuth2認証を選択可能にするためにログインページを開きます。
+5.  PubAnnotationは、401レスポンスに独自のヘッダー（WWW-AuthenticateにServerPageを指定し、Locationヘッダーでログイン画面の場所を指示）を返却します。
+
+### 手段
+
+1.  保存ダイアログを開く
+2.  URLに`/dev/server_auth`を入力して、Saveボタンを押す
+3.  ポップアップウインドウが開き`This is a dummy atuth page!`と表示されること
+4.  ポップアップウインドウをとじる
+5.  右上に`could not save`と赤色のトースト表示がされること
