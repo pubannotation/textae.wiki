@@ -8,21 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
-
-### 背景
-
-1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
-
-### -- 手動 --
-
-1.  AttributeがないEntityを選択
-2.  AttributeがあるEntityも選択
-3.  Attributeを編集する
-4.  エラーが発生せずに更新されること
-5.  Attributeを削除する
-6.  エラーが発生せずに削除されること
-
 ## namespace
 
 ### 背景
@@ -1621,4 +1606,4 @@
 3.  ポップアップウインドウが開き`This is a dummy atuth page!`と表示されること
 4.  ポップアップウインドウをとじる
 5.  右上に`could not save`と赤色のトースト表示がされること
-k
+    k
