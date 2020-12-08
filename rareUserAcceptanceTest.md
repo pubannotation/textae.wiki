@@ -1,5 +1,20 @@
 # 極めて稀にやるテスト
 
+## AttributeのあるEntityとAttributeのないEntityを選択しして、Attributeを編集、削除する
+
+### 背景
+
+1.  5.0.0 の開発中に、Entityから削除対象のAttributeが取れなかった時にエラーが起きていました。
+
+### -- 手動 --
+
+1.  AttributeがないDenotationEntityを選択
+2.  AttributeがあるDenotationEntityも選択
+3.  Attributeを編集する
+4.  エラーが発生せずに更新されること
+5.  Attributeを削除する
+6.  エラーが発生せずに削除されること
+
 ## Spanをのばす/縮めたときにGridのDOM要素が重複しない
 
 ### 背景
