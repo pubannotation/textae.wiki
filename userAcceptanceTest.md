@@ -8,20 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## 長い文字列を含むアノテーションを開く
-
-### 背景
-
-1.  Google chromeとSafariは65536文字以上のテキストを複数のtext nodeに分割します。
-2.  spanの開始位置のoffsetがtext nodeの範囲を越えることがあります。
-3.  text nodeの中にspanをつくる場所が見つからずエラーになっていました。
-4.  6.0.4で対応しました。
-
-### 手段
-
-1.  <http://pubannotation.org/projects/Genomics_Informatics/docs/sourcedb/@ewha-bio/sourceid/365/annotations.json> を読み込む
-2.  エラーが起きないこと
-
 ## 改行をまたいでSpanを作成できる
 
 ### 背景
