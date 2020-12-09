@@ -1,5 +1,32 @@
 # たまにやるテスト
 
+## namespace
+
+### 背景
+
+1.  4.1.11から`annotations.json`にnamespaceを書けるようになりました。
+2.  prefixが`_base`だとhttpで始まらない全てのTypeに反映されます
+3.  uriで指定した値とTypeが結合して、uriになります
+4.  prefixが`_http`以外はprefixと一致した部分が置きかわります
+5.  5.0.5でselection attributeとstring attributeにもnamespaceを適用しました。
+6.  6.1.13 で、`annotations.json`上のnamespaceを一つしか読み込めなくなっていました。6.2.5で修正しました。
+
+### -- 手段 --
+
+1.  Viewモードで`prefix.json`を開く
+2.  最初のDenotationSpanのTypeがpubannotation.orgへのリンクになっていること
+3.  最初のDenotationSpanのAttributeがpubannotation.orgへのリンクになっていること
+4.  第二のDenotationSpanのTypeが「googleでproteinを検索した結果画面」へのリンクになっていること
+5.  第二のDenotationSpanのAttributeが「googleでproteinを検索した結果画面」へのリンクになっていること
+6.  第三のDenotationSpanのTypeがabc.comへのリンクになっていること
+7.  第三のDenotationSpanのAttributeがabc.comへのリンクになっていること
+
+### namespaceを更新しない
+
+1.  アノテーション保存ダイアログを開く
+2.  ソースを表示する
+3.  namespace に id を追加していないこと
+
 ## ブロックモード
 
 ### 背景
