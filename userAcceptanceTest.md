@@ -8,64 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## アノテーション保存時にメッセージをalertify.jsで表示
-
-### 背景
-
-1.  ステータスバーにメッセージを表示していました。
-2.  Editorが大きいと隠れていた
-3.  トーストを使って表示します
-
-### -- 手段 --
-
-1.  annotationを保存する
-2.  右上に`annotation saved`と緑色のトースト表示がされること
-3.  サーバを落とす
-4.  サーバにannotationを保存する
-5.  右上に`could not save`と赤色のトースト表示がされること
-
-## inlineで連続した空白を含むannotationを開けること
-
-### 背景
-
-1.  inlineのannotationのtextに、連続した空白が含まれていた場合、埋め込んだ時点で、１つの空白にまとめられていた
-2.  annotationのtexteに、連続した空白が含まれていた場合、Editor上に表示する文字列ので、１つの空白にまとめられていた
-3.  `textae-editor`クラスと、`textae-editor__body__text-box__paragraph-margin`クラスに、`white-space: pre`スタイルを指定が必要
-4.  v4.5.7で対応
-
-### -- 手段 --
-
-1.  editor9を選択
-2.  `stomach`のSpanがズレていないこと
-
-## annotationなし
-
-### 背景
-
-1.  開発中はannotationなしで開きません。エラーの見落としが多いです。
-2.  `4.4.0`から、annotationがない時はデフォルト文字列を表示します。
-3.  `4.5.0`から、html属性で`mode="edit"`をつけない場合はViewモードになり、Viewモードの場合はコントロールバーを表示しなくしました。
-
-### Editモード
-
-1.  Editor7を選択
-2.  Editor中に`Currently, the document is empty. Use the "import" button or press the key "i" to open a document with annotation.`が表示されること
-3.  エディタを選択するとコントロールバーが表示されること
-
-## 連続した空白の扱い
-
-### 背景
-
-1.  5.0.0 アノテーションテキスト中の連続した空白をまとめずに描画しています。
-2.  Spanをつくると、Span内では連続した空白をまとめていました。
-3.  6.1.1で対応しました。
-
-### -- 手段 --
-
-1.  editor9を選択
-2.  `stomach  ache`をSpanにする
-3.  単語の間の連続した空白がまとまらないこと
-
 ## Type定義編集をannotationファイルに保存
 
 ### Entity
