@@ -1,5 +1,31 @@
 # たまにやるテスト
 
+## Attributeの削除
+
+### 背景
+
+1.  5.0.0でAttributeを導入した際に、Attributeの削除ができませんでした。
+2.  編集後のAttributeと同じAttributeを編集前のAttributeから探してきて、すべて見つかったときには変更なしとしてモデルの更新をスキップしていました。
+3.  Attributeを減らしたときに変更があることを検知できませんでした。
+4.  5.0.2で修正
+5.  6.2.0からブロック機能を追加
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  AttributeのあるDenotationEntityを選択する
+4.  Wキーを押す
+5.  `Remove`ボタンを押す
+6.  OKボタンが押す
+7.  選択したDenotationEntityからAttributeが削除されること
+8.  Blockモードにする
+9.  AttributeのあるDenotationEntityを選択する
+10. Wキーを押す
+11. `Remove`ボタンを押す
+12. OKボタンが押す
+13. 選択したDenotationEntityからAttributeが削除されること
+
 ## shiftを押してSpanを選択
 
 ### コピー
