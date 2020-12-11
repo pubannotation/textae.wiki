@@ -8,36 +8,6 @@
 4.  ブラウザの開発ツールを起動します。
 5.  以下のテストを実行して、エラーが出ないこと
 
-## Type定義編集をannotationファイルに保存
-
-### Entity
-
-1.  Editor1を選択
-2.  Termモードにする
-3.  Entityを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `production company@http://dbpedia.org/ontology/productionCompany`を選択
-8.  OKボタンを押す
-9.  `Upload [U]`ボタンを押す
-10. `Click to see the json source in a new window.`をクリック
-11. `config.Entity Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"production company"}`が含まれていること
-
-### Relation
-
-1.  Editor1を選択
-2.  Relationモードにする
-3.  Relationを選択する
-4.  `Change Label[W]`ボタンを押す
-5.  既存のValueを消す
-6.  `pro`を入力
-7.  `productionCompany@http://dbpedia.org/ontology/productionCompany`を選択
-8.  OKボタンを押す
-9.  `Upload [U]`ボタンを押す
-10. `Click to see the json source in a new window.`をクリック
-11. `config.Relation Types`に`{"id":"http://dbpedia.org/ontology/productionCompany","label":"productionCompany"}`が含まれていること
-
 ## コントロールバー
 
 ### control属性
