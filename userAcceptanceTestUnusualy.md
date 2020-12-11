@@ -1,5 +1,23 @@
 # たまにやるテスト
 
+## ブロックを伸ばす
+
+### 背景
+
+1.  6.3.9で対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
+4.  BlockSpan中のテキストから、BlockSpan外のテキストを選択
+5.  BlockSpanが伸びること
+6.  BlockSpan中のDenotationSpan中のテキストから、BlockSpan外のテキストを選択
+7.  BlockSpanが伸びること
+8.  BlockSpan中のStyleSpan中のテキストから、BlockSpan外のテキストを選択
+9.  BlockSpanが伸びること
+
 ## Type定義編集をannotationファイルに保存
 
 ### 背景
@@ -267,7 +285,7 @@
 
 1.  6.2.0からブロック機能を追加
 2.  ブロックを表現するためにテキスト上に装飾を配置すると、ブロック内のテキスト操作ができません。
-3.  BlockSpanを拡大、縮小する操作が、DenotationSpanと統一できません。
+3.  BlockSpanを伸ばす、縮める操作が、DenotationSpanと統一できません。
 4.  6.3.0からブロックの表現を、BlockSpanの右側に箱を配置することにしました。
 
 ### -- 手段 --
