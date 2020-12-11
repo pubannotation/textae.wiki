@@ -1,5 +1,27 @@
 # たまにやるテスト
 
+## ブロックを縮める
+
+### 背景
+
+1.  6.3.11で対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
+8.  BlockSpan外のテキストから、BlockSpan中のテキストを選択
+9.  BlockSpanが縮むこと
+8.  BlockSpan外のDenotationSpan中のテキストから、BlockSpan中のテキストを選択
+9.  BlockSpanが縮むこと
+8.  BlockSpan外のStyleSpan中のテキストから、BlockSpan中のテキストを選択
+9.  BlockSpanが縮むこと
+8.  BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキストを選択
+9.  BlockSpanが縮むこと
+8.  BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキストを選択
+9.  BlockSpanが縮むこと
+
 ## ブロックを伸ばす
 
 ### 背景
