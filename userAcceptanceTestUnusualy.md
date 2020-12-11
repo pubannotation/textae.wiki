@@ -1,5 +1,32 @@
 # たまにやるテスト
 
+## ブロックを縮める
+
+### 背景
+
+1.  6.3.11で対応
+2.  6.3.13で、BlockSpanの中のDenotationSpanとStyleSpan上でのマウスアップに対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
+4.  BlockSpan外のテキストから、BlockSpan中のテキストを選択
+5.  BlockSpanが縮むこと
+6.  BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキストを選択
+7.  BlockSpanが縮むこと
+8.  BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキストを選択
+9.  BlockSpanが縮むこと
+10. BlockSpan外のDenotationSpan中のテキストから、BlockSpan中のテキストを選択
+11. BlockSpanが縮むこと
+12. BlockSpan外のStyleSpan中のテキストから、BlockSpan中のテキストを選択
+13. BlockSpanが縮むこと
+14. BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキストを選択
+15. BlockSpanが縮むこと
+16. BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキストを選択
+17. BlockSpanが縮むこと
+
 ## Entityパレットのタイトルを折り返さない
 
 ### 背景
@@ -13,28 +40,6 @@
 2.  Termモードにする
 3.  `Q`キーを押して、EntityPalletを開く
 4.  左上のタイトル`Entity Configuration`が折り返さないこと
-
-## ブロックを縮める
-
-### 背景
-
-1.  6.3.11で対応
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Blockモードにする
-3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
-4.  BlockSpan外のテキストから、BlockSpan中のテキストを選択
-5.  BlockSpanが縮むこと
-6.  BlockSpan外のDenotationSpan中のテキストから、BlockSpan中のテキストを選択
-7.  BlockSpanが縮むこと
-8.  BlockSpan外のStyleSpan中のテキストから、BlockSpan中のテキストを選択
-9.  BlockSpanが縮むこと
-10. BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキストを選択
-11. BlockSpanが縮むこと
-12. BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキストを選択
-13. BlockSpanが縮むこと
 
 ## ブロックを伸ばす
 
