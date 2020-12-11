@@ -1,5 +1,21 @@
 # たまにやるテスト
 
+## BlockSpanは親Spanを持たない
+
+### 背景
+
+1.  BlockSpanはなんらかのSpanの子になることはありません。Blockモードで、他のSpanの子BlockSpanを作成できていました。
+2.  6.3.7 で対応しました
+
+### -- 手段 --
+
+1.  Termモードにする
+2.  複数単語のDenotationSpanを作成する
+3.  Blockモードにする
+4.  作成したDenotationSpan中の1単語を選択する
+5.  BlockSpanが作られないこと
+6.  文字列の選択が解除されること
+
 ## 連続した空白の扱い
 
 ### 背景
