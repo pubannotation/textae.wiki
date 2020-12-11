@@ -5,18 +5,23 @@
 ### 背景
 
 1.  6.3.9で対応
+2.  6.3.10で、DenotationSpanとStyleSpan上でのマウスアップに対応
 
 ### -- 手段 --
 
 1.  Editor1を選択
 2.  Blockモードにする
 3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
-4.  BlockSpan中のテキストから、BlockSpan外のテキストを選択
+4.  BlockSpan中のテキストから、BlockSpan外のDenotationSpan中のテキストを選択
 5.  BlockSpanが伸びること
-6.  BlockSpan中のDenotationSpan中のテキストから、BlockSpan外のテキストを選択
+6.  BlockSpan中のテキストから、BlockSpan外のStyleSpan中のテキストを選択
 7.  BlockSpanが伸びること
-8.  BlockSpan中のStyleSpan中のテキストから、BlockSpan外のテキストを選択
+8.  BlockSpan中のテキストから、BlockSpan外のテキストを選択
 9.  BlockSpanが伸びること
+10. BlockSpan中のDenotationSpan中のテキストから、BlockSpan外のテキストを選択
+11. BlockSpanが伸びること
+12. BlockSpan中のStyleSpan中のテキストから、BlockSpan外のテキストを選択
+13. BlockSpanが伸びること
 
 ## Type定義編集をannotationファイルに保存
 
