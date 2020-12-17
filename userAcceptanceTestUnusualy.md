@@ -8,7 +8,8 @@
 2.  6.3.13で、BlockSpanの中のDenotationSpanとStyleSpan上でのマウスアップに対応
 3.  BlockSpanの先頭の文字列を選択したときは、BlockSpanのマウスダウンイベントが発生します。このとき縮めるために、単一BlockSpan内の文字列選択時に縮小しています。
 4.  単一のBlockSpan内の_途中の文字列_を選択したときは、BlockSpanが縮む動作に違和感がありました。
-5.  6.3.15で、単一のBlockSpan内のときは、BlockSpanの端の文字から選択したときだけ縮むようにしました。
+5.  6.3.15で、単一のBlockSpan内の文字列を選択したとき、BlockSpanの端の文字から選択したときだけ縮むようにしました。
+6.  6.3.16で、単一のBlockSpan内の文字列を選択し縮まなかったときに、選択中の文字列を選択解除するようにしました。
 
 ### BlockSpanの端から縮める
 
@@ -16,12 +17,14 @@
 2.  2語以上のBlockSpanを作成する
 3.  BlockSpan中の文字列を先頭から1文字以上開けて選択する
 4.  BlockSpanが縮まらないこと
-5.  BlockSpan中の文字列を先頭の文字を含んで選択する
-6.  BlockSpanが縮むこと
-7.  BlockSpan中の文字列を末尾から1文字以上開けて選択する
-8.  BlockSpanが縮まらないこと
-9.  BlockSpan中の文字列を末尾の文字を含んで選択する
-10. BlockSpanが縮むこと
+5.  文字列が選択解除されること
+6.  BlockSpan中の文字列を先頭の文字を含んで選択する
+7.  BlockSpanが縮むこと
+8.  BlockSpan中の文字列を末尾から1文字以上開けて選択する
+9.  BlockSpanが縮まらないこと
+10. 文字列が選択解除されること
+11. BlockSpan中の文字列を末尾の文字を含んで選択する
+12. BlockSpanが縮むこと
 
 ### BlockSpanの外から縮める
 
