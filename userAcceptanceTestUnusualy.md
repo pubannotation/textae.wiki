@@ -1,5 +1,42 @@
 # たまにやるテスト
 
+## ブロックを縮める
+
+### 背景
+
+1.  6.3.11で対応
+2.  6.3.13で、BlockSpanの中のDenotationSpanとStyleSpan上でのマウスアップに対応
+3.  BlockSpanの先頭の文字列を選択したときは、BlockSpanのマウスダウンイベントが発生します。このとき縮めるために、単一BlockSpan内の文字列選択時に縮小しています。
+4.  単一のBlockSpan内の_途中の文字列_を選択したときは、BlockSpanが縮む動作に違和感がありました。
+5.  6.3.15で、単一のBlockSpan内のときは、BlockSpanの端の文字から選択したときだけ縮むようにしました。
+
+### BlockSpanの端から縮める
+
+1.  Blockモードにする
+2.  2語以上のBlockSpanを作成する
+3.  BlockSpan中の文字列を先頭から1文字以上開けて選択する
+4.  BlockSpanが縮まらないこと
+5.  BlockSpan中の文字列を先頭の文字を含んで選択する
+6.  BlockSpanが縮むこと
+7.  BlockSpan中の文字列を末尾から1文字以上開けて選択する
+8.  BlockSpanが縮まらないこと
+9.  BlockSpan中の文字列を末尾の文字を含んで選択する
+10. BlockSpanが縮むこと
+
+### BlockSpanの外から縮める
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
+4.  BlockSpanの外からBlockSpanの中に文字列を選択するとき、次の組み合わせでBlockSpanが縮むこと
+    1.  BlockSpan外のテキストから、BlockSpan中のテキスト
+    2.  BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキスト
+    3.  BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキスト
+    4.  BlockSpan外のDenotationSpan中のテキストから、BlockSpan中のテキスト
+    5.  BlockSpan外のStyleSpan中のテキストから、BlockSpan中のテキスト
+    6.  BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキスト
+    7.  BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキスト
+
 ## コントロールバー
 
 ### control属性
@@ -59,33 +96,6 @@
 ### TextAE
 
 1.  TextAEをクリックすると新しいタブで`http://textae.pubannotation.org/`が開くこと
-
-## ブロックを縮める
-
-### 背景
-
-1.  6.3.11で対応
-2.  6.3.13で、BlockSpanの中のDenotationSpanとStyleSpan上でのマウスアップに対応
-
-### -- 手段 --
-
-1.  Editor1を選択
-2.  Blockモードにする
-3.  DenotationSpanとStyleSpanを含むBlockSpanを作成する
-4.  BlockSpan外のテキストから、BlockSpan中のテキストを選択
-5.  BlockSpanが縮むこと
-6.  BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキストを選択
-7.  BlockSpanが縮むこと
-8.  BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキストを選択
-9.  BlockSpanが縮むこと
-10. BlockSpan外のDenotationSpan中のテキストから、BlockSpan中のテキストを選択
-11. BlockSpanが縮むこと
-12. BlockSpan外のStyleSpan中のテキストから、BlockSpan中のテキストを選択
-13. BlockSpanが縮むこと
-14. BlockSpan外のテキストから、BlockSpan中のDenotationSpan中のテキストを選択
-15. BlockSpanが縮むこと
-16. BlockSpan外のテキストから、BlockSpan中のStyleSpan中のテキストを選択
-17. BlockSpanが縮むこと
 
 ## Entityパレットのタイトルを折り返さない
 
