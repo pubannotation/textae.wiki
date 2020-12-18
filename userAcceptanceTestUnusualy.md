@@ -1,5 +1,21 @@
 # たまにやるテスト
 
+## Termモードでテキスト上でmousedownしてStyleSpan上でmouseupしてエラーが起きない
+
+### 背景
+
+1.  6.2.43で発生
+2.  6.3.19で対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Termモードにする
+3.  テキスト上でmousedownして、右方向の、StypleSpan上でmouseupする
+4.  エラーが起きないこと
+5.  テキスト上でmousedownして、左方向の、StypleSpan上でmouseupする
+6.  エラーが起きないこと
+
 ## TermモードでBlockSpan上でmousedownしてStyleSpan上でmouseupしてエラーが起きない
 
 ### 背景
