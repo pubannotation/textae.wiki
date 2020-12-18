@@ -1,5 +1,21 @@
 # たまにやるテスト
 
+## TermモードでBlockSpan上でmousedownしてStyleSpan上でmouseupしてエラーが起きない
+
+### 背景
+
+1.  6.2.0で関数名をTypoして発生
+2.  6.3.18で対応
+
+### -- 手段 --
+
+1.  Editor1を選択
+2.  Blockモードにする
+3.  StyleSpanの隣にBlockSpanを作成する
+4.  Termモードにする
+5.  BlockSpan中のテキスト上でmousedownして、StypleSpan上でmouseupする
+6.  エラーが起きないこと
+
 ## 既存の要素を消す
 
 ### メイン
